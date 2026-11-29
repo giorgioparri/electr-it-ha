@@ -1,5 +1,11 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Sensors of electrITHA: those of a supply and those of the GME account."""
+"""Sensors of electrITHA: those of a supply, of the GME account and of the
+official values.
+
+The official values are spread over five devices, one per section of the
+bill, so that each value sits next to what it is charged for. They show the
+values in force today and never feed a bill.
+"""
 
 from collections.abc import Callable
 from dataclasses import dataclass
@@ -14,7 +20,7 @@ from homeassistant.components.sensor import (
     SensorStateClass,
 )
 from homeassistant.config_entries import ConfigEntry
-from homeassistant.const import UnitOfEnergy
+from homeassistant.const import PERCENTAGE, UnitOfEnergy
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.device_registry import DeviceEntryType, DeviceInfo
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
@@ -27,12 +33,19 @@ from .engine.bands import ITALY, Band
 from .engine.billing import PeriodBill
 from .engine.calculator import Category
 from .engine.gme import ATTRIBUTION
-from .engine.market import PUN_PREFIX
+from .engine.market import CAPACITY, CDISPD, DISPATCHING, PUN_PREFIX
+from .engine.official import InForce
+from .engine.published import ATTRIBUTION as PUBLISHED_ATTRIBUTION
 from .engine.pun import PunAverages
+from .engine.regulated import Component
 from .gme_coordinator import GmeCoordinator, GmeData
+from .official_coordinator import OfficialCoordinator, OfficialData
 
 CURRENCY = "EUR"
 PUN_BANDS = ("f0", "f1", "f2", "f3", "f23")
+EUR_KWH = f"{CURRENCY}/{UnitOfEnergy.KILO_WATT_HOUR}"
+EUR_YEAR = f"{CURRENCY}/y"
+EUR_KW_YEAR = f"{CURRENCY}/kW/y"
 
 
 def _number(value: Decimal | None, digits: int) -> float | None:
@@ -324,13 +337,102 @@ SECTION_SENSORS: tuple[ElectrIthaSensorDescription, ...] = (
 )
 
 
+# Devices of the official values, one per section of the bill.
+SALE = "official_sale"
+REGULATED_SERVICE = "official_regulated_service"
+NETWORK = "official_network"
+SYSTEM_CHARGES = "official_system_charges"
+TAXES = "official_taxes"
+
+
+@dataclass(frozen=True, kw_only=True)
+class OfficialSensorDescription(SensorEntityDescription):
+    """An official value, the device it sits on, and how to read it."""
+
+    device: str
+    read: Callable[[OfficialData], InForce | None]
+    # The VAT rate is kept as a fraction and shown as a percentage.
+    scale: Decimal = Decimal(1)
+    attribution: str | None = None
+
+
+_PRECISION = {EUR_KWH: 6, EUR_YEAR: 4, EUR_KW_YEAR: 4, PERCENTAGE: 0}
+
+
+def _regulated(
+    component: Component, device: str, unit: str, *, enabled: bool = True
+) -> OfficialSensorDescription:
+    """A regulated value of the built-in table or of the Portale Offerte."""
+    return OfficialSensorDescription(
+        key=component.value,
+        translation_key=f"official_{component.value}",
+        native_unit_of_measurement=unit,
+        state_class=SensorStateClass.MEASUREMENT,
+        suggested_display_precision=_PRECISION[unit],
+        entity_registry_enabled_default=enabled,
+        device=device,
+        read=lambda data: data.regulated.get(component),
+        scale=Decimal(100) if unit == PERCENTAGE else Decimal(1),
+    )
+
+
+def _market(name: str) -> OfficialSensorDescription:
+    """A market value published by Terna or ARERA, in EUR/kWh."""
+    return OfficialSensorDescription(
+        key=name,
+        translation_key=f"official_{name}",
+        native_unit_of_measurement=EUR_KWH,
+        state_class=SensorStateClass.MEASUREMENT,
+        suggested_display_precision=_PRECISION[EUR_KWH],
+        device=SALE,
+        read=lambda data: data.market.get(name),
+        attribution=PUBLISHED_ATTRIBUTION,
+    )
+
+
+_C = Component
+
+# Enabled by default: what nearly every supply pays and moves enough to watch.
+# The regulated service, the non-resident quota and UC3/UC6 start disabled.
+OFFICIAL_SENSORS: tuple[OfficialSensorDescription, ...] = (
+    _market(DISPATCHING),
+    _market(CAPACITY),
+    _market(CDISPD),
+    _regulated(_C.DISP_BT_EUR_POD_YEAR, SALE, EUR_YEAR),
+    _regulated(_C.TUTELA_PE_MONO_EUR_KWH, REGULATED_SERVICE, EUR_KWH, enabled=False),
+    _regulated(_C.TUTELA_PE_F1_EUR_KWH, REGULATED_SERVICE, EUR_KWH, enabled=False),
+    _regulated(_C.TUTELA_PE_F23_EUR_KWH, REGULATED_SERVICE, EUR_KWH, enabled=False),
+    _regulated(_C.TUTELA_PD_EUR_KWH, REGULATED_SERVICE, EUR_KWH, enabled=False),
+    _regulated(_C.TUTELA_PPE_EUR_KWH, REGULATED_SERVICE, EUR_KWH, enabled=False),
+    _regulated(_C.TUTELA_PCV_EUR_POD_YEAR, REGULATED_SERVICE, EUR_YEAR, enabled=False),
+    _regulated(_C.NETWORK_FIXED_EUR_POD_YEAR, NETWORK, EUR_YEAR),
+    _regulated(_C.NETWORK_POWER_EUR_KW_YEAR, NETWORK, EUR_KW_YEAR),
+    _regulated(_C.NETWORK_ENERGY_EUR_KWH, NETWORK, EUR_KWH),
+    _regulated(_C.UC3_EUR_KWH, NETWORK, EUR_KWH, enabled=False),
+    _regulated(_C.UC6_EUR_KWH, NETWORK, EUR_KWH, enabled=False),
+    _regulated(_C.UC6_POWER_EUR_KW_YEAR, NETWORK, EUR_KW_YEAR, enabled=False),
+    _regulated(_C.ASOS_EUR_KWH, SYSTEM_CHARGES, EUR_KWH),
+    _regulated(_C.ARIM_EUR_KWH, SYSTEM_CHARGES, EUR_KWH),
+    _regulated(
+        _C.ASOS_NON_RESIDENT_EUR_POD_YEAR, SYSTEM_CHARGES, EUR_YEAR, enabled=False
+    ),
+    _regulated(_C.EXCISE_EUR_KWH, TAXES, EUR_KWH),
+    _regulated(_C.VAT_RATE, TAXES, PERCENTAGE),
+)
+
+
 async def async_setup_entry(
     hass: HomeAssistant,
     entry: ConfigEntry,
     async_add_entities: AddConfigEntryEntitiesCallback,
 ) -> None:
-    """Add the sensors of a supply, or those of the GME account."""
+    """Add the sensors of a supply, of the GME account or of the official values."""
     coordinator = entry.runtime_data
+    if isinstance(coordinator, OfficialCoordinator):
+        async_add_entities(
+            OfficialSensor(coordinator, description) for description in OFFICIAL_SENSORS
+        )
+        return
     if isinstance(coordinator, GmeCoordinator):
         async_add_entities(
             GmeSensor(coordinator, band, which)
@@ -445,4 +547,64 @@ class GmeSensor(CoordinatorEntity[GmeCoordinator], SensorEntity):
             "hours": averages.slots,
             "expected_hours": averages.expected,
             "complete": averages.complete,
+        }
+
+
+class OfficialSensor(CoordinatorEntity[OfficialCoordinator], SensorEntity):
+    """An official value in force today, on the device of its bill section."""
+
+    entity_description: OfficialSensorDescription
+    _attr_has_entity_name = True
+
+    def __init__(
+        self,
+        coordinator: OfficialCoordinator,
+        description: OfficialSensorDescription,
+    ) -> None:
+        """Bind the sensor to the device of its section."""
+        super().__init__(coordinator)
+        entry = coordinator.config_entry
+        self.entity_description = description
+        self._attr_unique_id = f"{entry.entry_id}_{description.key}"
+        self._attr_attribution = description.attribution
+        self._attr_device_info = DeviceInfo(
+            identifiers={(DOMAIN, f"{entry.entry_id}_{description.device}")},
+            translation_key=description.device,
+            manufacturer=NAME,
+            model="ARERA, Portale Offerte, Terna",
+            entry_type=DeviceEntryType.SERVICE,
+        )
+
+    @property
+    def _in_force(self) -> InForce | None:
+        return self.entity_description.read(self.coordinator.data)
+
+    def _shown(self, value: Decimal) -> float:
+        return float(value * self.entity_description.scale)
+
+    @property
+    def native_value(self) -> float | None:
+        """Return the value in force today; unknown when none is known."""
+        found = self._in_force
+        return None if found is None else self._shown(found.current.value)
+
+    @property
+    def extra_state_attributes(self) -> dict[str, Any]:
+        """Return where the value comes from and the period before it."""
+        found = self._in_force
+        if found is None:
+            return {}
+        current, previous = found.current, found.previous
+        return {
+            "valid_from": current.valid_from.isoformat(),
+            "valid_to": current.valid_to.isoformat(),
+            "source": current.source,
+            "estimated": found.estimated,
+            "previous_value": None if previous is None else self._shown(previous.value),
+            "previous_valid_from": (
+                None if previous is None else previous.valid_from.isoformat()
+            ),
+            "previous_valid_to": (
+                None if previous is None else previous.valid_to.isoformat()
+            ),
         }
