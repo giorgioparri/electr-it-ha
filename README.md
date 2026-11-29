@@ -42,6 +42,7 @@ A [Home Assistant](https://www.home-assistant.io/) integration that tells you wh
 - **One or more meters**: the increases of several cumulative energy sensors are added together (three-phase supplies, more than one measuring point)
 - **PUN from GME**: with a GME account the monthly average PUN by band is downloaded from the official API, once for every supply, usually once a day
 - **Dispatching, capacity market and CDispD** as Terna and ARERA publish them, downloaded once a day with no account; the last copy is kept in your Home Assistant
+- **Official values**: the regulated and market values in force today, on five devices grouped like the sections of the bill, with their source, their period and the value before; for display only
 - **Any contract** that fits the model, found by the offer code printed on the bill or pasted as JSON, and validated on the spot; reconfigurable at any time without losing the month's counters
 - English and Italian
 
@@ -67,6 +68,25 @@ Attributes do not go to the long-term statistics of Home Assistant, so the secti
 The month that ends first after an update from v0.1.0 has its sections from then on; the last month billed by v0.1.0 has its total only, and its section sensors stay unknown until the next month change.
 
 The GME account is a device with ten sensors: the average PUN of F0 (single band), F1, F2, F3 and F23, for this month and for last month, in EUR/kWh. Their attributes say which `month` the value refers to, how many `hours` it covers out of `expected_hours`, and whether it is `complete`. In the first days of a month a band may have no hours yet (no F1 on a Sunday): until it does, the sensor of this month shows last month's value, and its `month` attribute says so.
+
+The official values are five devices, one per section of the bill, with the values in force today: the same ones the calculator uses, from the built-in table, the file of the Portale Offerte or the values published by Terna and ARERA. They are for display only: every supply computes its cost with the values its contract needs, whether you add them or not, and even if you later disable some of their sensors.
+
+| Device | Sensors | Unit |
+|---|---|---|
+| Energy supply | Dispatching, Capacity market, CDispD, DispBT | EUR/kWh; DispBT in EUR/y |
+| Regulated service (tutela) | Energy price PE (single band, F1, F23), Dispatching price PD, Equalisation price PPE, Marketing price PCV: all disabled by default | EUR/kWh; PCV in EUR/y |
+| Transport and meter management | Fixed quota (σ1), Power quota (σ2), Energy quota (σ3); UC3, UC6 energy and UC6 power, disabled by default | EUR/y, EUR/kW/y, EUR/kWh |
+| System charges | ASOS, ARIM; ASOS fixed quota for non-residents, disabled by default | EUR/kWh; fixed quota in EUR/y |
+| Taxes | Excise, VAT rate | EUR/kWh, % |
+
+The sensors disabled by default concern few supplies or change little: enable the ones you want on the device page. Every sensor has the same attributes:
+
+- `valid_from` and `valid_to`: the period of the value;
+- `source`: where the value comes from, that is the ARERA publication of the built-in table, the file of the Portale Offerte of the day it was read, or the Terna or ARERA document;
+- `estimated`: `true` when that period is over and the value stands in for one not published yet, as the CDispD of the running month always does; the regulated service prices stay estimates after 2026 until an update of the integration;
+- `previous_value`, `previous_valid_from` and `previous_valid_to`: the period before, even when its value is the same.
+
+The values of earlier periods are in the long-term statistics. The sensors update at midnight and when a downloaded file changes. Network losses are not among them: they are a fixed 10%, and the coefficient is part of the contract.
 
 ---
 
@@ -98,12 +118,12 @@ Requires Home Assistant 2026.8.0 or later.
 
 ## Configuration
 
-**Settings → Devices & services → Add integration → electrITHA.** The first time you choose what to add: a supply or the GME account. Once the GME account exists, the integration goes straight to a new supply.
+**Settings → Devices & services → Add integration → electrITHA.** The first time you choose what to add: a supply, the GME account or the official values. Once the GME account and the official values exist, the integration goes straight to a new supply. The official values take one screen that only confirms, and have nothing to reconfigure.
 
 A supply takes three screens:
 
 1. **Supply contract** — look up the offer code printed on your bill (see [Finding the contract by offer code](#finding-the-contract-by-offer-code)), or paste the contract as JSON (see [The contract](#the-contract), and [Writing the contract with an AI](#writing-the-contract-with-an-ai) to get it from your bill). Either way you see the JSON before going on: it is validated at once and every problem is listed.
-2. **Supply and meters** — whether you are a resident, the committed power in kW, and one or more cumulative energy sensors that measure what you draw from the grid (kWh, Wh or MWh). Residence belongs to the supply, not to the offer: take it from the bill. It decides the excise allowance, which only residents up to 3 kW have (the first 150 kWh a month exempt, fewer above the threshold), and the fixed ASOS system charge, which only non-residents pay. If the offer found by code is for residents only, or for non-residents only, and the supply is of the other kind, the screen warns once: check the bill, and submit again to go on. **Billing** says how often the supplier bills and, every two months, which months go together (January–February or February–March): read the period on the bill. It only decides *Current bill* and *Last bill*; the monthly sensors stay monthly. Supplies set up before v0.2.0 are billed monthly until you choose otherwise with Reconfigure.
+2. **Supply and meters** — whether you are a resident, the committed power in kW, and one or more cumulative energy sensors that measure what you draw from the grid (kWh, Wh or MWh). Residence belongs to the supply, not to the offer: take it from the bill. It decides the excise allowance, which only residents up to 3 kW have (the first 150 kWh a month exempt, fewer above the threshold), and the fixed ASOS system charge, which only non-residents pay. If the offer found by code is for residents only, or for non-residents only, and the supply is of the other kind, the screen warns once: check the bill, and submit again to go on. **Billing** says how often the supplier bills and, every two months, which months go together (January–February or February–March): read the period on the bill. It only decides *Current bill* and *Last bill*; the monthly sensors stay monthly. Supplies set up before v0.2.0 are billed monthly until you choose otherwise with Reconfigure. While the official values are missing, a box checked by default adds them too, once the supply is created: they do not change its cost.
 3. **Market values** — only the ones your contract is priced with. For each, choose an entity or type a fixed number in €/kWh. An entity may report €/kWh or €/MWh. The PUN sensors of the GME account, if you added it, are already filled in. Dispatching, capacity market and CDispD can be left empty: the published values are used. This screen is skipped when the contract needs none.
 
 To change anything later use **Reconfigure** on the integration entry: the same screens open with the current values.
@@ -291,5 +311,7 @@ GPL-3.0-or-later — see [LICENSE](https://github.com/giorgioparri/electr-it-ha/
 This is an unofficial integration. The figures it shows are estimates meant to help you understand your consumption: the only amount you owe is the one on your supplier's bill. Regulated values are transcribed from ARERA publications; the values approved by the Authority result only from its official acts. PUN data downloaded with a GME account: Source: Gestore dei Mercati Energetici S.p.A. Dispatching, capacity market and CDispD: values published by Terna S.p.A. and by ARERA, the latter reused under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/); `market_values.json`, which collects them, is distributed under the same licence. Offers: open data of the Portale Offerte (ARERA, Acquirente Unico), made available in open form under Italian Legislative Decree 33/2013 and reused citing the source; the `offers/` folder holds them as converted by electrITHA, which may differ from what the suppliers bill. Regulated values in `regulated_values.json` and the files in `portale-parameters/`: open data of the Portale Offerte, under the same terms.
 
 ## Acknowledgments
+
+The official values devices take their idea from the ARERA and Portale Offerte devices of [bolletta](https://github.com/Sanji78/bolletta) by Sanji78.
 
 Built with the assistance of [Claude](https://claude.ai) by Anthropic.
