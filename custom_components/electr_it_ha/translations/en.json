@@ -44,11 +44,13 @@
         "data": {
           "resident": "Resident (main home)",
           "power_kw": "Committed power",
+          "billing": "Billing",
           "meters": "Grid import meters"
         },
         "data_description": {
           "resident": "Decides the excise allowance (residents up to 3 kW) and the fixed system charge (non-residents). It is a fact of the supply, printed on the bill, not of the offer.",
           "power_kw": "The contracted power (potenza impegnata), in kW.",
+          "billing": "How often the supplier bills, and which months go together: see the period on your bill. It only decides the Current bill and Last bill sensors.",
           "meters": "One or more cumulative energy sensors that measure what you draw from the grid. Their increases are added together."
         }
       },
@@ -122,6 +124,12 @@
       },
       "previous_month_cost": {
         "name": "Cost last month"
+      },
+      "current_bill": {
+        "name": "Current bill"
+      },
+      "last_bill": {
+        "name": "Last bill"
       },
       "month_sale_energy": {
         "name": "Cost this month: energy sale"
@@ -206,6 +214,15 @@
     "published_download_failed": {
       "title": "electrITHA cannot download the official market values",
       "description": "Since {since}, electrITHA has not managed to download the dispatching, capacity market and CDispD values that Terna and ARERA publish, from {url}. Costs are computed with the last values it has, updated on {updated}: a month whose own values are missing uses the latest published ones instead. Check that Home Assistant can reach GitHub. This message goes away by itself at the first download that works."
+    }
+  },
+  "selector": {
+    "billing": {
+      "options": {
+        "monthly": "Every month",
+        "bimonthly_jan_feb": "Every two months: January–February, March–April, …",
+        "bimonthly_feb_mar": "Every two months: February–March, April–May, …, December–January"
+      }
     }
   }
 }

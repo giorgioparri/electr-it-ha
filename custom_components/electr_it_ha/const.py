@@ -9,6 +9,8 @@ CONF_CONTRACT = "contract"  # the validated contract, as a JSON-style dict
 CONF_RESIDENT = "resident"
 CONF_POWER_KW = "power_kw"
 CONF_METERS = "meters"  # entity ids of the cumulative grid import sensors
+# engine.billing.Billing; entries without it are billed monthly (v0.1.0).
+CONF_BILLING = "billing"
 # Market value name (see engine.market) -> entity id (str) or EUR/kWh (number).
 CONF_MARKET = "market"
 

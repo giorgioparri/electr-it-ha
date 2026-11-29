@@ -8,11 +8,11 @@ A supply takes three screens, the same for first setup and reconfiguration:
    found by the offer code printed on the bill among the offers of the
    Portale Offerte (engine.catalogue): the converted contract then fills the
    same JSON form, to be checked against the bill before going on;
-2. the supply (resident, committed power) and the grid import meters. When
-   the offer found by code is for residents only, or for non-residents only,
-   and the supply is of the other kind, the screen warns once and goes on
-   at the next submit: residence belongs to the supply, and the Portale may
-   be wrong;
+2. the supply (resident, committed power, how often it is billed) and the
+   grid import meters. When the offer found by code is for residents only,
+   or for non-residents only, and the supply is of the other kind, the
+   screen warns once and goes on at the next submit: residence belongs to
+   the supply, and the Portale may be wrong;
 3. where each market value the contract needs comes from: an entity or a
    fixed number. Dispatching, capacity market and CDispD can be left empty,
    for the values Terna and ARERA publish. Skipped when the contract needs
@@ -42,6 +42,7 @@ from homeassistant.helpers import selector
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 
 from .const import (
+    CONF_BILLING,
     CONF_CONTRACT,
     CONF_ENTRY_TYPE,
     CONF_MARKET,
@@ -53,6 +54,7 @@ from .const import (
     ENTRY_TYPE_SUPPLY,
     GME_UNIQUE_ID,
 )
+from .engine.billing import Billing
 from .engine.catalogue import CatalogueOffer
 from .engine.contract import Contract, ContractError
 from .engine.gme import GmeAuthError, GmeError
@@ -112,6 +114,17 @@ def _supply_schema() -> vol.Schema:
                     step=0.1,
                     mode=selector.NumberSelectorMode.BOX,
                     unit_of_measurement="kW",
+                )
+            ),
+            # One field with a choice each, shown as radio buttons: the months
+            # of a pair mean nothing when the bill is monthly.
+            vol.Required(
+                CONF_BILLING, default=Billing.MONTHLY.value
+            ): selector.SelectSelector(
+                selector.SelectSelectorConfig(
+                    options=[billing.value for billing in Billing],
+                    mode=selector.SelectSelectorMode.LIST,
+                    translation_key=CONF_BILLING,
                 )
             ),
             vol.Required(CONF_METERS): selector.EntitySelector(
@@ -435,6 +448,7 @@ class ElectrIthaConfigFlow(ConfigFlow, domain=DOMAIN):
                 self._data[CONF_RESIDENT] = resident
                 self._data[CONF_POWER_KW] = user_input[CONF_POWER_KW]
                 self._data[CONF_METERS] = list(user_input[CONF_METERS])
+                self._data[CONF_BILLING] = user_input[CONF_BILLING]
                 return await self.async_step_market()
 
         return self.async_show_form(

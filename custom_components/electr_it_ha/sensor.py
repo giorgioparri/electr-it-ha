@@ -24,6 +24,7 @@ from homeassistant.util import dt as dt_util
 from .const import ATTR_MONTH, DOMAIN, NAME
 from .coordinator import ElectrIthaCoordinator, ElectrIthaData
 from .engine.bands import ITALY, Band
+from .engine.billing import PeriodBill
 from .engine.calculator import Category
 from .engine.gme import ATTRIBUTION
 from .engine.market import PUN_PREFIX
@@ -116,6 +117,39 @@ def _closed_month_attributes(data: ElectrIthaData) -> dict[str, Any]:
     return attributes
 
 
+def _period_start(bill: PeriodBill) -> datetime:
+    """Return the first instant of a billing period, in Italian time."""
+    return datetime(bill.start.year, bill.start.month, 1, tzinfo=ITALY)
+
+
+def _period_attributes(data: ElectrIthaData, bill: PeriodBill) -> dict[str, Any]:
+    """Return the detail of a billing period, in EUR."""
+    attributes: dict[str, Any] = {
+        "billing": data.billing.value,
+        "months": [f"{month:%Y-%m}" for month in bill.months],
+        "taxable": _number(bill.taxable, 2),
+        "vat": _number(bill.vat, 2),
+    }
+    if bill.sections is not None:
+        for category in Category:
+            attributes[category.value] = _number(bill.section(category), 2)
+    if bill.missing:
+        attributes["missing"] = [f"{month:%Y-%m}" for month in bill.missing]
+    if bill.problem:
+        attributes["problem"] = bill.problem
+    return attributes
+
+
+def _current_bill_attributes(data: ElectrIthaData) -> dict[str, Any]:
+    """Return the detail of the running billing period."""
+    return {**_period_attributes(data, data.current_bill), "estimated": True}
+
+
+def _last_bill_attributes(data: ElectrIthaData) -> dict[str, Any]:
+    """Return the detail of the last billing period."""
+    return _period_attributes(data, data.last_bill)
+
+
 @dataclass(frozen=True, kw_only=True)
 class ElectrIthaSensorDescription(SensorEntityDescription):
     """A sensor and how to read it from the coordinator data."""
@@ -172,6 +206,30 @@ SENSORS: tuple[ElectrIthaSensorDescription, ...] = (
         ),
         attributes=_closed_month_attributes,
         last_reset=_closed_month_start,
+    ),
+    # The bill as the supplier sends it: the same as the month for a monthly
+    # supply, the sum of two months for a bimonthly one.
+    ElectrIthaSensorDescription(
+        key="current_bill",
+        translation_key="current_bill",
+        device_class=SensorDeviceClass.MONETARY,
+        native_unit_of_measurement=CURRENCY,
+        state_class=SensorStateClass.TOTAL,
+        suggested_display_precision=2,
+        value=lambda data: _number(data.current_bill.total, 2),
+        attributes=_current_bill_attributes,
+        last_reset=lambda data: _period_start(data.current_bill),
+    ),
+    ElectrIthaSensorDescription(
+        key="last_bill",
+        translation_key="last_bill",
+        device_class=SensorDeviceClass.MONETARY,
+        native_unit_of_measurement=CURRENCY,
+        state_class=SensorStateClass.TOTAL,
+        suggested_display_precision=2,
+        value=lambda data: _number(data.last_bill.total, 2),
+        attributes=_last_bill_attributes,
+        last_reset=lambda data: _period_start(data.last_bill),
     ),
     ElectrIthaSensorDescription(
         key="month_energy",

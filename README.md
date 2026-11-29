@@ -47,7 +47,7 @@ A [Home Assistant](https://www.home-assistant.io/) integration that tells you wh
 
 ## Sensors
 
-Each configured supply is a device with six sensors, plus twelve that are disabled by default.
+Each configured supply is a device with eight sensors, plus twelve that are disabled by default.
 
 | Sensor | What it shows | Unit |
 |---|---|---|
@@ -55,6 +55,8 @@ Each configured supply is a device with six sensors, plus twelve that are disabl
 | Fixed cost per day | Fixed and power charges of today, VAT included | EUR/d |
 | Cost this month | The bill from the first of the month to now. Attributes: taxable, VAT, subtotals by section | EUR |
 | Cost last month | The bill of the month that ended, computed at the month change. Attributes: taxable, VAT, subtotals by section, kWh by band. While it waits for the market values of that month, the attribute `waiting_for_market` is `true` | EUR |
+| Current bill | The bill of the billing period you are in, so far: this month, plus last month when the supply is billed every two months and this is the second month of the pair. Attributes: `billing`, `months` of the period, taxable, VAT, subtotals by section; `missing` names a month not billed yet | EUR |
+| Last bill | The bill of the period before, once all its months are billed. Same attributes | EUR |
 | Grid energy this month | kWh drawn in the month. Attributes: kWh in F1, F2, F3 | kWh |
 | Time band | The band in force: F1, F2 or F3 | — |
 
@@ -101,7 +103,7 @@ Requires Home Assistant 2026.8.0 or later.
 A supply takes three screens:
 
 1. **Supply contract** — look up the offer code printed on your bill (see [Finding the contract by offer code](#finding-the-contract-by-offer-code)), or paste the contract as JSON (see [The contract](#the-contract), and [Writing the contract with an AI](#writing-the-contract-with-an-ai) to get it from your bill). Either way you see the JSON before going on: it is validated at once and every problem is listed.
-2. **Supply and meters** — whether you are a resident, the committed power in kW, and one or more cumulative energy sensors that measure what you draw from the grid (kWh, Wh or MWh). Residence belongs to the supply, not to the offer: take it from the bill. It decides the excise allowance, which only residents up to 3 kW have (the first 150 kWh a month exempt, fewer above the threshold), and the fixed ASOS system charge, which only non-residents pay. If the offer found by code is for residents only, or for non-residents only, and the supply is of the other kind, the screen warns once: check the bill, and submit again to go on.
+2. **Supply and meters** — whether you are a resident, the committed power in kW, and one or more cumulative energy sensors that measure what you draw from the grid (kWh, Wh or MWh). Residence belongs to the supply, not to the offer: take it from the bill. It decides the excise allowance, which only residents up to 3 kW have (the first 150 kWh a month exempt, fewer above the threshold), and the fixed ASOS system charge, which only non-residents pay. If the offer found by code is for residents only, or for non-residents only, and the supply is of the other kind, the screen warns once: check the bill, and submit again to go on. **Billing** says how often the supplier bills and, every two months, which months go together (January–February or February–March): read the period on the bill. It only decides *Current bill* and *Last bill*; the monthly sensors stay monthly. Supplies set up before v0.2.0 are billed monthly until you choose otherwise with Reconfigure.
 3. **Market values** — only the ones your contract is priced with. For each, choose an entity or type a fixed number in €/kWh. An entity may report €/kWh or €/MWh. The PUN sensors of the GME account, if you added it, are already filled in. Dispatching, capacity market and CDispD can be left empty: the published values are used. This screen is skipped when the contract needs none.
 
 To change anything later use **Reconfigure** on the integration entry: the same screens open with the current values.
@@ -265,6 +267,8 @@ It is tested against real bills:
 | Indexed to PUN by band, 10% losses, regulated dispatching and capacity market, 6 kW | Taxable amount, VAT and total match to the cent |
 | Indexed to PUN with losses in the price, plus spread and CDispD, two months across a tariff change, 5 kW | Every section, VAT and total match to the cent |
 | Regulated service, two bands, 3 kW, summary only | Each section within one cent; excise not checked |
+
+A bill of two months is the sum of the bills of its two months, each computed as above. Two limits follow. VAT is rounded on each line of each month rather than on the whole period, so the total can differ from the supplier's by a cent. And periods that do not start on the first of a month (6 July to 5 September, say) are not modelled: the sensors then add up calendar months, which is close to the bill but not the same.
 
 The energy between two readings of a meter goes to the time band in force when the second reading arrives: with a meter that reports every few minutes the error is a few minutes of consumption at each band change.
 

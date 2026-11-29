@@ -47,7 +47,7 @@ Un'integrazione per [Home Assistant](https://www.home-assistant.io/) che ti dice
 
 ## Sensori
 
-Ogni fornitura configurata è un dispositivo con sei sensori, più dodici disattivati di default.
+Ogni fornitura configurata è un dispositivo con otto sensori, più dodici disattivati di default.
 
 | Sensore | Cosa mostra | Unità |
 |---|---|---|
@@ -55,6 +55,8 @@ Ogni fornitura configurata è un dispositivo con sei sensori, più dodici disatt
 | Costo fisso giornaliero | Quote fisse e di potenza di oggi, IVA inclusa | EUR/d |
 | Costo del mese in corso | La bolletta dal primo del mese a ora. Attributi: imponibile, IVA, subtotali per sezione | EUR |
 | Costo del mese precedente | La bolletta del mese concluso, calcolata al cambio di mese. Attributi: imponibile, IVA, subtotali per sezione, kWh per fascia. Mentre aspetta i valori di mercato di quel mese, l'attributo `waiting_for_market` è `true` | EUR |
+| Bolletta in corso | La bolletta del periodo di fatturazione in corso, fino a ora: il mese in corso, più il mese precedente quando la fornitura è bimestrale e siamo nel secondo mese della coppia. Attributi: `billing`, mesi del periodo (`months`), imponibile, IVA, subtotali per sezione; `missing` indica un mese non ancora fatturato | EUR |
+| Ultima bolletta | La bolletta del periodo precedente, quando tutti i suoi mesi sono fatturati. Stessi attributi | EUR |
 | Energia prelevata nel mese | kWh prelevati nel mese. Attributi: kWh in F1, F2, F3 | kWh |
 | Fascia oraria | La fascia in vigore: F1, F2 o F3 | — |
 
@@ -101,7 +103,7 @@ Richiede Home Assistant 2026.8.0 o successivo.
 Una fornitura richiede tre schermate:
 
 1. **Contratto di fornitura**: cerca il codice offerta stampato in bolletta (vedi [Trovare il contratto con il codice offerta](#trovare-il-contratto-con-il-codice-offerta)), oppure incolla il contratto in JSON (vedi [Il contratto](#il-contratto), e [Scrivere il contratto con un'AI](#scrivere-il-contratto-con-unai) per ricavarlo dalla bolletta). In entrambi i casi vedi il JSON prima di andare avanti: viene validato subito e ogni problema è elencato.
-2. **Fornitura e contatori**: se sei residente, la potenza impegnata in kW, e uno o più sensori di energia cumulativi che misurano il prelievo dalla rete (kWh, Wh o MWh). La residenza è un dato della fornitura, non dell'offerta: prendila dalla bolletta. Decide la franchigia delle accise, che hanno solo i residenti fino a 3 kW (primi 150 kWh al mese esenti, meno oltre la soglia), e la quota fissa ASOS degli oneri di sistema, che pagano solo i non residenti. Se l'offerta trovata con il codice è riservata ai residenti o ai non residenti e la fornitura è dell'altro tipo, la schermata avvisa una volta: controlla la bolletta e invia di nuovo per proseguire.
+2. **Fornitura e contatori**: se sei residente, la potenza impegnata in kW, e uno o più sensori di energia cumulativi che misurano il prelievo dalla rete (kWh, Wh o MWh). La residenza è un dato della fornitura, non dell'offerta: prendila dalla bolletta. Decide la franchigia delle accise, che hanno solo i residenti fino a 3 kW (primi 150 kWh al mese esenti, meno oltre la soglia), e la quota fissa ASOS degli oneri di sistema, che pagano solo i non residenti. Se l'offerta trovata con il codice è riservata ai residenti o ai non residenti e la fornitura è dell'altro tipo, la schermata avvisa una volta: controlla la bolletta e invia di nuovo per proseguire. **Fatturazione** dice ogni quanto fattura il venditore e, se bimestrale, quali mesi stanno insieme (gennaio–febbraio o febbraio–marzo): guarda il periodo in bolletta. Decide solo *Bolletta in corso* e *Ultima bolletta*; i sensori mensili restano mensili. Le forniture configurate prima della v0.2.0 sono mensili finché non scegli altro con Riconfigura.
 3. **Valori di mercato**: solo quelli da cui dipende il prezzo del tuo contratto. Per ciascuno scegli un'entità oppure scrivi un valore fisso in €/kWh. Un'entità può essere in €/kWh o in €/MWh. Se hai aggiunto l'account GME, i suoi sensori del PUN sono già indicati. Dispacciamento, capacity market e CDispD si possono lasciare vuoti: si usano i valori pubblicati. La schermata viene saltata se il contratto non ne richiede.
 
 Per cambiare qualcosa in seguito usa **Riconfigura** sulla voce dell'integrazione: si riaprono le stesse schermate con i valori attuali.
@@ -265,6 +267,8 @@ Il calcolatore ricostruisce una bolletta: ogni componente è una riga, ogni riga
 | Indicizzata al PUN per fascia, perdite 10%, dispacciamento regolato e capacity market, 6 kW | Imponibile, IVA e totale tornano al centesimo |
 | Indicizzata al PUN con le perdite nel prezzo, più spread e CDispD, due mesi a cavallo di un cambio di tariffa, 5 kW | Ogni sezione, IVA e totale tornano al centesimo |
 | Servizio di tutela, bioraria, 3 kW, solo riepilogo | Ogni sezione entro un centesimo; accise non verificate |
+
+Una bolletta di due mesi è la somma delle bollette dei due mesi, ciascuna calcolata come sopra. Ne seguono due limiti. L'IVA è arrotondata su ogni riga di ogni mese invece che sull'intero periodo, quindi il totale può differire di un centesimo da quello del venditore. E i periodi che non partono dal primo del mese (per esempio dal 6 luglio al 5 settembre) non sono gestiti: i sensori sommano i mesi di calendario, un risultato vicino alla bolletta ma non uguale.
 
 L'energia tra due letture di un contatore va alla fascia in vigore quando arriva la seconda lettura: con un contatore che aggiorna ogni pochi minuti l'errore è qualche minuto di consumo a ogni cambio di fascia.
 
