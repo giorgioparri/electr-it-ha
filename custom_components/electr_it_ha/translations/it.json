@@ -123,6 +123,42 @@
       "previous_month_cost": {
         "name": "Costo del mese precedente"
       },
+      "month_sale_energy": {
+        "name": "Costo del mese in corso: vendita energia"
+      },
+      "month_sale_fixed": {
+        "name": "Costo del mese in corso: quota fissa di vendita"
+      },
+      "month_network": {
+        "name": "Costo del mese in corso: trasporto e contatore"
+      },
+      "month_system_charges": {
+        "name": "Costo del mese in corso: oneri di sistema"
+      },
+      "month_excise": {
+        "name": "Costo del mese in corso: accise"
+      },
+      "month_vat": {
+        "name": "Costo del mese in corso: IVA"
+      },
+      "previous_month_sale_energy": {
+        "name": "Costo del mese precedente: vendita energia"
+      },
+      "previous_month_sale_fixed": {
+        "name": "Costo del mese precedente: quota fissa di vendita"
+      },
+      "previous_month_network": {
+        "name": "Costo del mese precedente: trasporto e contatore"
+      },
+      "previous_month_system_charges": {
+        "name": "Costo del mese precedente: oneri di sistema"
+      },
+      "previous_month_excise": {
+        "name": "Costo del mese precedente: accise"
+      },
+      "previous_month_vat": {
+        "name": "Costo del mese precedente: IVA"
+      },
       "month_energy": {
         "name": "Energia prelevata nel mese"
       },
