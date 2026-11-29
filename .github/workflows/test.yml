@@ -33,6 +33,8 @@ jobs:
         run: python tests/test_market.py
       - name: Run counter tests
         run: python tests/test_counters.py
+      - name: Run closed month tests
+        run: python tests/test_billing.py
       - name: Run PUN average tests
         run: python tests/test_pun.py
       - name: Run GME message tests
