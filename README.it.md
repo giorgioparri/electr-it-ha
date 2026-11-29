@@ -42,6 +42,7 @@ Un'integrazione per [Home Assistant](https://www.home-assistant.io/) che ti dice
 - **Uno o più contatori**: gli incrementi di più sensori di energia cumulativi vengono sommati (forniture trifase, più punti di misura)
 - **PUN dal GME**: con un account GME la media mensile del PUN per fascia viene scaricata dalle API ufficiali, una volta per tutte le forniture, di solito una volta al giorno
 - **Dispacciamento, capacity market e CDispD** come li pubblicano Terna e ARERA, scaricati una volta al giorno senza account; l'ultima copia resta nel tuo Home Assistant
+- **Valori ufficiali**: i valori regolati e di mercato in vigore oggi, su cinque dispositivi raggruppati come le sezioni della bolletta, con la fonte, il periodo e il valore precedente; solo da vedere
 - **Qualsiasi contratto** che rientri nel modello, trovato con il codice offerta stampato in bolletta oppure incollato in JSON, e validato subito; riconfigurabile in ogni momento senza perdere i contatori del mese
 - Italiano e inglese
 
@@ -67,6 +68,25 @@ Gli attributi non entrano nelle statistiche a lungo termine di Home Assistant, q
 Dopo l'aggiornamento dalla v0.1.0 le voci ci sono dal primo mese che si chiude; l'ultimo mese fatturato dalla v0.1.0 ha solo il totale, e i suoi sensori per voce restano sconosciuti fino al prossimo cambio di mese.
 
 L'account GME è un dispositivo con dieci sensori: il PUN medio di F0 (monorario), F1, F2, F3 e F23, del mese in corso e del mese precedente, in EUR/kWh. Gli attributi dicono a quale mese (`month`) si riferisce il valore, quante ore copre (`hours`) su quelle del mese (`expected_hours`) e se è definitivo (`complete`). Nei primi giorni del mese una fascia può non avere ancora ore (di domenica non c'è F1): finché non ne ha, il sensore del mese in corso mostra il valore del mese precedente, e l'attributo `month` lo indica.
+
+I valori ufficiali sono cinque dispositivi, uno per sezione della bolletta, con i valori in vigore oggi: gli stessi che usa il calcolatore, presi dalla tabella interna, dal file del Portale Offerte o dai valori pubblicati da Terna e ARERA. Servono solo a mostrarli: ogni fornitura calcola il costo con i valori che il suo contratto richiede, che tu li aggiunga o no, e anche se poi ne disattivi alcuni sensori.
+
+| Dispositivo | Sensori | Unità |
+|---|---|---|
+| Spesa per la materia energia | Dispacciamento, Capacity market, CDispD, DispBT | EUR/kWh; DispBT in EUR/y |
+| Servizio di tutela | Prezzo energia PE (monorario, F1, F23), Prezzo dispacciamento PD, Prezzo perequazione PPE, Prezzo commercializzazione PCV: tutti disattivati di default | EUR/kWh; PCV in EUR/y |
+| Spesa per il trasporto e la gestione del contatore | Quota fissa (σ1), Quota potenza (σ2), Quota energia (σ3); UC3, UC6 energia e UC6 potenza, disattivati di default | EUR/y, EUR/kW/y, EUR/kWh |
+| Spesa per oneri di sistema | ASOS, ARIM; ASOS quota fissa non residenti, disattivato di default | EUR/kWh; quota fissa in EUR/y |
+| Imposte | Accisa, Aliquota IVA | EUR/kWh, % |
+
+I sensori disattivati di default riguardano poche forniture o cambiano poco: se ti servono, attivali dalla pagina del dispositivo. Ogni sensore ha gli stessi attributi:
+
+- `valid_from` e `valid_to`: il periodo del valore;
+- `source`: da dove viene il valore, cioè la pubblicazione ARERA della tabella interna, il file del Portale Offerte del giorno in cui è stato letto, oppure il documento di Terna o di ARERA;
+- `estimated`: `true` quando quel periodo è finito e il valore sostituisce uno non ancora pubblicato, come succede sempre al CDispD del mese in corso; i prezzi del servizio di tutela restano stime dopo il 2026 fino a un aggiornamento dell'integrazione;
+- `previous_value`, `previous_valid_from` e `previous_valid_to`: il periodo precedente, anche quando il valore è lo stesso.
+
+I valori dei periodi passati sono nelle statistiche a lungo termine. I sensori si aggiornano a mezzanotte e quando cambia un file scaricato. Le perdite di rete non ci sono: valgono sempre il 10%, e il coefficiente fa parte del contratto.
 
 ---
 
@@ -98,12 +118,12 @@ Richiede Home Assistant 2026.8.0 o successivo.
 
 ## Configurazione
 
-**Impostazioni → Dispositivi e servizi → Aggiungi integrazione → electrITHA.** La prima volta scegli cosa aggiungere: una fornitura o l'account GME. Quando l'account GME esiste, l'integrazione passa direttamente a una nuova fornitura.
+**Impostazioni → Dispositivi e servizi → Aggiungi integrazione → electrITHA.** La prima volta scegli cosa aggiungere: una fornitura, l'account GME o i valori ufficiali. Quando l'account GME e i valori ufficiali esistono, l'integrazione passa direttamente a una nuova fornitura. I valori ufficiali hanno una sola schermata di conferma e non hanno nulla da riconfigurare.
 
 Una fornitura richiede tre schermate:
 
 1. **Contratto di fornitura**: cerca il codice offerta stampato in bolletta (vedi [Trovare il contratto con il codice offerta](#trovare-il-contratto-con-il-codice-offerta)), oppure incolla il contratto in JSON (vedi [Il contratto](#il-contratto), e [Scrivere il contratto con un'AI](#scrivere-il-contratto-con-unai) per ricavarlo dalla bolletta). In entrambi i casi vedi il JSON prima di andare avanti: viene validato subito e ogni problema è elencato.
-2. **Fornitura e contatori**: se sei residente, la potenza impegnata in kW, e uno o più sensori di energia cumulativi che misurano il prelievo dalla rete (kWh, Wh o MWh). La residenza è un dato della fornitura, non dell'offerta: prendila dalla bolletta. Decide la franchigia delle accise, che hanno solo i residenti fino a 3 kW (primi 150 kWh al mese esenti, meno oltre la soglia), e la quota fissa ASOS degli oneri di sistema, che pagano solo i non residenti. Se l'offerta trovata con il codice è riservata ai residenti o ai non residenti e la fornitura è dell'altro tipo, la schermata avvisa una volta: controlla la bolletta e invia di nuovo per proseguire. **Fatturazione** dice ogni quanto fattura il venditore e, se bimestrale, quali mesi stanno insieme (gennaio–febbraio o febbraio–marzo): guarda il periodo in bolletta. Decide solo *Bolletta in corso* e *Ultima bolletta*; i sensori mensili restano mensili. Le forniture configurate prima della v0.2.0 sono mensili finché non scegli altro con Riconfigura.
+2. **Fornitura e contatori**: se sei residente, la potenza impegnata in kW, e uno o più sensori di energia cumulativi che misurano il prelievo dalla rete (kWh, Wh o MWh). La residenza è un dato della fornitura, non dell'offerta: prendila dalla bolletta. Decide la franchigia delle accise, che hanno solo i residenti fino a 3 kW (primi 150 kWh al mese esenti, meno oltre la soglia), e la quota fissa ASOS degli oneri di sistema, che pagano solo i non residenti. Se l'offerta trovata con il codice è riservata ai residenti o ai non residenti e la fornitura è dell'altro tipo, la schermata avvisa una volta: controlla la bolletta e invia di nuovo per proseguire. **Fatturazione** dice ogni quanto fattura il venditore e, se bimestrale, quali mesi stanno insieme (gennaio–febbraio o febbraio–marzo): guarda il periodo in bolletta. Decide solo *Bolletta in corso* e *Ultima bolletta*; i sensori mensili restano mensili. Le forniture configurate prima della v0.2.0 sono mensili finché non scegli altro con Riconfigura. Finché i valori ufficiali mancano, una casella attiva di default li aggiunge insieme alla fornitura: non cambiano il suo costo.
 3. **Valori di mercato**: solo quelli da cui dipende il prezzo del tuo contratto. Per ciascuno scegli un'entità oppure scrivi un valore fisso in €/kWh. Un'entità può essere in €/kWh o in €/MWh. Se hai aggiunto l'account GME, i suoi sensori del PUN sono già indicati. Dispacciamento, capacity market e CDispD si possono lasciare vuoti: si usano i valori pubblicati. La schermata viene saltata se il contratto non ne richiede.
 
 Per cambiare qualcosa in seguito usa **Riconfigura** sulla voce dell'integrazione: si riaprono le stesse schermate con i valori attuali.
@@ -291,5 +311,7 @@ GPL-3.0-or-later — vedi [LICENSE](https://github.com/giorgioparri/electr-it-ha
 Questa è un'integrazione non ufficiale. I valori che mostra sono stime, utili a capire i propri consumi: l'unico importo dovuto è quello della bolletta del venditore. I valori regolati sono trascritti dalle pubblicazioni di ARERA; i corrispettivi approvati dall'Autorità risultano esclusivamente dai suoi provvedimenti. Dati del PUN scaricati con un account GME: fonte Gestore dei Mercati Energetici S.p.A. Dispacciamento, capacity market e CDispD: valori pubblicati da Terna S.p.A. e da ARERA, questi ultimi riutilizzati con licenza [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.it); `market_values.json`, che li raccoglie, è distribuito con la stessa licenza. Offerte: open data del Portale Offerte (ARERA, Acquirente Unico), resi disponibili in formato aperto ai sensi del D.lgs. 33/2013 e riutilizzati citando la fonte; la cartella `offers/` le contiene come convertite da electrITHA, che può differire da quanto fatturano i venditori. Valori regolati in `regulated_values.json` e file in `portale-parameters/`: open data del Portale Offerte, alle stesse condizioni.
 
 ## Ringraziamenti
+
+I dispositivi dei valori ufficiali prendono l'idea dai dispositivi ARERA e Portale Offerte di [bolletta](https://github.com/Sanji78/bolletta) di Sanji78.
 
 Realizzata con l'assistenza di [Claude](https://claude.ai) di Anthropic.

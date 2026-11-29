@@ -3,10 +3,11 @@
     "step": {
       "user": {
         "title": "What to add",
-        "description": "A supply computes the cost of one contract. The GME account downloads the PUN for every supply, with your own GME credentials.",
+        "description": "A supply computes the cost of one contract. The GME account downloads the PUN for every supply, with your own GME credentials. The official values show the ARERA, Portale Offerte and Terna values in force today; they are for display only.",
         "menu_options": {
           "contract_source": "A supply",
-          "gme_account": "The GME account"
+          "gme_account": "The GME account",
+          "official_values": "The official values"
         }
       },
       "contract_source": {
@@ -45,13 +46,15 @@
           "resident": "Resident (main home)",
           "power_kw": "Committed power",
           "billing": "Billing",
-          "meters": "Grid import meters"
+          "meters": "Grid import meters",
+          "add_official_values": "Add the official values too"
         },
         "data_description": {
           "resident": "Decides the excise allowance (residents up to 3 kW) and the fixed system charge (non-residents). It is a fact of the supply, printed on the bill, not of the offer.",
           "power_kw": "The contracted power (potenza impegnata), in kW.",
           "billing": "How often the supplier bills, and which months go together: see the period on your bill. It only decides the Current bill and Last bill sensors.",
-          "meters": "One or more cumulative energy sensors that measure what you draw from the grid. Their increases are added together."
+          "meters": "One or more cumulative energy sensors that measure what you draw from the grid. Their increases are added together.",
+          "add_official_values": "Creates devices showing the ARERA, Portale Offerte and Terna values in force today, so you can see them and keep their history. They are for display only: the cost is computed with the values your contract needs whether you create them or not, and even if you later disable some of them."
         }
       },
       "market": {
@@ -91,6 +94,10 @@
           "username": "Username",
           "password": "Password"
         }
+      },
+      "official_values": {
+        "title": "Official values",
+        "description": "Adds five devices, one per section of the bill, showing the ARERA, Portale Offerte and Terna values in force today, with their source, their dates and the value before.\n\nThey are for display only: the cost of every supply is computed with the values its own contract needs. Whether you add them or not, and even if you later disable some of them, the calculation does not change.\n\nThe sensors that concern few supplies or change little (regulated service, non-resident quota, UC3 and UC6) start disabled: if you need them, enable them from the device page."
       }
     },
     "error": {
@@ -107,8 +114,26 @@
     },
     "abort": {
       "reconfigure_successful": "Configuration updated.",
-      "already_configured": "The GME account is already configured.",
-      "reauth_successful": "Credentials updated."
+      "already_configured": "Already configured: there can be only one.",
+      "reauth_successful": "Credentials updated.",
+      "official_nothing_to_reconfigure": "The official values have nothing to configure."
+    }
+  },
+  "device": {
+    "official_sale": {
+      "name": "Energy supply"
+    },
+    "official_regulated_service": {
+      "name": "Regulated service (tutela)"
+    },
+    "official_network": {
+      "name": "Transport and meter management"
+    },
+    "official_system_charges": {
+      "name": "System charges"
+    },
+    "official_taxes": {
+      "name": "Taxes"
     }
   },
   "entity": {
@@ -207,6 +232,69 @@
       },
       "pun_f23_previous": {
         "name": "PUN F23 last month"
+      },
+      "official_dispatching": {
+        "name": "Dispatching"
+      },
+      "official_capacity": {
+        "name": "Capacity market"
+      },
+      "official_cdispd": {
+        "name": "CDispD"
+      },
+      "official_disp_bt_eur_pod_year": {
+        "name": "DispBT"
+      },
+      "official_tutela_pe_mono_eur_kwh": {
+        "name": "Energy price PE, single band"
+      },
+      "official_tutela_pe_f1_eur_kwh": {
+        "name": "Energy price PE F1"
+      },
+      "official_tutela_pe_f23_eur_kwh": {
+        "name": "Energy price PE F23"
+      },
+      "official_tutela_pd_eur_kwh": {
+        "name": "Dispatching price PD"
+      },
+      "official_tutela_ppe_eur_kwh": {
+        "name": "Equalisation price PPE"
+      },
+      "official_tutela_pcv_eur_pod_year": {
+        "name": "Marketing price PCV"
+      },
+      "official_network_fixed_eur_pod_year": {
+        "name": "Fixed quota (σ1)"
+      },
+      "official_network_power_eur_kw_year": {
+        "name": "Power quota (σ2)"
+      },
+      "official_network_energy_eur_kwh": {
+        "name": "Energy quota (σ3)"
+      },
+      "official_uc3_eur_kwh": {
+        "name": "UC3"
+      },
+      "official_uc6_eur_kwh": {
+        "name": "UC6 energy"
+      },
+      "official_uc6_power_eur_kw_year": {
+        "name": "UC6 power"
+      },
+      "official_asos_eur_kwh": {
+        "name": "ASOS"
+      },
+      "official_arim_eur_kwh": {
+        "name": "ARIM"
+      },
+      "official_asos_non_resident_eur_pod_year": {
+        "name": "ASOS fixed quota, non-residents"
+      },
+      "official_excise_eur_kwh": {
+        "name": "Excise"
+      },
+      "official_vat_rate": {
+        "name": "VAT rate"
       }
     }
   },

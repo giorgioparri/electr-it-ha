@@ -26,6 +26,7 @@ UPDATE_INTERVAL_SECONDS = 60
 CONF_ENTRY_TYPE = "entry_type"
 ENTRY_TYPE_SUPPLY = "supply"
 ENTRY_TYPE_GME = "gme_account"
+ENTRY_TYPE_OFFICIAL = "official_values"
 
 # The GME account: one per installation, shared by every supply.
 GME_UNIQUE_ID = "gme_account"
@@ -36,6 +37,13 @@ GME_UPDATE_INTERVAL_MINUTES = 60
 GME_TIMEOUT_SECONDS = 60
 # Market sensors that report the month they refer to, as YYYY-MM.
 ATTR_MONTH = "month"
+
+# The official values: one entry per installation, no credentials. Its sensors
+# show the regulated and market values in force today, grouped by section of
+# the bill; they are for display only, since every supply reads the same
+# tables on its own. The supply form offers to add it while it is missing.
+OFFICIAL_UNIQUE_ID = "official_values"
+CONF_ADD_OFFICIAL = "add_official_values"
 
 # Market values published by Terna and ARERA (engine.published), shared by
 # every supply. A workflow of the repository keeps them on a branch of their

@@ -6,6 +6,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-11-29
+
+### Added
+
+- Official values: five devices, one per section of the bill (energy supply, regulated service, transport and meter management, system charges, taxes), with 21 sensors showing the values in force today: dispatching, capacity market, CDispD, DispBT, the regulated service prices, transport and metering, UC3 and UC6, ASOS and ARIM, excise and VAT. Add them from the **What to add** menu, or with the box, checked by default, that the supply screen shows while they are missing. They are for display only: the cost of every supply is computed the same way whether you add them or not, and even if you disable some of their sensors.
+- Each official value says where it comes from (the built-in table, the file of the Portale Offerte of a given day, Terna or ARERA), the period it is valid for, whether it is an estimate, and the value of the period before. Earlier values are in the long-term statistics.
+- The sensors that concern few supplies or change little start disabled: the regulated service prices, the fixed quota for non-residents, UC3 and UC6. Enable them on the device page.
+
+### Changed
+
+- Adding the GME account or the official values when they already exist now ends with the same message for both: there can be only one.
+
 ## [0.2.0] - 2026-11-29
 
 ### Added
@@ -48,6 +60,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - The README explains how to install from the Marketplace built into Home Assistant 2026.11, and with HACS on Home Assistant 2026.8 to 2026.10.
 - English and Italian.
 
-[Unreleased]: https://github.com/giorgioparri/electr-it-ha/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/giorgioparri/electr-it-ha/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/giorgioparri/electr-it-ha/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/giorgioparri/electr-it-ha/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/giorgioparri/electr-it-ha/releases/tag/v0.1.0

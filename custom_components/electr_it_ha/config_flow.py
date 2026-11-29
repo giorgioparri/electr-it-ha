@@ -1,7 +1,9 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Config flow for electrITHA.
 
-The first screen asks what to add, until a GME account exists.
+The first screen asks what to add: a supply, and the GME account and the
+official values as long as they are missing. With both there, it goes
+straight to a supply.
 
 A supply takes three screens, the same for first setup and reconfiguration:
 1. the contract, validated on the spot. It is either pasted as JSON, or
@@ -12,7 +14,9 @@ A supply takes three screens, the same for first setup and reconfiguration:
    grid import meters. When the offer found by code is for residents only,
    or for non-residents only, and the supply is of the other kind, the
    screen warns once and goes on at the next submit: residence belongs to
-   the supply, and the Portale may be wrong;
+   the supply, and the Portale may be wrong. At first setup, while the
+   official values are missing, a box offers to add them too: they are
+   created on their own once the supply is;
 3. where each market value the contract needs comes from: an entity or a
    fixed number. Dispatching, capacity market and CDispD can be left empty,
    for the values Terna and ARERA publish. Skipped when the contract needs
@@ -21,6 +25,10 @@ A supply takes three screens, the same for first setup and reconfiguration:
 
 The GME account takes the credentials GME gives each user, checked by logging
 in; the same screen serves reconfiguration and, when GME refuses them, reauth.
+
+The official values take one screen that only confirms, and have nothing to
+reconfigure. They show values and never feed a bill: each supply uses the
+values its contract needs whether they are added or not.
 """
 
 import json
@@ -31,6 +39,7 @@ from typing import Any
 import voluptuous as vol
 from homeassistant.components.sensor import SensorDeviceClass
 from homeassistant.config_entries import (
+    SOURCE_IMPORT,
     SOURCE_RECONFIGURE,
     ConfigEntry,
     ConfigFlow,
@@ -42,6 +51,7 @@ from homeassistant.helpers import selector
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 
 from .const import (
+    CONF_ADD_OFFICIAL,
     CONF_BILLING,
     CONF_CONTRACT,
     CONF_ENTRY_TYPE,
@@ -51,8 +61,10 @@ from .const import (
     CONF_RESIDENT,
     DOMAIN,
     ENTRY_TYPE_GME,
+    ENTRY_TYPE_OFFICIAL,
     ENTRY_TYPE_SUPPLY,
     GME_UNIQUE_ID,
+    OFFICIAL_UNIQUE_ID,
 )
 from .engine.billing import Billing
 from .engine.catalogue import CatalogueOffer
@@ -77,6 +89,8 @@ GME_REGISTRATION_URL = (
     "https://api.mercatoelettrico.org/users/RegistrationForm/RegistrationRequest"
 )
 GME_PASSWORD_URL = "https://api.mercatoelettrico.org/users/"
+# The devices of the official values have names of their own, translated.
+OFFICIAL_TITLE = "ARERA, Portale Offerte, Terna"
 
 
 def _contract_schema() -> vol.Schema:
@@ -100,9 +114,12 @@ def _bullets(lines: tuple[str, ...] | list[str]) -> str:
     return "\n".join(f"- {line}" for line in lines)
 
 
-def _supply_schema() -> vol.Schema:
-    """Return the form of the supply screen."""
-    return vol.Schema(
+def _supply_schema(offer_official: bool) -> vol.Schema:
+    """Return the form of the supply screen.
+
+    `offer_official` adds the box that adds the official values too.
+    """
+    schema = vol.Schema(
         {
             vol.Required(CONF_RESIDENT, default=True): selector.BooleanSelector(),
             vol.Required(
@@ -136,6 +153,11 @@ def _supply_schema() -> vol.Schema:
             ),
         }
     )
+    if offer_official:
+        schema = schema.extend(
+            {vol.Required(CONF_ADD_OFFICIAL, default=True): selector.BooleanSelector()}
+        )
+    return schema
 
 
 def _market_schema(names: tuple[str, ...]) -> vol.Schema:
@@ -174,6 +196,11 @@ def _is_gme(entry: ConfigEntry) -> bool:
     return entry.data.get(CONF_ENTRY_TYPE) == ENTRY_TYPE_GME
 
 
+def _is_official(entry: ConfigEntry) -> bool:
+    """Return True for the official values entry."""
+    return entry.data.get(CONF_ENTRY_TYPE) == ENTRY_TYPE_OFFICIAL
+
+
 def _market_form_values(market: dict[str, Any]) -> dict[str, Any]:
     """Turn stored market sources into the values shown in the form."""
     values: dict[str, Any] = {}
@@ -184,7 +211,7 @@ def _market_form_values(market: dict[str, Any]) -> dict[str, Any]:
 
 
 class ElectrIthaConfigFlow(ConfigFlow, domain=DOMAIN):
-    """Handle setup and reconfiguration of a supply or of the GME account."""
+    """Handle a supply, the GME account and the official values."""
 
     VERSION = 1
 
@@ -194,6 +221,7 @@ class ElectrIthaConfigFlow(ConfigFlow, domain=DOMAIN):
         self._offer: CatalogueOffer | None = None
         self._offer_seen_until: str = ""
         self._residence_warned = False
+        self._add_official = False
         self._data: dict[str, Any] = {}
         self._previous: dict[str, Any] = {}
 
@@ -201,15 +229,22 @@ class ElectrIthaConfigFlow(ConfigFlow, domain=DOMAIN):
         """Return the GME account entry, if there is one."""
         return next(filter(_is_gme, self._async_current_entries()), None)
 
+    def _official_entry(self) -> ConfigEntry | None:
+        """Return the official values entry, if there is one."""
+        return next(filter(_is_official, self._async_current_entries()), None)
+
     async def async_step_user(
         self, user_input: dict[str, Any] | None = None
     ) -> ConfigFlowResult:
-        """First setup: a supply, or the GME account if there is none yet."""
-        if self._gme_entry() is not None:
+        """First setup: a supply, or what is still missing of the shared ones."""
+        options = ["contract_source"]
+        if self._gme_entry() is None:
+            options.append("gme_account")
+        if self._official_entry() is None:
+            options.append("official_values")
+        if len(options) == 1:
             return await self.async_step_contract_source(user_input)
-        return self.async_show_menu(
-            step_id="user", menu_options=["contract_source", "gme_account"]
-        )
+        return self.async_show_menu(step_id="user", menu_options=options)
 
     async def async_step_contract_source(
         self, user_input: dict[str, Any] | None = None
@@ -223,6 +258,8 @@ class ElectrIthaConfigFlow(ConfigFlow, domain=DOMAIN):
         self, user_input: dict[str, Any] | None = None
     ) -> ConfigFlowResult:
         """Reconfiguration: the same screens, filled with the current values."""
+        if _is_official(self._get_reconfigure_entry()):
+            return self.async_abort(reason="official_nothing_to_reconfigure")
         self._previous = dict(self._get_reconfigure_entry().data)
         if _is_gme(self._get_reconfigure_entry()):
             return await self.async_step_gme_account(user_input)
@@ -285,6 +322,27 @@ class ElectrIthaConfigFlow(ConfigFlow, domain=DOMAIN):
                 "url": GME_REGISTRATION_URL,
                 "password_url": GME_PASSWORD_URL,
             },
+        )
+
+    async def async_step_official_values(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        """Confirm the official values: nothing to fill in."""
+        await self.async_set_unique_id(OFFICIAL_UNIQUE_ID)
+        self._abort_if_unique_id_configured()
+        if user_input is not None:
+            return self._create_official()
+        return self.async_show_form(step_id="official_values")
+
+    async def async_step_import(self, import_data: dict[str, Any]) -> ConfigFlowResult:
+        """Add the official values, as asked in the form of a supply."""
+        await self.async_set_unique_id(OFFICIAL_UNIQUE_ID)
+        self._abort_if_unique_id_configured()
+        return self._create_official()
+
+    def _create_official(self) -> ConfigFlowResult:
+        return self.async_create_entry(
+            title=OFFICIAL_TITLE, data={CONF_ENTRY_TYPE: ENTRY_TYPE_OFFICIAL}
         )
 
     async def _check_gme(self, user_input: dict[str, Any]) -> dict[str, str]:
@@ -449,12 +507,16 @@ class ElectrIthaConfigFlow(ConfigFlow, domain=DOMAIN):
                 self._data[CONF_POWER_KW] = user_input[CONF_POWER_KW]
                 self._data[CONF_METERS] = list(user_input[CONF_METERS])
                 self._data[CONF_BILLING] = user_input[CONF_BILLING]
+                self._add_official = user_input.get(CONF_ADD_OFFICIAL, False)
                 return await self.async_step_market()
 
+        offer_official = (
+            self.source != SOURCE_RECONFIGURE and self._official_entry() is None
+        )
         return self.async_show_form(
             step_id="supply",
             data_schema=self.add_suggested_values_to_schema(
-                _supply_schema(), user_input or self._previous
+                _supply_schema(offer_official), user_input or self._previous
             ),
             errors=errors,
         )
@@ -513,6 +575,13 @@ class ElectrIthaConfigFlow(ConfigFlow, domain=DOMAIN):
         if self.source == SOURCE_RECONFIGURE:
             return self.async_update_reload_and_abort(
                 self._get_reconfigure_entry(), data=self._data
+            )
+        if self._add_official:
+            # A flow of its own: it aborts if they were added in the meantime.
+            self.hass.async_create_task(
+                self.hass.config_entries.flow.async_init(
+                    DOMAIN, context={"source": SOURCE_IMPORT}, data={}
+                )
             )
         title = self._contract.supplier
         if self._contract.offer_name:

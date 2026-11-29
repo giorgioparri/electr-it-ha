@@ -3,10 +3,11 @@
     "step": {
       "user": {
         "title": "Cosa aggiungere",
-        "description": "Una fornitura calcola il costo di un contratto. L'account GME scarica il PUN per tutte le forniture, con le tue credenziali GME.",
+        "description": "Una fornitura calcola il costo di un contratto. L'account GME scarica il PUN per tutte le forniture, con le tue credenziali GME. I valori ufficiali mostrano i valori ARERA, del Portale Offerte e di Terna in vigore oggi: servono solo a vederli.",
         "menu_options": {
           "contract_source": "Una fornitura",
-          "gme_account": "L'account GME"
+          "gme_account": "L'account GME",
+          "official_values": "I valori ufficiali"
         }
       },
       "contract_source": {
@@ -45,13 +46,15 @@
           "resident": "Residente",
           "power_kw": "Potenza impegnata",
           "billing": "Fatturazione",
-          "meters": "Contatori di prelievo dalla rete"
+          "meters": "Contatori di prelievo dalla rete",
+          "add_official_values": "Aggiungi anche i valori ufficiali"
         },
         "data_description": {
           "resident": "Decide la franchigia delle accise (residenti fino a 3 kW) e la quota fissa degli oneri di sistema (non residenti). È un dato della fornitura, scritto in bolletta, non dell'offerta.",
           "power_kw": "La potenza impegnata del contratto, in kW.",
           "billing": "Ogni quanto fattura il venditore, e quali mesi stanno insieme: guarda il periodo in bolletta. Decide solo i sensori Bolletta in corso e Ultima bolletta.",
-          "meters": "Uno o più sensori di energia cumulativi che misurano il prelievo dalla rete. I loro incrementi vengono sommati."
+          "meters": "Uno o più sensori di energia cumulativi che misurano il prelievo dalla rete. I loro incrementi vengono sommati.",
+          "add_official_values": "Crea i dispositivi con i valori ARERA, del Portale Offerte e di Terna in vigore oggi, per vederli e tenerne la storia. Servono solo a mostrarli: il calcolo usa comunque i valori che il tuo contratto richiede, che tu li crei o no, e anche se poi ne disattivi alcuni."
         }
       },
       "market": {
@@ -91,6 +94,10 @@
           "username": "Nome utente",
           "password": "Password"
         }
+      },
+      "official_values": {
+        "title": "Valori ufficiali",
+        "description": "Aggiunge cinque dispositivi, uno per sezione della bolletta, con i valori ARERA, del Portale Offerte e di Terna in vigore oggi, la loro fonte, le date e il valore precedente.\n\nServono solo a mostrarli: il costo di ogni fornitura è calcolato con i valori che il contratto della stessa richiede. Che tu li aggiunga o no, e anche se poi ne disattivi alcuni, il calcolo non cambierà.\n\nI sensori che riguardano poche forniture o cambiano poco (servizio di tutela, quota dei non residenti, UC3 e UC6) partono disattivati: se ti servono, attivali dalla pagina del dispositivo."
       }
     },
     "error": {
@@ -107,8 +114,26 @@
     },
     "abort": {
       "reconfigure_successful": "Configurazione aggiornata.",
-      "already_configured": "L'account GME è già configurato.",
-      "reauth_successful": "Credenziali aggiornate."
+      "already_configured": "Già configurato: ce ne può essere uno solo.",
+      "reauth_successful": "Credenziali aggiornate.",
+      "official_nothing_to_reconfigure": "I valori ufficiali non hanno nulla da configurare."
+    }
+  },
+  "device": {
+    "official_sale": {
+      "name": "Spesa per la materia energia"
+    },
+    "official_regulated_service": {
+      "name": "Servizio di tutela"
+    },
+    "official_network": {
+      "name": "Spesa per il trasporto e la gestione del contatore"
+    },
+    "official_system_charges": {
+      "name": "Spesa per oneri di sistema"
+    },
+    "official_taxes": {
+      "name": "Imposte"
     }
   },
   "entity": {
@@ -207,6 +232,69 @@
       },
       "pun_f23_previous": {
         "name": "PUN F23, mese precedente"
+      },
+      "official_dispatching": {
+        "name": "Dispacciamento"
+      },
+      "official_capacity": {
+        "name": "Capacity market"
+      },
+      "official_cdispd": {
+        "name": "CDispD"
+      },
+      "official_disp_bt_eur_pod_year": {
+        "name": "DispBT"
+      },
+      "official_tutela_pe_mono_eur_kwh": {
+        "name": "Prezzo energia PE monorario"
+      },
+      "official_tutela_pe_f1_eur_kwh": {
+        "name": "Prezzo energia PE F1"
+      },
+      "official_tutela_pe_f23_eur_kwh": {
+        "name": "Prezzo energia PE F23"
+      },
+      "official_tutela_pd_eur_kwh": {
+        "name": "Prezzo dispacciamento PD"
+      },
+      "official_tutela_ppe_eur_kwh": {
+        "name": "Prezzo perequazione PPE"
+      },
+      "official_tutela_pcv_eur_pod_year": {
+        "name": "Prezzo commercializzazione PCV"
+      },
+      "official_network_fixed_eur_pod_year": {
+        "name": "Quota fissa (σ1)"
+      },
+      "official_network_power_eur_kw_year": {
+        "name": "Quota potenza (σ2)"
+      },
+      "official_network_energy_eur_kwh": {
+        "name": "Quota energia (σ3)"
+      },
+      "official_uc3_eur_kwh": {
+        "name": "UC3"
+      },
+      "official_uc6_eur_kwh": {
+        "name": "UC6 energia"
+      },
+      "official_uc6_power_eur_kw_year": {
+        "name": "UC6 potenza"
+      },
+      "official_asos_eur_kwh": {
+        "name": "ASOS"
+      },
+      "official_arim_eur_kwh": {
+        "name": "ARIM"
+      },
+      "official_asos_non_resident_eur_pod_year": {
+        "name": "ASOS quota fissa non residenti"
+      },
+      "official_excise_eur_kwh": {
+        "name": "Accisa"
+      },
+      "official_vat_rate": {
+        "name": "Aliquota IVA"
       }
     }
   },

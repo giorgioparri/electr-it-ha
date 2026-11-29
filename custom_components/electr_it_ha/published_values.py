@@ -15,6 +15,10 @@ one updated most recently is used, so a download that fails changes nothing.
 
 When no download of a file has worked for PUBLISHED_STALE_DAYS, a repair
 issue says so; it goes away by itself at the first download that works.
+
+Whoever shows the values (the official values devices) can ask to be told
+when the copy in use changes; the supplies need not, since they recompute
+every minute anyway.
 """
 
 import asyncio
@@ -142,6 +146,7 @@ class _PublishedFile:
         self._downloaded_at: datetime | None = None
         self._failing_since: datetime | None = None
         self._refreshing = asyncio.Lock()
+        self._listeners: list[Callable[[], None]] = []
 
     def _parse(self, data: Any, copy: str) -> Any:
         """Read a copy of the file; None, with a warning, when it is not sound."""
@@ -195,6 +200,18 @@ class _PublishedFile:
         )
 
     @callback
+    def async_add_listener(self, update: Callable[[], None]) -> Callable[[], None]:
+        """Call `update` whenever the copy in use changes; return the remover."""
+        self._listeners.append(update)
+
+        @callback
+        def remove() -> None:
+            if update in self._listeners:
+                self._listeners.remove(update)
+
+        return remove
+
+    @callback
     def _tick(self, _now: datetime) -> None:
         self.hass.async_create_background_task(
             self.async_refresh_if_due(), f"{DOMAIN} {self._source.what}"
@@ -227,9 +244,13 @@ class _PublishedFile:
         self._saved = data
         self._downloaded_at = now
         self._failing_since = None
+        before = self.current
         self.current = self._newest(downloaded, self._shipped)
         ir.async_delete_issue(self.hass, DOMAIN, self._source.issue)
         await self._store.async_save(self._to_save())
+        if self.current != before:
+            for update in list(self._listeners):
+                update()
 
     async def _download(self) -> Any:
         session = async_get_clientsession(self.hass)
