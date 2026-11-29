@@ -11,7 +11,11 @@ account sensors do) is used only once it refers to the month being billed
 and is complete; for a sensor of the running month, its twin of the month
 before is used. Other entities and fixed numbers are used as they are. If
 the values are still not there after a few days, the month is billed with
-what is available.
+what is available. The last few months billed are kept.
+
+A supply billed every two months also gets the bill of its running period
+and of the last period, as the sum of the bills of their months
+(engine.billing).
 
 Dispatching, capacity market and CDispD left without a source come from the
 values published by Terna and ARERA (published_values). ARERA publishes the
@@ -51,6 +55,7 @@ from homeassistant.util.unit_conversion import EnergyConverter
 
 from .const import (
     ATTR_MONTH,
+    CONF_BILLING,
     CONF_CONTRACT,
     CONF_MARKET,
     CONF_METERS,
@@ -64,7 +69,15 @@ from .const import (
     UPDATE_INTERVAL_SECONDS,
 )
 from .engine.bands import ITALY, Band, band_at, contract_band
-from .engine.billing import ClosedMonth
+from .engine.billing import (
+    Billing,
+    ClosedMonth,
+    PeriodBill,
+    period_bill,
+    period_of,
+    previous_period,
+    remember,
+)
 from .engine.calculator import Bill, CalculationError, Period, Supply, compute_bill
 from .engine.contract import Contract
 from .engine.counters import Counters, MonthEnergy
@@ -86,6 +99,11 @@ _LOGGER = logging.getLogger(__name__)
 # Days after the month change after which a month is billed anyway.
 CLOSE_WAIT_DAYS = 3
 _CURRENT_SUFFIX = "_current"
+# Keys of the saved data. CLOSED_MONTH is the last month billed, as v0.1.0
+# saved it: still written, so that an older version can be installed back.
+_COUNTERS = "counters"
+_CLOSED_MONTHS = "closed_months"
+_CLOSED_MONTH = "closed_month"
 _PREVIOUS_SUFFIX = "_previous"
 
 type ElectrIthaConfigEntry = ConfigEntry[ElectrIthaCoordinator]
@@ -103,6 +121,9 @@ class ElectrIthaData:
     month_bill: Bill | None
     closed_month: ClosedMonth | None
     pending_month: date | None
+    billing: Billing
+    current_bill: PeriodBill
+    last_bill: PeriodBill
     estimated: bool
     problems: tuple[str, ...]
 
@@ -132,6 +153,10 @@ class ElectrIthaCoordinator(DataUpdateCoordinator[ElectrIthaData]):
             power_kw=Decimal(str(entry.data[CONF_POWER_KW])),
         )
         self._meters: list[str] = list(entry.data[CONF_METERS])
+        try:
+            self.billing = Billing(entry.data.get(CONF_BILLING, Billing.MONTHLY))
+        except ValueError:
+            self.billing = Billing.MONTHLY
         self._market_sources: dict[str, str | float] = dict(entry.data[CONF_MARKET])
         # Values the contract needs and the user left to the published ones.
         self._published = published
@@ -144,16 +169,19 @@ class ElectrIthaCoordinator(DataUpdateCoordinator[ElectrIthaData]):
             hass, STORAGE_VERSION, f"{STORAGE_KEY_PREFIX}.{entry.entry_id}"
         )
         self._counters = Counters(dt_util.now())
-        self._closed_month: ClosedMonth | None = None
+        self._history: tuple[ClosedMonth, ...] = ()
         self._unsubscribe: CALLBACK_TYPE | None = None
 
     async def async_setup(self) -> None:
         """Load the saved counters and start listening to the meters."""
         saved = await self._store.async_load()
         if saved:
-            self._counters = Counters.from_dict(saved["counters"])
-            if saved.get("closed_month"):
-                self._closed_month = ClosedMonth.from_dict(saved["closed_month"])
+            self._counters = Counters.from_dict(saved[_COUNTERS])
+            months = saved.get(_CLOSED_MONTHS)
+            if months is None and saved.get(_CLOSED_MONTH):
+                months = [saved[_CLOSED_MONTH]]
+            for month in months or ():
+                self._history = remember(self._history, ClosedMonth.from_dict(month))
         self._counters.keep_meters(self._meters)
         now = dt_util.now()
         self._roll(now)
@@ -209,19 +237,25 @@ class ElectrIthaCoordinator(DataUpdateCoordinator[ElectrIthaData]):
         return self._counters.record(meter, Decimal(str(reading)), now)
 
     def _roll(self, now: datetime) -> None:
-        """At the month change, forget the bill of the month before."""
+        """At the month change, try to bill the month that ended."""
         if self._counters.roll(now):
-            self._closed_month = None
             self._try_close(now)
             self._store.async_delay_save(self._data_to_save, SAVE_DELAY_SECONDS)
+
+    def _closed_month(self) -> ClosedMonth | None:
+        """Return the bill of the month before the running one, if made."""
+        ended = self._counters.previous
+        if ended is None:
+            return None
+        return next(
+            (bill for bill in self._history if bill.energy.month == ended.month),
+            None,
+        )
 
     def _pending_month(self) -> MonthEnergy | None:
         """Return the month that ended and has no bill yet."""
         ended = self._counters.previous
-        if ended is None:
-            return None
-        closed = self._closed_month
-        if closed is not None and closed.energy.month == ended.month:
+        if ended is None or self._closed_month() is not None:
             return None
         return ended
 
@@ -244,7 +278,7 @@ class ElectrIthaCoordinator(DataUpdateCoordinator[ElectrIthaData]):
                 f"{ended.month:%Y-%m}",
                 ", ".join(sorted(pending)),
             )
-        self._closed_month = self._close(ended, values)
+        self._history = remember(self._history, self._close(ended, values))
         self._store.async_delay_save(self._data_to_save, SAVE_DELAY_SECONDS)
 
     def _close(self, energy: MonthEnergy, values: dict[str, Decimal]) -> ClosedMonth:
@@ -405,6 +439,12 @@ class ElectrIthaCoordinator(DataUpdateCoordinator[ElectrIthaData]):
             if str(err) not in problems:
                 problems.append(str(err))
 
+        if bill is not None:
+            running = ClosedMonth.billed(energy, bill)
+        else:
+            running = ClosedMonth.failed(energy, "; ".join(problems))
+        bills = (*self._history, running)
+
         return ElectrIthaData(
             moment=now,
             band=band,
@@ -412,16 +452,22 @@ class ElectrIthaCoordinator(DataUpdateCoordinator[ElectrIthaData]):
             unit_price=price,
             fixed_cost_per_day=fixed,
             month_bill=bill,
-            closed_month=self._closed_month,
+            closed_month=self._closed_month(),
             pending_month=None if pending is None else pending.month,
+            billing=self.billing,
+            current_bill=period_bill(
+                period_of(self.billing, energy.month), bills, until=energy.month
+            ),
+            last_bill=period_bill(previous_period(self.billing, energy.month), bills),
             estimated=bool(self._market_sources) or bool(provisional),
             problems=tuple(problems),
         )
 
     def _data_to_save(self) -> dict[str, Any]:
         """Return what goes to disk."""
-        closed = self._closed_month
+        last = self._history[-1] if self._history else None
         return {
-            "counters": self._counters.to_dict(),
-            "closed_month": None if closed is None else closed.to_dict(),
+            _COUNTERS: self._counters.to_dict(),
+            _CLOSED_MONTHS: [bill.to_dict() for bill in self._history],
+            _CLOSED_MONTH: None if last is None else last.to_dict(),
         }

@@ -44,11 +44,13 @@
         "data": {
           "resident": "Residente",
           "power_kw": "Potenza impegnata",
+          "billing": "Fatturazione",
           "meters": "Contatori di prelievo dalla rete"
         },
         "data_description": {
           "resident": "Decide la franchigia delle accise (residenti fino a 3 kW) e la quota fissa degli oneri di sistema (non residenti). È un dato della fornitura, scritto in bolletta, non dell'offerta.",
           "power_kw": "La potenza impegnata del contratto, in kW.",
+          "billing": "Ogni quanto fattura il venditore, e quali mesi stanno insieme: guarda il periodo in bolletta. Decide solo i sensori Bolletta in corso e Ultima bolletta.",
           "meters": "Uno o più sensori di energia cumulativi che misurano il prelievo dalla rete. I loro incrementi vengono sommati."
         }
       },
@@ -122,6 +124,12 @@
       },
       "previous_month_cost": {
         "name": "Costo del mese precedente"
+      },
+      "current_bill": {
+        "name": "Bolletta in corso"
+      },
+      "last_bill": {
+        "name": "Ultima bolletta"
       },
       "month_sale_energy": {
         "name": "Costo del mese in corso: vendita energia"
@@ -206,6 +214,15 @@
     "published_download_failed": {
       "title": "electrITHA non riesce a scaricare i valori di mercato ufficiali",
       "description": "Dal {since} electrITHA non riesce a scaricare da {url} i valori di dispacciamento, capacity market e CDispD pubblicati da Terna e ARERA. I costi sono calcolati con gli ultimi valori disponibili, aggiornati al {updated}: per un mese di cui mancano i valori si usano gli ultimi pubblicati. Verifica che Home Assistant raggiunga GitHub. Questo avviso sparisce da solo al primo download riuscito."
+    }
+  },
+  "selector": {
+    "billing": {
+      "options": {
+        "monthly": "Mensile",
+        "bimonthly_jan_feb": "Bimestrale: gennaio–febbraio, marzo–aprile, …",
+        "bimonthly_feb_mar": "Bimestrale: febbraio–marzo, aprile–maggio, …, dicembre–gennaio"
+      }
     }
   }
 }

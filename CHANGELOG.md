@@ -10,6 +10,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - When the offer found by code is for residents only, or for non-residents only, and the supply is of the other kind, the supply screen warns once: check your bill, and submit again to go on. Residence belongs to the supply: the README now explains what it decides (the excise allowance for residents up to 3 kW, the fixed system charge for non-residents).
 - The sections of the bill are also sensors, for charts and long-term statistics: energy sale, fixed sale charges, transport and metering, system charges, excise and VAT, for this month and for last month. They are twelve and disabled by default: enable the ones you want on the device page.
+- Supplies billed every two months: choose **Billing** on the supply screen (monthly, January–February pairs or February–March pairs). Two new sensors, *Current bill* and *Last bill*, add up the months of the billing period; for a monthly supply they match the month. A two-month bill can differ from the supplier's by a cent of VAT, and periods that do not start on the first of a month are not modelled. Supplies set up before this version stay monthly: change it with Reconfigure.
 - *Cost last month* now has the subtotals by section among its attributes, like *Cost this month*. The month billed before this update has its total only: the sections appear from the next month change.
 
 ### Changed
