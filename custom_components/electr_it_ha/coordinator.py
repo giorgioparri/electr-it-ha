@@ -24,7 +24,7 @@ import logging
 from dataclasses import dataclass
 from datetime import date, datetime, timedelta
 from decimal import Decimal, InvalidOperation
-from typing import Any, Self
+from typing import Any
 
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import (
@@ -64,6 +64,7 @@ from .const import (
     UPDATE_INTERVAL_SECONDS,
 )
 from .engine.bands import ITALY, Band, band_at, contract_band
+from .engine.billing import ClosedMonth
 from .engine.calculator import Bill, CalculationError, Period, Supply, compute_bill
 from .engine.contract import Contract
 from .engine.counters import Counters, MonthEnergy
@@ -88,43 +89,6 @@ _CURRENT_SUFFIX = "_current"
 _PREVIOUS_SUFFIX = "_previous"
 
 type ElectrIthaConfigEntry = ConfigEntry[ElectrIthaCoordinator]
-
-
-@dataclass(frozen=True, slots=True)
-class ClosedMonth:
-    """The bill of a month that ended, as computed at the month change."""
-
-    energy: MonthEnergy
-    taxable: Decimal | None
-    vat: Decimal | None
-    problem: str | None = None
-
-    @property
-    def total(self) -> Decimal | None:
-        """Amount due with VAT, or None when the month could not be billed."""
-        if self.taxable is None or self.vat is None:
-            return None
-        return self.taxable + self.vat
-
-    def to_dict(self) -> dict[str, Any]:
-        """Return a JSON-serializable dict."""
-        return {
-            "energy": self.energy.to_dict(),
-            "taxable": None if self.taxable is None else str(self.taxable),
-            "vat": None if self.vat is None else str(self.vat),
-            "problem": self.problem,
-        }
-
-    @classmethod
-    def from_dict(cls, data: dict[str, Any]) -> Self:
-        """Rebuild a closed month from `to_dict` output."""
-        taxable, vat = data.get("taxable"), data.get("vat")
-        return cls(
-            MonthEnergy.from_dict(data["energy"]),
-            None if taxable is None else Decimal(taxable),
-            None if vat is None else Decimal(vat),
-            data.get("problem"),
-        )
 
 
 @dataclass(frozen=True, slots=True)
@@ -305,8 +269,8 @@ class ElectrIthaCoordinator(DataUpdateCoordinator[ElectrIthaData]):
             )
         except (CalculationError, RegulatedDataError) as err:
             _LOGGER.warning("Could not bill %s: %s", energy.month.isoformat(), err)
-            return ClosedMonth(energy, None, None, str(err))
-        return ClosedMonth(energy, bill.taxable, bill.vat)
+            return ClosedMonth.failed(energy, str(err))
+        return ClosedMonth.billed(energy, bill)
 
     def _market(self, day: date) -> tuple[Market, set[str]]:
         """Read the market values for the running month.

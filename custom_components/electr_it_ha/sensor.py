@@ -45,6 +45,14 @@ def _month_start(data: ElectrIthaData) -> datetime:
     return datetime(month.year, month.month, 1, tzinfo=ITALY)
 
 
+def _closed_month_start(data: ElectrIthaData) -> datetime | None:
+    """Return the first instant of the month that was billed last, if any."""
+    if data.closed_month is None:
+        return None
+    month = data.closed_month.energy.month
+    return datetime(month.year, month.month, 1, tzinfo=ITALY)
+
+
 def _energy_attributes(data: ElectrIthaData) -> dict[str, Any]:
     """Return the kWh of the running month by band."""
     return {band.value: _number(data.energy.kwh[band], 3) for band in Band}
@@ -100,6 +108,9 @@ def _closed_month_attributes(data: ElectrIthaData) -> dict[str, Any]:
     attributes.update(
         {band.value: _number(closed.energy.kwh[band], 3) for band in Band}
     )
+    if closed.sections is not None:
+        for category in Category:
+            attributes[category.value] = _number(closed.section(category), 2)
     if closed.problem:
         attributes["problem"] = closed.problem
     return attributes
@@ -111,7 +122,7 @@ class ElectrIthaSensorDescription(SensorEntityDescription):
 
     value: Callable[[ElectrIthaData], Any]
     attributes: Callable[[ElectrIthaData], dict[str, Any]] | None = None
-    last_reset: Callable[[ElectrIthaData], datetime] | None = None
+    last_reset: Callable[[ElectrIthaData], datetime | None] | None = None
 
 
 SENSORS: tuple[ElectrIthaSensorDescription, ...] = (
@@ -152,11 +163,15 @@ SENSORS: tuple[ElectrIthaSensorDescription, ...] = (
         translation_key="previous_month_cost",
         device_class=SensorDeviceClass.MONETARY,
         native_unit_of_measurement=CURRENCY,
+        # A total that restarts with every month billed, so that long-term
+        # statistics keep one value per month.
+        state_class=SensorStateClass.TOTAL,
         suggested_display_precision=2,
         value=lambda data: (
             None if data.closed_month is None else _number(data.closed_month.total, 2)
         ),
         attributes=_closed_month_attributes,
+        last_reset=_closed_month_start,
     ),
     ElectrIthaSensorDescription(
         key="month_energy",
@@ -179,6 +194,78 @@ SENSORS: tuple[ElectrIthaSensorDescription, ...] = (
 )
 
 
+def _month_section(category: Category) -> Callable[[ElectrIthaData], Any]:
+    """Read one section of the month so far."""
+
+    def value(data: ElectrIthaData) -> float | None:
+        bill = data.month_bill
+        return None if bill is None else _number(bill.subtotal(category), 2)
+
+    return value
+
+
+def _closed_section(category: Category) -> Callable[[ElectrIthaData], Any]:
+    """Read one section of the month billed last."""
+
+    def value(data: ElectrIthaData) -> float | None:
+        closed = data.closed_month
+        return None if closed is None else _number(closed.section(category), 2)
+
+    return value
+
+
+def _section_sensor(
+    key: str,
+    value: Callable[[ElectrIthaData], Any],
+    last_reset: Callable[[ElectrIthaData], datetime | None],
+) -> ElectrIthaSensorDescription:
+    """A section of the bill, or its VAT, for long-term statistics.
+
+    Disabled by default: the same figures are in the attributes of the cost
+    sensors, which do not go to long-term statistics.
+    """
+    return ElectrIthaSensorDescription(
+        key=key,
+        translation_key=key,
+        device_class=SensorDeviceClass.MONETARY,
+        native_unit_of_measurement=CURRENCY,
+        state_class=SensorStateClass.TOTAL,
+        suggested_display_precision=2,
+        entity_registry_enabled_default=False,
+        value=value,
+        last_reset=last_reset,
+    )
+
+
+# Five sections and VAT add up to the total of the bill, for each month.
+SECTION_SENSORS: tuple[ElectrIthaSensorDescription, ...] = (
+    *(
+        _section_sensor(f"month_{category}", _month_section(category), _month_start)
+        for category in Category
+    ),
+    _section_sensor(
+        "month_vat",
+        lambda data: (
+            None if data.month_bill is None else _number(data.month_bill.vat, 2)
+        ),
+        _month_start,
+    ),
+    *(
+        _section_sensor(
+            f"previous_month_{category}", _closed_section(category), _closed_month_start
+        )
+        for category in Category
+    ),
+    _section_sensor(
+        "previous_month_vat",
+        lambda data: (
+            None if data.closed_month is None else _number(data.closed_month.vat, 2)
+        ),
+        _closed_month_start,
+    ),
+)
+
+
 async def async_setup_entry(
     hass: HomeAssistant,
     entry: ConfigEntry,
@@ -194,7 +281,8 @@ async def async_setup_entry(
         )
         return
     async_add_entities(
-        ElectrIthaSensor(coordinator, description) for description in SENSORS
+        ElectrIthaSensor(coordinator, description)
+        for description in (*SENSORS, *SECTION_SENSORS)
     )
 
 
@@ -236,10 +324,11 @@ class ElectrIthaSensor(CoordinatorEntity[ElectrIthaCoordinator], SensorEntity):
 
     @property
     def last_reset(self) -> datetime | None:
-        """Return the start of the month for the monthly totals."""
+        """Return the start of the month a monthly total refers to."""
         if self.entity_description.last_reset is None:
             return None
-        return dt_util.as_utc(self.entity_description.last_reset(self.coordinator.data))
+        start = self.entity_description.last_reset(self.coordinator.data)
+        return None if start is None else dt_util.as_utc(start)
 
 
 class GmeSensor(CoordinatorEntity[GmeCoordinator], SensorEntity):

@@ -47,18 +47,22 @@ Un'integrazione per [Home Assistant](https://www.home-assistant.io/) che ti dice
 
 ## Sensori
 
-Ogni fornitura configurata è un dispositivo con sei sensori.
+Ogni fornitura configurata è un dispositivo con sei sensori, più dodici disattivati di default.
 
 | Sensore | Cosa mostra | Unità |
 |---|---|---|
 | Prezzo del prossimo kWh | Costo di un kWh in più adesso, IVA inclusa. Attributi: fascia, vendita, rete, oneri di sistema, accise, IVA | EUR/kWh |
 | Costo fisso giornaliero | Quote fisse e di potenza di oggi, IVA inclusa | EUR/d |
 | Costo del mese in corso | La bolletta dal primo del mese a ora. Attributi: imponibile, IVA, subtotali per sezione | EUR |
-| Costo del mese precedente | La bolletta del mese concluso, calcolata al cambio di mese. Mentre aspetta i valori di mercato di quel mese, l'attributo `waiting_for_market` è `true` | EUR |
+| Costo del mese precedente | La bolletta del mese concluso, calcolata al cambio di mese. Attributi: imponibile, IVA, subtotali per sezione, kWh per fascia. Mentre aspetta i valori di mercato di quel mese, l'attributo `waiting_for_market` è `true` | EUR |
 | Energia prelevata nel mese | kWh prelevati nel mese. Attributi: kWh in F1, F2, F3 | kWh |
 | Fascia oraria | La fascia in vigore: F1, F2 o F3 | — |
 
 Quando un valore non è calcolabile lo stato è sconosciuto e l'attributo `problems` dice che cosa manca.
+
+Gli attributi non entrano nelle statistiche a lungo termine di Home Assistant, quindi le voci della bolletta sono anche sensori a sé, per i grafici e la scheda statistiche. Sono dodici, disattivati di default: attiva quelli che ti servono dalla pagina del dispositivo. Per il mese in corso e per il mese precedente: vendita energia, quota fissa di vendita, trasporto e contatore, oneri di sistema, accise e IVA. Per ogni mese la loro somma è il totale della bolletta. *Costo del mese in corso*, *Costo del mese precedente* e questi dodici sono totali che ripartono a ogni mese, così le statistiche tengono un valore per mese.
+
+Dopo l'aggiornamento dalla v0.1.0 le voci ci sono dal primo mese che si chiude; l'ultimo mese fatturato dalla v0.1.0 ha solo il totale, e i suoi sensori per voce restano sconosciuti fino al prossimo cambio di mese.
 
 L'account GME è un dispositivo con dieci sensori: il PUN medio di F0 (monorario), F1, F2, F3 e F23, del mese in corso e del mese precedente, in EUR/kWh. Gli attributi dicono a quale mese (`month`) si riferisce il valore, quante ore copre (`hours`) su quelle del mese (`expected_hours`) e se è definitivo (`complete`). Nei primi giorni del mese una fascia può non avere ancora ore (di domenica non c'è F1): finché non ne ha, il sensore del mese in corso mostra il valore del mese precedente, e l'attributo `month` lo indica.
 

@@ -9,9 +9,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ### Added
 
 - When the offer found by code is for residents only, or for non-residents only, and the supply is of the other kind, the supply screen warns once: check your bill, and submit again to go on. Residence belongs to the supply: the README now explains what it decides (the excise allowance for residents up to 3 kW, the fixed system charge for non-residents).
+- The sections of the bill are also sensors, for charts and long-term statistics: energy sale, fixed sale charges, transport and metering, system charges, excise and VAT, for this month and for last month. They are twelve and disabled by default: enable the ones you want on the device page.
+- *Cost last month* now has the subtotals by section among its attributes, like *Cost this month*. The month billed before this update has its total only: the sections appear from the next month change.
 
 ### Changed
 
+- *Cost last month* now goes to long-term statistics, one value per month.
 - electrITHA is now in the default catalog of the Marketplace and of HACS: search for it by name, no need to add the repository by link any more. If you added it by link, nothing changes for you.
 
 ## [0.1.0] - 2026-11-24

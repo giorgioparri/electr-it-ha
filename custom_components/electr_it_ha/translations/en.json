@@ -123,6 +123,42 @@
       "previous_month_cost": {
         "name": "Cost last month"
       },
+      "month_sale_energy": {
+        "name": "Cost this month: energy sale"
+      },
+      "month_sale_fixed": {
+        "name": "Cost this month: fixed sale charges"
+      },
+      "month_network": {
+        "name": "Cost this month: transport and metering"
+      },
+      "month_system_charges": {
+        "name": "Cost this month: system charges"
+      },
+      "month_excise": {
+        "name": "Cost this month: excise"
+      },
+      "month_vat": {
+        "name": "Cost this month: VAT"
+      },
+      "previous_month_sale_energy": {
+        "name": "Cost last month: energy sale"
+      },
+      "previous_month_sale_fixed": {
+        "name": "Cost last month: fixed sale charges"
+      },
+      "previous_month_network": {
+        "name": "Cost last month: transport and metering"
+      },
+      "previous_month_system_charges": {
+        "name": "Cost last month: system charges"
+      },
+      "previous_month_excise": {
+        "name": "Cost last month: excise"
+      },
+      "previous_month_vat": {
+        "name": "Cost last month: VAT"
+      },
       "month_energy": {
         "name": "Grid energy this month"
       },
