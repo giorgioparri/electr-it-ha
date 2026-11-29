@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Regulated values read from the Portale Offerte. Run as a script:
+"""Regulated values read from the Portale Offerte, and the table they make
+together with the built-in one. Run as a script:
 
     python3 tests/test_published_rates.py
 
@@ -25,9 +26,12 @@ from engine.published_rates import (
     SCHEMA_VERSION,
     PublishedRates,
     PublishedRatesError,
+    combined,
+    extended,
+    needed_components,
     quarter_bounds,
 )
-from engine.regulated import RATES, Component, rate, table_problems
+from engine.regulated import RATES, Component, Rate, rate, table_problems
 
 D = Decimal
 C = Component
@@ -320,6 +324,141 @@ def test_bad_files() -> None:
     )
 
 
+def with_q1_2027() -> PublishedRates:
+    """The archive with the fourth quarter of 2026 and a first of 2027."""
+    q1 = {**Q4_2026, C.ASOS_EUR_KWH: D("0.0325")}
+    return first_read().observe(date(2027, 1, 2), q1, "2 Jan.csv")
+
+
+def test_combined() -> None:
+    """The built-in table wins where it has a value; the archive fills the rest."""
+    check("nothing published: the built-in table", combined(None), RATES)
+    table = combined(with_q1_2027())
+    check("a sound table", table_problems(table), [])
+    nov, jan = date(2026, 11, 15), date(2027, 1, 15)
+    check(
+        "2026 from the built-in table", rate(C.ASOS_EUR_KWH, nov, table), D("0.031515")
+    )
+    check("2027 from the archive", rate(C.ASOS_EUR_KWH, jan, table), D("0.0325"))
+    check("VAT of 2027 from the archive", rate(C.VAT_RATE, jan, table), D("0.1"))
+
+    # A late Portale: the archive gives the fourth quarter a wrong value.
+    wrong = first_read().observe(
+        date(2026, 12, 1), {**Q4_2026, C.ASOS_EUR_KWH: D("0.03")}, "1 Dec.csv"
+    )
+    check(
+        "the built-in table wins on its own days",
+        rate(C.ASOS_EUR_KWH, nov, combined(wrong)),
+        D("0.031515"),
+    )
+    by_source = {
+        item.source
+        for item in table
+        if item.component is C.ASOS_EUR_KWH and item.valid_from <= nov <= item.valid_to
+    }
+    check("one value per day", len(by_source), 1)
+
+    # The archive starting in the middle of a period of the built-in table.
+    early = PublishedRates.empty().observe(
+        date(2026, 11, 27), {C.VAT_RATE: D("0.1")}, "27 Nov.csv"
+    )
+    # A built-in VAT that stops on 15 November, inside the archive's quarter.
+    short_vat = Rate(C.VAT_RATE, date(2026, 1, 1), date(2026, 11, 15), D("0.1"), "x")
+    builtin_only = (
+        *(item for item in RATES if item.component is not C.VAT_RATE),
+        short_vat,
+    )
+    mixed = combined(early, builtin_only)
+    check("a split period: sound", table_problems(mixed), [])
+    check(
+        "a split period: built-in before",
+        rate(C.VAT_RATE, date(2026, 11, 15), mixed),
+        D("0.1"),
+    )
+    check(
+        "a split period: archive after",
+        next(
+            item.source
+            for item in mixed
+            if item.component is C.VAT_RATE
+            and item.valid_from <= date(2026, 11, 16) <= item.valid_to
+        ).startswith("Portale Offerte"),
+        True,
+    )
+
+
+def test_needed_components() -> None:
+    """Only the values a supply uses decide whether a figure is an estimate."""
+    free = needed_components(regulated=False, disp_bt=False, resident=True)
+    check(
+        "free market: no regulated service prices",
+        C.TUTELA_PE_MONO_EUR_KWH in free,
+        False,
+    )
+    check("free market: no PCV", C.TUTELA_PCV_EUR_POD_YEAR in free, False)
+    check("no DispBT unless billed", C.DISP_BT_EUR_POD_YEAR in free, False)
+    check("resident: no fixed ASOS", C.ASOS_NON_RESIDENT_EUR_POD_YEAR in free, False)
+    check(
+        "network and taxes always",
+        {C.ASOS_EUR_KWH, C.EXCISE_EUR_KWH, C.VAT_RATE} <= free,
+        True,
+    )
+    other = needed_components(regulated=False, disp_bt=True, resident=False)
+    check("DispBT when billed", C.DISP_BT_EUR_POD_YEAR in other, True)
+    check("non-resident: fixed ASOS", C.ASOS_NON_RESIDENT_EUR_POD_YEAR in other, True)
+    tutela = needed_components(regulated=True, disp_bt=False, resident=True)
+    check("regulated service: its prices", C.TUTELA_PD_EUR_KWH in tutela, True)
+    check("regulated service: DispBT", C.DISP_BT_EUR_POD_YEAR in tutela, True)
+    check(
+        "every component when all apply",
+        needed_components(regulated=True, disp_bt=True, resident=False),
+        frozenset(Component),
+    )
+
+
+def test_extended() -> None:
+    """Past the last known value, the last value stands in, and says from when."""
+    free = needed_components(regulated=False, disp_bt=False, resident=True)
+    same, since = extended(RATES, date(2026, 12, 31), free)
+    check("nothing to extend", same, RATES)
+    check("nothing to extend: no estimate", since, None)
+
+    longer, since = extended(RATES, date(2027, 1, 31), free)
+    check("a sound table", table_problems(longer), [])
+    check("estimated from", since, date(2027, 1, 1))
+    check(
+        "the last value stands in",
+        rate(C.ASOS_EUR_KWH, date(2027, 1, 31), longer),
+        D("0.031515"),
+    )
+    check(
+        "and says so",
+        next(
+            item.source
+            for item in longer
+            if item.component is C.ASOS_EUR_KWH and item.valid_from == date(2027, 1, 1)
+        ).startswith("Estimated"),
+        True,
+    )
+    raises(
+        "a value not needed is not extended",
+        LookupError,
+        rate,
+        C.TUTELA_PD_EUR_KWH,
+        date(2027, 1, 15),
+        longer,
+    )
+
+    table = combined(with_q1_2027())
+    _, since = extended(table, date(2027, 1, 31), free)
+    check("published values: no estimate", since, None)
+    tutela = needed_components(regulated=True, disp_bt=False, resident=True)
+    _, since = extended(table, date(2027, 1, 31), tutela)
+    check(
+        "regulated service prices are not published: estimate", since, date(2027, 1, 1)
+    )
+
+
 def main() -> int:
     """Run every case and report."""
     for test in (
@@ -332,6 +471,9 @@ def main() -> int:
         test_rates,
         test_round_trip,
         test_bad_files,
+        test_combined,
+        test_needed_components,
+        test_extended,
     ):
         test()
     if _failures:
