@@ -1,5 +1,8 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""The bill of a month that ended. Run as a script: python3 tests/test_billing.py"""
+"""The bill of a month that ended, and of a billing period of one or two months.
+
+Run as a script: python3 tests/test_billing.py
+"""
 
 import json
 import sys
@@ -12,7 +15,15 @@ sys.path.insert(
 )
 
 from engine.bands import Band
-from engine.billing import ClosedMonth
+from engine.billing import (
+    Billing,
+    ClosedMonth,
+    PeriodBill,
+    period_bill,
+    period_of,
+    previous_period,
+    remember,
+)
 from engine.calculator import Bill, Category, Line, Unit
 from engine.counters import MonthEnergy
 
@@ -129,6 +140,109 @@ def test_saved_by_older_versions() -> None:
     )
 
 
+def month(year: int, number: int) -> date:
+    """The first day of a month."""
+    return date(year, number, 1)
+
+
+def billed(first: date) -> ClosedMonth:
+    """A month billed with BILL: taxable 42.05, VAT 4.21."""
+    return ClosedMonth.billed(MonthEnergy.empty(first), BILL)
+
+
+def test_periods() -> None:
+    """The months billed together, and the period before."""
+    nov, dec = month(2026, 11), month(2026, 12)
+    jan, feb, mar = month(2027, 1), month(2027, 2), month(2027, 3)
+    sep, oct_ = month(2026, 9), month(2026, 10)
+
+    monthly = Billing.MONTHLY
+    check("monthly: one month", period_of(monthly, nov), (nov,))
+    check("monthly: the month before", previous_period(monthly, jan), (dec,))
+
+    odd = Billing.BIMONTHLY_JAN_FEB
+    check("Jan-Feb pairs: November", period_of(odd, nov), (nov, dec))
+    check("Jan-Feb pairs: December", period_of(odd, dec), (nov, dec))
+    check("Jan-Feb pairs: January", period_of(odd, jan), (jan, feb))
+    check("Jan-Feb pairs: before December", previous_period(odd, dec), (sep, oct_))
+    check("Jan-Feb pairs: before January", previous_period(odd, jan), (nov, dec))
+
+    even = Billing.BIMONTHLY_FEB_MAR
+    check("Feb-Mar pairs: December", period_of(even, dec), (dec, jan))
+    check("Feb-Mar pairs: January", period_of(even, jan), (dec, jan))
+    check("Feb-Mar pairs: February", period_of(even, feb), (feb, mar))
+    check("Feb-Mar pairs: before January", previous_period(even, jan), (oct_, nov))
+    check("Feb-Mar pairs: before February", previous_period(even, feb), (dec, jan))
+
+    check(
+        "values as stored",
+        [b.value for b in Billing],
+        ["monthly", "bimonthly_jan_feb", "bimonthly_feb_mar"],
+    )
+
+
+def test_period_bill() -> None:
+    """A period is the sum of its months, when all of them are billed."""
+    nov, dec = month(2026, 11), month(2026, 12)
+    both = period_bill((nov, dec), [billed(dec), billed(nov), billed(month(2026, 10))])
+    check("months", both.months, (nov, dec))
+    check("start", both.start, nov)
+    check("taxable", both.taxable, D("84.10"))
+    check("vat", both.vat, D("8.42"))
+    check("total", both.total, D("92.52"))
+    check("network", both.section(Category.NETWORK), D("10.98"))
+    check("nothing missing", both.missing, ())
+    check("no problem", both.problem, None)
+
+    waiting = period_bill((nov, dec), [billed(nov)])
+    check("a month not billed yet: no total", waiting.total, None)
+    check("a month not billed yet: which", waiting.missing, (dec,))
+    check(
+        "a month not billed yet: no sections", waiting.section(Category.NETWORK), None
+    )
+
+    failed = period_bill(
+        (nov, dec), [billed(nov), ClosedMonth.failed(MonthEnergy.empty(dec), "no PUN")]
+    )
+    check("a month that failed: no total", failed.total, None)
+    check("a month that failed: why", failed.problem, "no PUN")
+    check("a month that failed: not missing", failed.missing, ())
+
+    old = ClosedMonth(MonthEnergy.empty(nov), D("42.05"), D("4.21"))
+    partial = period_bill((nov, dec), [old, billed(dec)])
+    check("a month of v0.1.0: total kept", partial.total, D("92.52"))
+    check("a month of v0.1.0: sections unknown", partial.sections, None)
+
+    running = period_bill((nov, dec), [billed(nov)], until=nov)
+    check("the running period: months still to come", running.months, (nov, dec))
+    check("the running period: not missing", running.missing, ())
+    check("the running period: total so far", running.total, billed(nov).total)
+    second = period_bill((nov, dec), [billed(dec)], until=dec)
+    check("the running period: the month before is missing", second.missing, (nov,))
+
+    one = period_bill((nov,), [billed(nov)])
+    check("one month is that month", one.total, billed(nov).total)
+    check("a period bill", isinstance(one, PeriodBill), True)
+
+
+def test_remember() -> None:
+    """The last three months billed are kept, one bill per month."""
+    history: tuple[ClosedMonth, ...] = ()
+    for number in (8, 9, 10, 11):
+        history = remember(history, billed(month(2026, number)))
+    check("three kept", [c.energy.month.month for c in history], [9, 10, 11])
+    again = ClosedMonth.failed(MonthEnergy.empty(month(2026, 10)), "redone")
+    history = remember(history, again)
+    check(
+        "a month billed again replaces it",
+        [c.problem for c in history],
+        [None, "redone", None],
+    )
+    history = remember((), billed(month(2026, 11)))
+    history = remember(history, billed(month(2026, 9)))
+    check("kept in month order", [c.energy.month.month for c in history], [9, 11])
+
+
 def main() -> int:
     """Run every case and report."""
     for test in (
@@ -136,6 +250,9 @@ def main() -> int:
         test_failed,
         test_round_trip,
         test_saved_by_older_versions,
+        test_periods,
+        test_period_bill,
+        test_remember,
     ):
         test()
     if _failures:
