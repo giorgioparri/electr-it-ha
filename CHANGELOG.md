@@ -15,6 +15,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Changed
 
+- Regulated values no longer stop at 2026. The quarters the built-in table does not cover come from the parameters the Portale Offerte publishes, collected twice a day by a workflow of the repository into `regulated_values.json` on the `market-data` branch and downloaded once a day, with a copy shipped. Where the built-in table has a value it wins. Past the last value known the last one stands in and the figures are marked `estimated`; a month that ended waits up to fifteen days for its own values. A repair is shown when the file cannot be downloaded for three days. The regulated service prices are not published there: regulated-service contracts still need an update of the integration for each quarter.
 - *Cost last month* now goes to long-term statistics, one value per month.
 - electrITHA is now in the default catalog of the Marketplace and of HACS: search for it by name, no need to add the repository by link any more. If you added it by link, nothing changes for you.
 

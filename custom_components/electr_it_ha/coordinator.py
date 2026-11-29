@@ -13,6 +13,12 @@ before is used. Other entities and fixed numbers are used as they are. If
 the values are still not there after a few days, the month is billed with
 what is available. The last few months billed are kept.
 
+Regulated values come from the built-in table and, for the quarters it
+does not cover, from the parameters of the Portale Offerte
+(published_values, engine.published_rates). Past the last value known the
+last value stands in: the figures of the running month are then estimates,
+and a month that ended waits as long as for the CDispD for its own values.
+
 A supply billed every two months also gets the bill of its running period
 and of the last period, as the sum of the bills of their months
 (engine.billing).
@@ -79,7 +85,7 @@ from .engine.billing import (
     remember,
 )
 from .engine.calculator import Bill, CalculationError, Period, Supply, compute_bill
-from .engine.contract import Contract
+from .engine.contract import Contract, PriceType
 from .engine.counters import Counters, MonthEnergy
 from .engine.estimate import (
     Market,
@@ -91,8 +97,9 @@ from .engine.estimate import (
 from .engine.market import build_market, required_market_values, to_eur_per_kwh
 from .engine.published import NAMES as PUBLISHED_NAMES
 from .engine.published import month_bounds
-from .engine.regulated import RegulatedDataError
-from .published_values import PublishedValues
+from .engine.published_rates import combined, extended, needed_components
+from .engine.regulated import Rate, RegulatedDataError
+from .published_values import PublishedValues, RegulatedValues
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -138,6 +145,7 @@ class ElectrIthaCoordinator(DataUpdateCoordinator[ElectrIthaData]):
         hass: HomeAssistant,
         entry: ElectrIthaConfigEntry,
         published: PublishedValues,
+        regulated: RegulatedValues,
     ) -> None:
         """Read the configuration; nothing is loaded or subscribed yet."""
         super().__init__(
@@ -153,6 +161,12 @@ class ElectrIthaCoordinator(DataUpdateCoordinator[ElectrIthaData]):
             power_kw=Decimal(str(entry.data[CONF_POWER_KW])),
         )
         self._meters: list[str] = list(entry.data[CONF_METERS])
+        self._regulated = regulated
+        self._needed = needed_components(
+            regulated=self.contract.price_type is PriceType.REGULATED,
+            disp_bt=bool(self.contract.disp_bt),
+            resident=self.supply.resident,
+        )
         try:
             self.billing = Billing(entry.data.get(CONF_BILLING, Billing.MONTHLY))
         except ValueError:
@@ -266,10 +280,14 @@ class ElectrIthaCoordinator(DataUpdateCoordinator[ElectrIthaData]):
             return
         waited = now.astimezone(ITALY).date() - self._counters.current.month
         values, pending = self._read_values(ended.month)
+        last_day = month_bounds(ended.month.year, ended.month.month)[1]
+        rates, estimated_from = self._rates(last_day)
         wait_days = CLOSE_WAIT_DAYS
-        if any(name in self._published_names for name in pending):
+        if estimated_from is not None or any(
+            name in self._published_names for name in pending
+        ):
             wait_days = PUBLISHED_CLOSE_WAIT_DAYS
-        if pending and waited < timedelta(days=wait_days):
+        if (pending or estimated_from) and waited < timedelta(days=wait_days):
             return
         if pending:
             _LOGGER.warning(
@@ -278,10 +296,27 @@ class ElectrIthaCoordinator(DataUpdateCoordinator[ElectrIthaData]):
                 f"{ended.month:%Y-%m}",
                 ", ".join(sorted(pending)),
             )
-        self._history = remember(self._history, self._close(ended, values))
+        if estimated_from is not None:
+            _LOGGER.warning(
+                "Billing %s with the last regulated values known: none "
+                "published from %s",
+                f"{ended.month:%Y-%m}",
+                estimated_from.isoformat(),
+            )
+        self._history = remember(self._history, self._close(ended, values, rates))
         self._store.async_delay_save(self._data_to_save, SAVE_DELAY_SECONDS)
 
-    def _close(self, energy: MonthEnergy, values: dict[str, Decimal]) -> ClosedMonth:
+    def _rates(self, until: date) -> tuple[tuple[Rate, ...], date | None]:
+        """Return the regulated values up to `until`, and from when estimated."""
+        table = combined(self._regulated.current)
+        return extended(table, until, self._needed)
+
+    def _close(
+        self,
+        energy: MonthEnergy,
+        values: dict[str, Decimal],
+        rates: tuple[Rate, ...],
+    ) -> ClosedMonth:
         """Bill a whole month with the given market values."""
         last_day = calendar.monthrange(energy.month.year, energy.month.month)[1]
         try:
@@ -300,6 +335,7 @@ class ElectrIthaCoordinator(DataUpdateCoordinator[ElectrIthaData]):
                         cdispd=market.cdispd,
                     )
                 ],
+                rates,
             )
         except (CalculationError, RegulatedDataError) as err:
             _LOGGER.warning("Could not bill %s: %s", energy.month.isoformat(), err)
@@ -412,9 +448,12 @@ class ElectrIthaCoordinator(DataUpdateCoordinator[ElectrIthaData]):
         price: UnitPrice | None = None
         fixed: Decimal | None = None
         bill: Bill | None = None
+        last_day = month_bounds(day.year, day.month)[1]
+        rates, estimated_from = self._rates(last_day)
+        regulated_estimated = estimated_from is not None and estimated_from <= day
 
         try:
-            fixed = fixed_cost_per_day(self.contract, self.supply, day)
+            fixed = fixed_cost_per_day(self.contract, self.supply, day, rates)
         except RegulatedDataError as err:
             problems.append(str(err))
         provisional: set[str] = set()
@@ -427,6 +466,7 @@ class ElectrIthaCoordinator(DataUpdateCoordinator[ElectrIthaData]):
                 day,
                 contract_band(band, self.contract.time_bands),
                 energy.total,
+                rates,
             )
             bill = month_to_date(
                 self.contract,
@@ -434,6 +474,7 @@ class ElectrIthaCoordinator(DataUpdateCoordinator[ElectrIthaData]):
                 market,
                 day,
                 energy.by_contract_band(self.contract.time_bands),
+                rates,
             )
         except (CalculationError, RegulatedDataError) as err:
             if str(err) not in problems:
@@ -459,7 +500,9 @@ class ElectrIthaCoordinator(DataUpdateCoordinator[ElectrIthaData]):
                 period_of(self.billing, energy.month), bills, until=energy.month
             ),
             last_bill=period_bill(previous_period(self.billing, energy.month), bills),
-            estimated=bool(self._market_sources) or bool(provisional),
+            estimated=(
+                bool(self._market_sources) or bool(provisional) or regulated_estimated
+            ),
             problems=tuple(problems),
         )
 

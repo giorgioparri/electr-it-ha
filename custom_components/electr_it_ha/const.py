@@ -56,6 +56,19 @@ ISSUE_PUBLISHED_DOWNLOAD = "published_download_failed"
 # which ARERA publishes only once the month is over.
 PUBLISHED_CLOSE_WAIT_DAYS = 15
 
+# Regulated values read from the parameters of the Portale Offerte
+# (engine.published_rates), kept by another workflow on the same branch and
+# downloaded the same way, with a copy shipped too. They fill the quarters the
+# built-in table does not cover; a month whose regulated values are estimates
+# waits PUBLISHED_CLOSE_WAIT_DAYS for its own.
+REGULATED_URL = (
+    "https://raw.githubusercontent.com/giorgioparri/electr-it-ha/"
+    "market-data/regulated_values.json"
+)
+REGULATED_FILE = "regulated_values.json"
+REGULATED_STORAGE_KEY = f"{DOMAIN}.regulated_values"
+ISSUE_REGULATED_DOWNLOAD = "regulated_download_failed"
+
 # Offers of the Portale Offerte (engine.catalogue), converted by a workflow of
 # the repository and kept in the offers/ folder of the same branch, split by
 # the hash of the offer code. Downloaded only while a contract is set up: the
