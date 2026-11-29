@@ -47,18 +47,22 @@ A [Home Assistant](https://www.home-assistant.io/) integration that tells you wh
 
 ## Sensors
 
-Each configured supply is a device with six sensors.
+Each configured supply is a device with six sensors, plus twelve that are disabled by default.
 
 | Sensor | What it shows | Unit |
 |---|---|---|
 | Price of the next kWh | Cost of one more kWh right now, VAT included. Attributes: band, sale, network, system charges, excise, VAT | EUR/kWh |
 | Fixed cost per day | Fixed and power charges of today, VAT included | EUR/d |
 | Cost this month | The bill from the first of the month to now. Attributes: taxable, VAT, subtotals by section | EUR |
-| Cost last month | The bill of the month that ended, computed at the month change. While it waits for the market values of that month, the attribute `waiting_for_market` is `true` | EUR |
+| Cost last month | The bill of the month that ended, computed at the month change. Attributes: taxable, VAT, subtotals by section, kWh by band. While it waits for the market values of that month, the attribute `waiting_for_market` is `true` | EUR |
 | Grid energy this month | kWh drawn in the month. Attributes: kWh in F1, F2, F3 | kWh |
 | Time band | The band in force: F1, F2 or F3 | — |
 
 When a value cannot be computed its state is unknown and the `problems` attribute says what is missing.
+
+Attributes do not go to the long-term statistics of Home Assistant, so the sections of the bill are also sensors of their own, for charts and the statistics card. There are twelve, disabled by default: enable the ones you want on the device page. For this month and for last month: energy sale, fixed sale charges, transport and metering, system charges, excise and VAT. For each month they add up to the total of the bill. *Cost this month*, *Cost last month* and these twelve are totals that restart with every month, so the statistics keep one value per month.
+
+The month that ends first after an update from v0.1.0 has its sections from then on; the last month billed by v0.1.0 has its total only, and its section sensors stay unknown until the next month change.
 
 The GME account is a device with ten sensors: the average PUN of F0 (single band), F1, F2, F3 and F23, for this month and for last month, in EUR/kWh. Their attributes say which `month` the value refers to, how many `hours` it covers out of `expected_hours`, and whether it is `complete`. In the first days of a month a band may have no hours yet (no F1 on a Sunday): until it does, the sensor of this month shows last month's value, and its `month` attribute says so.
 
