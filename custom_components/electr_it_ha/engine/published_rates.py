@@ -29,6 +29,12 @@ The file format:
       }
     }
 
+The integration builds one table out of the built-in one and this archive
+(`combined`): where the built-in table has a value it wins, since it is
+checked by hand against ARERA; the archive fills the quarters it does not
+cover. Past the last value known, the last value stands in (`extended`), and
+the figures are estimates until the real one arrives.
+
 Values are keyed by the names of engine.regulated.Component, whose unit is
 part of the name. A reader ignores names it does not know, so components can
 be added without breaking older versions of the integration; a different
@@ -44,7 +50,7 @@ from datetime import date, timedelta
 from decimal import Decimal, InvalidOperation
 from typing import Any, Self
 
-from .regulated import Component, Rate, table_problems
+from .regulated import RATES, Component, Rate, table_problems
 
 SCHEMA_VERSION = 1
 ATTRIBUTION = (
@@ -53,6 +59,17 @@ ATTRIBUTION = (
     "electrITHA."
 )
 _SOURCE_PREFIX = "Portale Offerte, "
+_ESTIMATED = "Estimated: the last value known, from "
+_TUTELA = frozenset(
+    {
+        Component.TUTELA_PE_MONO_EUR_KWH,
+        Component.TUTELA_PE_F1_EUR_KWH,
+        Component.TUTELA_PE_F23_EUR_KWH,
+        Component.TUTELA_PD_EUR_KWH,
+        Component.TUTELA_PPE_EUR_KWH,
+        Component.TUTELA_PCV_EUR_POD_YEAR,
+    }
+)
 
 
 class PublishedRatesError(ValueError):
@@ -235,3 +252,88 @@ class PublishedRates:
     def rates(self) -> tuple[Rate, ...]:
         """Return the archive as a rate table for the calculator."""
         return tuple(item.rate() for item in self.entries)
+
+
+def _uncovered(
+    start: date, end: date, covered: list[tuple[date, date]]
+) -> list[tuple[date, date]]:
+    """Return the runs of days from `start` to `end` outside `covered`."""
+    runs: list[tuple[date, date]] = []
+    day = start
+    for first, last in sorted(covered):
+        if last < day or first > end:
+            continue
+        if first > day:
+            runs.append((day, first - timedelta(days=1)))
+        day = max(day, last + timedelta(days=1))
+        if day > end:
+            return runs
+    if day <= end:
+        runs.append((day, end))
+    return runs
+
+
+def combined(
+    published: PublishedRates | None, builtin: tuple[Rate, ...] = RATES
+) -> tuple[Rate, ...]:
+    """Return the built-in table, with the archive on the days it leaves out."""
+    if published is None:
+        return builtin
+    covered: dict[Component, list[tuple[date, date]]] = {}
+    for item in builtin:
+        covered.setdefault(item.component, []).append((item.valid_from, item.valid_to))
+    added = [
+        replace(rate, valid_from=first, valid_to=last)
+        for rate in published.rates()
+        for first, last in _uncovered(
+            rate.valid_from, rate.valid_to, covered.get(rate.component, [])
+        )
+    ]
+    return (*builtin, *added)
+
+
+def needed_components(
+    *, regulated: bool, disp_bt: bool, resident: bool
+) -> frozenset[Component]:
+    """Return the components the calculator looks up for a supply."""
+    needed = set(Component)
+    if not regulated:
+        needed -= _TUTELA
+    if not (regulated or disp_bt):
+        needed.discard(Component.DISP_BT_EUR_POD_YEAR)
+    if resident:
+        needed.discard(Component.ASOS_NON_RESIDENT_EUR_POD_YEAR)
+    return frozenset(needed)
+
+
+def extended(
+    rates: tuple[Rate, ...], until: date, components: frozenset[Component]
+) -> tuple[tuple[Rate, ...], date | None]:
+    """Make the last value of each needed component last until `until`.
+
+    Return the table and the first day a value stands in for one not known
+    yet, or None when every needed value is known up to `until`.
+    """
+    last: dict[Component, Rate] = {}
+    for item in rates:
+        if item.component in components and (
+            item.component not in last or item.valid_to > last[item.component].valid_to
+        ):
+            last[item.component] = item
+    added: list[Rate] = []
+    for item in last.values():
+        if item.valid_to >= until:
+            continue
+        start = item.valid_to + timedelta(days=1)
+        added.append(
+            Rate(
+                item.component,
+                start,
+                until,
+                item.value,
+                f"{_ESTIMATED}{item.valid_from.isoformat()}: {item.source}",
+            )
+        )
+    if not added:
+        return rates, None
+    return (*rates, *added), min(rate.valid_from for rate in added)

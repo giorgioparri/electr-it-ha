@@ -214,6 +214,10 @@
     "published_download_failed": {
       "title": "electrITHA cannot download the official market values",
       "description": "Since {since}, electrITHA has not managed to download the dispatching, capacity market and CDispD values that Terna and ARERA publish, from {url}. Costs are computed with the last values it has, updated on {updated}: a month whose own values are missing uses the latest published ones instead. Check that Home Assistant can reach GitHub. This message goes away by itself at the first download that works."
+    },
+    "regulated_download_failed": {
+      "title": "electrITHA cannot download the regulated values",
+      "description": "Since {since}, electrITHA has not managed to download the regulated values that the Portale Offerte publishes, from {url}. Costs are computed with the built-in table and the last values it has, updated on {updated}: past the last value known, the last one stands in and the figures are marked as estimates. Check that Home Assistant can reach GitHub. This message goes away by itself at the first download that works."
     }
   },
   "selector": {

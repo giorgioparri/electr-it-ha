@@ -214,6 +214,10 @@
     "published_download_failed": {
       "title": "electrITHA non riesce a scaricare i valori di mercato ufficiali",
       "description": "Dal {since} electrITHA non riesce a scaricare da {url} i valori di dispacciamento, capacity market e CDispD pubblicati da Terna e ARERA. I costi sono calcolati con gli ultimi valori disponibili, aggiornati al {updated}: per un mese di cui mancano i valori si usano gli ultimi pubblicati. Verifica che Home Assistant raggiunga GitHub. Questo avviso sparisce da solo al primo download riuscito."
+    },
+    "regulated_download_failed": {
+      "title": "electrITHA non riesce a scaricare i valori regolati",
+      "description": "Dal {since} electrITHA non riesce a scaricare i valori regolati pubblicati dal Portale Offerte, da {url}. I costi sono calcolati con la tabella interna e con gli ultimi valori che ha, aggiornati al {updated}: oltre l'ultimo valore noto vale l'ultimo disponibile, e le cifre sono segnate come stime. Verifica che Home Assistant raggiunga GitHub. Questo avviso sparisce da solo al primo download riuscito."
     }
   },
   "selector": {
