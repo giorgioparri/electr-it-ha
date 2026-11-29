@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-11-29
+
 ### Added
 
 - When the offer found by code is for residents only, or for non-residents only, and the supply is of the other kind, the supply screen warns once: check your bill, and submit again to go on. Residence belongs to the supply: the README now explains what it decides (the excise allowance for residents up to 3 kW, the fixed system charge for non-residents).
@@ -46,5 +48,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - The README explains how to install from the Marketplace built into Home Assistant 2026.11, and with HACS on Home Assistant 2026.8 to 2026.10.
 - English and Italian.
 
-[Unreleased]: https://github.com/giorgioparri/electr-it-ha/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/giorgioparri/electr-it-ha/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/giorgioparri/electr-it-ha/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/giorgioparri/electr-it-ha/releases/tag/v0.1.0
