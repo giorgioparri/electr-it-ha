@@ -1,8 +1,8 @@
 {
   "schema_version": 2,
   "source": "Portale Offerte (ARERA / Acquirente Unico), open data",
-  "updated": "2026-11-28",
-  "file": "PO_Offerte_E_MLIBERO_20261128.xml",
+  "updated": "2026-11-29",
+  "file": "PO_Offerte_E_MLIBERO_20261129.xml",
   "shards": {
     "hash": "sha256",
     "digits": 2
