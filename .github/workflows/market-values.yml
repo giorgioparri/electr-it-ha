@@ -3,7 +3,8 @@ name: Market values
 # Once a day, read Terna's and ARERA's publications and keep
 # market_values.json up to date on the market-data branch, where the
 # integration downloads it from. main is protected and needs a PR, so the
-# data lives on a branch of its own that only this workflow writes.
+# data lives on a branch of its own. This workflow is the only one that
+# writes market_values.json there.
 #
 # When something cannot be read, or a value is overdue, an issue is opened
 # (one at a time); it is closed by the first run that finds everything fine.
@@ -17,6 +18,8 @@ permissions:
   contents: write
   issues: write
 
+# The offers and Portale parameters workflows write other files on the same
+# branch: a push that loses the race is rebased and retried below.
 concurrency:
   group: market-values
   cancel-in-progress: false
@@ -40,14 +43,15 @@ jobs:
       - name: Install pypdf
         run: pip install "pypdf>=6,<7"
 
-      # The data branch is checked out next to the code. The first time it
-      # does not exist yet: it starts from the copy shipped with the
-      # integration, on a branch with no history of its own.
+      # The data branch is checked out next to the code, with its history so
+      # that a rebase is possible. The first time it does not exist yet: it
+      # starts from the copy shipped with the integration, on a branch with
+      # no history of its own.
       - name: Check out the data branch
         run: |
           if git ls-remote --exit-code --heads origin "$DATA_BRANCH" >/dev/null; then
-            git fetch --depth=1 origin "$DATA_BRANCH"
-            git worktree add data FETCH_HEAD
+            git fetch origin "$DATA_BRANCH"
+            git worktree add --detach data "origin/$DATA_BRANCH"
           else
             git worktree add --detach data
             git -C data checkout --orphan "$DATA_BRANCH"
@@ -87,7 +91,15 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           { echo "Update market values"; echo; cat ../changes.txt; } > ../message.txt
           git commit -q -F ../message.txt
-          git push origin "HEAD:refs/heads/$DATA_BRANCH"
+          for attempt in 1 2 3; do
+            if git push origin "HEAD:refs/heads/$DATA_BRANCH"; then
+              exit 0
+            fi
+            echo "Push refused, rebasing on the branch (attempt $attempt)."
+            git fetch origin "$DATA_BRANCH"
+            git rebase "origin/$DATA_BRANCH"
+          done
+          exit 1
 
       - name: Open an issue
         if: steps.update.outputs.status != '0'
