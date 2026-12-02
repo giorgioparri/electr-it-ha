@@ -240,7 +240,7 @@ class ElectrIthaCoordinator(DataUpdateCoordinator[ElectrIthaData]):
             reading = EnergyConverter.convert(
                 float(state.state), unit, UnitOfEnergy.KILO_WATT_HOUR
             )
-        except (ValueError, TypeError, HomeAssistantError):
+        except ValueError, TypeError, HomeAssistantError:
             _LOGGER.warning(
                 "Ignoring %s: state '%s' with unit '%s' is not an energy reading",
                 meter,

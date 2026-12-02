@@ -220,7 +220,9 @@ def test_prices() -> None:
         "requestid": "synthetic",
         "formattype": ".json.zip",
         "resultrequest": "",
-        "contentresponse": packed(json.dumps([record("20261112", 5, "PUN", 50)]).encode()),
+        "contentresponse": packed(
+            json.dumps([record("20261112", 5, "PUN", 50)]).encode()
+        ),
     }
     check(
         "a data answer in lowercase keys reads the same",
