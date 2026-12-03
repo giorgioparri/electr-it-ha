@@ -1,17 +1,26 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Regulated values read from the Portale Offerte, as kept in regulated_values.json.
+"""Regulated values published by ARERA and by the Portale Offerte, as kept in
+regulated_values.json.
 
-The Portale Offerte publishes once a day a file of the parameters it uses for
-the yearly cost of every offer: the regulated tariffs, system charges and
-taxes of the running quarter. A workflow of the repository reads it (see
-tools/update_portale_parameters.py) and keeps this archive; the integration
-uses it before its built-in table (engine.regulated).
+Two sources write this archive, each from a workflow of the repository:
 
-The file of a day gives its values to the whole calendar quarter of that day,
-and the last value read in a quarter wins. On the first days of a quarter the
-Portale may still show the quarter before: those values stand in until the
-new ones appear, and then they are replaced for the whole quarter. Each entry
-keeps the day its value was first read, which tells when an update came.
+- ARERA's tables of the Servizio di maggior tutela, one sheet per quarter
+  (see tools/update_arera_regulated.py): the regulated service prices, the
+  network tariffs and the system charges, but no taxes. A sheet names its
+  quarter, and ARERA publishes it in the last days of the quarter before;
+- the parameters file the Portale Offerte publishes once a day for the yearly
+  cost of every offer (see tools/update_portale_parameters.py): the network
+  tariffs, system charges and taxes, but only the PCV of the regulated
+  service. The file of a day gives its values to the whole calendar quarter
+  of that day, and the last value read in a quarter wins. On the first days
+  of a quarter the Portale may still show the quarter before: those values
+  stand in until the new ones appear, and then they are replaced for the
+  whole quarter.
+
+ARERA's values win: the Portale never replaces a value ARERA gave a quarter,
+while ARERA replaces the Portale's. An entry from ARERA is told by its
+source, which starts with "ARERA, ". Each entry keeps the day its value was
+first read, which tells when an update came.
 
 The file format:
 
@@ -54,10 +63,13 @@ from .regulated import RATES, Component, Rate, table_problems
 
 SCHEMA_VERSION = 1
 ATTRIBUTION = (
-    "Parameters published by the Portale Offerte of ARERA (Autorità di "
-    "Regolazione per Energia Reti e Ambiente) in its open data. Collected by "
-    "electrITHA."
+    "Values published by ARERA (Autorità di Regolazione per Energia Reti e "
+    "Ambiente) in the economic conditions of the Servizio di maggior tutela, "
+    "reused under CC BY-SA 4.0, and parameters published by the Portale Offerte "
+    "of ARERA in its open data. Collected by electrITHA; this file is "
+    "distributed under the same licence."
 )
+ARERA_SOURCE_PREFIX = "ARERA, "
 _SOURCE_PREFIX = "Portale Offerte, "
 _ESTIMATED = "Estimated: the last value known, from "
 _TUTELA = frozenset(
@@ -97,15 +109,15 @@ class Entry:
     first_seen: date
     source: str
 
+    @property
+    def from_arera(self) -> bool:
+        """Whether the value comes from ARERA's tables, not from the Portale."""
+        return self.source.startswith(ARERA_SOURCE_PREFIX)
+
     def rate(self) -> Rate:
         """Return the entry as a rate of the calculator's table."""
-        return Rate(
-            self.component,
-            self.valid_from,
-            self.valid_to,
-            self.value,
-            f"{_SOURCE_PREFIX}{self.source}",
-        )
+        source = self.source if self.from_arera else f"{_SOURCE_PREFIX}{self.source}"
+        return Rate(self.component, self.valid_from, self.valid_to, self.value, source)
 
 
 def _date(text: Any, what: str) -> date:
@@ -216,21 +228,60 @@ class PublishedRates:
     def observe(
         self, day: date, values: Mapping[Component, Decimal], source: str
     ) -> Self:
-        """Add the values of the file of `day`; return self when nothing changes.
+        """Add the values of the Portale's file of `day`; return self if unchanged.
 
         A value gives its quarter one entry. A value equal to the one already
         there changes nothing; a different one replaces it for the whole
-        quarter, and its first day becomes `day`.
+        quarter, and its first day becomes `day`. A value ARERA gave the
+        quarter is never replaced.
         """
         start, end = quarter_bounds(day)
         by_key = {(item.component, item.valid_from): item for item in self.entries}
         changed = False
         for component, value in values.items():
             old = by_key.get((component, start))
-            if old is not None and old.value == value:
+            if old is not None and (old.from_arera or old.value == value):
                 continue
             by_key[(component, start)] = Entry(
                 component, start, end, value, day, source
+            )
+            changed = True
+        if not changed:
+            return self
+        return replace(self, updated=day, entries=_sorted(list(by_key.values())))
+
+    def observe_arera(
+        self,
+        day: date,
+        start: date,
+        values: Mapping[Component, Decimal],
+        source: str,
+    ) -> Self:
+        """Add the values of ARERA's sheet for the quarter that begins on `start`.
+
+        Read on `day`; `source` starts with ARERA_SOURCE_PREFIX. A value
+        replaces the Portale's for the quarter; when the two are equal only
+        the source changes, and the first day stays. A value equal to one
+        ARERA already gave changes nothing, even from a file renamed since.
+        Return self when nothing changes.
+        """
+        bounds = quarter_bounds(start)
+        if bounds[0] != start:
+            raise PublishedRatesError(f"{start} is not the first day of a quarter")
+        if not source.startswith(ARERA_SOURCE_PREFIX):
+            raise PublishedRatesError(f"'{source}' does not name ARERA")
+        by_key = {(item.component, item.valid_from): item for item in self.entries}
+        changed = False
+        for component, value in values.items():
+            old = by_key.get((component, start))
+            if old is not None and old.value == value:
+                if old.from_arera:
+                    continue
+                first_seen = old.first_seen
+            else:
+                first_seen = day
+            by_key[(component, start)] = Entry(
+                component, start, bounds[1], value, first_seen, source
             )
             changed = True
         if not changed:

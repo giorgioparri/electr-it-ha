@@ -29,6 +29,10 @@ _failures: list[str] = []
 FIXTURE = Path(__file__).parent / "fixtures" / "portale_parametri_20261127.csv"
 REAL = FIXTURE.read_bytes()
 DAY = date(2026, 11, 27)
+ARERA_Q1 = (
+    "ARERA, sheet 'gen-mar 2027' of "
+    "https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
+)
 
 
 def check(what: str, actual: object, expected: object) -> None:
@@ -171,17 +175,59 @@ def test_overdue() -> None:
     """From day 5 to day 20 of a quarter its values must be there and updated."""
     q4 = p.regulated_values(p.parse(REAL))
     read = PublishedRates.empty().observe(DAY, q4, "27 Nov")
-    check("mid-quarter", p.overdue(read, date(2026, 12, 15)), [])
-    check("within the grace days", p.overdue(read, date(2027, 1, 4)), [])
-    check("missing quarter", len(p.overdue(read, date(2027, 1, 6))), 1)
-    check("after the watch", p.overdue(read, date(2027, 1, 22)), [])
+    check("mid-quarter", p.overdue(read, date(2026, 12, 15), q4), [])
+    check("within the grace days", p.overdue(read, date(2027, 1, 4), q4), [])
+    check("missing quarter", len(p.overdue(read, date(2027, 1, 6), q4)), 1)
+    check("after the watch", p.overdue(read, date(2027, 1, 22), q4), [])
     late = read.observe(date(2027, 1, 2), q4, "2 Jan")
-    check("unchanged quarter", len(p.overdue(late, date(2027, 1, 6))), 1)
-    updated = late.observe(
-        date(2027, 1, 7), {**q4, C.ASOS_EUR_KWH: D("0.0325")}, "7 Jan"
+    check("unchanged quarter", len(p.overdue(late, date(2027, 1, 6), q4)), 1)
+    q1 = {**q4, C.ASOS_EUR_KWH: D("0.0325")}
+    updated = late.observe(date(2027, 1, 7), q1, "7 Jan")
+    check("updated quarter", p.overdue(updated, date(2027, 1, 7), q1), [])
+    check("unchanged but too late to say", p.overdue(late, date(2027, 1, 25), q4), [])
+
+
+def test_overdue_with_arera() -> None:
+    """Where ARERA gave the quarter its values, the Portale must agree with them."""
+    q4 = p.regulated_values(p.parse(REAL))
+    read = PublishedRates.empty().observe(DAY, q4, "27 Nov")
+    arera = read.observe_arera(
+        date(2026, 12, 31),
+        date(2027, 1, 1),
+        {C.ASOS_EUR_KWH: D("0.0325"), C.TUTELA_PCV_EUR_POD_YEAR: D("41.18")},
+        ARERA_Q1,
     )
-    check("updated quarter", p.overdue(updated, date(2027, 1, 7)), [])
-    check("unchanged but too late to say", p.overdue(late, date(2027, 1, 25)), [])
+    late = arera.observe(date(2027, 1, 2), q4, "2 Jan")
+    check(
+        "behind ARERA, within the grace days", p.overdue(late, date(2027, 1, 4), q4), []
+    )
+    found = p.overdue(late, date(2027, 1, 6), q4)
+    check("behind ARERA: one problem", len(found), 1)
+    check(
+        "behind ARERA: names the value",
+        "asos_eur_kwh" in found[0] and "0.0325" in found[0],
+        True,
+    )
+    check(
+        "behind ARERA: the value that agrees is not named",
+        "tutela_pcv_eur_pod_year" in found[0],
+        False,
+    )
+    q1 = {**q4, C.ASOS_EUR_KWH: D("0.0325")}
+    caught_up = late.observe(date(2027, 1, 7), q1, "7 Jan")
+    check("caught up with ARERA", p.overdue(caught_up, date(2027, 1, 7), q1), [])
+
+    same = read.observe_arera(
+        date(2026, 12, 31),
+        date(2027, 1, 1),
+        {C.ASOS_EUR_KWH: D("0.031515")},
+        ARERA_Q1,
+    ).observe(date(2027, 1, 2), q4, "2 Jan")
+    check(
+        "ARERA confirms an unchanged quarter: no alarm",
+        p.overdue(same, date(2027, 1, 6), q4),
+        [],
+    )
 
 
 def test_main() -> None:
@@ -221,6 +267,48 @@ def test_main() -> None:
         archive = PublishedRates.from_dict(json.loads(output.read_text("utf-8")))
         check("a second quarter", len(archive.entries), 26)
 
+    with tempfile.TemporaryDirectory() as folder:
+        root = Path(folder)
+        output = root / "regulated_values.json"
+        argv = ["--output", str(output), "--archive", str(root / "raw")]
+        q4 = p.regulated_values(p.parse(REAL))
+        p.write(
+            output,
+            PublishedRates.empty()
+            .observe(DAY, q4, p.file_name(DAY))
+            .observe_arera(
+                date(2026, 12, 31),
+                date(2027, 1, 1),
+                {C.ASOS_EUR_KWH: D("0.0325")},
+                ARERA_Q1,
+            ),
+        )
+        january = portale({date(2027, 1, 6): REAL})
+        check(
+            "behind ARERA: written, but to be looked at",
+            p.main([*argv, "--today", "2027-01-06"], january),
+            3,
+        )
+        archive = PublishedRates.from_dict(json.loads(output.read_text("utf-8")))
+        asos = next(
+            item
+            for item in archive.entries
+            if item.component is C.ASOS_EUR_KWH and item.valid_from == date(2027, 1, 1)
+        )
+        check("behind ARERA: ARERA's value stays", asos.value, D("0.0325"))
+        check("behind ARERA: with ARERA's source", asos.source, ARERA_Q1)
+        excise = next(
+            item
+            for item in archive.entries
+            if item.component is C.EXCISE_EUR_KWH
+            and item.valid_from == date(2027, 1, 1)
+        )
+        check(
+            "behind ARERA: the excise from the Portale",
+            excise.source,
+            p.file_name(date(2027, 1, 6)),
+        )
+
 
 def main() -> int:
     """Run every case and report."""
@@ -230,6 +318,7 @@ def main() -> int:
         test_regulated_values,
         test_archive,
         test_overdue,
+        test_overdue_with_arera,
         test_main,
     ):
         test()

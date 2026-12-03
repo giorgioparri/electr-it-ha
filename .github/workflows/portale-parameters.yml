@@ -27,8 +27,10 @@ permissions:
   contents: write
   issues: write
 
-# The offers and market values workflows write other files on the same
-# branch: a push that loses the race is rebased and retried below.
+# Other workflows write the same branch, and the ARERA regulated values
+# workflow writes regulated_values.json too: a push that loses the race is not
+# rebased, since two edits of the same file would conflict. The update runs
+# again on the branch as it is now, and that result is pushed.
 concurrency:
   group: portale-parameters
   cancel-in-progress: false
@@ -56,9 +58,9 @@ jobs:
           python-version-file: .python-version
 
       # The data branch is checked out next to the code, with its history so
-      # that a rebase is possible. The runner keeps its workspace between
-      # runs: a worktree left behind by a run that stopped half way is pruned
-      # first, and the branch is checked out detached.
+      # that a refused push can start again from it. The runner keeps its
+      # workspace between runs: a worktree left behind by a run that stopped
+      # half way is pruned first, and the branch is checked out detached.
       - name: Check out the data branch
         run: |
           git worktree remove --force data 2>/dev/null || true
@@ -105,9 +107,27 @@ jobs:
             if git push origin "HEAD:refs/heads/$DATA_BRANCH"; then
               exit 0
             fi
-            echo "Push refused, rebasing on the branch (attempt $attempt)."
+            echo "Push refused: updating again on the branch as it is now (attempt $attempt)."
             git fetch origin "$DATA_BRANCH"
-            git rebase "origin/$DATA_BRANCH"
+            git reset -q --hard "origin/$DATA_BRANCH"
+            set +e
+            python ../tools/update_portale_parameters.py \
+              --output regulated_values.json \
+              --archive portale-parameters \
+              > ../changes.txt 2> ../errors.txt
+            status=$?
+            set -e
+            cat ../changes.txt ../errors.txt
+            if [ "$status" = 1 ]; then
+              exit 1
+            fi
+            git add regulated_values.json portale-parameters
+            if git diff --cached --quiet; then
+              echo "Nothing left to publish."
+              exit 0
+            fi
+            { echo "Update regulated values"; echo; cat ../changes.txt; } > ../message.txt
+            git commit -q -F ../message.txt
           done
           exit 1
 

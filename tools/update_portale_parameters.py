@@ -8,7 +8,9 @@ cost of every offer (the "Parametri (csv)" link): one CSV per day, with the
 columns nome_parametro, valore, descrizione. Thirteen of them are the
 regulated values of engine.regulated for household customers; they go to the
 archive kept by engine.published_rates, which gives each value to the whole
-quarter of the day of the file.
+quarter of the day of the file. A value ARERA gave the quarter in its own
+tables (tools/update_arera_regulated.py) is not replaced: once the quarter is
+under way, a Portale that shows another one is reported.
 
 The Portale's archive has gaps (whole months answer 404), so the raw file is
 also kept, in a folder of its own, whenever its content changes.
@@ -205,12 +207,18 @@ def archive(folder: Path, day: date, data: bytes) -> Path | None:
     return path
 
 
-def overdue(published: PublishedRates, today: date) -> list[str]:
+def overdue(
+    published: PublishedRates, today: date, read: Mapping[Component, Decimal]
+) -> list[str]:
     """Return why the values of the running quarter look missing or stale.
 
-    Only from GRACE_DAYS to WATCH_DAYS after the quarter starts. A quarter
-    whose values are all the same as the quarter before is reported too,
-    although tariffs sometimes do stay the same: someone should look.
+    Only from GRACE_DAYS to WATCH_DAYS after the quarter starts; `read` holds
+    the values of the file just read. Where ARERA gave the quarter its
+    values, the Portale must show the same ones: a difference means it is
+    not updated yet, or that one of the two is wrong. Where ARERA gave none,
+    a quarter whose values are all the same as the quarter before is
+    reported, although tariffs sometimes do stay the same: someone should
+    look.
     """
     start, _ = quarter_bounds(today)
     elapsed = (today - start).days
@@ -218,15 +226,26 @@ def overdue(published: PublishedRates, today: date) -> list[str]:
         return []
     quarter = f"{start:%Y}-Q{(start.month - 1) // 3 + 1}"
     current = {
-        item.component: item.value
-        for item in published.entries
-        if item.valid_from == start
+        item.component: item for item in published.entries if item.valid_from == start
     }
     missing = [c.value for c in MAPPING.values() if c not in current]
     if missing:
         return [f"no values for {quarter}: {', '.join(missing)}"]
+    arera = {c: item.value for c, item in current.items() if item.from_arera}
+    if arera:
+        differ = [
+            f"{c.value} {read[c]} (ARERA {value})"
+            for c, value in sorted(arera.items())
+            if c in read and read[c] != value
+        ]
+        if differ:
+            return [
+                f"the Portale does not show ARERA's values for {quarter}: "
+                + ", ".join(differ)
+            ]
+        return []
     previous = {c: published.previous(c, today) for c in MAPPING.values()}
-    if all(previous[c] == current[c] for c in MAPPING.values()):
+    if all(previous[c] == current[c].value for c in MAPPING.values()):
         return [
             f"every value of {quarter} is the same as in the quarter before: "
             "the Portale may not be updated yet"
@@ -299,7 +318,7 @@ def main(argv: list[str] | None = None, get: Fetch = fetch) -> int:
     else:
         write(args.output, new)
         print("\n".join(changes(old, new)))
-    found = overdue(new, args.today)
+    found = overdue(new, args.today, values)
     if found:
         print(f"Check: {'; '.join(found)}", file=sys.stderr)
         return 3
