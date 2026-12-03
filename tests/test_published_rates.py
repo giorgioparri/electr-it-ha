@@ -1,12 +1,13 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Regulated values read from the Portale Offerte, and the table they make
-together with the built-in one. Run as a script:
+"""Regulated values read from ARERA's tables and from the Portale Offerte, and
+the table they make together with the built-in one. Run as a script:
 
     python3 tests/test_published_rates.py
 
 The values below are those of the Portale's parameters file of 27 November
 2026 (tests/fixtures/portale_parametri_20261127.csv), which match the
-built-in table for the fourth quarter of 2026.
+built-in table for the fourth quarter of 2026. The values of ARERA for the
+first quarter of 2027 are made up: they are not out yet.
 """
 
 import copy
@@ -54,6 +55,20 @@ Q4_2026: dict[Component, Decimal] = {
     C.TUTELA_PCV_EUR_POD_YEAR: D("41.18"),
     C.EXCISE_EUR_KWH: D("0.0227"),
     C.VAT_RATE: D("0.1"),
+}
+
+ARERA_URL = (
+    "https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
+)
+ARERA_Q4 = f"ARERA, sheet 'ott-dic 2026' of {ARERA_URL}"
+ARERA_Q1 = f"ARERA, sheet 'gen-mar 2027' of {ARERA_URL}"
+
+# A few values of ARERA's sheet for the first quarter of 2027. ARERA does not
+# publish excise and VAT: those come from the Portale only.
+Q1_2027_ARERA: dict[Component, Decimal] = {
+    C.ASOS_EUR_KWH: D("0.0325"),
+    C.TUTELA_PE_MONO_EUR_KWH: D("0.21"),
+    C.TUTELA_PCV_EUR_POD_YEAR: D("41.18"),
 }
 
 
@@ -224,6 +239,138 @@ def test_rates() -> None:
     check("source names the Portale", "Portale Offerte" in rates[0].source, True)
 
 
+def arera_q1() -> PublishedRates:
+    """The archive of 27 November 2026, then ARERA's sheet of the next quarter."""
+    return first_read().observe_arera(
+        date(2026, 12, 31), date(2027, 1, 1), Q1_2027_ARERA, ARERA_Q1
+    )
+
+
+def test_arera_quarter() -> None:
+    """ARERA's sheet names its quarter: the values go to that quarter."""
+    published = arera_q1()
+    asos = entry(published, C.ASOS_EUR_KWH, date(2027, 1, 1))
+    check("ARERA: from the first day of its quarter", asos.valid_from, date(2027, 1, 1))
+    check("ARERA: to the last day of its quarter", asos.valid_to, date(2027, 3, 31))
+    check("ARERA: value", asos.value, D("0.0325"))
+    check("ARERA: source", asos.source, ARERA_Q1)
+    check("ARERA: first seen", asos.first_seen, date(2026, 12, 31))
+    check("ARERA: updated", published.updated, date(2026, 12, 31))
+    check(
+        "ARERA: regulated service prices too",
+        entry(published, C.TUTELA_PE_MONO_EUR_KWH, date(2027, 2, 1)).value,
+        D("0.21"),
+    )
+    check(
+        "ARERA: the quarter before is not touched",
+        entry(published, C.ASOS_EUR_KWH, date(2026, 12, 31)).source,
+        SOURCE,
+    )
+    raises(
+        "ARERA: a period that is not a quarter",
+        ValueError,
+        published.observe_arera,
+        date(2026, 12, 31),
+        date(2027, 1, 2),
+        Q1_2027_ARERA,
+        ARERA_Q1,
+    )
+
+
+def test_portale_does_not_replace_arera() -> None:
+    """A late Portale still shows last quarter: it must not undo ARERA's values."""
+    late = arera_q1().observe(date(2027, 1, 2), Q4_2026, "2 Jan.csv")
+    asos = entry(late, C.ASOS_EUR_KWH, date(2027, 1, 1))
+    check("ARERA's value stays", asos.value, D("0.0325"))
+    check("with ARERA's source", asos.source, ARERA_Q1)
+    pcv = entry(late, C.TUTELA_PCV_EUR_POD_YEAR, date(2027, 1, 1))
+    check("the same value keeps ARERA's source", pcv.source, ARERA_Q1)
+    excise = entry(late, C.EXCISE_EUR_KWH, date(2027, 1, 1))
+    check(
+        "what ARERA does not publish comes from the Portale", excise.value, D("0.0227")
+    )
+    check("with the Portale's source", excise.source, "2 Jan.csv")
+    again = late.observe(date(2027, 1, 3), Q4_2026, "3 Jan.csv")
+    check("the same file again changes nothing", again is late, True)
+
+
+def test_arera_replaces_portale() -> None:
+    """ARERA's values replace those the Portale gave the same quarter."""
+    late = first_read().observe(date(2027, 1, 2), Q4_2026, "2 Jan.csv")
+    settled = late.observe_arera(
+        date(2027, 1, 3), date(2027, 1, 1), Q1_2027_ARERA, ARERA_Q1
+    )
+    asos = entry(settled, C.ASOS_EUR_KWH, date(2027, 1, 1))
+    check("a different value is replaced", asos.value, D("0.0325"))
+    check("by ARERA's", asos.source, ARERA_Q1)
+    check("first seen when ARERA's came", asos.first_seen, date(2027, 1, 3))
+    pcv = entry(settled, C.TUTELA_PCV_EUR_POD_YEAR, date(2027, 1, 1))
+    check("the same value takes ARERA's source", pcv.source, ARERA_Q1)
+    check("and keeps the day it was first seen", pcv.first_seen, date(2027, 1, 2))
+    check(
+        "what ARERA does not publish stays",
+        entry(settled, C.VAT_RATE, date(2027, 1, 1)).source,
+        "2 Jan.csv",
+    )
+    q4 = first_read().observe_arera(
+        date(2026, 12, 3), date(2026, 10, 1), {C.ASOS_EUR_KWH: D("0.031515")}, ARERA_Q4
+    )
+    asos = entry(q4, C.ASOS_EUR_KWH, date(2026, 10, 1))
+    check("a past quarter: ARERA's source", asos.source, ARERA_Q4)
+    check("a past quarter: same first day", asos.first_seen, date(2026, 11, 27))
+    check("a past quarter: updated", q4.updated, date(2026, 12, 3))
+
+
+def test_arera_again() -> None:
+    """ARERA renames its file and publishes corrections."""
+    published = arera_q1()
+    renamed = published.observe_arera(
+        date(2027, 2, 10),
+        date(2027, 1, 1),
+        Q1_2027_ARERA,
+        "ARERA, sheet 'gen-mar 2027' of https://www.arera.it/E2027-smt.xlsx",
+    )
+    check(
+        "the same values in a renamed file change nothing", renamed is published, True
+    )
+    corrected = published.observe_arera(
+        date(2027, 1, 16),
+        date(2027, 1, 1),
+        {**Q1_2027_ARERA, C.ASOS_EUR_KWH: D("0.033")},
+        ARERA_Q1,
+    )
+    asos = entry(corrected, C.ASOS_EUR_KWH, date(2027, 1, 1))
+    check("a correction replaces the value", asos.value, D("0.033"))
+    check("a correction: first seen", asos.first_seen, date(2027, 1, 16))
+    check(
+        "a correction: the others keep their day",
+        entry(corrected, C.TUTELA_PE_MONO_EUR_KWH, date(2027, 1, 1)).first_seen,
+        date(2026, 12, 31),
+    )
+
+
+def test_arera_rates() -> None:
+    """In the rate table, each value names where it comes from."""
+    rates = arera_q1().rates()
+    check("a sound table", table_problems(rates), [])
+
+    def source(component: Component, day: date) -> str:
+        return next(
+            item.source
+            for item in rates
+            if item.component is component and item.valid_from <= day <= item.valid_to
+        )
+
+    check(
+        "ARERA's value names ARERA", source(C.ASOS_EUR_KWH, date(2027, 1, 1)), ARERA_Q1
+    )
+    check(
+        "the Portale's value names the Portale",
+        source(C.ASOS_EUR_KWH, date(2026, 10, 1)),
+        f"Portale Offerte, {SOURCE}",
+    )
+
+
 def test_round_trip() -> None:
     """The file is written sorted, with numbers as strings, and read back."""
     published = first_read()
@@ -232,6 +379,11 @@ def test_round_trip() -> None:
     check("updated", data["updated"], "2026-11-27")
     check(
         "attribution names the Portale", "Portale Offerte" in data["attribution"], True
+    )
+    check(
+        "attribution names ARERA's tables",
+        "Servizio di maggior tutela" in data["attribution"],
+        True,
     )
     check(
         "groups by component, sorted",
@@ -254,6 +406,12 @@ def test_round_trip() -> None:
     text = json.dumps(data)
     back = PublishedRates.from_dict(json.loads(text))
     check("read back", back, published)
+    both = arera_q1()
+    check(
+        "read back with ARERA's values",
+        PublishedRates.from_dict(json.loads(json.dumps(both.to_dict()))),
+        both,
+    )
 
 
 def test_bad_files() -> None:
@@ -469,6 +627,11 @@ def main() -> int:
         test_late_update,
         test_previous_quarter,
         test_rates,
+        test_arera_quarter,
+        test_portale_does_not_replace_arera,
+        test_arera_replaces_portale,
+        test_arera_again,
+        test_arera_rates,
         test_round_trip,
         test_bad_files,
         test_combined,
