@@ -9,6 +9,13 @@ passed to the calculator as market data.
 A lookup outside the covered dates raises RegulatedDataError: the engine never
 guesses a tariff.
 
+The table is written by hand, one column per quarter. A year is added with
+every cell set to None: a None is a value not known yet, which gives no rate,
+so that component comes from the downloaded archive or, past it, from the
+last value known. Filling a quarter in means writing its numbers in place of
+the None of its column, and its source in the sources of the year; a quarter
+can be filled in part.
+
 Pure Python: no Home Assistant imports are allowed in this package.
 """
 
@@ -76,23 +83,70 @@ class Span:
         return (self.end - self.start).days + 1
 
 
+type QuarterRow = tuple[Component, str | None, str | None, str | None, str | None]
+type AnnualRow = tuple[Component, str | None]
+
+
+def year_quarters(year: int) -> tuple[tuple[date, date], ...]:
+    """Return the first and the last day of each quarter of `year`."""
+    return (
+        (date(year, 1, 1), date(year, 3, 31)),
+        (date(year, 4, 1), date(year, 6, 30)),
+        (date(year, 7, 1), date(year, 9, 30)),
+        (date(year, 10, 1), date(year, 12, 31)),
+    )
+
+
+def quarterly_rates(
+    quarters: tuple[tuple[date, date], ...],
+    rows: tuple[QuarterRow, ...],
+    sources: tuple[str | None, ...],
+) -> tuple[Rate, ...]:
+    """Return the rates of a table with one column per quarter.
+
+    A cell set to None gives no rate. A filled cell needs the source of its
+    quarter; ValueError when it has none, or when a row or the sources do
+    not have one item per quarter.
+    """
+    if len(sources) != len(quarters):
+        raise ValueError(f"{len(sources)} sources for {len(quarters)} quarters")
+    rates: list[Rate] = []
+    for component, *values in rows:
+        for (valid_from, valid_to), source, value in zip(
+            quarters, sources, values, strict=True
+        ):
+            if value is None:
+                continue
+            if source is None:
+                raise ValueError(
+                    f"{component} on {valid_from.isoformat()}: the quarter has "
+                    "a value but no source"
+                )
+            rates.append(Rate(component, valid_from, valid_to, Decimal(value), source))
+    return tuple(rates)
+
+
+def annual_rates(
+    year: int, rows: tuple[AnnualRow, ...], source: str
+) -> tuple[Rate, ...]:
+    """Return the rates valid for the whole of `year`; None gives no rate."""
+    return tuple(
+        Rate(component, date(year, 1, 1), date(year, 12, 31), Decimal(value), source)
+        for component, value in rows
+        if value is not None
+    )
+
+
 _ARERA_SMT = (
     "ARERA, 'Condizioni economiche per i clienti del Servizio di maggior tutela', "
     "E2026-smt.xlsx, sheets gen-mar / apr-giu / lug-set / ott-dic 2026"
 )
 _TAX = "Testo Unico Accise, household use; VAT 10% household supply"
 
-_QUARTERS_2026: tuple[tuple[date, date], ...] = (
-    (date(2026, 1, 1), date(2026, 3, 31)),
-    (date(2026, 4, 1), date(2026, 6, 30)),
-    (date(2026, 7, 1), date(2026, 9, 30)),
-    (date(2026, 10, 1), date(2026, 12, 31)),
-)
-
 _C = Component
 
 # One value per quarter of 2026, in order. Source: _ARERA_SMT.
-_BY_QUARTER_2026: tuple[tuple[Component, str, str, str, str], ...] = (
+_BY_QUARTER_2026: tuple[QuarterRow, ...] = (
     (_C.NETWORK_FIXED_EUR_POD_YEAR, "23.04", "23.04", "23.04", "23.04"),
     (_C.NETWORK_POWER_EUR_KW_YEAR, "23.52", "23.52", "23.52", "23.52"),
     (_C.NETWORK_ENERGY_EUR_KWH, "0.011900", "0.011900", "0.011900", "0.011900"),
@@ -112,21 +166,48 @@ _BY_QUARTER_2026: tuple[tuple[Component, str, str, str, str], ...] = (
 )
 
 # Valid for the whole of 2026. Source: _TAX.
-_ANNUAL_2026: tuple[tuple[Component, str], ...] = (
+_ANNUAL_2026: tuple[AnnualRow, ...] = (
     (_C.EXCISE_EUR_KWH, "0.0227"),
     (_C.VAT_RATE, "0.10"),
 )
 
+# The source of each quarter of 2027, to write with its values: ARERA's sheet
+# and the workbook it is in, e.g. "ARERA, 'Condizioni economiche per i clienti
+# del Servizio di maggior tutela', E2026-3_smt.xlsx, sheet gen-mar 2027".
+_SOURCES_2027: tuple[str | None, ...] = (None, None, None, None)
+
+# One value per quarter of 2027, in order: None until written by hand.
+_BY_QUARTER_2027: tuple[QuarterRow, ...] = (
+    (_C.NETWORK_FIXED_EUR_POD_YEAR, None, None, None, None),
+    (_C.NETWORK_POWER_EUR_KW_YEAR, None, None, None, None),
+    (_C.NETWORK_ENERGY_EUR_KWH, None, None, None, None),
+    (_C.UC3_EUR_KWH, None, None, None, None),
+    (_C.UC6_EUR_KWH, None, None, None, None),
+    (_C.UC6_POWER_EUR_KW_YEAR, None, None, None, None),
+    (_C.ASOS_EUR_KWH, None, None, None, None),
+    (_C.ARIM_EUR_KWH, None, None, None, None),
+    (_C.ASOS_NON_RESIDENT_EUR_POD_YEAR, None, None, None, None),
+    (_C.DISP_BT_EUR_POD_YEAR, None, None, None, None),
+    (_C.TUTELA_PE_MONO_EUR_KWH, None, None, None, None),
+    (_C.TUTELA_PE_F1_EUR_KWH, None, None, None, None),
+    (_C.TUTELA_PE_F23_EUR_KWH, None, None, None, None),
+    (_C.TUTELA_PD_EUR_KWH, None, None, None, None),
+    (_C.TUTELA_PPE_EUR_KWH, None, None, None, None),
+    (_C.TUTELA_PCV_EUR_POD_YEAR, None, None, None, None),
+)
+
+# Valid for the whole of 2027: None until the budget law confirms them. Left
+# out, they come from the Portale Offerte. Source: _TAX.
+_ANNUAL_2027: tuple[AnnualRow, ...] = (
+    (_C.EXCISE_EUR_KWH, None),
+    (_C.VAT_RATE, None),
+)
+
 RATES: tuple[Rate, ...] = (
-    *(
-        Rate(component, valid_from, valid_to, Decimal(value), _ARERA_SMT)
-        for component, *values in _BY_QUARTER_2026
-        for (valid_from, valid_to), value in zip(_QUARTERS_2026, values, strict=True)
-    ),
-    *(
-        Rate(component, date(2026, 1, 1), date(2026, 12, 31), Decimal(value), _TAX)
-        for component, value in _ANNUAL_2026
-    ),
+    *quarterly_rates(year_quarters(2026), _BY_QUARTER_2026, (_ARERA_SMT,) * 4),
+    *annual_rates(2026, _ANNUAL_2026, _TAX),
+    *quarterly_rates(year_quarters(2027), _BY_QUARTER_2027, _SOURCES_2027),
+    *annual_rates(2027, _ANNUAL_2027, _TAX),
 )
 
 
