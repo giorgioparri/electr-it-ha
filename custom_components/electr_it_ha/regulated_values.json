@@ -1,42 +1,294 @@
 {
   "schema_version": 1,
-  "updated": "2026-11-28",
-  "attribution": "Parameters published by the Portale Offerte of ARERA (Autorità di Regolazione per Energia Reti e Ambiente) in its open data. Collected by electrITHA.",
+  "updated": "2026-12-09",
+  "attribution": "Values published by ARERA (Autorità di Regolazione per Energia Reti e Ambiente) in the economic conditions of the Servizio di maggior tutela, reused under CC BY-SA 4.0, and parameters published by the Portale Offerte of ARERA in its open data. Collected by electrITHA; this file is distributed under the same licence.",
   "values": {
     "arim_eur_kwh": [
+      {
+        "from": "2024-07-01",
+        "to": "2024-09-30",
+        "value": "0.008828",
+        "first_seen": "2026-12-09",
+        "source": "ARERA, sheet 'lug-set 2024' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
+      },
+      {
+        "from": "2024-10-01",
+        "to": "2024-12-31",
+        "value": "0.008828",
+        "first_seen": "2026-12-09",
+        "source": "ARERA, sheet 'ott-dic 2024' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
+      },
+      {
+        "from": "2025-01-01",
+        "to": "2025-03-31",
+        "value": "0.002511",
+        "first_seen": "2026-12-09",
+        "source": "ARERA, sheet 'gen-mar 2025' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
+      },
+      {
+        "from": "2025-04-01",
+        "to": "2025-06-30",
+        "value": "0.001645",
+        "first_seen": "2026-12-09",
+        "source": "ARERA, sheet 'apr-giu 2025' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
+      },
+      {
+        "from": "2025-07-01",
+        "to": "2025-09-30",
+        "value": "0.001645",
+        "first_seen": "2026-12-09",
+        "source": "ARERA, sheet 'lug-set 2025' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
+      },
+      {
+        "from": "2025-10-01",
+        "to": "2025-12-31",
+        "value": "0.001645",
+        "first_seen": "2026-12-09",
+        "source": "ARERA, sheet 'ott-dic 2025' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
+      },
+      {
+        "from": "2026-01-01",
+        "to": "2026-03-31",
+        "value": "0.001638",
+        "first_seen": "2026-12-09",
+        "source": "ARERA, sheet 'gen-mar 2026' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
+      },
+      {
+        "from": "2026-04-01",
+        "to": "2026-06-30",
+        "value": "0.001638",
+        "first_seen": "2026-12-09",
+        "source": "ARERA, sheet 'apr-giu 2026' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
+      },
+      {
+        "from": "2026-07-01",
+        "to": "2026-09-30",
+        "value": "0.001638",
+        "first_seen": "2026-12-09",
+        "source": "ARERA, sheet 'lug-set 2026' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
+      },
       {
         "from": "2026-10-01",
         "to": "2026-12-31",
         "value": "0.001638",
         "first_seen": "2026-11-28",
-        "source": "PO_Parametri_Mercato_Libero_E_20261128.csv"
+        "source": "ARERA, sheet 'ott-dic 2026' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
       }
     ],
     "asos_eur_kwh": [
+      {
+        "from": "2024-07-01",
+        "to": "2024-09-30",
+        "value": "0.029809",
+        "first_seen": "2026-12-09",
+        "source": "ARERA, sheet 'lug-set 2024' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
+      },
+      {
+        "from": "2024-10-01",
+        "to": "2024-12-31",
+        "value": "0.029809",
+        "first_seen": "2026-12-09",
+        "source": "ARERA, sheet 'ott-dic 2024' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
+      },
+      {
+        "from": "2025-01-01",
+        "to": "2025-03-31",
+        "value": "0.029677",
+        "first_seen": "2026-12-09",
+        "source": "ARERA, sheet 'gen-mar 2025' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
+      },
+      {
+        "from": "2025-04-01",
+        "to": "2025-06-30",
+        "value": "0.029677",
+        "first_seen": "2026-12-09",
+        "source": "ARERA, sheet 'apr-giu 2025' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
+      },
+      {
+        "from": "2025-07-01",
+        "to": "2025-09-30",
+        "value": "0.029677",
+        "first_seen": "2026-12-09",
+        "source": "ARERA, sheet 'lug-set 2025' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
+      },
+      {
+        "from": "2025-10-01",
+        "to": "2025-12-31",
+        "value": "0.029677",
+        "first_seen": "2026-12-09",
+        "source": "ARERA, sheet 'ott-dic 2025' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
+      },
+      {
+        "from": "2026-01-01",
+        "to": "2026-03-31",
+        "value": "0.028657",
+        "first_seen": "2026-12-09",
+        "source": "ARERA, sheet 'gen-mar 2026' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
+      },
+      {
+        "from": "2026-04-01",
+        "to": "2026-06-30",
+        "value": "0.028657",
+        "first_seen": "2026-12-09",
+        "source": "ARERA, sheet 'apr-giu 2026' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
+      },
+      {
+        "from": "2026-07-01",
+        "to": "2026-09-30",
+        "value": "0.031515",
+        "first_seen": "2026-12-09",
+        "source": "ARERA, sheet 'lug-set 2026' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
+      },
       {
         "from": "2026-10-01",
         "to": "2026-12-31",
         "value": "0.031515",
         "first_seen": "2026-11-28",
-        "source": "PO_Parametri_Mercato_Libero_E_20261128.csv"
+        "source": "ARERA, sheet 'ott-dic 2026' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
       }
     ],
     "asos_non_resident_eur_pod_year": [
+      {
+        "from": "2024-07-01",
+        "to": "2024-09-30",
+        "value": "91.5624",
+        "first_seen": "2026-12-09",
+        "source": "ARERA, sheet 'lug-set 2024' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
+      },
+      {
+        "from": "2024-10-01",
+        "to": "2024-12-31",
+        "value": "91.5624",
+        "first_seen": "2026-12-09",
+        "source": "ARERA, sheet 'ott-dic 2024' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
+      },
+      {
+        "from": "2025-01-01",
+        "to": "2025-03-31",
+        "value": "90.642",
+        "first_seen": "2026-12-09",
+        "source": "ARERA, sheet 'gen-mar 2025' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
+      },
+      {
+        "from": "2025-04-01",
+        "to": "2025-06-30",
+        "value": "90.642",
+        "first_seen": "2026-12-09",
+        "source": "ARERA, sheet 'apr-giu 2025' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
+      },
+      {
+        "from": "2025-07-01",
+        "to": "2025-09-30",
+        "value": "90.642",
+        "first_seen": "2026-12-09",
+        "source": "ARERA, sheet 'lug-set 2025' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
+      },
+      {
+        "from": "2025-10-01",
+        "to": "2025-12-31",
+        "value": "90.642",
+        "first_seen": "2026-12-09",
+        "source": "ARERA, sheet 'ott-dic 2025' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
+      },
+      {
+        "from": "2026-01-01",
+        "to": "2026-03-31",
+        "value": "88.752",
+        "first_seen": "2026-12-09",
+        "source": "ARERA, sheet 'gen-mar 2026' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
+      },
+      {
+        "from": "2026-04-01",
+        "to": "2026-06-30",
+        "value": "88.752",
+        "first_seen": "2026-12-09",
+        "source": "ARERA, sheet 'apr-giu 2026' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
+      },
+      {
+        "from": "2026-07-01",
+        "to": "2026-09-30",
+        "value": "95.0916",
+        "first_seen": "2026-12-09",
+        "source": "ARERA, sheet 'lug-set 2026' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
+      },
       {
         "from": "2026-10-01",
         "to": "2026-12-31",
         "value": "95.0916",
         "first_seen": "2026-11-28",
-        "source": "PO_Parametri_Mercato_Libero_E_20261128.csv"
+        "source": "ARERA, sheet 'ott-dic 2026' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
       }
     ],
     "disp_bt_eur_pod_year": [
+      {
+        "from": "2024-07-01",
+        "to": "2024-09-30",
+        "value": "1.3183",
+        "first_seen": "2026-12-09",
+        "source": "ARERA, sheet 'lug-set 2024' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
+      },
+      {
+        "from": "2024-10-01",
+        "to": "2024-12-31",
+        "value": "1.3183",
+        "first_seen": "2026-12-09",
+        "source": "ARERA, sheet 'ott-dic 2024' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
+      },
+      {
+        "from": "2025-01-01",
+        "to": "2025-03-31",
+        "value": "1.3183",
+        "first_seen": "2026-12-09",
+        "source": "ARERA, sheet 'gen-mar 2025' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
+      },
+      {
+        "from": "2025-04-01",
+        "to": "2025-06-30",
+        "value": "1.3183",
+        "first_seen": "2026-12-09",
+        "source": "ARERA, sheet 'apr-giu 2025' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
+      },
+      {
+        "from": "2025-07-01",
+        "to": "2025-09-30",
+        "value": "1.2311",
+        "first_seen": "2026-12-09",
+        "source": "ARERA, sheet 'lug-set 2025' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
+      },
+      {
+        "from": "2025-10-01",
+        "to": "2025-12-31",
+        "value": "1.2311",
+        "first_seen": "2026-12-09",
+        "source": "ARERA, sheet 'ott-dic 2025' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
+      },
+      {
+        "from": "2026-01-01",
+        "to": "2026-03-31",
+        "value": "1.2311",
+        "first_seen": "2026-12-09",
+        "source": "ARERA, sheet 'gen-mar 2026' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
+      },
+      {
+        "from": "2026-04-01",
+        "to": "2026-06-30",
+        "value": "1.2311",
+        "first_seen": "2026-12-09",
+        "source": "ARERA, sheet 'apr-giu 2026' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
+      },
+      {
+        "from": "2026-07-01",
+        "to": "2026-09-30",
+        "value": "1.107",
+        "first_seen": "2026-12-09",
+        "source": "ARERA, sheet 'lug-set 2026' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
+      },
       {
         "from": "2026-10-01",
         "to": "2026-12-31",
         "value": "1.107",
         "first_seen": "2026-11-28",
-        "source": "PO_Parametri_Mercato_Libero_E_20261128.csv"
+        "source": "ARERA, sheet 'ott-dic 2026' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
       }
     ],
     "excise_eur_kwh": [
@@ -50,65 +302,866 @@
     ],
     "network_energy_eur_kwh": [
       {
+        "from": "2024-07-01",
+        "to": "2024-09-30",
+        "value": "0.01057",
+        "first_seen": "2026-12-09",
+        "source": "ARERA, sheet 'lug-set 2024' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
+      },
+      {
+        "from": "2024-10-01",
+        "to": "2024-12-31",
+        "value": "0.01057",
+        "first_seen": "2026-12-09",
+        "source": "ARERA, sheet 'ott-dic 2024' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
+      },
+      {
+        "from": "2025-01-01",
+        "to": "2025-03-31",
+        "value": "0.01189",
+        "first_seen": "2026-12-09",
+        "source": "ARERA, sheet 'gen-mar 2025' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
+      },
+      {
+        "from": "2025-04-01",
+        "to": "2025-06-30",
+        "value": "0.01189",
+        "first_seen": "2026-12-09",
+        "source": "ARERA, sheet 'apr-giu 2025' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
+      },
+      {
+        "from": "2025-07-01",
+        "to": "2025-09-30",
+        "value": "0.01189",
+        "first_seen": "2026-12-09",
+        "source": "ARERA, sheet 'lug-set 2025' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
+      },
+      {
+        "from": "2025-10-01",
+        "to": "2025-12-31",
+        "value": "0.01189",
+        "first_seen": "2026-12-09",
+        "source": "ARERA, sheet 'ott-dic 2025' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
+      },
+      {
+        "from": "2026-01-01",
+        "to": "2026-03-31",
+        "value": "0.0119",
+        "first_seen": "2026-12-09",
+        "source": "ARERA, sheet 'gen-mar 2026' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
+      },
+      {
+        "from": "2026-04-01",
+        "to": "2026-06-30",
+        "value": "0.0119",
+        "first_seen": "2026-12-09",
+        "source": "ARERA, sheet 'apr-giu 2026' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
+      },
+      {
+        "from": "2026-07-01",
+        "to": "2026-09-30",
+        "value": "0.0119",
+        "first_seen": "2026-12-09",
+        "source": "ARERA, sheet 'lug-set 2026' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
+      },
+      {
         "from": "2026-10-01",
         "to": "2026-12-31",
         "value": "0.0119",
         "first_seen": "2026-11-28",
-        "source": "PO_Parametri_Mercato_Libero_E_20261128.csv"
+        "source": "ARERA, sheet 'ott-dic 2026' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
       }
     ],
     "network_fixed_eur_pod_year": [
+      {
+        "from": "2024-07-01",
+        "to": "2024-09-30",
+        "value": "22.08",
+        "first_seen": "2026-12-09",
+        "source": "ARERA, sheet 'lug-set 2024' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
+      },
+      {
+        "from": "2024-10-01",
+        "to": "2024-12-31",
+        "value": "22.08",
+        "first_seen": "2026-12-09",
+        "source": "ARERA, sheet 'ott-dic 2024' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
+      },
+      {
+        "from": "2025-01-01",
+        "to": "2025-03-31",
+        "value": "22.8",
+        "first_seen": "2026-12-09",
+        "source": "ARERA, sheet 'gen-mar 2025' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
+      },
+      {
+        "from": "2025-04-01",
+        "to": "2025-06-30",
+        "value": "22.8",
+        "first_seen": "2026-12-09",
+        "source": "ARERA, sheet 'apr-giu 2025' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
+      },
+      {
+        "from": "2025-07-01",
+        "to": "2025-09-30",
+        "value": "22.8",
+        "first_seen": "2026-12-09",
+        "source": "ARERA, sheet 'lug-set 2025' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
+      },
+      {
+        "from": "2025-10-01",
+        "to": "2025-12-31",
+        "value": "22.8",
+        "first_seen": "2026-12-09",
+        "source": "ARERA, sheet 'ott-dic 2025' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
+      },
+      {
+        "from": "2026-01-01",
+        "to": "2026-03-31",
+        "value": "23.04",
+        "first_seen": "2026-12-09",
+        "source": "ARERA, sheet 'gen-mar 2026' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
+      },
+      {
+        "from": "2026-04-01",
+        "to": "2026-06-30",
+        "value": "23.04",
+        "first_seen": "2026-12-09",
+        "source": "ARERA, sheet 'apr-giu 2026' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
+      },
+      {
+        "from": "2026-07-01",
+        "to": "2026-09-30",
+        "value": "23.04",
+        "first_seen": "2026-12-09",
+        "source": "ARERA, sheet 'lug-set 2026' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
+      },
       {
         "from": "2026-10-01",
         "to": "2026-12-31",
         "value": "23.04",
         "first_seen": "2026-11-28",
-        "source": "PO_Parametri_Mercato_Libero_E_20261128.csv"
+        "source": "ARERA, sheet 'ott-dic 2026' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
       }
     ],
     "network_power_eur_kw_year": [
+      {
+        "from": "2024-07-01",
+        "to": "2024-09-30",
+        "value": "22.2",
+        "first_seen": "2026-12-09",
+        "source": "ARERA, sheet 'lug-set 2024' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
+      },
+      {
+        "from": "2024-10-01",
+        "to": "2024-12-31",
+        "value": "22.2",
+        "first_seen": "2026-12-09",
+        "source": "ARERA, sheet 'ott-dic 2024' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
+      },
+      {
+        "from": "2025-01-01",
+        "to": "2025-03-31",
+        "value": "25.08",
+        "first_seen": "2026-12-09",
+        "source": "ARERA, sheet 'gen-mar 2025' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
+      },
+      {
+        "from": "2025-04-01",
+        "to": "2025-06-30",
+        "value": "25.08",
+        "first_seen": "2026-12-09",
+        "source": "ARERA, sheet 'apr-giu 2025' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
+      },
+      {
+        "from": "2025-07-01",
+        "to": "2025-09-30",
+        "value": "25.08",
+        "first_seen": "2026-12-09",
+        "source": "ARERA, sheet 'lug-set 2025' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
+      },
+      {
+        "from": "2025-10-01",
+        "to": "2025-12-31",
+        "value": "25.08",
+        "first_seen": "2026-12-09",
+        "source": "ARERA, sheet 'ott-dic 2025' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
+      },
+      {
+        "from": "2026-01-01",
+        "to": "2026-03-31",
+        "value": "23.52",
+        "first_seen": "2026-12-09",
+        "source": "ARERA, sheet 'gen-mar 2026' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
+      },
+      {
+        "from": "2026-04-01",
+        "to": "2026-06-30",
+        "value": "23.52",
+        "first_seen": "2026-12-09",
+        "source": "ARERA, sheet 'apr-giu 2026' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
+      },
+      {
+        "from": "2026-07-01",
+        "to": "2026-09-30",
+        "value": "23.52",
+        "first_seen": "2026-12-09",
+        "source": "ARERA, sheet 'lug-set 2026' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
+      },
       {
         "from": "2026-10-01",
         "to": "2026-12-31",
         "value": "23.52",
         "first_seen": "2026-11-28",
-        "source": "PO_Parametri_Mercato_Libero_E_20261128.csv"
+        "source": "ARERA, sheet 'ott-dic 2026' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
       }
     ],
     "tutela_pcv_eur_pod_year": [
+      {
+        "from": "2024-07-01",
+        "to": "2024-09-30",
+        "value": "40",
+        "first_seen": "2026-12-09",
+        "source": "ARERA, sheet 'lug-set 2024' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
+      },
+      {
+        "from": "2024-10-01",
+        "to": "2024-12-31",
+        "value": "40",
+        "first_seen": "2026-12-09",
+        "source": "ARERA, sheet 'ott-dic 2024' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
+      },
+      {
+        "from": "2025-01-01",
+        "to": "2025-03-31",
+        "value": "40",
+        "first_seen": "2026-12-09",
+        "source": "ARERA, sheet 'gen-mar 2025' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
+      },
+      {
+        "from": "2025-04-01",
+        "to": "2025-06-30",
+        "value": "40",
+        "first_seen": "2026-12-09",
+        "source": "ARERA, sheet 'apr-giu 2025' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
+      },
+      {
+        "from": "2025-07-01",
+        "to": "2025-09-30",
+        "value": "43.5",
+        "first_seen": "2026-12-09",
+        "source": "ARERA, sheet 'lug-set 2025' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
+      },
+      {
+        "from": "2025-10-01",
+        "to": "2025-12-31",
+        "value": "43.5",
+        "first_seen": "2026-12-09",
+        "source": "ARERA, sheet 'ott-dic 2025' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
+      },
+      {
+        "from": "2026-01-01",
+        "to": "2026-03-31",
+        "value": "43.5",
+        "first_seen": "2026-12-09",
+        "source": "ARERA, sheet 'gen-mar 2026' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
+      },
+      {
+        "from": "2026-04-01",
+        "to": "2026-06-30",
+        "value": "43.5",
+        "first_seen": "2026-12-09",
+        "source": "ARERA, sheet 'apr-giu 2026' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
+      },
+      {
+        "from": "2026-07-01",
+        "to": "2026-09-30",
+        "value": "41.18",
+        "first_seen": "2026-12-09",
+        "source": "ARERA, sheet 'lug-set 2026' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
+      },
       {
         "from": "2026-10-01",
         "to": "2026-12-31",
         "value": "41.18",
         "first_seen": "2026-11-28",
-        "source": "PO_Parametri_Mercato_Libero_E_20261128.csv"
+        "source": "ARERA, sheet 'ott-dic 2026' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
+      }
+    ],
+    "tutela_pd_eur_kwh": [
+      {
+        "from": "2024-07-01",
+        "to": "2024-09-30",
+        "value": "0.01665",
+        "first_seen": "2026-12-09",
+        "source": "ARERA, sheet 'lug-set 2024' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
+      },
+      {
+        "from": "2024-10-01",
+        "to": "2024-12-31",
+        "value": "0.01515",
+        "first_seen": "2026-12-09",
+        "source": "ARERA, sheet 'ott-dic 2024' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
+      },
+      {
+        "from": "2025-01-01",
+        "to": "2025-03-31",
+        "value": "0.02096",
+        "first_seen": "2026-12-09",
+        "source": "ARERA, sheet 'gen-mar 2025' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
+      },
+      {
+        "from": "2025-04-01",
+        "to": "2025-06-30",
+        "value": "0.01654",
+        "first_seen": "2026-12-09",
+        "source": "ARERA, sheet 'apr-giu 2025' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
+      },
+      {
+        "from": "2025-07-01",
+        "to": "2025-09-30",
+        "value": "0.02393",
+        "first_seen": "2026-12-09",
+        "source": "ARERA, sheet 'lug-set 2025' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
+      },
+      {
+        "from": "2025-10-01",
+        "to": "2025-12-31",
+        "value": "0.01779",
+        "first_seen": "2026-12-09",
+        "source": "ARERA, sheet 'ott-dic 2025' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
+      },
+      {
+        "from": "2026-01-01",
+        "to": "2026-03-31",
+        "value": "0.02317",
+        "first_seen": "2026-12-09",
+        "source": "ARERA, sheet 'gen-mar 2026' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
+      },
+      {
+        "from": "2026-04-01",
+        "to": "2026-06-30",
+        "value": "0.01752",
+        "first_seen": "2026-12-09",
+        "source": "ARERA, sheet 'apr-giu 2026' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
+      },
+      {
+        "from": "2026-07-01",
+        "to": "2026-09-30",
+        "value": "0.02556",
+        "first_seen": "2026-12-09",
+        "source": "ARERA, sheet 'lug-set 2026' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
+      },
+      {
+        "from": "2026-10-01",
+        "to": "2026-12-31",
+        "value": "0.01773",
+        "first_seen": "2026-12-09",
+        "source": "ARERA, sheet 'ott-dic 2026' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
+      }
+    ],
+    "tutela_pe_f1_eur_kwh": [
+      {
+        "from": "2024-07-01",
+        "to": "2024-09-30",
+        "value": "0.12929",
+        "first_seen": "2026-12-09",
+        "source": "ARERA, sheet 'lug-set 2024' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
+      },
+      {
+        "from": "2024-10-01",
+        "to": "2024-12-31",
+        "value": "0.14853",
+        "first_seen": "2026-12-09",
+        "source": "ARERA, sheet 'ott-dic 2024' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
+      },
+      {
+        "from": "2025-01-01",
+        "to": "2025-03-31",
+        "value": "0.14758",
+        "first_seen": "2026-12-09",
+        "source": "ARERA, sheet 'gen-mar 2025' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
+      },
+      {
+        "from": "2025-04-01",
+        "to": "2025-06-30",
+        "value": "0.13706",
+        "first_seen": "2026-12-09",
+        "source": "ARERA, sheet 'apr-giu 2025' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
+      },
+      {
+        "from": "2025-07-01",
+        "to": "2025-09-30",
+        "value": "0.14352",
+        "first_seen": "2026-12-09",
+        "source": "ARERA, sheet 'lug-set 2025' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
+      },
+      {
+        "from": "2025-10-01",
+        "to": "2025-12-31",
+        "value": "0.12348",
+        "first_seen": "2026-12-09",
+        "source": "ARERA, sheet 'ott-dic 2025' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
+      },
+      {
+        "from": "2026-01-01",
+        "to": "2026-03-31",
+        "value": "0.12431",
+        "first_seen": "2026-12-09",
+        "source": "ARERA, sheet 'gen-mar 2026' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
+      },
+      {
+        "from": "2026-04-01",
+        "to": "2026-06-30",
+        "value": "0.15112",
+        "first_seen": "2026-12-09",
+        "source": "ARERA, sheet 'apr-giu 2026' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
+      },
+      {
+        "from": "2026-07-01",
+        "to": "2026-09-30",
+        "value": "0.14448",
+        "first_seen": "2026-12-09",
+        "source": "ARERA, sheet 'lug-set 2026' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
+      },
+      {
+        "from": "2026-10-01",
+        "to": "2026-12-31",
+        "value": "0.26633",
+        "first_seen": "2026-12-09",
+        "source": "ARERA, sheet 'ott-dic 2026' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
+      }
+    ],
+    "tutela_pe_f23_eur_kwh": [
+      {
+        "from": "2024-07-01",
+        "to": "2024-09-30",
+        "value": "0.11868",
+        "first_seen": "2026-12-09",
+        "source": "ARERA, sheet 'lug-set 2024' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
+      },
+      {
+        "from": "2024-10-01",
+        "to": "2024-12-31",
+        "value": "0.13788",
+        "first_seen": "2026-12-09",
+        "source": "ARERA, sheet 'ott-dic 2024' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
+      },
+      {
+        "from": "2025-01-01",
+        "to": "2025-03-31",
+        "value": "0.13518",
+        "first_seen": "2026-12-09",
+        "source": "ARERA, sheet 'gen-mar 2025' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
+      },
+      {
+        "from": "2025-04-01",
+        "to": "2025-06-30",
+        "value": "0.13906",
+        "first_seen": "2026-12-09",
+        "source": "ARERA, sheet 'apr-giu 2025' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
+      },
+      {
+        "from": "2025-07-01",
+        "to": "2025-09-30",
+        "value": "0.13002",
+        "first_seen": "2026-12-09",
+        "source": "ARERA, sheet 'lug-set 2025' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
+      },
+      {
+        "from": "2025-10-01",
+        "to": "2025-12-31",
+        "value": "0.11874",
+        "first_seen": "2026-12-09",
+        "source": "ARERA, sheet 'ott-dic 2025' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
+      },
+      {
+        "from": "2026-01-01",
+        "to": "2026-03-31",
+        "value": "0.1248",
+        "first_seen": "2026-12-09",
+        "source": "ARERA, sheet 'gen-mar 2026' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
+      },
+      {
+        "from": "2026-04-01",
+        "to": "2026-06-30",
+        "value": "0.15074",
+        "first_seen": "2026-12-09",
+        "source": "ARERA, sheet 'apr-giu 2026' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
+      },
+      {
+        "from": "2026-07-01",
+        "to": "2026-09-30",
+        "value": "0.15881",
+        "first_seen": "2026-12-09",
+        "source": "ARERA, sheet 'lug-set 2026' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
+      },
+      {
+        "from": "2026-10-01",
+        "to": "2026-12-31",
+        "value": "0.27035",
+        "first_seen": "2026-12-09",
+        "source": "ARERA, sheet 'ott-dic 2026' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
+      }
+    ],
+    "tutela_pe_mono_eur_kwh": [
+      {
+        "from": "2024-07-01",
+        "to": "2024-09-30",
+        "value": "0.1223",
+        "first_seen": "2026-12-09",
+        "source": "ARERA, sheet 'lug-set 2024' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
+      },
+      {
+        "from": "2024-10-01",
+        "to": "2024-12-31",
+        "value": "0.14144",
+        "first_seen": "2026-12-09",
+        "source": "ARERA, sheet 'ott-dic 2024' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
+      },
+      {
+        "from": "2025-01-01",
+        "to": "2025-03-31",
+        "value": "0.13935",
+        "first_seen": "2026-12-09",
+        "source": "ARERA, sheet 'gen-mar 2025' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
+      },
+      {
+        "from": "2025-04-01",
+        "to": "2025-06-30",
+        "value": "0.13843",
+        "first_seen": "2026-12-09",
+        "source": "ARERA, sheet 'apr-giu 2025' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
+      },
+      {
+        "from": "2025-07-01",
+        "to": "2025-09-30",
+        "value": "0.13463",
+        "first_seen": "2026-12-09",
+        "source": "ARERA, sheet 'lug-set 2025' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
+      },
+      {
+        "from": "2025-10-01",
+        "to": "2025-12-31",
+        "value": "0.12032",
+        "first_seen": "2026-12-09",
+        "source": "ARERA, sheet 'ott-dic 2025' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
+      },
+      {
+        "from": "2026-01-01",
+        "to": "2026-03-31",
+        "value": "0.12464",
+        "first_seen": "2026-12-09",
+        "source": "ARERA, sheet 'gen-mar 2026' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
+      },
+      {
+        "from": "2026-04-01",
+        "to": "2026-06-30",
+        "value": "0.15086",
+        "first_seen": "2026-12-09",
+        "source": "ARERA, sheet 'apr-giu 2026' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
+      },
+      {
+        "from": "2026-07-01",
+        "to": "2026-09-30",
+        "value": "0.15384",
+        "first_seen": "2026-12-09",
+        "source": "ARERA, sheet 'lug-set 2026' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
+      },
+      {
+        "from": "2026-10-01",
+        "to": "2026-12-31",
+        "value": "0.26898",
+        "first_seen": "2026-12-09",
+        "source": "ARERA, sheet 'ott-dic 2026' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
+      }
+    ],
+    "tutela_ppe_eur_kwh": [
+      {
+        "from": "2024-07-01",
+        "to": "2024-09-30",
+        "value": "-0.03623",
+        "first_seen": "2026-12-09",
+        "source": "ARERA, sheet 'lug-set 2024' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
+      },
+      {
+        "from": "2024-10-01",
+        "to": "2024-12-31",
+        "value": "-0.03437",
+        "first_seen": "2026-12-09",
+        "source": "ARERA, sheet 'ott-dic 2024' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
+      },
+      {
+        "from": "2025-01-01",
+        "to": "2025-03-31",
+        "value": "0.00612",
+        "first_seen": "2026-12-09",
+        "source": "ARERA, sheet 'gen-mar 2025' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
+      },
+      {
+        "from": "2025-04-01",
+        "to": "2025-06-30",
+        "value": "0.00556",
+        "first_seen": "2026-12-09",
+        "source": "ARERA, sheet 'apr-giu 2025' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
+      },
+      {
+        "from": "2025-07-01",
+        "to": "2025-09-30",
+        "value": "0.00556",
+        "first_seen": "2026-12-09",
+        "source": "ARERA, sheet 'lug-set 2025' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
+      },
+      {
+        "from": "2025-10-01",
+        "to": "2025-12-31",
+        "value": "0.00445",
+        "first_seen": "2026-12-09",
+        "source": "ARERA, sheet 'ott-dic 2025' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
+      },
+      {
+        "from": "2026-01-01",
+        "to": "2026-03-31",
+        "value": "-0.01027",
+        "first_seen": "2026-12-09",
+        "source": "ARERA, sheet 'gen-mar 2026' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
+      },
+      {
+        "from": "2026-04-01",
+        "to": "2026-06-30",
+        "value": "-0.01027",
+        "first_seen": "2026-12-09",
+        "source": "ARERA, sheet 'apr-giu 2026' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
+      },
+      {
+        "from": "2026-07-01",
+        "to": "2026-09-30",
+        "value": "-0.01027",
+        "first_seen": "2026-12-09",
+        "source": "ARERA, sheet 'lug-set 2026' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
+      },
+      {
+        "from": "2026-10-01",
+        "to": "2026-12-31",
+        "value": "-0.01027",
+        "first_seen": "2026-12-09",
+        "source": "ARERA, sheet 'ott-dic 2026' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
       }
     ],
     "uc3_eur_kwh": [
+      {
+        "from": "2024-07-01",
+        "to": "2024-09-30",
+        "value": "0.00156",
+        "first_seen": "2026-12-09",
+        "source": "ARERA, sheet 'lug-set 2024' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
+      },
+      {
+        "from": "2024-10-01",
+        "to": "2024-12-31",
+        "value": "0.00156",
+        "first_seen": "2026-12-09",
+        "source": "ARERA, sheet 'ott-dic 2024' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
+      },
+      {
+        "from": "2025-01-01",
+        "to": "2025-03-31",
+        "value": "0.00156",
+        "first_seen": "2026-12-09",
+        "source": "ARERA, sheet 'gen-mar 2025' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
+      },
+      {
+        "from": "2025-04-01",
+        "to": "2025-06-30",
+        "value": "0.00156",
+        "first_seen": "2026-12-09",
+        "source": "ARERA, sheet 'apr-giu 2025' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
+      },
+      {
+        "from": "2025-07-01",
+        "to": "2025-09-30",
+        "value": "0.00156",
+        "first_seen": "2026-12-09",
+        "source": "ARERA, sheet 'lug-set 2025' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
+      },
+      {
+        "from": "2025-10-01",
+        "to": "2025-12-31",
+        "value": "0.00156",
+        "first_seen": "2026-12-09",
+        "source": "ARERA, sheet 'ott-dic 2025' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
+      },
+      {
+        "from": "2026-01-01",
+        "to": "2026-03-31",
+        "value": "0.00276",
+        "first_seen": "2026-12-09",
+        "source": "ARERA, sheet 'gen-mar 2026' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
+      },
+      {
+        "from": "2026-04-01",
+        "to": "2026-06-30",
+        "value": "0.00276",
+        "first_seen": "2026-12-09",
+        "source": "ARERA, sheet 'apr-giu 2026' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
+      },
+      {
+        "from": "2026-07-01",
+        "to": "2026-09-30",
+        "value": "0.00276",
+        "first_seen": "2026-12-09",
+        "source": "ARERA, sheet 'lug-set 2026' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
+      },
       {
         "from": "2026-10-01",
         "to": "2026-12-31",
         "value": "0.00276",
         "first_seen": "2026-11-28",
-        "source": "PO_Parametri_Mercato_Libero_E_20261128.csv"
+        "source": "ARERA, sheet 'ott-dic 2026' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
       }
     ],
     "uc6_eur_kwh": [
+      {
+        "from": "2024-07-01",
+        "to": "2024-09-30",
+        "value": "0.00007",
+        "first_seen": "2026-12-09",
+        "source": "ARERA, sheet 'lug-set 2024' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
+      },
+      {
+        "from": "2024-10-01",
+        "to": "2024-12-31",
+        "value": "0.00007",
+        "first_seen": "2026-12-09",
+        "source": "ARERA, sheet 'ott-dic 2024' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
+      },
+      {
+        "from": "2025-01-01",
+        "to": "2025-03-31",
+        "value": "0.00007",
+        "first_seen": "2026-12-09",
+        "source": "ARERA, sheet 'gen-mar 2025' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
+      },
+      {
+        "from": "2025-04-01",
+        "to": "2025-06-30",
+        "value": "0.00007",
+        "first_seen": "2026-12-09",
+        "source": "ARERA, sheet 'apr-giu 2025' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
+      },
+      {
+        "from": "2025-07-01",
+        "to": "2025-09-30",
+        "value": "0.00007",
+        "first_seen": "2026-12-09",
+        "source": "ARERA, sheet 'lug-set 2025' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
+      },
+      {
+        "from": "2025-10-01",
+        "to": "2025-12-31",
+        "value": "0.00007",
+        "first_seen": "2026-12-09",
+        "source": "ARERA, sheet 'ott-dic 2025' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
+      },
+      {
+        "from": "2026-01-01",
+        "to": "2026-03-31",
+        "value": "0.00007",
+        "first_seen": "2026-12-09",
+        "source": "ARERA, sheet 'gen-mar 2026' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
+      },
+      {
+        "from": "2026-04-01",
+        "to": "2026-06-30",
+        "value": "0.00007",
+        "first_seen": "2026-12-09",
+        "source": "ARERA, sheet 'apr-giu 2026' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
+      },
+      {
+        "from": "2026-07-01",
+        "to": "2026-09-30",
+        "value": "0.00007",
+        "first_seen": "2026-12-09",
+        "source": "ARERA, sheet 'lug-set 2026' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
+      },
       {
         "from": "2026-10-01",
         "to": "2026-12-31",
         "value": "0.00007",
         "first_seen": "2026-11-28",
-        "source": "PO_Parametri_Mercato_Libero_E_20261128.csv"
+        "source": "ARERA, sheet 'ott-dic 2026' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
       }
     ],
     "uc6_power_eur_kw_year": [
+      {
+        "from": "2024-07-01",
+        "to": "2024-09-30",
+        "value": "0.1988",
+        "first_seen": "2026-12-09",
+        "source": "ARERA, sheet 'lug-set 2024' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
+      },
+      {
+        "from": "2024-10-01",
+        "to": "2024-12-31",
+        "value": "0.1988",
+        "first_seen": "2026-12-09",
+        "source": "ARERA, sheet 'ott-dic 2024' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
+      },
+      {
+        "from": "2025-01-01",
+        "to": "2025-03-31",
+        "value": "0.1988",
+        "first_seen": "2026-12-09",
+        "source": "ARERA, sheet 'gen-mar 2025' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
+      },
+      {
+        "from": "2025-04-01",
+        "to": "2025-06-30",
+        "value": "0.1988",
+        "first_seen": "2026-12-09",
+        "source": "ARERA, sheet 'apr-giu 2025' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
+      },
+      {
+        "from": "2025-07-01",
+        "to": "2025-09-30",
+        "value": "0.1988",
+        "first_seen": "2026-12-09",
+        "source": "ARERA, sheet 'lug-set 2025' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
+      },
+      {
+        "from": "2025-10-01",
+        "to": "2025-12-31",
+        "value": "0.1988",
+        "first_seen": "2026-12-09",
+        "source": "ARERA, sheet 'ott-dic 2025' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
+      },
+      {
+        "from": "2026-01-01",
+        "to": "2026-03-31",
+        "value": "0.1988",
+        "first_seen": "2026-12-09",
+        "source": "ARERA, sheet 'gen-mar 2026' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
+      },
+      {
+        "from": "2026-04-01",
+        "to": "2026-06-30",
+        "value": "0.1988",
+        "first_seen": "2026-12-09",
+        "source": "ARERA, sheet 'apr-giu 2026' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
+      },
+      {
+        "from": "2026-07-01",
+        "to": "2026-09-30",
+        "value": "0.1988",
+        "first_seen": "2026-12-09",
+        "source": "ARERA, sheet 'lug-set 2026' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
+      },
       {
         "from": "2026-10-01",
         "to": "2026-12-31",
         "value": "0.1988",
         "first_seen": "2026-11-28",
-        "source": "PO_Parametri_Mercato_Libero_E_20261128.csv"
+        "source": "ARERA, sheet 'ott-dic 2026' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
       }
     ],
     "vat_rate": [
