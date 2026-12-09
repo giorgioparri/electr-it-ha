@@ -65,3 +65,7 @@ jobs:
       # real parameters file of the Portale in tests/fixtures.
       - name: Run Portale parameters updater tests
         run: python tests/test_update_portale_parameters.py
+      # The ARERA updater is tested against a fake download, on workbooks
+      # built with the layout of ARERA's real one.
+      - name: Run ARERA regulated values updater tests
+        run: python tests/test_update_arera_regulated.py

@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Changed
+
+- The regulated service prices (PE, PD, PPE), transport and metering and the system charges of a new quarter are now read from ARERA's tables of the maggior tutela as soon as ARERA publishes them, usually a few days before the quarter starts, instead of waiting for an update of the integration; excise and VAT still come from the Portale Offerte. Nothing to do: they are downloaded with the other official values, and the `source` of an official value read from those tables now names ARERA's sheet and workbook.
+
 ## [0.3.0] - 2026-11-29
 
 ### Added
