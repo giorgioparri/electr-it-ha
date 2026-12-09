@@ -6,9 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.3.1] - 2026-12-09
+
 ### Changed
 
 - The regulated service prices (PE, PD, PPE), transport and metering and the system charges of a new quarter are now read from ARERA's tables of the maggior tutela as soon as ARERA publishes them, usually a few days before the quarter starts, instead of waiting for an update of the integration; excise and VAT still come from the Portale Offerte. Nothing to do: they are downloaded with the other official values, and the `source` of an official value read from those tables now names ARERA's sheet and workbook.
+- The copies of the official values shipped with the integration are up to date, with ARERA's values from July 2024: they are used only until the first download works, so a new installation that cannot reach GitHub starts from them instead of from November's.
 
 ## [0.3.0] - 2026-11-29
 
@@ -64,7 +67,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - The README explains how to install from the Marketplace built into Home Assistant 2026.11, and with HACS on Home Assistant 2026.8 to 2026.10.
 - English and Italian.
 
-[Unreleased]: https://github.com/giorgioparri/electr-it-ha/compare/v0.3.0...HEAD
+[Unreleased]: https://github.com/giorgioparri/electr-it-ha/compare/v0.3.1...HEAD
+[0.3.1]: https://github.com/giorgioparri/electr-it-ha/compare/v0.3.0...v0.3.1
 [0.3.0]: https://github.com/giorgioparri/electr-it-ha/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/giorgioparri/electr-it-ha/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/giorgioparri/electr-it-ha/releases/tag/v0.1.0
