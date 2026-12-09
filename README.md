@@ -83,7 +83,7 @@ The sensors disabled by default concern few supplies or change little: enable th
 
 - `valid_from` and `valid_to`: the period of the value;
 - `source`: where the value comes from, that is the ARERA publication of the built-in table, the sheet of ARERA's tables of the maggior tutela and the workbook it was read from, the file of the Portale Offerte of the day it was read, or the Terna or ARERA document;
-- `estimated`: `true` when that period is over and the value stands in for one not published yet, as the CDispD of the running month always does; the regulated service prices stay estimates after 2026 until an update of the integration;
+- `estimated`: `true` when that period is over and the value stands in for one not published yet, as the CDispD of the running month always does;
 - `previous_value`, `previous_valid_from` and `previous_valid_to`: the period before, even when its value is the same.
 
 The values of earlier periods are in the long-term statistics. The sensors update at midnight and when a downloaded file changes. Network losses are not among them: they are a fixed 10%, and the coefficient is part of the contract.

@@ -83,7 +83,7 @@ I sensori disattivati di default riguardano poche forniture o cambiano poco: se 
 
 - `valid_from` e `valid_to`: il periodo del valore;
 - `source`: da dove viene il valore, cioè la pubblicazione ARERA della tabella interna, il foglio delle tabelle ARERA della maggior tutela e il file da cui è stato letto, il file del Portale Offerte del giorno in cui è stato letto, oppure il documento di Terna o di ARERA;
-- `estimated`: `true` quando quel periodo è finito e il valore sostituisce uno non ancora pubblicato, come succede sempre al CDispD del mese in corso; i prezzi del servizio di tutela restano stime dopo il 2026 fino a un aggiornamento dell'integrazione;
+- `estimated`: `true` quando quel periodo è finito e il valore sostituisce uno non ancora pubblicato, come succede sempre al CDispD del mese in corso;
 - `previous_value`, `previous_valid_from` e `previous_valid_to`: il periodo precedente, anche quando il valore è lo stesso.
 
 I valori dei periodi passati sono nelle statistiche a lungo termine. I sensori si aggiornano a mezzanotte e quando cambia un file scaricato. Le perdite di rete non ci sono: valgono sempre il 10%, e il coefficiente fa parte del contratto.
