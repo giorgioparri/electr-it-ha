@@ -1,0 +1,162 @@
+name: ARERA regulated values
+
+# Twice a day, read ARERA's tables of the Servizio di maggior tutela and keep
+# regulated_values.json up to date on the market-data branch, where the
+# Portale parameters workflow writes too: ARERA's values win over the
+# Portale's for the quarters they cover. Every workbook whose content changes
+# is kept in arera-smt/, since ARERA removes the old ones. ARERA publishes a
+# quarter in the last days of the quarter before, and sometimes corrects it
+# later: the workflow runs all year.
+#
+# When no workbook can be read, or a value cannot be trusted, an issue is
+# opened (one at a time); the same happens, after the file is written, when
+# the sheet of the running quarter is still missing on its third day. The
+# issue is closed by the first run that finds everything fine.
+
+on:
+  schedule:
+    - cron: "17 10 * * *"
+    - cron: "17 18 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+# Other workflows write the same branch, and the Portale parameters workflow
+# writes regulated_values.json too: a push that loses the race is not
+# rebased, since two edits of the same file would conflict. The update runs
+# again on the branch as it is now, and that result is pushed.
+concurrency:
+  group: arera-regulated
+  cancel-in-progress: false
+
+env:
+  DATA_BRANCH: market-data
+  ISSUE_TITLE: "ARERA regulated values: the automatic update needs attention"
+
+jobs:
+  update:
+    # arera.it answers GitHub's hosted runners, as the market values
+    # workflow shows every day.
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version-file: .python-version
+
+      # The data branch is checked out next to the code, with its history so
+      # that a refused push can start again from it.
+      - name: Check out the data branch
+        run: |
+          git fetch origin "$DATA_BRANCH"
+          git worktree add --detach data "origin/$DATA_BRANCH"
+
+      - name: Update the values
+        id: update
+        run: |
+          set +e
+          python tools/update_arera_regulated.py \
+            --output data/regulated_values.json \
+            --archive data/arera-smt \
+            > changes.txt 2> errors.txt
+          status=$?
+          set -e
+          echo "status=$status" >> "$GITHUB_OUTPUT"
+          cat changes.txt errors.txt
+          {
+            echo "### ARERA regulated values"
+            echo '```'
+            cat changes.txt errors.txt
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      # Status 3 means the file was written but the running quarter is still
+      # missing: what was read is still worth publishing.
+      - name: Publish on the data branch
+        if: steps.update.outputs.status == '0' || steps.update.outputs.status == '3'
+        working-directory: data
+        run: |
+          git add regulated_values.json arera-smt
+          if git diff --cached --quiet; then
+            echo "Nothing to publish."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          { echo "Update regulated values from ARERA"; echo; cat ../changes.txt; } > ../message.txt
+          git commit -q -F ../message.txt
+          for attempt in 1 2 3; do
+            if git push origin "HEAD:refs/heads/$DATA_BRANCH"; then
+              exit 0
+            fi
+            echo "Push refused: updating again on the branch as it is now (attempt $attempt)."
+            git fetch origin "$DATA_BRANCH"
+            git reset -q --hard "origin/$DATA_BRANCH"
+            set +e
+            python ../tools/update_arera_regulated.py \
+              --output regulated_values.json \
+              --archive arera-smt \
+              > ../changes.txt 2> ../errors.txt
+            status=$?
+            set -e
+            cat ../changes.txt ../errors.txt
+            if [ "$status" = 1 ]; then
+              exit 1
+            fi
+            git add regulated_values.json arera-smt
+            if git diff --cached --quiet; then
+              echo "Nothing left to publish."
+              exit 0
+            fi
+            { echo "Update regulated values from ARERA"; echo; cat ../changes.txt; } > ../message.txt
+            git commit -q -F ../message.txt
+          done
+          exit 1
+
+      - name: Open an issue
+        if: steps.update.outputs.status != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          open=$(gh issue list --state open --search "in:title \"$ISSUE_TITLE\"" \
+            --json number,title --jq "map(select(.title == env.ISSUE_TITLE)) | .[0].number // empty")
+          if [ -n "$open" ]; then
+            echo "Issue #$open is already open."
+            exit 0
+          fi
+          {
+            echo "The update of \`regulated_values.json\` from ARERA's tables on the \`$DATA_BRANCH\` branch reported:"
+            echo
+            echo '```'
+            cat errors.txt
+            echo '```'
+            echo
+            echo "Run: $RUN_URL"
+            echo
+            echo "Exit status 1: nothing was written; 3: the file was written, but the sheet of the running quarter is still missing."
+          } > body.md
+          gh issue create --title "$ISSUE_TITLE" --body-file body.md
+
+      - name: Close the issue
+        if: steps.update.outputs.status == '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh issue list --state open --search "in:title \"$ISSUE_TITLE\"" \
+            --json number,title --jq "map(select(.title == env.ISSUE_TITLE)) | .[].number" |
+          while read -r number; do
+            gh issue close "$number" --comment "Fixed: the update runs cleanly again."
+          done
+
+      # A workbook that cannot be read or trusted is a failure worth seeing
+      # in Actions too; a missing quarter is only an issue.
+      - name: Fail on unreadable workbooks
+        if: steps.update.outputs.status == '1'
+        run: exit 1

@@ -31,8 +31,6 @@ import sys
 import urllib.error
 import urllib.parse
 import urllib.request
-import xml.etree.ElementTree as ET
-import zipfile
 from collections.abc import Callable, Iterable
 from dataclasses import dataclass
 from datetime import date, datetime, timedelta
@@ -41,6 +39,8 @@ from pathlib import Path
 
 REPOSITORY = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPOSITORY / "custom_components" / "electr_it_ha"))
+
+from xlsx import WorkbookError, sheets  # noqa: E402
 
 from engine.market import CAPACITY, CDISPD, DISPATCHING  # noqa: E402
 from engine.published import (  # noqa: E402
@@ -315,51 +315,6 @@ def terna_values(
 
 # --- ARERA --------------------------------------------------------------------
 
-_SPREADSHEET = "{http://schemas.openxmlformats.org/spreadsheetml/2006/main}"
-_RELATIONSHIP = "{http://schemas.openxmlformats.org/officeDocument/2006/relationships}"
-_PACKAGE = "{http://schemas.openxmlformats.org/package/2006/relationships}"
-
-
-def _sheets(archive: zipfile.ZipFile) -> list[tuple[str, list[list[str]]]]:
-    """Return each sheet's name and its rows, as the text of their cells."""
-    shared: list[str] = []
-    if "xl/sharedStrings.xml" in archive.namelist():
-        root = ET.fromstring(archive.read("xl/sharedStrings.xml"))
-        shared = [
-            "".join(node.text or "" for node in item.iter(f"{_SPREADSHEET}t"))
-            for item in root.iter(f"{_SPREADSHEET}si")
-        ]
-    relations = ET.fromstring(archive.read("xl/_rels/workbook.xml.rels"))
-    targets = {
-        item.get("Id"): item.get("Target")
-        for item in relations.iter(f"{_PACKAGE}Relationship")
-    }
-    workbook = ET.fromstring(archive.read("xl/workbook.xml"))
-    sheets: list[tuple[str, list[list[str]]]] = []
-    for sheet in workbook.iter(f"{_SPREADSHEET}sheet"):
-        target = str(targets[sheet.get(f"{_RELATIONSHIP}id")]).lstrip("/")
-        path = target if target.startswith("xl/") else f"xl/{target}"
-        rows: list[list[str]] = []
-        for row in ET.fromstring(archive.read(path)).iter(f"{_SPREADSHEET}row"):
-            cells: list[str] = []
-            for cell in row.iter(f"{_SPREADSHEET}c"):
-                value = cell.find(f"{_SPREADSHEET}v")
-                if value is None or value.text is None:
-                    inline = cell.find(f"{_SPREADSHEET}is")
-                    if inline is not None:
-                        cells.append(
-                            "".join(
-                                t.text or "" for t in inline.iter(f"{_SPREADSHEET}t")
-                            )
-                        )
-                    continue
-                cells.append(
-                    shared[int(value.text)] if cell.get("t") == "s" else value.text
-                )
-            rows.append(cells)
-        sheets.append((str(sheet.get("name")), rows))
-    return sheets
-
 
 def arera_cdispd(workbook: bytes) -> dict[tuple[int, int], tuple[Decimal, str]]:
     """Read the CDispD of each month in ARERA's workbook, in EUR/kWh.
@@ -369,21 +324,21 @@ def arera_cdispd(workbook: bytes) -> dict[tuple[int, int], tuple[Decimal, str]]:
     for the others: the two must agree.
     """
     try:
-        archive = zipfile.ZipFile(io.BytesIO(workbook))
-        sheets = _sheets(archive)
-    except (zipfile.BadZipFile, KeyError, ValueError, ET.ParseError) as err:
-        raise UpdateError(f"unreadable workbook: {err}") from err
+        workbook_sheets = sheets(workbook)
+    except WorkbookError as err:
+        raise UpdateError(str(err)) from err
     months: dict[tuple[int, int], tuple[Decimal, str]] = {}
-    for name, rows in sheets:
+    for name, rows in workbook_sheets:
         match = re.fullmatch(r"\s*([a-zà]+)\s+(\d{4})\s*", name.lower())
         if match is None or match.group(1) not in _MONTHS:
             continue
-        if not any("CDISPD" in cell.upper() for row in rows for cell in row):
+        if not any("CDISPD" in cell.upper() for row in rows for cell in row.values()):
             raise UpdateError(f"sheet '{name}' does not mention the CDispD")
         found: set[Decimal] = set()
         for row in rows:
-            if row and row[0].strip().lower().startswith("quota energia"):
-                for cell in row[1:]:
+            cells = list(row.values())
+            if cells and cells[0].strip().lower().startswith("quota energia"):
+                for cell in cells[1:]:
                     try:
                         found.add(Decimal(cell.strip()).quantize(_MICRO))
                         break
