@@ -76,8 +76,9 @@ DIGITS = 2
 # The schema of the single offers.json that --convert reads.
 OLD_SCHEMA_VERSION = 1
 # Bump when engine/offers.py converts differently: the archive records, for
-# each offer, the converter that produced it.
-CONVERTER = 1
+# each offer, the converter that produced it. 2: a component stated at zero no
+# longer makes an offer partial.
+CONVERTER = 2
 SOURCE = "Portale Offerte (ARERA / Acquirente Unico), open data"
 PORTALE = (
     "https://www.ilportaleofferte.it/portaleOfferte/resources/opendata/csv/offerteML"
