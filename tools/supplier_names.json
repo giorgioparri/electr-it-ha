@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "source": "Agenzia delle Entrate, partita IVA check, 10 December 2026",
+  "suppliers": {
+    "00559040654": {"name": "FONTE ENERGIA SRL"},
+    "01708930431": {"name": "CAST ENERGIE S.R.L.", "ceased": "2022-06-30"},
+    "03437270162": {"name": "SEBINA SRL"},
+    "04624210268": {"name": "AURORAENERGIA S.R.L."},
+    "05019770261": {"name": "ENERGIA.0 SRL"},
+    "05955810659": {"name": "SANDER ENERGIA S.R.L."},
+    "05959600650": {"name": "ENERGIA VERDE ITALIA S.P.A."},
+    "08959231211": {"name": "RIVERENERGIA S.R.L."},
+    "10781910962": {"name": "ROCKET SHARING COMPANY S.P.A."},
+    "11255490960": {"name": "ENERGY4U S.R.L."},
+    "12121910017": {"name": "ENERGY PROSUMER COMPANY SOCIETA' COOPERATIVA"}
+  }
+}

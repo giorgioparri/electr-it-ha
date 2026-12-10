@@ -26,6 +26,24 @@ fill the archive once; days with no file, or with a file that cannot be read
 A backfill holds the whole archive in memory: run it on a desktop, not on
 the small machine of the daily update.
 
+Every run also writes the list of the offers by supplier, in the suppliers/
+subfolder, for the configuration screens that let a user pick a supplier,
+then an offer:
+
+- suppliers/index.json: one line per supplier, by VAT number, with the label
+  to show, its cessation if known, how many offers it has, how many are on
+  sale, and the last day one of them was seen;
+- suppliers/<VAT number>.json: one line per offer of that supplier, with what
+  tells two offers apart (name, dates, residence, kind of price, time bands,
+  sold with gas or not), not the contract.
+
+The label is the domain of the site of the supplier's most recent offer that
+states one; failing that, the name kept by hand in tools/supplier_names.json,
+which also records the suppliers known to have ceased. Unsupported offers are
+left out: they have no contract to set up. The list is rebuilt from the whole
+archive at every run, so a run that changes no offer still writes it when it
+is missing or out of date.
+
 A missing index.json stops both, unless --init says to start a new archive:
 an index lost by mistake must not turn the archive into the offers of one day.
 
@@ -36,9 +54,12 @@ Exit status: 0 when the folder is up to date (written or unchanged); 1 when
 nothing could be read, or what was read cannot be trusted: nothing is written.
 
 Usage:
-    python3 tools/update_offers.py [--output DIR] [--today YYYY-MM-DD] [--init]
-    python3 tools/update_offers.py [--output DIR] --backfill FROM:TO [--init]
-    python3 tools/update_offers.py [--output DIR] --convert offers.json
+    python3 tools/update_offers.py [--output DIR] [--names FILE]
+        [--today YYYY-MM-DD] [--init]
+    python3 tools/update_offers.py [--output DIR] [--names FILE]
+        --backfill FROM:TO [--init]
+    python3 tools/update_offers.py [--output DIR] [--names FILE]
+        --convert offers.json
 
 Standard library only.
 """
@@ -47,6 +68,7 @@ import argparse
 import io
 import json
 import os
+import re
 import sys
 import urllib.error
 import urllib.request
@@ -83,6 +105,13 @@ SOURCE = "Portale Offerte (ARERA / Acquirente Unico), open data"
 PORTALE = (
     "https://www.ilportaleofferte.it/portaleOfferte/resources/opendata/csv/offerteML"
 )
+# The list of the offers by supplier: a subfolder of the folder, with a schema
+# of its own.
+LISTING = "suppliers"
+LISTING_SCHEMA_VERSION = 1
+# The names of the suppliers whose offers state no site, kept by hand.
+NAMES = REPOSITORY / "tools" / "supplier_names.json"
+NAMES_SCHEMA_VERSION = 1
 USER_AGENT = "electrITHA offers (+https://github.com/giorgioparri/electr-it-ha)"
 TIMEOUT_SECONDS = 120
 
@@ -368,6 +397,167 @@ def write_all(folder: Path, texts: dict[str, str]) -> bool:
     return any(results)
 
 
+# --- The list by supplier ------------------------------------------------------
+
+# Any run of schemes at the start: the Portale has sites typed as
+# "https://https://www.miogas.it/".
+_SCHEME = re.compile(r"^(?:https?:/*)+", re.IGNORECASE)
+_DOMAIN = re.compile(r"[a-z0-9-]+(?:\.[a-z0-9-]+)+")
+_VAT_NUMBER = re.compile(r"\d{11}")
+# What a VAT number must look like to name a file.
+_FILE_NAME = re.compile(r"[0-9A-Za-z]+")
+_NAME_KEYS = {"name", "ceased"}
+
+
+def domain(url: str | None) -> str:
+    """The domain of a site as the Portale spells it, without www; '' if none."""
+    if not url:
+        return ""
+    host = _SCHEME.sub("", url.strip())
+    host = re.split(r"[/?#:]", host, maxsplit=1)[0].lower().rstrip(".")
+    # An e-mail address in place of the site: its domain.
+    host = host.rpartition("@")[2]
+    host = host.removeprefix("www.")
+    return host if _DOMAIN.fullmatch(host) else ""
+
+
+def read_names(path: Path) -> dict[str, dict[str, str | None]]:
+    """The names kept by hand, by VAT number; UpdateError if the file is wrong."""
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as err:
+        raise UpdateError(f"{path}: {err}") from err
+    if not isinstance(data, dict) or data.get("schema_version") != NAMES_SCHEMA_VERSION:
+        raise UpdateError(f"{path}: unsupported schema")
+    suppliers = data.get("suppliers")
+    if not isinstance(suppliers, dict):
+        raise UpdateError(f"{path}: suppliers is not an object")
+    names: dict[str, dict[str, str | None]] = {}
+    for vat, item in suppliers.items():
+        if not _VAT_NUMBER.fullmatch(vat):
+            raise UpdateError(f"{path}: {vat!r} is not a VAT number")
+        if not isinstance(item, dict) or set(item) - _NAME_KEYS:
+            raise UpdateError(f"{path}: {vat}: only {sorted(_NAME_KEYS)}, not {item!r}")
+        name = item.get("name")
+        if not isinstance(name, str) or not name.strip():
+            raise UpdateError(f"{path}: {vat}: no name")
+        ceased = item.get("ceased")
+        if ceased is not None:
+            try:
+                date.fromisoformat(ceased)
+            except (TypeError, ValueError) as err:
+                raise UpdateError(f"{path}: {vat}: ceased {ceased!r}: {err}") from err
+        names[vat] = {"name": name.strip(), "ceased": ceased}
+    return names
+
+
+def slim(item: Entry) -> Entry:
+    """The fields of an offer the list needs: what a daily run keeps in memory."""
+    info = item["info"]
+    contract = item["contract"]
+    return {
+        "first_seen": item["first_seen"],
+        "last_seen": item["last_seen"],
+        "status": item["status"],
+        "info": {
+            name: info[name]
+            for name in ("vat_number", "supplier_url", "name", "residence", "single")
+        },
+        "contract": None
+        if contract is None
+        else {name: contract[name] for name in ("price_type", "time_bands")},
+    }
+
+
+def listing_row(item: Entry) -> Entry:
+    """One offer, as its supplier file lists it."""
+    info = item["info"]
+    return {
+        "name": info["name"],
+        "first_seen": item["first_seen"],
+        "last_seen": item["last_seen"],
+        "status": item["status"],
+        "residence": info["residence"],
+        "price_type": item["contract"]["price_type"],
+        "time_bands": item["contract"]["time_bands"],
+        "dual": not info["single"],
+    }
+
+
+def _recency(item: Entry) -> tuple[str, str]:
+    """Sort key: on sale first, then seen last, then first seen last."""
+    return item["last_seen"] or "9999-12-31", item["first_seen"]
+
+
+def _lines(head: list[str], key: str, items: dict[str, Entry]) -> str:
+    """A JSON object with `items` under `key`, one per line, sorted."""
+    body = [
+        f"    {json.dumps(name)}: "
+        f"{json.dumps(item, ensure_ascii=False, separators=(',', ':'))}"
+        for name, item in sorted(items.items())
+    ]
+    return "\n".join([*head, f'  "{key}": {{', ",\n".join(body), "  }", "}"]) + "\n"
+
+
+def listing(
+    data: dict[str, Any], names: dict[str, dict[str, str | None]]
+) -> dict[str, str]:
+    """The text of every file of the suppliers/ subfolder, by name."""
+    by_vat: dict[str, dict[str, Entry]] = defaultdict(dict)
+    for code, item in data["offers"].items():
+        vat = item["info"]["vat_number"]
+        if item["status"] != "unsupported" and _FILE_NAME.fullmatch(vat):
+            by_vat[vat][code] = item
+
+    suppliers: dict[str, Entry] = {}
+    texts: dict[str, str] = {}
+    for vat, offers in by_vat.items():
+        sites = [
+            (_recency(item), site)
+            for item in offers.values()
+            if (site := domain(item["info"]["supplier_url"]))
+        ]
+        known = names.get(vat, {})
+        seen = [item["last_seen"] for item in offers.values()]
+        on_sale = seen.count(None)
+        suppliers[vat] = {
+            "label": max(sites)[1] if sites else known.get("name") or "",
+            "ceased": known.get("ceased"),
+            "offers": len(offers),
+            "on_sale": on_sale,
+            "last_seen": None if on_sale else max(seen),
+        }
+        head = [
+            "{",
+            f'  "schema_version": {LISTING_SCHEMA_VERSION},',
+            f'  "vat_number": {json.dumps(vat)},',
+        ]
+        rows = {code: listing_row(item) for code, item in offers.items()}
+        texts[f"{vat}.json"] = _lines(head, "offers", rows)
+
+    head = [
+        "{",
+        f'  "schema_version": {LISTING_SCHEMA_VERSION},',
+        f'  "source": {json.dumps(SOURCE)},',
+        f'  "updated": {json.dumps(data["updated"])},',
+    ]
+    texts[INDEX_FILE] = _lines(head, "suppliers", suppliers)
+    return texts
+
+
+def write_listing(folder: Path, texts: dict[str, str]) -> bool:
+    """Write the list, the index last, and remove the files of suppliers gone.
+
+    Return True when anything was written or removed.
+    """
+    changed = write_all(folder, texts)
+    for path in sorted(folder.glob("*.json")):
+        if path.name not in texts:
+            path.unlink()
+            changed = True
+    return changed
+
+
 # --- Command line -------------------------------------------------------------
 
 
@@ -389,10 +579,18 @@ def latest(get: Fetch, today: date) -> tuple[date, bytes]:
     )
 
 
-def daily(get: Fetch, folder: Path, today: date, init: bool) -> tuple[bool, list[str]]:
+def daily(
+    get: Fetch,
+    folder: Path,
+    today: date,
+    init: bool,
+    names: dict[str, dict[str, str | None]],
+) -> tuple[bool, list[str]]:
     """Merge the most recent daily file, one file of the folder at a time.
 
     Everything that can refuse the day is checked before the first write.
+    Only the fields the list needs are kept of every offer, so that the list
+    is written from the whole archive without holding it in memory.
     Return whether anything was written, and the changes.
     """
     index = read_index(folder, init)
@@ -410,6 +608,7 @@ def daily(get: Fetch, folder: Path, today: date, init: bool) -> tuple[bool, list
     lines: list[str] = []
     written = False
     total = selling = 0
+    kept: dict[str, Entry] = {}
     updated = file = ""
     for name in sorted(shard_names(folder) | groups.keys()):
         path = folder / name
@@ -423,10 +622,13 @@ def daily(get: Fetch, folder: Path, today: date, init: bool) -> tuple[bool, list
         new = merged(old, day, groups.get(name, {}))
         lines += changes(old, new)
         written |= write(folder, name, dumps_shard(new["offers"]))
+        kept.update((code, slim(item)) for code, item in new["offers"].items())
         total += len(new["offers"])
         selling += len(on_sale(new))
         updated, file = new["updated"], new["file"]
     written |= write(folder, INDEX_FILE, dumps_index(updated, file, total, selling))
+    texts = listing({"updated": updated, "offers": kept}, names)
+    written |= write_listing(folder / LISTING, texts)
     return written, by_code(lines)
 
 
@@ -458,7 +660,9 @@ def backfill(
     return data
 
 
-def convert_old(path: Path, folder: Path) -> tuple[int, int]:
+def convert_old(
+    path: Path, folder: Path, names: dict[str, dict[str, str | None]]
+) -> tuple[int, int]:
     """Split the offers.json of schema 1 into a new folder.
 
     Return the number of offers and of files written.
@@ -473,6 +677,7 @@ def convert_old(path: Path, folder: Path) -> tuple[int, int]:
         )
     texts = files(data)
     write_all(folder, texts)
+    write_listing(folder / LISTING, listing(data, names))
     return len(data["offers"]), len(texts)
 
 
@@ -489,6 +694,9 @@ def main(argv: list[str] | None = None, get: Fetch = fetch) -> int:
     """Update the folder; see the module docstring for the exit status."""
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--output", type=Path, default=OUTPUT)
+    parser.add_argument(
+        "--names", type=Path, default=NAMES, help="the names kept by hand"
+    )
     parser.add_argument("--today", type=date.fromisoformat, default=date.today())
     parser.add_argument(
         "--init", action="store_true", help="start a new archive if none exists"
@@ -500,8 +708,10 @@ def main(argv: list[str] | None = None, get: Fetch = fetch) -> int:
     folder: Path = args.output
 
     try:
+        # Read first: a broken file of names must stop the run before a write.
+        names = read_names(args.names)
         if args.convert:
-            offers, count = convert_old(args.convert, folder)
+            offers, count = convert_old(args.convert, folder, names)
             print(f"Converted {offers} offers into {count} files.")
             return 0
         if args.backfill:
@@ -509,8 +719,9 @@ def main(argv: list[str] | None = None, get: Fetch = fetch) -> int:
             new = backfill(get, old, *args.backfill)
             lines = changes(old, new)
             written = write_all(folder, files(new))
+            written |= write_listing(folder / LISTING, listing(new, names))
         else:
-            written, lines = daily(get, folder, args.today, args.init)
+            written, lines = daily(get, folder, args.today, args.init, names)
     except (UpdateError, ValueError) as err:
         print(f"Not updated: {err}", file=sys.stderr)
         return 1
