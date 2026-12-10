@@ -151,7 +151,7 @@ The offers come from the open data of the Portale, which publishes every offer o
 
 - **Network losses.** The Portale does not say whether losses are billed, nor how. When the offer states no coefficient, the standard 1.10 is assumed, billed in the price (`index.loss_method` `price`). If your bill shows losses as separate kWh lines, set `energy`; if it bills none, set the coefficient to `1.0`.
 - **The same code, other prices.** Suppliers can update an offer under the same code: the file keeps its latest version. If your bill shows different prices, correct them before going on.
-- **Partial offers** are converted to the closest contract the model can hold, and the screen lists what is missing: regulated PCV or PPE components, Peak/Off-Peak bands (one averaged price), consumption tiers (the default price), the regulated PD dispatching (CdispD in its place), fees per kW.
+- **Partial offers** are converted to the closest contract the model can hold, and the screen lists what is missing: regulated PCV or PPE components, Peak/Off-Peak bands (one averaged price), consumption tiers (the default price), the regulated PD dispatching (CdispD in its place), fees per kW. A component the supplier states at zero costs nothing: it is listed in the `notes` and does not make the offer partial.
 - **Unsupported offers** — FLAT, mixed fixed and variable, all-inclusive, indexed to something other than the PUN, or to a sum of indices — give no contract: paste it as JSON instead.
 - Prices per kWh and fees per year are summed whatever the Portale files them under, and the `notes` of the contract list the components they come from. Data the supplier sent wrong is passed on as it is.
 

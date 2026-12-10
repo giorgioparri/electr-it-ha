@@ -17,7 +17,8 @@ the yearly spend, mapped onto the contract model:
   offer states a coefficient above 1.
 
 What the model cannot hold makes the conversion partial (the closest valid
-contract, with the reasons) or unsupported (no contract).
+contract, with the reasons) or unsupported (no contract). A component stated at
+zero costs nothing: it is noted, never a reason to be partial.
 
 Pure Python: no Home Assistant imports are allowed in this package.
 """
@@ -644,15 +645,20 @@ def _components(
                 )
                 per_year.append(component.name)
             elif unit == _PER_KW:
-                amount = component.intervals[0].price
+                amounts = _amounts(component, unit)
+                if _zero(amounts):
+                    notes.append(f"{component.name}: 0 EUR/kW per year, not billed.")
+                    continue
                 problems.append(
-                    f"{component.name}: {amount} EUR/kW per year is not supported"
+                    f"{component.name}: {amounts[0]} EUR/kW per year is not supported"
                 )
             elif unit == _EUR:
                 amounts = ", ".join(
                     f"{i.price} EUR" for i in component.intervals if i.unit == _EUR
                 )
                 notes.append(f"One-off: {component.name}, {amounts}.")
+            elif _zero(_amounts(component, unit)):
+                notes.append(f"{component.name}: 0 in unit {unit!r}, not billed.")
             else:
                 problems.append(f"{component.name}: unit {unit!r} is not supported")
     if per_kwh:
@@ -661,6 +667,31 @@ def _components(
     if per_year:
         notes.append(f"Per year, summed into the fixed fee: {', '.join(per_year)}.")
     return prices, fee, green
+
+
+def _amounts(component: Component, unit: str) -> list[Decimal]:
+    """Return the prices a component states in one unit."""
+    return [i.price for i in component.intervals if i.unit == unit]
+
+
+def _zero(amounts: Iterable[Decimal | None]) -> bool:
+    """Return whether there are amounts and every one of them is zero."""
+    values = list(amounts)
+    return bool(values) and all(value == _ZERO for value in values)
+
+
+def _on_top(
+    own: list[tuple[Decimal | None, str]], problems: list[str], notes: list[str]
+) -> None:
+    """Explain the code 99 items added to other dispatching codes."""
+    for value, name in own:
+        if _zero([value]):
+            notes.append(f"Dispatching code 99 ({name}) at 0 EUR/kWh, not billed.")
+            continue
+        problems.append(
+            f"dispatching code 99 ({name}, {value} EUR/kWh) on top of the others "
+            "is not in the contract"
+        )
 
 
 def _dispatching(
@@ -677,11 +708,7 @@ def _dispatching(
     capacity = any(code in _CAPACITY for code in codes)
 
     if _DISP in codes:
-        for value, name in own:
-            problems.append(
-                f"dispatching code 99 ({name}, {value} EUR/kWh) on top of the "
-                "others is not in the contract"
-            )
+        _on_top(own, problems, notes)
         mode = {"mode": "regulated", "fixed_value": None, "capacity_market": capacity}
         return mode, _DISP_BT in codes
 
@@ -697,11 +724,7 @@ def _dispatching(
         problems.append("dispatching PD (code 02) is not supported: CdispD is used")
     elif _CDISPD not in codes:
         problems.append("no supported dispatching code: CdispD is used")
-    for value, name in own:
-        problems.append(
-            f"dispatching code 99 ({name}, {value} EUR/kWh) on top of the others "
-            "is not in the contract"
-        )
+    _on_top(own, problems, notes)
     notes.append("Dispatching: the CdispD, with the DispBT billed as with the CdispD.")
     return {"mode": "cdispd", "fixed_value": None, "capacity_market": False}, True
 

@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Fixed
+
+- An offer is no longer imported as partial only because the supplier states a component at zero, such as a fee of 0 EUR/kW or a dispatching item at 0 EUR/kWh: the component is listed in the contract's notes. The archive of offers is converted again: looking the offer code up again gives the complete contract.
+
 ## [0.3.1] - 2026-12-09
 
 ### Changed

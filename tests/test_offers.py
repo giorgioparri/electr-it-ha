@@ -594,6 +594,80 @@ def test_dispatching() -> None:
     check("01 alone: no DispBT unless stated", data["disp_bt"], False)
 
 
+def zero_own(case: str, old: str, value: str = "0.000000") -> Conversion:
+    """Convert `case` with a code 99 at `value` added after its `old` code."""
+    own = f"""<Dispacciamento>
+            <TIPO_DISPACCIAMENTO>99</TIPO_DISPACCIAMENTO>
+            <VALORE_DISP>{value}</VALORE_DISP>
+            <NOME>Aggregazione misure</NOME>
+        </Dispacciamento>"""
+    return convert(edited(case, old, f"{old}\n        {own}"))
+
+
+def test_zero_components() -> None:
+    """A component at zero costs nothing: noted, never a reason to be partial."""
+    for price in ("0", "0.0", "0.000000"):
+        result = convert(
+            with_component("fixed_mono", "Quota potenza", "01", "01", "02", price)
+        )
+        check(f"fee per kW at {price}: complete", result.status, Status.COMPLETE)
+        check(f"fee per kW at {price}: no problems", result.problems, ())
+        assert result.contract is not None
+        contains(
+            f"fee per kW at {price}: noted", result.contract.notes, "Quota potenza"
+        )
+        check(
+            f"fee per kW at {price}: yearly fee unchanged",
+            result.contract.fixed_fee_eur_year,
+            D(144),
+        )
+
+    result = convert(with_component("fixed_mono", "Quota gas", "01", "01", "04", "0"))
+    check("unknown unit at zero: complete", result.status, Status.COMPLETE)
+    assert result.contract is not None
+    contains("unknown unit at zero: noted", result.contract.notes, "Quota gas")
+
+    result = convert(with_component("fixed_mono", "Quota gas", "01", "01", "04", "0.5"))
+    check("unknown unit not at zero: partial", result.status, Status.PARTIAL)
+
+    result = zero_own("fixed_mono", DISPATCHING_14)
+    check("99 at zero on top of CdispD: complete", result.status, Status.COMPLETE)
+    assert result.contract is not None
+    contains(
+        "99 at zero on top of CdispD: noted",
+        result.contract.notes,
+        "Aggregazione misure",
+    )
+    check(
+        "99 at zero on top of CdispD: CdispD kept",
+        result.contract.to_dict()["dispatching"],
+        {"mode": "cdispd", "fixed_value": None, "capacity_market": False},
+    )
+
+    offer = edited(
+        "disp_99",
+        "<VALORE_DISP>0.002000</VALORE_DISP>",
+        "<VALORE_DISP>0.000000</VALORE_DISP>",
+    )
+    result = convert(offer)
+    check("99 at zero on top of 01: complete", result.status, Status.COMPLETE)
+    assert result.contract is not None
+    contains(
+        "99 at zero on top of 01: noted",
+        result.contract.notes,
+        "Delta Dispacciamento",
+    )
+    check(
+        "99 at zero on top of 01: regulated with capacity",
+        result.contract.to_dict()["dispatching"],
+        {"mode": "regulated", "fixed_value": None, "capacity_market": True},
+    )
+
+    result = zero_own("fixed_mono", DISPATCHING_14, "0.001000")
+    check("99 not at zero on top of CdispD: partial", result.status, Status.PARTIAL)
+    contains("99 not at zero: explained", result.problems, "Aggregazione misure")
+
+
 SCONTO = """<PrezziSconto>
                 <TIPOLOGIA>01</TIPOLOGIA>
                 <UNITA_MISURA>01</UNITA_MISURA>
@@ -729,6 +803,7 @@ def main() -> int:
         test_components,
         test_coefficient,
         test_dispatching,
+        test_zero_components,
         test_discounts,
         test_unsupported,
         test_whole_file_shape,
