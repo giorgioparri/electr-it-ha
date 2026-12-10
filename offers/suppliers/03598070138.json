@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "vat_number": "03598070138",
+  "offers": {
+    "024446ESFFL01XX00000000000000014": {"name":"LGE FIX EE RETAIL 2025","first_seen":"2025-04-01","last_seen":"2026-01-31","status":"complete","residence":"all","price_type":"fixed","time_bands":"f1_f2_f3","dual":false},
+    "024446ESFFL01XX00000000000000015": {"name":"LGE NEW SOLUTIONS FIX EE RETAIL","first_seen":"2025-04-01","last_seen":"2026-01-31","status":"complete","residence":"all","price_type":"fixed","time_bands":"f1_f2_f3","dual":false},
+    "024446ESFFL01XXLGEDOMEEFIXL06X26": {"name":"LGE DOM EE FIX LIGHT_06.2026 24m","first_seen":"2026-06-28","last_seen":"2026-07-31","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "024446ESFML01XX00000000000000016": {"name":"LGE SIMCOM FIX EE 2025","first_seen":"2025-04-01","last_seen":"2026-01-31","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "024446ESFML01XX0LIFENEWEASYFIX26": {"name":"LGE NEW EASY ENERGIA DOMESTICO FIX 2026","first_seen":"2026-05-20","last_seen":"2026-06-30","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "024446ESFML01XXLGEDOMEEFIXL26X12": {"name":"LGE DOM EE FIX Smart_12.2026 24m - Max 5 Mwh/anno","first_seen":"2026-12-04","last_seen":null,"status":"complete","residence":"all","price_type":"fixed","time_bands":"f1_f2_f3","dual":false},
+    "024446ESFML01XXLIFENEWLIGHTFIX26": {"name":"LGE NEW LIGHT ENERGIA DOMESTICO FIX 2026","first_seen":"2026-05-20","last_seen":"2026-06-30","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "024446ESFML01XXLIFENEWSMARTFIX26": {"name":"LGE NEW SMART ENERGIA DOMESTICO FIX 2026","first_seen":"2026-05-20","last_seen":"2026-06-30","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "024446ESVFL01XX00000000000000011": {"name":"LGE LIGHT EE RETAIL 2025","first_seen":"2025-04-01","last_seen":"2026-01-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "024446ESVFL01XX00000000000000012": {"name":"RISERVATA PARTNER","first_seen":"2025-04-01","last_seen":"2026-01-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "024446ESVFL01XX00000000000000017": {"name":"LGE SIMCOM PUN EE","first_seen":"2025-04-01","last_seen":"2026-01-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "024446ESVFL01XX00000000000000019": {"name":"LGE ENERGY SERVICE EE RETAIL","first_seen":"2025-04-01","last_seen":"2026-01-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "024446ESVFL01XX00000000000000021": {"name":"LGE NEW SOLUTIONS EASY EE RETAIL","first_seen":"2025-04-01","last_seen":"2026-01-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "024446ESVFL01XX00000000000000022": {"name":"LGE NEW SOLUTIONS LIGHT EE RETAIL","first_seen":"2025-04-01","last_seen":"2026-01-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "024446ESVFL01XX00000000000000023": {"name":"LGE PACK GIFT EE RETAIL","first_seen":"2025-04-01","last_seen":"2026-01-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "024446ESVFL01XX00000000000000024": {"name":"LGE SIMCOM EE RETAIL","first_seen":"2025-04-01","last_seen":"2026-01-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "024446ESVFL01XX00000LIFESIMCOM26": {"name":"LGE SIMCOM EE RETAIL 2026","first_seen":"2026-04-09","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "024446ESVFL01XX0000LIFELIGHT2604": {"name":"LGE LIGHT EE RETAIL 2026","first_seen":"2026-04-09","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "024446ESVFL01XX0000LIFENEWEASY26": {"name":"LGE NEW SOLUTIONS EASY EE RETAIL","first_seen":"2026-04-09","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "024446ESVFL01XX0000LIFEPARTNER26": {"name":"LGE PARTNER RETENTION EE RETAIL 2026","first_seen":"2026-04-09","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "024446ESVFL01XX00LIFENEWEASY0526": {"name":"LGE NEW SMART ENERGIA DOMESTICO FLEX 2026","first_seen":"2026-05-20","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "024446ESVFL01XX00LIFESERVICE0426": {"name":"LGE ENERGY SERVICE EE RETAIL 2026","first_seen":"2026-04-09","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "024446ESVFL01XX00LIFEWESEREE0426": {"name":"LGE WE SERVICE EE RETAIL 2026","first_seen":"2026-04-11","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "024446ESVFL01XX0LIFENEWLIGHT0526": {"name":"LGE NEW LIGHT ENERGIA DOMESTICO FLEX 2026","first_seen":"2026-05-20","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "024446ESVFL01XX0LIFENEWSMART0526": {"name":"LGE NEW SMART ENERGIA DOMESTICO FLEX 2026","first_seen":"2026-05-20","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "024446ESVFL10XX_AER-PU-2310_sp16": {"name":"AER-PU-2310","first_seen":"2023-10-01","last_seen":"2023-12-31","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false}
+  }
+}

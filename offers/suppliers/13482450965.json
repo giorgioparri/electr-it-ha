@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "vat_number": "13482450965",
+  "offers": {
+    "042411ESVFL01XX00000000000000087": {"name":"NEW START CASA SCONTO MULTISERVICE","first_seen":"2026-01-02","last_seen":"2026-03-29","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "042411ESVFL01XX00000000000000089": {"name":"NEW START CASA","first_seen":"2026-01-02","last_seen":"2026-03-29","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "042411ESVFL01XX00000000000000106": {"name":"NEW START CASA SCONTO MULTISERVICE","first_seen":"2026-03-30","last_seen":"2026-05-07","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "042411ESVFL01XX00000000000000107": {"name":"NEW START CASA","first_seen":"2026-03-30","last_seen":"2026-05-07","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "042411ESVFL01XX00000000000000166": {"name":"50 SPECIAL","first_seen":"2026-10-08","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "042411ESVFL02XX00000000000000122": {"name":"NEW START CASA SCONTO MULTISERVICE","first_seen":"2026-05-08","last_seen":"2026-06-14","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "042411ESVFL02XX00000000000000124": {"name":"NEW START CASA","first_seen":"2026-05-08","last_seen":"2026-06-14","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "042411ESVFL03XX00000000000000143": {"name":"NEW START CASA SCONTO MULTISERVICE","first_seen":"2026-06-15","last_seen":"2026-10-07","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "042411ESVFL03XX00000000000000145": {"name":"NEW START CASA","first_seen":"2026-06-15","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false}
+  }
+}

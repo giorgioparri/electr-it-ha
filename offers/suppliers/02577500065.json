@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "vat_number": "02577500065",
+  "offers": {
+    "028177ESFFL01XXWAVELUCEPERTECASA": {"name":"WAVE LUCE PER TE","first_seen":"2024-08-30","last_seen":"2025-12-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "028177ESVFL03XXWAVELUCETENXXXXXX": {"name":"WAVE LUCE TEN_","first_seen":"2026-08-27","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false}
+  }
+}

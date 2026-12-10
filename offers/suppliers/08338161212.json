@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "vat_number": "08338161212",
+  "offers": {
+    "025382DSVFL01XXDOMPUN19MULTIDUAL": {"name":"LUCE DOMESTICO 3 FASCE DUAL VARIABILE","first_seen":"2024-03-05","last_seen":"2026-05-19","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":true},
+    "025382DSVML01XXDOMPUN19MONODUALX": {"name":"LUCE DOMESTICO MONORARIO DUAL","first_seen":"2024-03-02","last_seen":"2026-05-19","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":true},
+    "025382ESVFL01XXDOMPUN19MULTNEW24": {"name":"LUCE DOMESTICO FASCE","first_seen":"2024-02-17","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "025382ESVML01XXDOMPUN19MONONEW24": {"name":"LUCE DOMESTICO MONORARIO","first_seen":"2024-02-17","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false}
+  }
+}

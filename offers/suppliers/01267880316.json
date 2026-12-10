@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "vat_number": "01267880316",
+  "offers": {
+    "041483ESVOL01XXELEBILANCIDOM2410": {"name":"Energia Bilanciata Home","first_seen":"2026-05-13","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "041483ESVOL01XXELECOREDOMDIR2501": {"name":"Energia Core Home Diretta","first_seen":"2026-05-13","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false}
+  }
+}

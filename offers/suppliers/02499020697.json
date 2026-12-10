@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "vat_number": "02499020697",
+  "offers": {
+    "023706ESVFL01XXDXP0124XPREMILUCE": {"name":"PREMIUM LUCE","first_seen":"2024-07-20","last_seen":"2024-07-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f23","dual":false},
+    "023706ESVFL01XXDXP0724XPROMO25EE": {"name":"PROMO 25 LUCE","first_seen":"2024-08-01","last_seen":"2024-08-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f23","dual":false},
+    "023706ESVFL01XXDXP0824XPREMILUCE": {"name":"PREMIUM LUCE","first_seen":"2024-08-23","last_seen":"2024-08-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f23","dual":false},
+    "023706ESVFL01XXDXP0924XPREMILUCE": {"name":"PREMIUM LUCE","first_seen":"2024-09-26","last_seen":"2024-12-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f23","dual":false},
+    "023706ESVFL01XXDXP0924XPROMO25EE": {"name":"PROMO 25 LUCE","first_seen":"2024-09-26","last_seen":"2024-12-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f23","dual":false},
+    "023706ESVFL03XXDXP0126XPREMILUCE": {"name":"PREMIUM LUCE","first_seen":"2025-08-06","last_seen":"2026-06-01","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f23","dual":false},
+    "023706ESVFL03XXDXP0126XPROMO25EE": {"name":"PROMO 25 LUCE","first_seen":"2025-08-06","last_seen":"2026-06-01","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f23","dual":false},
+    "023706ESVFL04XXDXP0125XFLEXCASEE": {"name":"FlexiCasa Luce","first_seen":"2025-08-06","last_seen":"2026-08-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f23","dual":false},
+    "023706ESVFL05XXDXP0125XPROMVENEE": {"name":"Promo 20 Luce","first_seen":"2026-02-13","last_seen":"2026-10-27","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f23","dual":false}
+  }
+}

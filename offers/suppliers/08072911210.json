@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "vat_number": "08072911210",
+  "offers": {
+    "024503ESVML01XXMONONEOGASPUNDOME": {"name":"MONO_NEOGAS_PUN_E","first_seen":"2024-02-08","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false}
+  }
+}

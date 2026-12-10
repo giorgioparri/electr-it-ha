@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "vat_number": "05955810659",
+  "offers": {
+    "036315ESVFL01XX_S003_MERC_LIBERO": {"name":"PUN+0,03","first_seen":"2023-07-06","last_seen":"2026-10-27","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false}
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "vat_number": "01780120620",
+  "offers": {
+    "035984ESVML01XX0BEGONIADOMESTICO": {"name":"BEGONIA DOMESTICO","first_seen":"2024-07-12","last_seen":"2025-07-05","status":"partial","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "035984ESVML01XXOFFERTAENERGIACAS": {"name":"LUCEFLEXCASA","first_seen":"2023-08-29","last_seen":"2024-03-22","status":"partial","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "035984ESVML03XX00000VARIABILETOP": {"name":"VARIABILETOP","first_seen":"2025-10-08","last_seen":"2026-09-15","status":"partial","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "035984ESVML04XX00000VARIABILETOP": {"name":"VARIABILETOP","first_seen":"2026-09-18","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "OFF4V2": {"name":"OFFCASAVARIABILE4","first_seen":"2022-09-28","last_seen":"2022-09-28","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "OFF5V2": {"name":"OFFCASAVARIABILE_5","first_seen":"2022-09-29","last_seen":"2022-12-30","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false}
+  }
+}

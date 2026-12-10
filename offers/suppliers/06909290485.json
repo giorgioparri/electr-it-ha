@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "vat_number": "06909290485",
+  "offers": {
+    "029332ESFFL02XXCONSFIXNODPQ10262": {"name":"P_CONSUMER_P-FIXA_NO DEP_Q1026-2","first_seen":"2026-10-21","last_seen":"2026-10-31","status":"complete","residence":"all","price_type":"fixed","time_bands":"f1_f2_f3","dual":false},
+    "029332ESFFL02XXPREMCONSUPFIXADEP": {"name":"PREMIUM CONSUMER P-FIXA DEP","first_seen":"2026-06-03","last_seen":"2026-08-27","status":"complete","residence":"all","price_type":"fixed","time_bands":"f1_f2_f3","dual":false},
+    "029332ESFFL02XXPREMCONSUPFIXADP2": {"name":"PREMIUM CONSUMER P-FIXA DEP 2","first_seen":"2026-08-29","last_seen":null,"status":"complete","residence":"all","price_type":"fixed","time_bands":"f1_f2_f3","dual":false},
+    "029332ESVFL02XXCONSECONDLIFEQ426": {"name":"P_CONSUMER_SECOND LIFE_NO DEP_Q426","first_seen":"2026-10-18","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "029332ESVFL02XXCONSPARKNODEPQ426": {"name":"P_CONSUMER_P-SPARK_NO DEP_Q426","first_seen":"2026-10-18","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "029332ESVFL02XXCONSUPSECOLIFENDP": {"name":"PREMIUM CONSUMER P-SECOND LIFE NO DEP","first_seen":"2026-06-18","last_seen":"2026-10-16","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "029332ESVFL02XXPREMCONSUPSPARKND": {"name":"PREMIUM CONSUMER P-SPARK NO DEP","first_seen":"2026-06-18","last_seen":"2026-10-16","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false}
+  }
+}

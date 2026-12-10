@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "vat_number": "00559040654",
+  "offers": {
+    "028264ESVFL03XX0OFFERTA0PUN0XXX1": {"name":"LUCE CASA","first_seen":"2024-07-16","last_seen":"2025-12-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false}
+  }
+}

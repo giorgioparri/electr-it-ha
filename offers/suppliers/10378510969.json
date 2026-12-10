@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "vat_number": "10378510969",
+  "offers": {
+    "028330ESVFL01XXDOPUN26051A010500": {"name":"EPLUSFLEXFASCE","first_seen":"2026-05-30","last_seen":"2026-06-30","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "028330ESVFL01XXDOPUN26071A010500": {"name":"EPLUSFLEXFASCE","first_seen":"2026-07-02","last_seen":"2026-08-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "028330ESVFL01XXDOPUN26091A010500": {"name":"EPLUSFLEXFASCE","first_seen":"2026-09-01","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "028330ESVML01XXDOPUN01251A010000": {"name":"FRESH POWER","first_seen":"2025-01-11","last_seen":"2025-03-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "028330ESVML01XXDOPUN08241A010000": {"name":"FRESH POWER","first_seen":"2024-08-01","last_seen":"2024-12-31","status":"partial","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "028330ESVML01XXDOPUN25091A010500": {"name":"POWERXPLUS","first_seen":"2025-09-19","last_seen":"2025-12-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "028330ESVML01XXDOPUN26041A010500": {"name":"POWERXPLUS","first_seen":"2026-04-03","last_seen":"2026-04-14","status":"partial","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "028330ESVML01XXDOPUN26051A010500": {"name":"POWERXPLUS","first_seen":"2026-05-05","last_seen":"2026-06-30","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "028330ESVML01XXDOPUN26071A010500": {"name":"POWERXPLUS","first_seen":"2026-07-02","last_seen":"2026-08-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "028330ESVML01XXDOPUN26091A010500": {"name":"POWERXPLUS","first_seen":"2026-09-01","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "028330ESVML02XXDOPUN26011A010500": {"name":"POWERXPLUS","first_seen":"2026-01-08","last_seen":"2026-03-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "028330ESVML02XXDOPUN26041A010500": {"name":"POWERXPLUS","first_seen":"2026-04-15","last_seen":"2026-04-30","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "EE_PUN_FPW_DO_2204": {"name":"FRESH POWER","first_seen":"2022-04-27","last_seen":"2022-06-29","status":"partial","residence":"all","price_type":"indexed","time_bands":"mono","dual":false}
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "vat_number": "09958870967",
+  "offers": {
+    "026954ESVFL00XX0NOSTRELUCEPIANOC": {"name":"LUCE NO STRESS PIANO CONSUMER","first_seen":"2025-06-05","last_seen":"2026-09-28","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "026954ESVFL00XX0NOSTRESSLUCECONS": {"name":"LUCE NO STRESS CONSUMER","first_seen":"2025-06-05","last_seen":"2026-09-28","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false}
+  }
+}

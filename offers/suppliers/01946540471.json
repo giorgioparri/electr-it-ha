@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "vat_number": "01946540471",
+  "offers": {
+    "028121ESVFL12XXEE00CASAINDEXPO26": {"name":"CASAINDEXPO26","first_seen":"2026-05-08","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false}
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "vat_number": "04095190049",
+  "offers": {
+    "041174ESFML02XXEEPREZZOFISSO0225": {"name":"EGEA PREZZO FISSO LUCE","first_seen":"2025-03-08","last_seen":"2025-04-30","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "041174ESVFL01XX000EDO12LVD250610": {"name":"EGEA LIGHT LUCE VERDE VARIABILE","first_seen":"2025-05-21","last_seen":"2025-09-10","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "041174ESVFL01XX000EDO24VX3250610": {"name":"EGEA 10X3 LUCE VERDE VARIABILE","first_seen":"2025-05-21","last_seen":"2025-09-10","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "041174ESVFL01XXXAGIFIDELITYX0125": {"name":"OFFERTA AGILE FIDELITY","first_seen":"2025-03-07","last_seen":"2025-04-30","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "041174ESVFL01XXXAGILFAMILYXX0125": {"name":"AGILE FAMILY","first_seen":"2025-03-07","last_seen":"2025-04-30","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "041174ESVFL01XXXAGILFAMILYXX0824": {"name":"AGILE FAMILY","first_seen":"2024-08-01","last_seen":"2024-12-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "041174ESVFL01XXXEECASARELAXX0125": {"name":"CASA RELAX","first_seen":"2025-03-07","last_seen":"2025-04-30","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "041174ESVFL01XXXLEGGERAWEBXX0125": {"name":"FAMILY AGILE ZERO","first_seen":"2025-03-07","last_seen":"2025-04-30","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "041174ESVFL01XXXXCASAVIRTAGI0125": {"name":"CASA VIRTUOSA  AGILE","first_seen":"2025-03-07","last_seen":"2025-04-30","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "041174ESVFL02XXXEECASARELAXX0824": {"name":"CASA RELAX","first_seen":"2024-08-01","last_seen":"2024-12-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "041174ESVFL03XXXAGILFAMILYXX0424": {"name":"AGILE FAMILY","first_seen":"2024-07-27","last_seen":"2024-07-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "041174ESVFL03XXXLEGGERAWEBXX0424": {"name":"FAMILY AGILE ZERO","first_seen":"2024-07-27","last_seen":"2024-07-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "041174ESVFL03XXXXCASAVIRTAGI0424": {"name":"CASA VIRTUOSA  AGILE","first_seen":"2024-07-27","last_seen":"2024-07-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "041174ESVFL04XXXAGIFIDELITYX0424": {"name":"OFFERTA AGILE FIDELITY","first_seen":"2024-07-27","last_seen":"2024-07-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "041174ESVFL04XXXAGIFIDELITYX0824": {"name":"OFFERTA AGILE FIDELITY","first_seen":"2024-08-01","last_seen":"2024-12-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "041174ESVFL04XXXEECASARELAXX0424": {"name":"CASA RELAX","first_seen":"2024-07-27","last_seen":"2024-07-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "041174ESVFL04XXXLEGGERAWEBXX0824": {"name":"FAMILY AGILE ZERO","first_seen":"2024-08-01","last_seen":"2024-12-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "041174ESVFL04XXXXCASAVIRTAGI0824": {"name":"CASA VIRTUOSA  AGILE","first_seen":"2024-08-01","last_seen":"2024-12-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false}
+  }
+}

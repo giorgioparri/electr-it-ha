@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "vat_number": "10813630968",
+  "offers": {
+    "030384ESVFL01XXLUCECASAFASCE1222": {"name":"Luce Casa","first_seen":"2022-12-06","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "030384ESVFL01XXLUCECASAFLEXx0126": {"name":"Luce Casa Flex","first_seen":"2026-05-07","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "030384ESVFL01XXLUCECASAWEBxx0126": {"name":"Luce Casa web","first_seen":"2026-03-11","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "030384ESVFL01XXLUCECASAZERO_1123": {"name":"Luce Casa Zero Spread","first_seen":"2023-11-10","last_seen":"2026-05-06","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "030384ESVFL01XXLUCECASAZEROx1123": {"name":"Luce Casa Zero Spread","first_seen":"2026-05-15","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false}
+  }
+}

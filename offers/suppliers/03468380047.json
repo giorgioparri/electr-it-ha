@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "vat_number": "03468380047",
+  "offers": {
+    "014821ESFML01XX0000000000004917M": {"name":"eVISOME FIX LUG26 con100% RINNOVABILE","first_seen":"2026-07-08","last_seen":"2026-07-21","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "014821ESFML01XX0000000000005219M": {"name":"eVISOME FIX AGO26 con100% RINNOVABILE","first_seen":"2026-07-22","last_seen":"2026-09-17","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "014821ESFML01XX0000000000005460M": {"name":"eVISOME FIX SET26 con100% RINNOVABILE","first_seen":"2026-09-18","last_seen":"2026-10-05","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "014821ESFML01XX0000000000005613M": {"name":"eVISOME FIX OTT26 con100% RINNOVABILE","first_seen":"2026-10-06","last_seen":"2026-10-19","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "014821ESFML01XX0000000000005670M": {"name":"eVISOME FIX 16OTT26 con100% RINNOVABILE","first_seen":"2026-10-19","last_seen":"2026-11-04","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "014821ESFML01XX0000000000005799M": {"name":"eVISOME FIX 2NOV26 con100% RINNOVABILE","first_seen":"2026-11-03","last_seen":"2026-11-18","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "014821ESFML01XX0000000000005833M": {"name":"eVISOME FIX 17NOV26 con100% RINNOVABILE","first_seen":"2026-11-18","last_seen":"2026-11-25","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "014821ESFML01XX0000000000005968M": {"name":"eVISOME FIX 25NOV26 con100% RINNOVABILE","first_seen":"2026-11-25","last_seen":"2026-12-02","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "014821ESFML01XX0000000000005997M": {"name":"eVISOME FIX 2DIC26 con100% RINNOVABILE","first_seen":"2026-12-03","last_seen":null,"status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "014821ESFML01XX0000000000006024M": {"name":"eVISOME FIX 9DIC26 con100% RINNOVABILE","first_seen":"2026-12-10","last_seen":null,"status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "014821ESVFL01XX0000000000004065B": {"name":"eVISOME SMART GEN26 con100% RINNOVABILE","first_seen":"2026-01-01","last_seen":"2026-04-01","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f23","dual":false},
+    "014821ESVFL01XX0000000000004067B": {"name":"eVISOME SPRINT GEN26 con100% RINNOVABILE","first_seen":"2026-01-01","last_seen":"2026-04-01","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f23","dual":false},
+    "014821ESVFL01XX0000000000004459B": {"name":"COLLETTA DI BRONDELLO MAR26 con100% RINNOVABILE","first_seen":"2026-03-02","last_seen":"2026-05-15","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f23","dual":false},
+    "014821ESVFL01XX0000000000004460B": {"name":"GIRO DI VISO MAR26 con100% RINNOVABILE","first_seen":"2026-03-02","last_seen":"2026-05-15","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f23","dual":false},
+    "014821ESVFL01XX0000000000004611B": {"name":"SALUZZO IN ROSA LUCE PV APR26 con100% RINNOVABILE","first_seen":"2026-05-11","last_seen":"2026-07-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f23","dual":false},
+    "014821ESVFL01XX0000000000004886B": {"name":"eVISOME SMART MAG26 con100% RINNOVABILE","first_seen":"2026-05-29","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f23","dual":false},
+    "014821ESVFL01XX0000000000005598B": {"name":"COLLETTA DI BRONDELLO OTT26 con100% RINNOVABILE","first_seen":"2026-10-06","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f23","dual":false},
+    "014821ESVFL01XX0000000000005611F": {"name":"eVISOME PROMO PO OTT26","first_seen":"2026-10-06","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "014821ESVFL02XX0000000000004065B": {"name":"eVISOME SMART GEN26 con100% RINNOVABILE","first_seen":"2026-04-03","last_seen":"2026-05-15","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f23","dual":false},
+    "014821ESVFL02XX0000000000004067B": {"name":"eVISOME SPRINT GEN26 con100% RINNOVABILE","first_seen":"2026-04-03","last_seen":"2026-05-15","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f23","dual":false},
+    "014821ESVFL02XX0000000000004459B": {"name":"COLLETTA DI BRONDELLO MAR26 con100% RINNOVABILE","first_seen":"2026-05-11","last_seen":"2026-10-05","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f23","dual":false},
+    "014821ESVFL02XX0000000000004460B": {"name":"GIRO DI VISO MAR26 con100% RINNOVABILE","first_seen":"2026-05-11","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f23","dual":false}
+  }
+}

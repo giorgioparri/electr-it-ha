@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "vat_number": "01966170563",
+  "offers": {
+    "042307ESVFL01XXENERGIACASA202503": {"name":"ENERGIA CASA","first_seen":"2025-06-07","last_seen":"2026-05-05","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "042307ESVFL01XXENERGIACASA202605": {"name":"ENERGIA CASA","first_seen":"2026-05-06","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false}
+  }
+}

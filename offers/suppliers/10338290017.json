@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "vat_number": "10338290017",
+  "offers": {
+    "003294ESVFL01XXE_PUNFL_500_CC___": {"name":"PUN FLEX EE 500 CC","first_seen":"2022-08-10","last_seen":"2022-11-03","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "003294ESVFL01XXE_PUNFL_C_CC_____": {"name":"PUN FLEX EE CASA CC","first_seen":"2022-08-05","last_seen":"2022-11-03","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "003294ESVFL01XXE_PUNFL_C_CX_____": {"name":"PUN FLEX EE CASA CX","first_seen":"2022-11-04","last_seen":"2026-05-05","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "003294ESVFL01XXE_PUNFL_C_CZ_CC__": {"name":"PUN FLEX EE CASA CANONE ZERO CC","first_seen":"2022-08-10","last_seen":"2022-11-03","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "003294ESVFL01XXE_PUNFL_C_KK_____": {"name":"PUN FLEX EE CASA KK","first_seen":"2022-08-10","last_seen":"2022-11-03","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "003294ESVFL01XXE_PUNFL_C_MM_____": {"name":"PUN FLEX EE CASA MM","first_seen":"2022-08-10","last_seen":"2022-11-03","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "003294ESVFL01XXE_PUNFL_C_RR_____": {"name":"PUN FLEX EE CASA RR","first_seen":"2022-08-10","last_seen":"2022-11-03","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "003294ESVFL01XXE_PUNSP_M________": {"name":"PREZZO PUN MONO + SPREAD","first_seen":"2022-08-11","last_seen":"2022-11-03","status":"partial","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "003294ESVFL01XXLUCEVIVACASAMXXXX": {"name":"OFFERTA LUCE VIVA CASA M","first_seen":"2026-05-05","last_seen":"2026-05-06","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "003294ESVFL02XXLUCEVIVACASAMXXXX": {"name":"OFFERTA LUCE VIVA CASA M","first_seen":"2026-05-07","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "003294ESVML01XXE_PUNFL_500_M_CC_": {"name":"PUN FLEX EE 500 MONO CC","first_seen":"2022-08-10","last_seen":"2022-11-03","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "003294ESVML01XXE_PUNFL_C_M_CC___": {"name":"PUN FLEX EE CASA MONO CC","first_seen":"2022-08-05","last_seen":"2022-11-03","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "003294ESVML01XXE_PUNFL_C_M_KK___": {"name":"PUN FLEX EE CASA MONO KK","first_seen":"2022-08-10","last_seen":"2022-11-03","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "003294ESVML01XXE_PUNFL_C_M_MM___": {"name":"PUN FLEX EE CASA MONO MM","first_seen":"2022-08-10","last_seen":"2022-11-03","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "003294ESVML01XXE_PUNFL_C_M_RR___": {"name":"PUN FLEX EE CASA MONO RR","first_seen":"2022-08-10","last_seen":"2022-11-03","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false}
+  }
+}

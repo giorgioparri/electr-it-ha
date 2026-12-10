@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "vat_number": "12887640014",
+  "offers": {
+    "044010ESVFL01XXEEURANUSDOMESTICO": {"name":"DOM_URANUS_EE","first_seen":"2026-04-30","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "044010ESVFL01XXEEURANUSV1DOMESTI": {"name":"DOM_URANUSV1_EE","first_seen":"2026-07-16","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "044010ESVFL04XX2026DOMESORBYTERS": {"name":"DOM_ORBYTERS_EE","first_seen":"2026-04-30","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "044010ESVFL04XX26DOMESTXSTARLUCE": {"name":"DOM_STAR_EE","first_seen":"2026-04-30","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "044010ESVFL04XXDOMEST2026NOVARID": {"name":"DOM_NOVA_RID_EE","first_seen":"2026-04-30","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "044010ESVFL04XXEEDOMESTICECONOVA": {"name":"DOM_ECONOVA_EE","first_seen":"2026-04-30","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "044010ESVFL04XXLUCEDOMESUPERNOVA": {"name":"DOM_SUPERNOVA_EE","first_seen":"2026-04-30","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false}
+  }
+}

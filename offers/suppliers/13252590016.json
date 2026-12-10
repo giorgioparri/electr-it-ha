@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "vat_number": "13252590016",
+  "offers": {
+    "043873ESFFL01XXEE01HOUSESCUDO005": {"name":"SCUDO ENERGY HOUSE LINE TAILOR","first_seen":"2026-10-18","last_seen":"2026-10-23","status":"complete","residence":"all","price_type":"fixed","time_bands":"f1_f2_f3","dual":false},
+    "043873ESVFL01XXEE01HOUSELINE2026": {"name":"ACTIVE ENERGY HOUSE LINE","first_seen":"2026-05-08","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "043873ESVFL01XXEE01HOUSELINETAY1": {"name":"ACTIVE ENERGY HOUSE LINE TAYLOR","first_seen":"2025-12-13","last_seen":"2026-01-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "043873ESVFL01XXEEACTIVEHOUSELIN1": {"name":"ACTIVE ENERGY HOUSE LINE","first_seen":"2025-12-13","last_seen":"2026-03-30","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false}
+  }
+}

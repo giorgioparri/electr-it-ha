@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "vat_number": "01032450072",
+  "offers": {
+    "000784EPFML01XXCVA_FISSO_VDA_DOM": {"name":"FISSO VDA DOM","first_seen":"2023-09-19","last_seen":"2023-11-09","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "000784ESFML01XXCVASETTEDOMESTICO": {"name":"CVA 7","first_seen":"2024-06-01","last_seen":"2024-12-02","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "000784ESFML01XXCVA_SETTE_DOM_VDA": {"name":"CVA 7","first_seen":"2023-10-16","last_seen":"2024-05-31","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "000784ESFML02XXCVASETTEDOMESTICO": {"name":"CVA 7","first_seen":"2024-12-03","last_seen":"2025-05-13","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "000784ESFML03XXCVASETTEDOMESTICO": {"name":"CVA 7","first_seen":"2025-05-14","last_seen":"2026-04-02","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "000784ESFML04XXCVASETTEDOMESTICO": {"name":"CVA 7","first_seen":"2026-04-03","last_seen":null,"status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "000784ESVFL01XXCVAEASYFLEXDNCASA": {"name":"CVA EASYFLEX","first_seen":"2024-05-15","last_seen":"2024-12-02","status":"complete","residence":"non_resident","price_type":"indexed","time_bands":"f1_f23","dual":false},
+    "000784ESVFL01XXCVAEASYFLEXDRCASA": {"name":"CVA EASYFLEX","first_seen":"2024-05-15","last_seen":"2024-12-02","status":"complete","residence":"resident","price_type":"indexed","time_bands":"f1_f23","dual":false},
+    "000784ESVFL01XXCVASEMPREGREENDOM": {"name":"CVA SEMPREGREEN","first_seen":"2022-09-27","last_seen":"2022-12-21","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "000784ESVFL02XXCVAEASYFLEXDNCASA": {"name":"CVA EASYFLEX","first_seen":"2024-12-03","last_seen":"2025-05-13","status":"complete","residence":"non_resident","price_type":"indexed","time_bands":"f1_f23","dual":false},
+    "000784ESVFL02XXCVAEASYFLEXDRCASA": {"name":"CVA EASYFLEX","first_seen":"2024-12-03","last_seen":"2025-05-13","status":"complete","residence":"resident","price_type":"indexed","time_bands":"f1_f23","dual":false},
+    "000784ESVFL02XXCVASEMPREGREENDOM": {"name":"CVA SEMPREGREEN","first_seen":"2022-12-23","last_seen":"2023-12-06","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f23","dual":false},
+    "000784ESVFL03XXCVAEASYFLEXDNCASA": {"name":"CVA EASYFLEX","first_seen":"2025-05-14","last_seen":"2026-04-02","status":"complete","residence":"non_resident","price_type":"indexed","time_bands":"f1_f23","dual":false},
+    "000784ESVFL03XXCVAEASYFLEXDRCASA": {"name":"CVA EASYFLEX","first_seen":"2025-05-14","last_seen":"2026-04-02","status":"complete","residence":"resident","price_type":"indexed","time_bands":"f1_f23","dual":false},
+    "000784ESVFL03XXCVASEMPREGREENDOM": {"name":"CVA SEMPREGREEN","first_seen":"2023-11-24","last_seen":"2024-12-02","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f23","dual":false},
+    "000784ESVFL04XXCVAEASYFLEXDNCASA": {"name":"CVA EASYFLEX","first_seen":"2026-04-03","last_seen":null,"status":"complete","residence":"non_resident","price_type":"indexed","time_bands":"f1_f23","dual":false},
+    "000784ESVFL04XXCVAEASYFLEXDRCASA": {"name":"CVA EASYFLEX","first_seen":"2026-04-03","last_seen":null,"status":"complete","residence":"resident","price_type":"indexed","time_bands":"f1_f23","dual":false},
+    "000784ESVFL04XXCVASEMPREGREENDOM": {"name":"CVA SEMPREGREEN","first_seen":"2024-12-03","last_seen":"2025-05-13","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f23","dual":false},
+    "000784ESVFL05XXCVASEMPREGREENDOM": {"name":"CVA SEMPREGREEN","first_seen":"2025-05-14","last_seen":"2026-04-02","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f23","dual":false},
+    "000784ESVFL06XXCVASEMPREGREENDOM": {"name":"CVA SEMPREGREEN","first_seen":"2026-04-03","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f23","dual":false},
+    "50CVASEMPREGREEN": {"name":"CVA SEMPREGREEN","first_seen":"2022-01-01","last_seen":"2022-09-26","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false}
+  }
+}

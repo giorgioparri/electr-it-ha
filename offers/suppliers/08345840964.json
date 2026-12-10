@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "vat_number": "08345840964",
+  "offers": {
+    "021741ESVFL01XX0000000CASTDPUN20": {"name":"EE Casa Standard","first_seen":"2024-10-17","last_seen":"2026-10-27","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false}
+  }
+}

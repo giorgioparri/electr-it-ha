@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "vat_number": "03443420231",
+  "offers": {
+    "000871ESVML01XXG042AD2A240700000": {"name":"LUCE LEGGERA","first_seen":"2025-01-01","last_seen":"2025-01-07","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false}
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "vat_number": "12357070965",
+  "offers": {
+    "038103ESVFL01XX00000000000000013": {"name":"CALABRIAMLDOM_24","first_seen":"2024-09-01","last_seen":"2026-10-27","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false}
+  }
+}

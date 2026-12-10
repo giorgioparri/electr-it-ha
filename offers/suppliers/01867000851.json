@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "vat_number": "01867000851",
+  "offers": {
+    "003888ESFFL03XXXXXXXXXXXFIXTD824": {"name":"BE FIX TD","first_seen":"2024-10-01","last_seen":"2024-10-31","status":"complete","residence":"all","price_type":"fixed","time_bands":"f1_f2_f3","dual":false},
+    "003888ESVFL01XXXXXXXXXXXFLAT2024": {"name":"BE FLAT 2024","first_seen":"2024-10-01","last_seen":"2025-03-31","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "003888ESVFL02XXXXXXXXXXXBFAM0724": {"name":"Be Family","first_seen":"2024-10-01","last_seen":"2025-03-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "003888ESVFL02XXXXXXXXXXXBFAM2024": {"name":"Be Family","first_seen":"2024-06-15","last_seen":"2024-09-30","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "003888ESVFL02XXXXXXXXXXXXBF.2024": {"name":"Be Family","first_seen":"2024-01-01","last_seen":"2024-06-30","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "003888ESVFL02XX_________BF.01.23": {"name":"Be Family","first_seen":"2023-01-05","last_seen":"2023-01-30","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "003888ESVFL02XX_________BF.02.23": {"name":"Be Family","first_seen":"2023-02-07","last_seen":"2023-02-27","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "003888ESVFL02XX_________BF.04.23": {"name":"Be Family","first_seen":"2023-04-06","last_seen":"2023-08-30","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "003888ESVFL02XX_________BF.07.22": {"name":"Be Family","first_seen":"2022-07-01","last_seen":"2022-07-30","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "003888ESVFL02XX_________BF.10.22": {"name":"Be Family","first_seen":"2022-10-13","last_seen":"2022-10-30","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "003888ESVFL02XX_________BF.11.22": {"name":"Be Family","first_seen":"2022-11-05","last_seen":"2023-11-29","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "003888ESVFL02XX_________BF.12.22": {"name":"Be Family","first_seen":"2022-12-07","last_seen":"2022-12-30","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "003888ESVFL03XXXXXXXBFAMFAST0426": {"name":"BE FAMILY FAST 26","first_seen":"2026-04-19","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "003888ESVFL04XXXXXXXXXBRELAX2025": {"name":"Be Relax 06.25","first_seen":"2026-01-28","last_seen":"2026-10-27","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "003888ESVFL04XXXXXXXXXXXBFAM0625": {"name":"Be Family 06.25","first_seen":"2026-01-28","last_seen":"2026-10-27","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "BF.03.22": {"name":"Be Family","first_seen":"2022-03-11","last_seen":"2022-03-30","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "BFIX.03.22": {"name":"Be Family FIX","first_seen":"2022-03-11","last_seen":"2022-03-30","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false}
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "vat_number": "04910210287",
+  "offers": {
+    "024216ESVFL01XXXXXXXXXNEWDOM0012": {"name":"ZERO PENSIERI LUCE INDEX","first_seen":"2022-10-01","last_seen":"2024-06-03","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "ADHOC290": {"name":"ZERO PENSIERI CASA LUCE INDEX","first_seen":"2022-01-01","last_seen":"2022-08-26","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "ZP_PUN_8": {"name":"ZERO PENSIERI INDICIZZATA","first_seen":"2022-01-01","last_seen":"2022-08-26","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false}
+  }
+}

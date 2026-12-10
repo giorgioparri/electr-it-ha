@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "vat_number": "12632770967",
+  "offers": {
+    "041316ESFFL01XX2501DOMEFIX000000": {"name":"DOMESTICO FIX 145","first_seen":"2026-04-01","last_seen":"2026-04-17","status":"complete","residence":"all","price_type":"fixed","time_bands":"f1_f2_f3","dual":false},
+    "041316ESFFL02XX2501DOMEFIX000000": {"name":"DOMESTICO FIX 145","first_seen":"2026-04-18","last_seen":"2026-06-30","status":"complete","residence":"all","price_type":"fixed","time_bands":"f1_f2_f3","dual":false},
+    "041316ESFFL03XX2501DOMEFIX000000": {"name":"DOMESTICO FIX","first_seen":"2026-07-08","last_seen":"2026-08-31","status":"complete","residence":"all","price_type":"fixed","time_bands":"f1_f2_f3","dual":false},
+    "041316ESFFL04XX2501DOMEFIX000000": {"name":"DOMESTICO FIX","first_seen":"2026-09-01","last_seen":"2026-09-30","status":"complete","residence":"all","price_type":"fixed","time_bands":"f1_f2_f3","dual":false},
+    "041316ESFFL05XX2501DOMEFIX000000": {"name":"DOMESTICO FIX","first_seen":"2026-10-01","last_seen":"2026-10-31","status":"complete","residence":"all","price_type":"fixed","time_bands":"f1_f2_f3","dual":false},
+    "041316ESVFL01XX2025CLICKDO000000": {"name":"CLICK18","first_seen":"2025-10-24","last_seen":"2025-12-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "041316ESVFL01XX2025STARTWLGREEN0": {"name":"START WELCOME GREEN","first_seen":"2025-10-24","last_seen":"2025-12-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "041316ESVFL01XX2501CLICKDO000000": {"name":"CLICK18","first_seen":"2026-01-01","last_seen":"2026-04-17","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "041316ESVFL01XX2501STARTWL000000": {"name":"START WELCOME GREEN","first_seen":"2026-04-01","last_seen":"2026-04-17","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "041316ESVFL01XX2501STARTWLGREEN0": {"name":"START WELCOME GREEN","first_seen":"2026-01-01","last_seen":"2026-03-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "041316ESVFL01XX2501WELCOME000000": {"name":"WELCOME GREEN","first_seen":"2026-07-08","last_seen":"2026-09-30","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "041316ESVFL02XX2501CLICKDO000000": {"name":"CLICK18","first_seen":"2026-04-18","last_seen":"2026-06-30","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "041316ESVFL02XX2501STARTWL000000": {"name":"START WELCOME GREEN","first_seen":"2026-04-18","last_seen":"2026-06-30","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "041316ESVFL02XX2501WELCOME000000": {"name":"WELCOME GREEN","first_seen":"2026-10-01","last_seen":"2026-10-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false}
+  }
+}

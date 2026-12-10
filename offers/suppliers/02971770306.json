@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "vat_number": "02971770306",
+  "offers": {
+    "030032ESVOL01XX00000000000029926": {"name":"M'ILLUMINO","first_seen":"2026-05-12","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "030032ESVOL01XX0000000000E000002": {"name":"GOLD HOME EE","first_seen":"2026-05-12","last_seen":"2026-10-06","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "030032ESVOL01XX0000000000E000006": {"name":"M'ILLUMINO AG","first_seen":"2026-05-12","last_seen":"2026-10-06","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "030032ESVOL01XX0000000000E000007": {"name":"M'ILLUMINO AG","first_seen":"2026-05-12","last_seen":"2026-10-06","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "030032ESVOL01XX0000000000E000008": {"name":"M'ILLUMINO AG MEDIUM","first_seen":"2026-05-12","last_seen":"2026-10-06","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "030032ESVOL01XX0000000000E000010": {"name":"M'ILLUMINO AZ+100","first_seen":"2026-05-12","last_seen":"2026-10-06","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "030032ESVOL01XX0000000000E000011": {"name":"M'ILLUMINO AZ+100 2026","first_seen":"2026-05-12","last_seen":"2026-10-06","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "030032ESVOL01XX0000000000E000012": {"name":"M'ILLUMINO AZ+100 2026 NEW","first_seen":"2026-05-12","last_seen":"2026-10-06","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "030032ESVOL01XX0000000000E000014": {"name":"M'ILLUMINO DI FINE TUTELA","first_seen":"2026-05-12","last_seen":"2026-10-06","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "030032ESVOL01XX0000000000E000017": {"name":"M'ILLUMINO GOLD","first_seen":"2026-05-12","last_seen":"2026-10-06","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "030032ESVOL01XX0000000000E000024": {"name":"M'ILLUMINO PLUS","first_seen":"2026-05-12","last_seen":"2026-10-06","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "030032ESVOL01XX0000000000E000025": {"name":"M'ILLUMINO RELAX","first_seen":"2026-05-12","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "030032ESVOL01XX0000000000E000031": {"name":"M'ILLUMINO SMART WORKING","first_seen":"2026-05-12","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "030032ESVOL01XX0000000000E000033": {"name":"M'ILLUMINO SPECIAL FAMILY & FRIENDS","first_seen":"2026-05-12","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "030032ESVOL01XX0000000000E000035": {"name":"M'ILLUMINO TECH","first_seen":"2026-05-12","last_seen":"2026-10-06","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "030032ESVOL01XX0000000000E000036": {"name":"M'ILLUMINO TECH TUA","first_seen":"2026-05-12","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "030032ESVOL01XX0000000000E000038": {"name":"PLUS HOME EE","first_seen":"2026-05-12","last_seen":"2026-10-06","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "030032ESVOL01XX0000000000E000039": {"name":"SPECIAL HOME EE","first_seen":"2026-05-12","last_seen":"2026-10-06","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "030032ESVOL01XX0000000000E000040": {"name":"START HOME EE","first_seen":"2026-05-12","last_seen":"2026-10-06","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "030032ESVOL01XX0000000000E000041": {"name":"TARIFFA EV","first_seen":"2026-05-14","last_seen":null,"status":"partial","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "030032ESVOL01XX0000000000E000043": {"name":"TUA ENERGIA LUCE VIVA","first_seen":"2026-05-12","last_seen":"2026-10-06","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "030032ESVOL01XX0000000000E000044": {"name":"TUA ENERGIA MEDIUM EE HOME","first_seen":"2026-05-12","last_seen":"2026-10-06","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "030032ESVOL01XX0000000000E000046": {"name":"SPECIAL CASA ENERGIA","first_seen":"2026-05-12","last_seen":"2026-10-06","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "030032ESVOL01XXMILLUMINEEDOM2511": {"name":"M'ILLUMINO","first_seen":"2025-12-24","last_seen":"2026-09-29","status":"partial","residence":"all","price_type":"indexed","time_bands":"mono","dual":false}
+  }
+}

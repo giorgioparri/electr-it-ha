@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "vat_number": "04465100404",
+  "offers": {
+    "029886ESFOL01XXCAMBIAEFISSA1EDO1": {"name":"CAMBIA E FISSA 1 Domestico","first_seen":"2026-10-08","last_seen":"2026-10-31","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "029886ESFOL01XXFIXAPURACONVEDOM1": {"name":"Fix Pura Convenzione Domestico","first_seen":"2026-11-24","last_seen":null,"status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "029886ESFOL01XXFIXASEMPLICONVDO1": {"name":"Fix Semplice Convenzione Domestico","first_seen":"2026-11-24","last_seen":null,"status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "029886ESFOL01XXFIXAVIVACONVEDOM1": {"name":"Fix Viva Convenzione Domestico","first_seen":"2026-11-24","last_seen":null,"status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false}
+  }
+}

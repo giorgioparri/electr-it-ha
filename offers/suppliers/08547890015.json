@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "vat_number": "08547890015",
+  "offers": {
+    "000694ESFFL01XXACEALUCECASAINTEF": {"name":"LUCE CASA INTELLIGENTE FIX","first_seen":"2026-02-07","last_seen":"2026-02-15","status":"complete","residence":"all","price_type":"fixed","time_bands":"f1_f2_f3","dual":false},
+    "000694ESFFL01XXACEALUCECOMMUNDOF": {"name":"LUCE COMMUNITY FIX","first_seen":"2026-02-07","last_seen":"2026-02-15","status":"complete","residence":"all","price_type":"fixed","time_bands":"f1_f2_f3","dual":false},
+    "000694ESFFL01XXACEALUCEOVER75NEF": {"name":"LUCE OVER 75 26_01 FIX","first_seen":"2026-02-07","last_seen":"2026-02-15","status":"complete","residence":"all","price_type":"fixed","time_bands":"f1_f2_f3","dual":false},
+    "000694ESFFL02XXACEALUCECASAINTEF": {"name":"LUCE CASA INTELLIGENTE FIX 02","first_seen":"2026-02-16","last_seen":"2026-03-06","status":"complete","residence":"all","price_type":"fixed","time_bands":"f1_f2_f3","dual":false},
+    "000694ESFFL02XXACEALUCECOMMUNDOF": {"name":"LUCE COMMUNITY FIX 02","first_seen":"2026-02-16","last_seen":"2026-03-06","status":"complete","residence":"all","price_type":"fixed","time_bands":"f1_f2_f3","dual":false},
+    "000694ESFFL02XXACEALUCEOVER75NEF": {"name":"LUCE OVER 75 FIX 02","first_seen":"2026-02-16","last_seen":"2026-03-06","status":"complete","residence":"all","price_type":"fixed","time_bands":"f1_f2_f3","dual":false},
+    "000694ESVFL01XXACEALUCECASAINTEL": {"name":"LUCE CASA INTELLIGENTE","first_seen":"2026-02-01","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "000694ESVFL01XXACEALUCECOMMUNDOM": {"name":"LUCE COMMUNITY","first_seen":"2026-02-03","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "000694ESVFL01XXACEALUCEHW3000001": {"name":"LUCE PROMO HALLOWEEN 30","first_seen":"2026-10-20","last_seen":"2026-11-15","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "000694ESVFL01XXACEALUCEINTELPRRV": {"name":"LUCE CASA INTELLIGENTE PROMO RIVOLI","first_seen":"2026-04-17","last_seen":"2026-05-15","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "000694ESVFL01XXACEALUCEOVER75NEW": {"name":"LUCE OVER 75 26_01","first_seen":"2026-02-03","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "000694ESVFL01XXACEALUCEPAYBACKDM": {"name":"LUCE PAYBACK","first_seen":"2025-03-27","last_seen":"2026-04-07","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "000694ESVFL01XXACEALUCERELAX0DOM": {"name":"LUCE RELAX","first_seen":"2025-03-27","last_seen":"2026-04-07","status":"complete","residence":"resident","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "000694ESVFL01XXACEALUCESCASE2601": {"name":"LUCE SECONDE CASE","first_seen":"2026-02-03","last_seen":null,"status":"complete","residence":"non_resident","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "000694ESVFL01XXACEALUCETOPRICEDM": {"name":"TOP PRICE","first_seen":"2025-03-27","last_seen":"2026-04-07","status":"complete","residence":"resident","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "000694ESVFL01XXACEAPERTEL12_22_D": {"name":"ACEA PER TE LUCE 12/22","first_seen":"2022-10-24","last_seen":"2023-02-01","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "000694ESVFL01XXACEAPERTELUCE013D": {"name":"ACEA PER TE LUCE 01/23","first_seen":"2023-02-01","last_seen":"2024-01-15","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "000694ESVFL01XXACEAPERTELUCE124D": {"name":"ACEA PER TE LUCE 01/24","first_seen":"2024-01-15","last_seen":"2026-01-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "000694ESVFL01XXACEAPERTELUCESC_D": {"name":"ACEA PER TE LUCE","first_seen":"2022-09-24","last_seen":"2022-12-01","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "000694ESVFL01XXEEPROMO2000002608": {"name":"LUCE BACK TO SCHOOL","first_seen":"2026-09-01","last_seen":"2026-09-30","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "000694ESVFL01XXLUCEPROMONATALE26": {"name":"LUCE PROMO NATALE 26","first_seen":"2026-11-24","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "000694ESVFL01XXSUMMER24DOMESTICI": {"name":"SUMMER ENERGY","first_seen":"2024-08-29","last_seen":"2024-09-30","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "ACEACOMENOILUCEDOM": {"name":"ACEA COME NOI LUCE","first_seen":"2022-03-08","last_seen":"2022-03-14","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "ACEAPERTELUCEDOM": {"name":"ACEA PER TE LUCE","first_seen":"2022-03-15","last_seen":"2022-09-29","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false}
+  }
+}

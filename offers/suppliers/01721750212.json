@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "vat_number": "01721750212",
+  "offers": {
+    "003373ESVFL01XXEVGDOM00000000000": {"name":"EVG DOMESTICO","first_seen":"2026-05-28","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false}
+  }
+}

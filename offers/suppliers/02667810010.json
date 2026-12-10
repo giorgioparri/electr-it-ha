@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "vat_number": "02667810010",
+  "offers": {
+    "001599ESVFL01XXECCORPORATE2401EE": {"name":"Green House","first_seen":"2023-12-21","last_seen":"2024-12-13","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "001599ESVFL01XXEE01HOUSELINEPRIV": {"name":"ACTIVE ENERGY HOUSE LINE PRIVILEGE","first_seen":"2025-06-04","last_seen":"2025-12-10","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "001599ESVFL01XXEE01HOUSELINETAYL": {"name":"ACTIVE ENERGY HOUSE LINE TAYLOR","first_seen":"2025-06-04","last_seen":"2025-12-10","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "001599ESVFL01XXEEACTIVEHOUSELINE": {"name":"ACTIVE ENERGY HOUSE LINE","first_seen":"2025-06-04","last_seen":"2025-12-10","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "001599ESVFL01XXEGREENHOUSE202401": {"name":"Green House","first_seen":"2023-12-21","last_seen":"2024-12-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "001599ESVFL01XXEGREENHOUSE202501": {"name":"Green House 2025","first_seen":"2025-01-01","last_seen":"2025-12-10","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "001599ESVFL01XXTRENDENERGYCASA25": {"name":"Green House 2025","first_seen":"2025-05-10","last_seen":"2025-06-05","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "001599ESVFL01XX_GREEN_HOUSE_0001": {"name":"Green House","first_seen":"2022-11-24","last_seen":"2023-12-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "001599ESVFL01XX__EC_CORPORATE_EE": {"name":"EC_CORPORATE_EE","first_seen":"2023-04-14","last_seen":"2023-12-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "CGF_2022": {"name":"Casa Green Flex","first_seen":"2022-09-22","last_seen":"2022-12-30","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false}
+  }
+}

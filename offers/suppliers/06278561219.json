@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "vat_number": "06278561219",
+  "offers": {
+    "002170ESVFL01XXPUN10DOMNRV221020": {"name":"ADOMO10NR","first_seen":"2022-10-21","last_seen":"2026-09-15","status":"complete","residence":"non_resident","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "002170ESVOL01XX0000000000ADOMO15": {"name":"ADOMO15","first_seen":"2026-10-10","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false}
+  }
+}

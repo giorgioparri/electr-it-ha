@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "vat_number": "08253570017",
+  "offers": {
+    "000655ESVFL01XX00EurogasFlex20BK": {"name":"EurogasEE2024","first_seen":"2024-05-28","last_seen":"2024-06-30","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "000655ESVFL02XX00EurogasFlex20BK": {"name":"Eurogas Flex 2024","first_seen":"2024-09-25","last_seen":"2024-11-05","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false}
+  }
+}

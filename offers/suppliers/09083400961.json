@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "vat_number": "09083400961",
+  "offers": {
+    "024000ESVFL01XX_____D22DRGPNCFLL": {"name":"LAMPON LUCE LIGHT","first_seen":"2022-11-25","last_seen":"2023-01-26","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "024000ESVFL01XX______D22DRGPNCFL": {"name":"LAMPON LUCE","first_seen":"2022-11-25","last_seen":"2023-01-26","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "024000ESVFL01XX_______D22CRGPCBF": {"name":"CASA BENESSERE LUCE","first_seen":"2022-07-29","last_seen":"2022-10-26","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "024000ESVFL01XX_______D22CRGPCCF": {"name":"CASA COMFORT LUCE","first_seen":"2022-07-29","last_seen":"2022-10-26","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "024000ESVFL01XX_______D22CRGPCLF": {"name":"CASA CLIMA LUCE","first_seen":"2022-07-29","last_seen":"2022-10-26","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "024000ESVFL01XX_______D22CRGPCRF": {"name":"CASA RELAX LUCE","first_seen":"2022-07-29","last_seen":"2022-10-26","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "024000ESVFL01XX_______D22CRGPNCF": {"name":"NESSUN CANONE LUCE","first_seen":"2022-07-29","last_seen":"2022-10-26","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "024000ESVFL01XX_______D22CRGPSRF": {"name":"SUPER RADDOPPIA LUCE","first_seen":"2022-07-29","last_seen":"2022-10-26","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "024000ESVFL01XX_______D22DRGPCBF": {"name":"CASA BENESSERE LUCE","first_seen":"2022-11-05","last_seen":"2023-01-26","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "024000ESVFL01XX_______D22DRGPCCF": {"name":"CASA COMFORT LUCE","first_seen":"2022-11-05","last_seen":"2023-01-26","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "024000ESVFL01XX_______D22DRGPCLF": {"name":"CASA CLIMA LUCE","first_seen":"2022-11-05","last_seen":"2023-01-26","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "024000ESVFL01XX_______D22DRGPCRF": {"name":"CASA RELAX LUCE","first_seen":"2022-11-05","last_seen":"2023-01-26","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "024000ESVFL01XX_______D22DRGPNCF": {"name":"NESSUN CANONE LUCE","first_seen":"2022-11-05","last_seen":"2023-01-26","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "024000ESVFL01XX_______D22DRGPSRF": {"name":"SUPER RADDOPPIA LUCE","first_seen":"2022-11-05","last_seen":"2023-01-26","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "D22BRGPCBF": {"name":"CASA BENESSERE LUCE","first_seen":"2022-05-12","last_seen":"2022-07-26","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "D22BRGPCCM": {"name":"CASA COMFORT LUCE","first_seen":"2022-05-12","last_seen":"2022-07-26","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "D22BRGPCRF": {"name":"CASA RELAX LUCE","first_seen":"2022-05-12","last_seen":"2022-07-26","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "D22BRGPNCF": {"name":"NESSUN CANONE LUCE","first_seen":"2022-05-12","last_seen":"2022-07-26","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "D22BRGPNCM": {"name":"NESSUN CANONE LUCE","first_seen":"2022-05-12","last_seen":"2022-07-26","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "D22BRGPSRM": {"name":"SUPER RADDOPPIA LUCE","first_seen":"2022-05-12","last_seen":"2022-07-26","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false}
+  }
+}

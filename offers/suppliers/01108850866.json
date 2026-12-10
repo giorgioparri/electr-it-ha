@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "vat_number": "01108850866",
+  "offers": {
+    "028979ESFML01XX00000000000351423": {"name":"Web Fix Energy Domestico","first_seen":"2024-07-10","last_seen":"2025-06-30","status":"partial","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "028979ESVFL01XX00000000003515100": {"name":"POWER FLEXI","first_seen":"2026-06-27","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "028979ESVFL01XX00000000003515101": {"name":"SMART POWER FLEXI","first_seen":"2026-06-27","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "028979ESVFL01XX00000000003515104": {"name":"FAMILY ENERGY","first_seen":"2026-06-26","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "028979ESVFL01XX00000000003515110": {"name":"ENERGY TIME BANDS","first_seen":"2026-06-27","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "028979ESVFL01XX00000000003515111": {"name":"POWER PRO","first_seen":"2026-06-27","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "028979ESVFL01XX00000000003515112": {"name":"MIDDLE POWER","first_seen":"2026-06-27","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "028979ESVML01XX00000000003515106": {"name":"FLEXI MONO ENERGY","first_seen":"2026-06-26","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "028979ESVML01XX00000000003515107": {"name":"FLEXI ENERGY GREEN","first_seen":"2026-06-26","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "028979ESVML01XX00000000003515108": {"name":"NOVA ENERGY","first_seen":"2026-06-26","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "028979ESVML01XX00000000003515109": {"name":"ENERGY PLUS","first_seen":"2026-06-27","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "028979ESVOL01XX00000000000351440": {"name":"XBAZAR.IT","first_seen":"2025-06-21","last_seen":"2025-11-20","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false}
+  }
+}

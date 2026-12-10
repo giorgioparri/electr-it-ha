@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "vat_number": "09118690966",
+  "offers": {
+    "024490ESVFL01XX00000000000000071": {"name":"ECO EE DOMESTIC SILVER","first_seen":"2026-05-13","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "024490ESVFL01XX00000000000000072": {"name":"ECO EE DOMESTIC GOLD","first_seen":"2026-05-09","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "024490ESVFL01XX00000000000005432": {"name":"ECO EE DOMESTIC GOLD ON","first_seen":"2026-05-13","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "024490ESVFL01XX00000000000033660": {"name":"ECOCASA23","first_seen":"2023-10-01","last_seen":"2024-09-30","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false}
+  }
+}

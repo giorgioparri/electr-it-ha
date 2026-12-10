@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "vat_number": "03532470790",
+  "offers": {
+    "039439ESVFL01XX0000000FCPWDOMALL": {"name":"FAM_CER_POWER_DOM_0/100.000","first_seen":"2024-05-18","last_seen":"2024-05-22","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false}
+  }
+}

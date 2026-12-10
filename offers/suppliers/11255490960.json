@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "vat_number": "11255490960",
+  "offers": {
+    "035289ESVOL01XX00004UCDO12240900": {"name":"PUN Casa","first_seen":"2024-09-03","last_seen":"2025-09-30","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false}
+  }
+}

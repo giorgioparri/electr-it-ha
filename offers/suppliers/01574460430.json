@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "vat_number": "01574460430",
+  "offers": {
+    "041448ESVFL01XXXXNORNCDOMEFASC02": {"name":"non resid NO conn","first_seen":"2026-04-23","last_seen":null,"status":"complete","residence":"non_resident","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "041448ESVFL01XXXXNORSCDOMEFASC02": {"name":"non resid+conn","first_seen":"2026-04-23","last_seen":null,"status":"complete","residence":"non_resident","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "041448ESVFL01XXXXRESNCDOMEFASC02": {"name":"resid NO conn","first_seen":"2026-04-23","last_seen":null,"status":"complete","residence":"resident","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "041448ESVFL01XXXXRESSCDOMEFASC02": {"name":"resid+conn","first_seen":"2026-04-23","last_seen":null,"status":"complete","residence":"resident","price_type":"indexed","time_bands":"f1_f2_f3","dual":false}
+  }
+}

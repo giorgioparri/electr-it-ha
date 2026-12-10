@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "vat_number": "07504390480",
+  "offers": {
+    "044848ESFML05XX00000POWERHOMEFIX": {"name":"POWER HOME FIX 4ALL","first_seen":"2026-08-01","last_seen":"2026-08-31","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "044848ESVFL01XX0000POWERHOME4ALL": {"name":"POWER HOME 4ALL","first_seen":"2026-08-01","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "044848ESVFL02XX00000ONLINEPLUSEE": {"name":"ON LINE PLUS EE V2","first_seen":"2026-09-01","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false}
+  }
+}

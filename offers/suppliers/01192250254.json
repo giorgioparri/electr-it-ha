@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "vat_number": "01192250254",
+  "offers": {
+    "026097ESVFL01XX000EEPUNWEB082024": {"name":"WEB E.E.","first_seen":"2024-08-09","last_seen":"2024-12-31","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "026097ESVFL01XX001EEPUNWEB082024": {"name":"WEB E.E.","first_seen":"2024-08-09","last_seen":"2024-12-31","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false}
+  }
+}

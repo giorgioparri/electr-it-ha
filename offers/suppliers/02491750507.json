@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "vat_number": "02491750507",
+  "offers": {
+    "043717ESVFL01XXCANONEZEROFLEX925": {"name":"RIMBORSA CANONE FLEX","first_seen":"2025-09-10","last_seen":"2025-12-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "043717ESVFL01XXFAMILYEEFLEX00825": {"name":"FAMILY EE FLEX","first_seen":"2026-01-10","last_seen":"2026-03-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "043717ESVFL01XXFRIENDSPOWERR0925": {"name":"FRIENDS POWER","first_seen":"2025-09-16","last_seen":"2026-01-09","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "043717ESVFL01XXGOLDHOMEEFLEX0825": {"name":"GOLD HOME EE FLEX","first_seen":"2026-01-10","last_seen":"2026-03-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "043717ESVFL01XXGRUPPO3ZPOWER0925": {"name":"GRUPPO 3Z POWER","first_seen":"2025-09-10","last_seen":"2025-10-02","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "043717ESVFL01XXPARTNERPOWERE1025": {"name":"PARTNER POWER","first_seen":"2025-11-21","last_seen":"2026-01-09","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "043717ESVFL01XXPROHOMEEEFLEX0825": {"name":"PRO HOME EE FLEX","first_seen":"2026-01-10","last_seen":"2026-03-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "043717ESVFL01XXRIMBORSACANONEEEF": {"name":"RIMBORSA CANONE EE FLEX","first_seen":"2026-01-10","last_seen":"2026-02-11","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false}
+  }
+}

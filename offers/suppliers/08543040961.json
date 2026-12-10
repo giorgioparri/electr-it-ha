@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "vat_number": "08543040961",
+  "offers": {
+    "029343ESFFL01XX000000FamilyGreen": {"name":"Family Green  Fasce (2026)  SII","first_seen":"2026-05-07","last_seen":"2026-06-30","status":"complete","residence":"all","price_type":"fixed","time_bands":"f1_f2_f3","dual":false},
+    "029343ESVFL01XX00000000026FAMILY": {"name":"Family Green  Fasce variabili (2026)  SII","first_seen":"2026-05-08","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false}
+  }
+}

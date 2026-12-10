@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "vat_number": "02319210213",
+  "offers": {
+    "001140ESVFL01XXPAUL26DOMTRIOBONI": {"name":"Paul-BONUS","first_seen":"2026-04-08","last_seen":"2026-07-01","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "001140ESVFL01XXPAUL26DOMTRIORSEE": {"name":"Paul","first_seen":"2026-04-03","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "001140ESVFL01XXPAULDOMTRIORSELEE": {"name":"Paul","first_seen":"2025-09-22","last_seen":"2026-04-02","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "001140ESVFL01XXSELGAS_EE_DOM_TRI": {"name":"Paul","first_seen":"2023-01-04","last_seen":"2025-09-22","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "001140ESVFL01XX_SELGAS_DOM_TRIOR": {"name":"Paul","first_seen":"2022-07-02","last_seen":"2023-01-03","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "001140ESVFL01XX_SelgasEasyCharge": {"name":"EasyCharge3","first_seen":"2022-07-02","last_seen":"2023-01-03","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "001140ESVML01XXDIEGO26DOMMONBONI": {"name":"Diego-BONUS","first_seen":"2026-04-08","last_seen":"2026-06-30","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "001140ESVML01XXDIEGO26DOMMONOREE": {"name":"Diego","first_seen":"2026-04-03","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "001140ESVML01XXDIEGODOMONORSELEE": {"name":"Diego","first_seen":"2025-09-22","last_seen":"2026-04-02","status":"partial","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "001140ESVML01XXSELGAS_EE_DOM_MON": {"name":"Diego","first_seen":"2023-01-04","last_seen":"2025-09-22","status":"partial","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "001140ESVML01XX_SELGAS_DOM_MONOR": {"name":"Diego","first_seen":"2022-07-02","last_seen":"2023-01-03","status":"partial","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "EasyCharge2022I": {"name":"EasyCharge3","first_seen":"2022-01-06","last_seen":"2022-03-30","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "FLEXEE2022I": {"name":"FLEX LUCE / STROM FLEX","first_seen":"2022-01-04","last_seen":"2022-03-30","status":"partial","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "FLEXEE2022II": {"name":"FLEX LUCE / STROM FLEX","first_seen":"2022-04-05","last_seen":"2022-06-29","status":"partial","residence":"all","price_type":"indexed","time_bands":"mono","dual":false}
+  }
+}

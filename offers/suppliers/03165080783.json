@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "vat_number": "03165080783",
+  "offers": {
+    "043765ESVFL01XX00EEVARCLDS062026": {"name":"REFlex Luce Special","first_seen":"2026-08-01","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "043765ESVFL01XXEEVARCLDFTV062026": {"name":"REFlex Luce SUN","first_seen":"2026-08-05","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false}
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "vat_number": "17185031006",
+  "offers": {
+    "039464ESVFL01XXAZZERxDOxEx2024x6": {"name":"ELETTRA AZZERAMI ENERGIA ELETTRICA DOMESTICA","first_seen":"2024-10-09","last_seen":"2026-05-19","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false}
+  }
+}

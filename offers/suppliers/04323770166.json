@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "vat_number": "04323770166",
+  "offers": {
+    "028410ESVML01XXDOMsonnEnergia1.0": {"name":"SonnenEnergia 1.0_DOM","first_seen":"2023-02-21","last_seen":"2025-12-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "028410ESVML01XXDOMsonnenFlat1500": {"name":"SonnenFlat Energy_D","first_seen":"2022-12-29","last_seen":"2025-03-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false}
+  }
+}

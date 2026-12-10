@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "vat_number": "03576370922",
+  "offers": {
+    "023025ESFML01XXCERE1S02251250205": {"name":"CERTA LUCE WEB","first_seen":"2025-02-07","last_seen":"2025-03-05","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "023025ESFML01XXCERE1S03241240306": {"name":"CERTA LUCE WEB","first_seen":"2024-03-28","last_seen":"2024-05-01","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "023025ESFML01XXCERE1S03251250306": {"name":"CERTA LUCE WEB","first_seen":"2025-03-12","last_seen":"2025-04-08","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "023025ESFML01XXCERE1S04241240502": {"name":"CERTA LUCE WEB","first_seen":"2024-05-03","last_seen":"2024-07-03","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "023025ESFML01XXCERE1S04251250409": {"name":"CERTA LUCE WEB","first_seen":"2025-04-15","last_seen":"2025-05-07","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "023025ESFML01XXCERE1S05241240704": {"name":"CERTA LUCE WEB","first_seen":"2024-07-06","last_seen":"2024-10-08","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "023025ESFML01XXCERE1S05251250508": {"name":"CERTA LUCE WEB","first_seen":"2025-05-09","last_seen":"2025-06-04","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "023025ESFML01XXCERE1S06241241009": {"name":"CERTA LUCE WEB","first_seen":"2024-10-18","last_seen":"2024-12-04","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "023025ESFML01XXCERE1S07241241205": {"name":"CERTA LUCE WEB","first_seen":"2024-12-12","last_seen":"2025-01-08","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "023025ESVFL01XXGIUE1SB1241241009": {"name":"GIUSTA LUCE BIORARIA","first_seen":"2024-10-18","last_seen":"2025-01-15","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f23","dual":false},
+    "023025ESVFL01XXGIUE1SB1251250116": {"name":"GIUSTA LUCE BIORARIA","first_seen":"2025-02-07","last_seen":"2025-07-08","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f23","dual":false},
+    "023025ESVFL01XXGIUE1SB3231231206": {"name":"GIUSTA LUCE BIORARIA","first_seen":"2024-03-28","last_seen":"2024-10-08","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f23","dual":false},
+    "023025ESVML01XXDINE1S01231230301": {"name":"DINAMICA LUCE","first_seen":"2023-03-14","last_seen":"2023-05-29","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "023025ESVML01XXDINE1S01241240704": {"name":"DINAMICA LUCE MONORARIA","first_seen":"2024-07-06","last_seen":"2025-01-15","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "023025ESVML01XXDINE1S01251250116": {"name":"DINAMICA LUCE MONORARIA","first_seen":"2025-02-07","last_seen":"2025-07-08","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "023025ESVML01XXDINE1S01261260401": {"name":"DINAMICA LUCE MONORARIA","first_seen":"2026-05-09","last_seen":"2026-06-10","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "023025ESVML01XXDINE1S02251060825": {"name":"DINAMICA LUCE MONORARIA","first_seen":"2025-08-07","last_seen":"2025-10-16","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "023025ESVML01XXDINE1S03251251009": {"name":"DINAMICA LUCE MONORARIA","first_seen":"2025-12-03","last_seen":"2026-02-04","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "023025ESVML01XXDINE1S04231230901": {"name":"DINAMICA LUCE MONORARIA","first_seen":"2023-10-07","last_seen":"2024-07-04","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "023025ESVOL01XXRESE1S01231240313": {"name":"REALE LUCE SPECIALE","first_seen":"2024-03-28","last_seen":"2025-01-15","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "023025ESVOL01XXRESE1S01251250116": {"name":"REALE LUCE SPECIALE","first_seen":"2025-02-07","last_seen":"2025-07-08","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false}
+  }
+}

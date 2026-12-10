@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "vat_number": "06085141213",
+  "offers": {
+    "004201ESFFL21XXXFML2405FIX180526": {"name":"Dealer Family Fix Luce 18 Mesi","first_seen":"2026-05-09","last_seen":"2026-05-14","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "004201ESVFL01XXXDOM2103A037X0224": {"name":"Family White Febbraio 2024","first_seen":"2024-07-09","last_seen":"2024-08-11","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "004201ESVFL02XXFML2405BBP0010426": {"name":"Family Zero Zeus BBP","first_seen":"2026-04-21","last_seen":"2026-05-08","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "004201ESVFL04XXXDOM2405A003X0426": {"name":"Family Dealer EE","first_seen":"2026-04-21","last_seen":"2026-10-20","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "004201ESVFL05XXXDOM2405A004X0426": {"name":"Family DealerPlus EE","first_seen":"2026-05-09","last_seen":"2026-10-20","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false}
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "vat_number": "11484710964",
+  "offers": {
+    "036064ESFML01XX000000000ECSG0626": {"name":"Ego Casa Sicura Giugno","first_seen":"2026-05-27","last_seen":"2026-06-30","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "036064ESFML01XX000000000ECSW1226": {"name":"EgoCasa Sicura Winter","first_seen":"2026-12-09","last_seen":null,"status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "036064ESFML01XX000000000ESLC0525": {"name":"EgoSicura Luce Casa","first_seen":"2025-07-24","last_seen":"2026-01-31","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "036064ESFML01XX00000000ECSSE0726": {"name":"Ego Casa Sicura Sunny","first_seen":"2026-06-05","last_seen":"2026-07-30","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "036064ESFML01XX00000000EPCS04026": {"name":"EgoProtetta Casa Sicura","first_seen":"2026-04-10","last_seen":"2026-04-14","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "036064ESFML01XX00000000EPCS05026": {"name":"EgoProtetta Casa Sicura","first_seen":"2026-04-16","last_seen":"2026-09-30","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "036064ESFML01XX00000000ESLCF0725": {"name":"EgoSicura Luce Casa","first_seen":"2025-07-24","last_seen":"2026-01-31","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "036064ESFML01XX00000000ESLCL0925": {"name":"EgoSicura Luce Casa Lazio","first_seen":"2025-12-20","last_seen":"2026-01-31","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "036064ESFML02XX000000000ECSA1026": {"name":"Ego Casa Sicura Autunno","first_seen":"2026-11-04","last_seen":"2026-11-30","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "036064ESFML02XX000000000ECSS0926": {"name":"Ego Casa Sicura Autunno","first_seen":"2026-09-17","last_seen":"2026-10-31","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "036064ESFML02XX00000000ECSAL1026": {"name":"Ego Casa Sicura Autunno Lazio","first_seen":"2026-11-04","last_seen":null,"status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "036064ESFML02XX00000000ECSAN1126": {"name":"Ego Casa Sicura Autunno Novembre","first_seen":"2026-11-04","last_seen":"2026-11-30","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "036064ESFML02XX00000000ECSSE0726": {"name":"Ego Casa Sicura Sunny","first_seen":"2026-08-01","last_seen":"2026-09-30","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "036064ESFML02XX0000000ECSACO1026": {"name":"Ego Casa Sicura Autunno CO","first_seen":"2026-10-24","last_seen":"2026-11-30","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false}
+  }
+}

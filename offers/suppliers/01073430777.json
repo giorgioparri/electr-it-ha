@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "vat_number": "01073430777",
+  "offers": {
+    "000839ESVFL01XXCARPEDIEMPOWERORA": {"name":"CARPE DIEM POWER","first_seen":"2024-05-17","last_seen":"2026-10-05","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "000839ESVFL01XXCARPEDIEMPOWERS26": {"name":"CARPE DIEM POWER 26","first_seen":"2026-10-06","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false}
+  }
+}

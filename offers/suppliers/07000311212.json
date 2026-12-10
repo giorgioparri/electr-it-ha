@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "vat_number": "07000311212",
+  "offers": {
+    "014293ESVFL02XXOFFVARM2EEDOM0824": {"name":"OFFERTA VARIABILE PUN + 0,02","first_seen":"2024-08-10","last_seen":"2024-12-09","status":"complete","residence":"resident","price_type":"indexed","time_bands":"f1_f2_f3","dual":false}
+  }
+}

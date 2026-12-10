@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "vat_number": "03308610215",
+  "offers": {
+    "044179ESFML01XX25008PF0PMX251211": {"name":"Alperia Smile Clear","first_seen":"2026-01-16","last_seen":"2026-02-10","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "044179ESFML01XX25009PF0NMX251211": {"name":"Alperia Smile Pure","first_seen":"2026-01-16","last_seen":"2026-02-10","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "044179ESFML01XX26006PF0PMX260111": {"name":"Alperia Smile Clear","first_seen":"2026-01-16","last_seen":"2026-02-10","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "044179ESFML01XX26007PF0NMX260111": {"name":"Alperia Smile Pure","first_seen":"2026-01-16","last_seen":"2026-02-10","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false}
+  }
+}

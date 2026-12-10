@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "vat_number": "02268380306",
+  "offers": {
+    "001135ESVFL01XXMLXXPO2026XXXEE01": {"name":"PUN 3 fasce PO_2026","first_seen":"2026-05-09","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "001135ESVFL01XXPORTOFFXLUG24XVAR": {"name":"Offerta EE PO variabile","first_seen":"2024-08-02","last_seen":"2025-07-31","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false}
+  }
+}

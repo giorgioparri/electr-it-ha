@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "vat_number": "01701180679",
+  "offers": {
+    "DOM2022": {"name":"DOMESTICO VARIABILE 2022","first_seen":"2022-01-01","last_seen":"2022-12-30","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false}
+  }
+}

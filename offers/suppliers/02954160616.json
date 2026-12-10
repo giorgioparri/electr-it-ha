@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "vat_number": "02954160616",
+  "offers": {
+    "001604ESFML01XX0526SPDFC2026EE02": {"name":"SICURA 12 FISSA LUCE","first_seen":"2026-05-15","last_seen":"2026-05-31","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "001604ESFML01XX0626SPDFC2026EE01": {"name":"SICURA 12 FISSA LUCE","first_seen":"2026-06-05","last_seen":"2026-06-29","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "001604ESFML01XX0726SPDFC2026EE01": {"name":"SICURA 12 FISSA LUCE","first_seen":"2026-07-07","last_seen":"2026-07-31","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "001604ESVFL01XX02262CAVC2026EE02": {"name":"SECONDE CASE LUCE 2","first_seen":"2026-04-16","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "001604ESVFL01XX0226DO1VC2026EE02": {"name":"SERENA VARIABILE LUCE 2","first_seen":"2026-04-16","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "001604ESVFL01XX0226GRDVD2026EE02": {"name":"DOMESTICI GRADUALI VARIABILI 2","first_seen":"2026-04-16","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "001604ESVFL01XX0226LPTVC2026EE02": {"name":"LUCE PER TE VARIABILE 2","first_seen":"2026-04-16","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "001604ESVFL01XX0226WB1VC2026EE01": {"name":"SMART LUCE VARIABILE","first_seen":"2026-03-19","last_seen":"2026-04-13","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "001604ESVFL01XX0226WB1VC2026EE02": {"name":"SMART LUCE VARIABILE 2","first_seen":"2026-04-16","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "001604ESVFL01XX0FCHIARALUCE02306": {"name":"CHIARA LUCE FAMILY","first_seen":"2024-08-02","last_seen":"2024-10-10","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "001604ESVFL01XXDUALENERGYMETANOE": {"name":"METANOSUD DUAL ENERGY","first_seen":"2024-10-23","last_seen":"2024-11-10","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "001604ESVFL01XXFLEXFAMILYLUC1024": {"name":"FUTURA FLEX FAMILY LUCE","first_seen":"2024-10-23","last_seen":"2024-11-10","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "001604ESVFL01XXFUT0RLX0E0FMLYBAS": {"name":"Futura Relax Family Energy BASE","first_seen":"2024-08-02","last_seen":"2024-10-10","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "001604ESVFL01XXFUT0RLX0E0FMLYSDD": {"name":"Futura Relax Family Energy SDD","first_seen":"2024-08-02","last_seen":"2024-10-10","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "001604ESVFL01XXFUT0RLX0E0FMLYWEB": {"name":"Futura Relax Family Energy WEB","first_seen":"2024-08-02","last_seen":"2024-10-10","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "001604ESVFL01XXFUT0RLX0EE0FAMILY": {"name":"Futura Relax Family Energy WEB+SDD","first_seen":"2024-08-02","last_seen":"2024-10-10","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "001604ESVFL01XXMSCOMFORTLUCE1024": {"name":"COMFORT LUCE","first_seen":"2024-10-23","last_seen":"2024-11-10","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false}
+  }
+}

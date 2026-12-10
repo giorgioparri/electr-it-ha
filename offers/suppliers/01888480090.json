@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "vat_number": "01888480090",
+  "offers": {
+    "039945ESVFL01XXXEEFLEXHOMXXX0125": {"name":"FLE-X  Home Energia - PUN + Spread","first_seen":"2025-01-17","last_seen":"2025-03-31","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "039945ESVFL01XXXEEFLEXHOMXXX0126": {"name":"FLE-X  Home Energia - PUN + Spread","first_seen":"2026-01-17","last_seen":"2026-04-10","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "039945ESVFL01XXXEEFLEXHOMXXX0425": {"name":"FLE-X  Home Energia - PUN + Spread","first_seen":"2025-05-14","last_seen":"2025-06-30","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "039945ESVFL01XXXEEFLEXHOMXXX0426": {"name":"FLEX Home Energia Elettrica","first_seen":"2026-04-09","last_seen":"2026-07-10","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "039945ESVFL01XXXEEFLEXHOMXXX0724": {"name":"FLE-X  Home Energia - PUN + Spread","first_seen":"2024-07-20","last_seen":"2024-09-30","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "039945ESVFL01XXXEEFLEXHOMXXX0725": {"name":"FLE-X  Home Energia - PUN + Spread","first_seen":"2025-07-09","last_seen":"2025-09-30","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "039945ESVFL01XXXEEFLEXHOMXXX0726": {"name":"FLEX Home Energia Elettrica","first_seen":"2026-07-11","last_seen":"2026-10-10","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "039945ESVFL01XXXEEFLEXHOMXXX1024": {"name":"FLE-X  Home Energia - PUN + Spread","first_seen":"2024-10-10","last_seen":"2024-12-31","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "039945ESVFL01XXXEEFLEXHOMXXX1025": {"name":"FLE-X  Home Energia - PUN + Spread","first_seen":"2025-10-03","last_seen":"2026-01-10","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "039945ESVFL01XXXEEFLEXHOMXXX1026": {"name":"FLEX Home Energia Elettrica","first_seen":"2026-10-11","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "039945ESVFL01XXXEESPEXHOMXXX0125": {"name":"SPECIAL X HOME - Energia - PUN + Spread","first_seen":"2025-01-17","last_seen":"2025-03-31","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "039945ESVFL01XXXEESPEXHOMXXX0425": {"name":"SPECIAL X HOME - Energia - PUN + Spread","first_seen":"2025-05-14","last_seen":"2025-06-30","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "039945ESVFL01XXXEESPEXHOMXXX0724": {"name":"SPECIAL X HOME - Energia - PUN + Spread","first_seen":"2024-07-20","last_seen":"2024-09-30","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "039945ESVFL01XXXEESPEXHOMXXX1024": {"name":"SPECIAL X HOME - Energia - PUN + Spread","first_seen":"2024-10-10","last_seen":"2024-12-31","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false}
+  }
+}

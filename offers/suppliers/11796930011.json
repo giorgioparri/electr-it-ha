@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "vat_number": "11796930011",
+  "offers": {
+    "027091ESVFL04XX2026DOMFAMILYWEBX": {"name":"SE_EE_PUN_DOM_WEB - Pun Domestico","first_seen":"2026-05-12","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "027091ESVFL04XX2026DOMSICURAWEBX": {"name":"SE_EE_PUN_DOM_CS WEB - Pun Domestico Logicard","first_seen":"2026-05-12","last_seen":"2026-11-13","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "027091ESVFL08XX2024DOMFAMILYWEBX": {"name":"SE EE PUN DOM WEB Pun Domestico","first_seen":"2024-08-08","last_seen":"2024-08-31","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "027091ESVFL09XX2024DOMFAMILYWEBX": {"name":"SE EE PUN DOM WEB Pun Domestico","first_seen":"2024-09-01","last_seen":"2026-05-11","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "027091ESVFL11XX2024DOMSICURAWEBX": {"name":"SE_EE_PUN_DOM_CS WEB - PUN DOMESTICO LOGICARD","first_seen":"2024-11-08","last_seen":"2026-05-11","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "027091ESVFL11XX2026DOMSICURAWEBX": {"name":"SE_EE_PUN_DOM_CS WEB - Pun Domestico Logicard","first_seen":"2026-11-11","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false}
+  }
+}

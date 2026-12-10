@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "vat_number": "06912920821",
+  "offers": {
+    "035853ESVFL01XXVARIABILE.01.2022": {"name":"VARIABILE PUN+20","first_seen":"2022-10-19","last_seen":"2024-06-03","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "VARIABILE": {"name":"VARIABILE PUN+20","first_seen":"2022-08-01","last_seen":"2023-11-28","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false}
+  }
+}

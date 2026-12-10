@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "vat_number": "02803430780",
+  "offers": {
+    "002367ESFFL01XXLRELAXFISSO12MONO": {"name":"Offerta CCR Energia “Luce RELAX Fix12 Mono”","first_seen":"2026-10-14","last_seen":"2026-10-31","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "002367ESFFL01XXLRELAXFISSO12TREF": {"name":"Offerta CCR Energia “Luce RELAX Fix12”","first_seen":"2026-10-14","last_seen":"2026-10-31","status":"complete","residence":"all","price_type":"fixed","time_bands":"f1_f2_f3","dual":false},
+    "002367ESFFL01XXLRELAXFISSO24BUSI": {"name":"Offerta CCR Energia “Luce RELAX Fix24 BUSINESS","first_seen":"2026-11-06","last_seen":null,"status":"complete","residence":"all","price_type":"fixed","time_bands":"f1_f2_f3","dual":false},
+    "002367ESFFL01XXLRELAXFISSO24MONO": {"name":"Offerta CCR Energia “Luce RELAX Fix24 Mono”","first_seen":"2026-10-14","last_seen":"2026-11-30","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "002367ESFFL01XXLRELAXFISSO24TREF": {"name":"Offerta CCR Energia “Luce RELAX Fix24”","first_seen":"2026-10-14","last_seen":null,"status":"complete","residence":"all","price_type":"fixed","time_bands":"f1_f2_f3","dual":false},
+    "002367ESVFL01XX0000000CCREEFASCE": {"name":"SEGUI IL MERCATO EE - USO DOMESTICO","first_seen":"2024-07-07","last_seen":"2026-03-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "002367ESVFL01XXPUNENERGIAFACILED": {"name":"EnergiaFacile DOMESTICO","first_seen":"2026-04-22","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false}
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "vat_number": "11014291006",
+  "offers": {
+    "019850ESFML01XXEEDOM0426SICWEB24": {"name":"DOMESTICO_EE_WEB_SICURA24_0426","first_seen":"2026-10-10","last_seen":"2026-10-31","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "019850ESVFL01XXEEDOM010426PUNWEB": {"name":"DOMESTICO_EE_WEB_PUN_0426","first_seen":"2026-04-15","last_seen":"2026-11-30","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "019850ESVFL01XXEEDOM010625PUNWEB": {"name":"DOMESTICO_EE_WEB_PUN_0625","first_seen":"2025-07-16","last_seen":"2026-03-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "019850ESVFL01XXEEDOM011224PUNWEB": {"name":"DOMESTICO_EE_WEB_PUN_1224","first_seen":"2025-02-01","last_seen":"2025-05-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "019850ESVFL01XXEEDOM426PUNCONVDP": {"name":"DOMESTICO_EE_CONVENZIONE_DIPENDENTI_PUN_0426","first_seen":"2026-04-17","last_seen":"2026-11-30","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "019850ESVFL01XXEEPUN010724DOMESY": {"name":"DOMESTICO_EASY_PUN_0724","first_seen":"2024-07-04","last_seen":"2024-12-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "019850ESVFL01XXEEPUN010724DOMSTA": {"name":"DOMESTICO_STANDARD_PUN_0724","first_seen":"2024-07-04","last_seen":"2024-11-30","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "019850ESVFL01XXEEPUN010724DOMWEB": {"name":"DOMESTICO_WEB_PUN_0724","first_seen":"2024-07-16","last_seen":"2024-12-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "019850ESVFL01XXEEPUN0724DOMSTASB": {"name":"DOMESTICO_STANDARD_PUN_0724_SB","first_seen":"2024-07-12","last_seen":"2024-07-12","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false}
+  }
+}

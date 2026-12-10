@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "vat_number": "14874331003",
+  "offers": {
+    "028232ESFML02XX000000DOMEPROSOLU": {"name":"DOMESTICO LUCE FISSO","first_seen":"2024-08-13","last_seen":"2024-08-20","status":"partial","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "028232ESVML01XX0000000DOMEVARIAB": {"name":"DOMESTICO LUCE VARIABILE","first_seen":"2024-08-13","last_seen":"2024-08-20","status":"partial","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "028232ESVML01XX0000DOMEPROELEDOM": {"name":"DOMESTICI PRO ELETTRICO","first_seen":"2024-08-13","last_seen":"2024-08-20","status":"partial","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "028232ESVML02XX0000000000SINEPUN": {"name":"DOMESTICO LUCE SPECIAL","first_seen":"2024-08-13","last_seen":"2024-08-20","status":"partial","residence":"all","price_type":"indexed","time_bands":"mono","dual":false}
+  }
+}

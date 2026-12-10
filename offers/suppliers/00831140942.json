@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "vat_number": "00831140942",
+  "offers": {
+    "000177ESVML01XX00000000000PUNDMS": {"name":"Idea_Luce_Casa","first_seen":"2024-07-04","last_seen":"2024-09-30","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f23","dual":false},
+    "000177ESVML01XX0000000000RPNDDMS": {"name":"Idea_Premium_Luce_Casa","first_seen":"2024-07-04","last_seen":"2024-09-30","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f23","dual":false},
+    "000177ESVML01XX000000000PUNDDCMS": {"name":"Idea_Risparmio_Luce_Casa","first_seen":"2024-07-04","last_seen":"2024-09-30","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f23","dual":false}
+  }
+}

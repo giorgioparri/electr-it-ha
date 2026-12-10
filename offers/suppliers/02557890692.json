@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "vat_number": "02557890692",
+  "offers": {
+    "028385ESVFL01XXPUN_10_DOM_0123V2": {"name":"PUN_10_DOM_0123V2","first_seen":"2023-03-02","last_seen":"2023-12-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false}
+  }
+}

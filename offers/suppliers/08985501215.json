@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "vat_number": "08985501215",
+  "offers": {
+    "028269ESVFL01XXAGDM100EEPO001001": {"name":"FLEXPODM24A","first_seen":"2024-08-13","last_seen":"2024-12-31","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "028269ESVML01XXCASALUCE260821001": {"name":"100 CASA LUCE VARIABILE","first_seen":"2026-09-23","last_seen":"2026-10-05","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "028269ESVOL01XXAADM100EEPO001001": {"name":"FLEXPODM25A","first_seen":"2025-06-17","last_seen":"2025-12-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false}
+  }
+}

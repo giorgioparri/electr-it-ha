@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "vat_number": "04451910246",
+  "offers": {
+    "041342ESVML01XX0426ARIAWEBCALUCE": {"name":"ARIA WEB CASA LUCE","first_seen":"2026-05-08","last_seen":"2026-09-07","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "041342ESVML01XX0426EEARIAESSC144": {"name":"ENERGIA ESSENZIALE CASA","first_seen":"2026-05-08","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "041342ESVML01XX0426EEARIAESSC180": {"name":"ENERGIA ESSENZIALE CASA PLUS","first_seen":"2026-05-08","last_seen":"2026-09-07","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "041342ESVML01XX0426EEARIAFAFRI72": {"name":"FAMILY AND FRIENDS LUCE","first_seen":"2026-05-08","last_seen":"2026-09-07","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "041342ESVML01XX0426EEARIAVITTPUD": {"name":"ENERGIA VITTORIA PUD","first_seen":"2026-05-08","last_seen":"2026-06-26","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":true},
+    "041342ESVML01XX0526EEARIACLASCAS": {"name":"ARIA CLASSIC CASA REV","first_seen":"2026-05-08","last_seen":"2026-09-07","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "041342ESVML01XX0526EEARIAESSCASA": {"name":"ENERGIA ESSENZIALE CASA REV","first_seen":"2026-05-08","last_seen":"2026-09-07","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "041342ESVML01XX0626ARIA50SPECIAL": {"name":"POWER 50 SPECIAL","first_seen":"2026-06-27","last_seen":"2026-09-07","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":true},
+    "041342ESVML01XX0626EEINSCASAARIA": {"name":"SEMPRE INSIEME LUCE","first_seen":"2026-07-02","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":true},
+    "041342ESVML01XX0826ARIAEEDINAPUD": {"name":"ENERGIA DINAMICA PUD","first_seen":"2026-08-11","last_seen":"2026-09-07","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":true}
+  }
+}

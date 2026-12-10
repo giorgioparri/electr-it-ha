@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "vat_number": "09080630966",
+  "offers": {
+    "024349ESVFL01XXDINAMC25200241101": {"name":"DINAMICA CASA 2.5_20 SP","first_seen":"2026-01-22","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false}
+  }
+}

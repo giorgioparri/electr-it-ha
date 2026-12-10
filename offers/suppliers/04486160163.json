@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "vat_number": "04486160163",
+  "offers": {
+    "036310ESVFL01XX00000EE01DSP25ECO": {"name":"LUCE CASA SPREAD","first_seen":"2025-01-25","last_seen":"2026-04-28","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "036310ESVFL01XX00000EE05DSP26SES": {"name":"OFFERTA INCARICA PARTNER CASA ENERGIA","first_seen":"2026-04-29","last_seen":"2026-08-25","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "036310ESVFL01XX00000EE06DSP25MNZ": {"name":"LUCE CASA SPREAD","first_seen":"2025-01-25","last_seen":"2025-02-25","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "036310ESVFL01XX00000EE06DSP26MNZ": {"name":"LUCE CASA SPREAD","first_seen":"2025-10-18","last_seen":"2026-04-28","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "036310ESVFL01XX0000EE04DSP26AURA": {"name":"OFFERTA FASTSERVICE CASA AURA LUCE","first_seen":"2026-04-29","last_seen":"2026-08-25","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "036310ESVFL01XX0000EE04DSP26BIOL": {"name":"OFFERTA FASTSERVICE CASA LUCE BIO","first_seen":"2026-04-23","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "036310ESVFL01XX000EE01DSP25ECOSC": {"name":"LUCE SECONDA CASA SPREAD","first_seen":"2025-01-25","last_seen":"2026-04-28","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "036310ESVFL01XX000EE04DSP26AMICA": {"name":"OFFERTA FASTSERVICE CASA LUCE AMICA","first_seen":"2026-06-01","last_seen":"2026-08-25","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "036310ESVFL02XX00000EE01DSP26ECO": {"name":"OFFERTA POWER CASA","first_seen":"2026-04-29","last_seen":"2026-08-25","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "036310ESVFL02XX00000EE06DSP26MNZ": {"name":"OFFERTA INCARICA CASA POWER","first_seen":"2026-04-29","last_seen":"2026-08-25","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "036310ESVFL02XX00000EE07DSP26GTC": {"name":"OFFERTA INCARICA POWER CASA","first_seen":"2026-04-29","last_seen":"2026-08-25","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "036310ESVFL02XX0000EE04DSP26FARO": {"name":"OFFERTA FASTSERVICE CASA FARO LUCE","first_seen":"2026-04-29","last_seen":"2026-08-25","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "036310ESVFL02XX000EE01DSP26ECOSC": {"name":"OFFERTA POWER SECONDA CASA","first_seen":"2026-04-29","last_seen":"2026-08-25","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "036310ESVFL02XX000EE06DSP26MNZRN": {"name":"OFFERTA INCARICA RINNOVO CASA POWER","first_seen":"2026-04-29","last_seen":"2026-08-25","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "036310ESVFL02XX00EE06DSP26MNZBIO": {"name":"OFFERTA INCARICA BIO CASA POWER","first_seen":"2026-04-29","last_seen":"2026-08-25","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false}
+  }
+}

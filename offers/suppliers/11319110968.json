@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "vat_number": "11319110968",
+  "offers": {
+    "035471ESFML01XXLUCETRASPARDOMFIX": {"name":"LUCE TRASPARENTE FIX DOMESTICI","first_seen":"2026-11-04","last_seen":null,"status":"complete","residence":"all","price_type":"fixed","time_bands":"f1_f2_f3","dual":false},
+    "035471ESVFL01XXVULNERABILIALFACA": {"name":"VULNERABILI_ALF_CASA","first_seen":"2024-10-11","last_seen":"2024-12-31","status":"partial","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "035471ESVFL07XXVULNERABILIALFACA": {"name":"VULNERABILI_ALF_CASA","first_seen":"2025-07-12","last_seen":"2025-12-31","status":"partial","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "035471ESVML01XX00000001LUCERELAX": {"name":"LUCE_RELAX - Seconde case","first_seen":"2026-04-08","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "035471ESVML01XXLUCETRASPARENTEDO": {"name":"LUCE TRASPARENTE DOMESTICI","first_seen":"2026-04-08","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false}
+  }
+}

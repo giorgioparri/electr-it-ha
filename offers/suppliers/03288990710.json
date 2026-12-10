@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "vat_number": "03288990710",
+  "offers": {
+    "000432ESFML01XXAPEBEEFLAT2026V01": {"name":"Bee Flat","first_seen":"2026-06-18","last_seen":"2026-08-17","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "000432ESFML01XXAPEBEEFLAT2026V02": {"name":"Bee Flat","first_seen":"2026-08-18","last_seen":"2026-09-24","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "000432ESFML01XXAPEBEEFLAT2026V03": {"name":"Bee Flat","first_seen":"2026-09-25","last_seen":"2026-10-09","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "000432ESFML01XXAPEBEEFLAT2026V04": {"name":"Bee Flat","first_seen":"2026-10-13","last_seen":"2026-11-09","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "000432ESFML01XXAPEBEEFLAT2026V05": {"name":"Bee Flat","first_seen":"2026-11-09","last_seen":null,"status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "000432ESVML01XX.APE.BEEFREE.2024": {"name":"Bee Free","first_seen":"2024-01-01","last_seen":"2024-06-19","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "000432ESVML01XXAPEBEEREADYX24S20": {"name":"Bee Ready","first_seen":"2024-07-05","last_seen":"2024-12-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "000432ESVML01XXAPEBEEREADYX25S20": {"name":"Bee Ready","first_seen":"2025-01-25","last_seen":"2025-12-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "000432ESVML01XXAPEBEEREADYX26S20": {"name":"Bee Ready","first_seen":"2026-02-11","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "000432ESVML01XX__BEEFREEX_072022": {"name":"Bee FreeX","first_seen":"2022-08-11","last_seen":"2022-12-30","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "000432ESVML01XX__BEEFREE__012023": {"name":"Bee Free","first_seen":"2023-01-06","last_seen":"2023-12-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "000432ESVML01XX__BEEFREE__072022": {"name":"Bee Free","first_seen":"2022-07-23","last_seen":"2022-12-30","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "000432ESVML02XXAPEBEEFREE2024V02": {"name":"Bee Free","first_seen":"2024-06-20","last_seen":"2024-07-04","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "000432ESVML03XXAPEBEEFREE2024S20": {"name":"Bee Free","first_seen":"2024-07-05","last_seen":"2024-12-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "000432ESVML03XXAPEBEEFREE2025S20": {"name":"Bee Free","first_seen":"2025-01-24","last_seen":"2025-12-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "000432ESVML03XXAPEBEEFREE2026S20": {"name":"Bee Free","first_seen":"2026-02-11","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "BEEFREEX_012022": {"name":"BEEFREEX","first_seen":"2022-01-13","last_seen":"2022-06-29","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "BEEFREE_012022": {"name":"BEEFREE","first_seen":"2022-01-13","last_seen":"2022-06-29","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "TOBEEFREEX_012022": {"name":"TO BEE FREEX","first_seen":"2022-01-27","last_seen":"2022-03-30","status":"partial","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "TOBEEFREEX_022022": {"name":"TO BEE FREEX","first_seen":"2022-04-27","last_seen":"2022-06-29","status":"partial","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "TOBEEFREE_012022": {"name":"TO BEE FREE","first_seen":"2022-01-13","last_seen":"2022-03-30","status":"partial","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "TOBEEFREE_022022": {"name":"TO BEE FREE","first_seen":"2022-04-27","last_seen":"2022-06-29","status":"partial","residence":"all","price_type":"indexed","time_bands":"mono","dual":false}
+  }
+}

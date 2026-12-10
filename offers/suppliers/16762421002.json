@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "vat_number": "16762421002",
+  "offers": {
+    "038226ESVFL01XXOKCASAENERGIA0000": {"name":"OK CASA ENERGIA","first_seen":"2026-10-28","last_seen":"2026-11-25","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "038226ESVFL02XXOKCASAENERGIA0000": {"name":"OK CASA ENERGIA","first_seen":"2026-10-30","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false}
+  }
+}

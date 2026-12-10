@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "vat_number": "03788060048",
+  "offers": {
+    "028539ESVML01XX0126EEARIAESSCASA": {"name":"ENERGIA ESSENZIALE CASA","first_seen":"2026-01-27","last_seen":"2026-11-12","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "028539ESVML01XX028539ETVFL01XXRE": {"name":"Classic Revoluce","first_seen":"2025-04-18","last_seen":"2025-06-30","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "028539ESVML01XX240115RVRESBSXXXX": {"name":"REVOLUCE LUX","first_seen":"2024-01-13","last_seen":"2024-02-29","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "028539ESVML01XXREVOCLASSIC00126A": {"name":"Classic Revoluce","first_seen":"2026-01-06","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "028539ESVML01XXREVOCLASSIC00126D": {"name":"Domestico Classic P.IVA","first_seen":"2026-01-23","last_seen":"2026-11-12","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "028539ESVML01XXREVOCLASSIC00725A": {"name":"Classic Revoluce","first_seen":"2025-07-05","last_seen":"2025-12-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "028539ESVML01XXREVOEVERYDAY0225A": {"name":"Enrica Everyday 3","first_seen":"2025-04-02","last_seen":"2025-04-07","status":"complete","residence":"resident","price_type":"indexed","time_bands":"mono","dual":false},
+    "028539ESVML01XXREVOEVERYDAY0225B": {"name":"Enrica Everyday 1,5","first_seen":"2025-04-02","last_seen":"2025-04-07","status":"complete","residence":"resident","price_type":"indexed","time_bands":"mono","dual":false},
+    "028539ESVML01XXREVOEVERYDAY0225C": {"name":"Enrica Everyday 4,5","first_seen":"2025-04-02","last_seen":"2025-04-07","status":"complete","residence":"resident","price_type":"indexed","time_bands":"mono","dual":false},
+    "028539ESVML01XXREVOEVERYDAY0225D": {"name":"Enrica Everyday 6","first_seen":"2025-04-02","last_seen":"2025-04-07","status":"complete","residence":"resident","price_type":"indexed","time_bands":"mono","dual":false},
+    "028539ESVML01XXREVOEVERYDAY0225E": {"name":"Enrica Everyday 10","first_seen":"2025-04-02","last_seen":"2025-04-07","status":"complete","residence":"resident","price_type":"indexed","time_bands":"mono","dual":false},
+    "028539ESVML01XXREVOEVERYDAY0225F": {"name":"Enrica Everyday 15","first_seen":"2025-04-02","last_seen":"2025-04-07","status":"complete","residence":"resident","price_type":"indexed","time_bands":"mono","dual":false},
+    "028539ESVML01XXREVONEXT00000225A": {"name":"Enrica Next 3","first_seen":"2025-04-02","last_seen":"2025-04-07","status":"complete","residence":"non_resident","price_type":"indexed","time_bands":"mono","dual":false},
+    "028539ESVML01XXREVONEXT00000225B": {"name":"Enrica Next 1,5","first_seen":"2025-04-02","last_seen":"2025-04-07","status":"complete","residence":"non_resident","price_type":"indexed","time_bands":"mono","dual":false},
+    "028539ESVML01XXREVONEXT00000225C": {"name":"Enrica Next 4,5","first_seen":"2025-04-02","last_seen":"2025-04-07","status":"complete","residence":"non_resident","price_type":"indexed","time_bands":"mono","dual":false},
+    "028539ESVML01XXREVONEXT00000225D": {"name":"Enrica Next 6","first_seen":"2025-04-02","last_seen":"2025-04-07","status":"complete","residence":"non_resident","price_type":"indexed","time_bands":"mono","dual":false},
+    "028539ESVML01XXREVONEXT00000225E": {"name":"Enrica Next 10","first_seen":"2025-04-02","last_seen":"2025-04-07","status":"complete","residence":"non_resident","price_type":"indexed","time_bands":"mono","dual":false}
+  }
+}

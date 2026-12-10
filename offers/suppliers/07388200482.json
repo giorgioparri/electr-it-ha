@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "vat_number": "07388200482",
+  "offers": {
+    "042441ESVML01XX00000WATTIAMOLUCE": {"name":"Wattiamo Luce","first_seen":"2025-08-05","last_seen":"2026-05-16","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "042441ESVML01XX000WATTIAMOLUCE26": {"name":"Wattiamo Luce","first_seen":"2026-05-17","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "042441ESVML01XX00DEVRAPREMLUCE26": {"name":"Devra Premium Luce","first_seen":"2026-05-20","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "042441ESVML01XX0DEVRAFRIENDSLUCE": {"name":"Devra Friends Luce","first_seen":"2025-08-05","last_seen":"2025-12-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "042441ESVML01XX0DEVRAPREMIUMLUCE": {"name":"Devra Premium Luce","first_seen":"2025-08-05","last_seen":"2026-05-19","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "042441ESVML01XX0DEVRASMARTLUCE25": {"name":"Devra Smart Luce","first_seen":"2025-08-05","last_seen":"2025-12-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "042441ESVML01XX0DEVRASMARTLUCE26": {"name":"Devra Smart Luce","first_seen":"2026-06-05","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "042441ESVML01XXPREMIUMDUALLUCE26": {"name":"Devra Premium Luce Promo Dual","first_seen":"2026-06-05","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "042441ESVML04XX0DEVRASMARTLUCE25": {"name":"Devra Smart Luce","first_seen":"2026-04-17","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false}
+  }
+}

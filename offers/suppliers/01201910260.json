@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "vat_number": "01201910260",
+  "offers": {
+    "NIZCL2427042201": {"name":"NUOVA IMPRONTA ZERO CASA LUCE","first_seen":"2022-05-05","last_seen":"2022-05-18","status":"partial","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "NIZCL2427042202": {"name":"NUOVA IMPRONTA ZERO CASA LUCE","first_seen":"2022-05-05","last_seen":"2022-05-18","status":"partial","residence":"all","price_type":"fixed","time_bands":"f1_f23","dual":false},
+    "NIZCL24B27042201": {"name":"NUOVA IMPRONTA ZERO CASA LUCE BONUS","first_seen":"2022-05-05","last_seen":"2022-05-18","status":"partial","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "NIZCL24B27042202": {"name":"NUOVA IMPRONTA ZERO CASA LUCE BONUS","first_seen":"2022-05-05","last_seen":"2022-05-18","status":"partial","residence":"all","price_type":"fixed","time_bands":"f1_f23","dual":false},
+    "PNCLM_GO01042201": {"name":"PREZZO NETTO NATURA CASA LUCE MEDIUM","first_seen":"2022-04-29","last_seen":"2022-05-01","status":"partial","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "PNCLM_GO01042202": {"name":"PREZZO NETTO NATURA CASA LUCE MEDIUM","first_seen":"2022-04-29","last_seen":"2022-05-01","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f23","dual":false},
+    "PNCLM_GO03052201": {"name":"PREZZO NETTO NATURA CASA LUCE MEDIUM","first_seen":"2022-05-05","last_seen":"2022-07-04","status":"partial","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "PNCLM_GO03052202": {"name":"PREZZO NETTO NATURA CASA LUCE MEDIUM","first_seen":"2022-05-05","last_seen":"2022-07-04","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f23","dual":false},
+    "PNCLS_GO03052201": {"name":"PREZZO NETTO NATURA CASA LUCE SMALL","first_seen":"2022-05-05","last_seen":"2022-07-04","status":"partial","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "PNCLS_GO03052202": {"name":"PREZZO NETTO NATURA CASA LUCE SMALL","first_seen":"2022-05-05","last_seen":"2022-07-04","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f23","dual":false}
+  }
+}

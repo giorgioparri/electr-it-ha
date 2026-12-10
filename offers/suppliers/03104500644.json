@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "vat_number": "03104500644",
+  "offers": {
+    "038993ESFML01XXRCASAFISSA0000001": {"name":"R-CASA FISSA","first_seen":"2024-08-01","last_seen":"2024-12-31","status":"partial","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "038993ESVFL01XXRCASAVARIABILE001": {"name":"R-CASA VARIABILE","first_seen":"2024-08-01","last_seen":"2024-12-31","status":"partial","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "038993ESVML01XXRNEXTFLEXMONO1003": {"name":"R-NEXT FLESSIBILE MONO","first_seen":"2024-12-14","last_seen":"2025-01-07","status":"partial","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "038993ESVML02XXRNEXTFLEXMONO1003": {"name":"R-NEXT FLESSIBILE MONO","first_seen":"2024-12-17","last_seen":"2025-01-07","status":"partial","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "038993ESVOL01XXRNEXTFLEX10000002": {"name":"R-NEXT FLESSIBILE","first_seen":"2024-12-18","last_seen":"2025-01-07","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "038993ESVOL02XXRNEXTFLEX10000002": {"name":"R-NEXT FLESSIBILE","first_seen":"2024-12-17","last_seen":"2025-01-07","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "038993ESVOL03XXRNEXTMOBI10000002": {"name":"R-NEXT MOBILITY","first_seen":"2024-12-17","last_seen":"2025-01-07","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false}
+  }
+}

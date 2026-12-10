@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "vat_number": "02753870696",
+  "offers": {
+    "038170ESVML01XXVLTLUCEBONCASA100": {"name":"VOLTA GAS BONUS CASA 1.0","first_seen":"2025-03-07","last_seen":"2025-06-30","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "038170ESVML01XXVLTLUCEGOLCASA100": {"name":"VOLTA LUCE GOLD CASA 1.0","first_seen":"2025-03-07","last_seen":"2025-06-30","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "038170ESVML01XXVLTLUCELIGCASA100": {"name":"VOLTA LUCE LIGHT CASA 1.0","first_seen":"2025-03-07","last_seen":"2025-06-30","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "038170ESVML01XXVLTLUCEMEDCASA100": {"name":"VOLTA LUCE MEDIUM CASA 1.0","first_seen":"2025-03-07","last_seen":"2025-06-30","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "038170ESVML01XXVLTLUCESILCASA100": {"name":"VOLTA LUCE SILVER CASA 1.0","first_seen":"2025-03-07","last_seen":"2025-06-30","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "038170ESVML01XXVLTLUCESOFCASA100": {"name":"VOLTA LUCE SOFT CASA 1.0","first_seen":"2025-03-07","last_seen":"2025-06-30","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "038170ESVML02XXLUCEBUSIMEDIUM101": {"name":"VOLTA LUCE MEDIUM CASA 1.0","first_seen":"2026-01-15","last_seen":"2026-08-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "038170ESVML02XXLUCEBUSISILVER101": {"name":"VOLTA LUCE SILVER CASA 1.0","first_seen":"2026-01-15","last_seen":"2026-08-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "038170ESVML02XXSDLUCECASAMONO302": {"name":"SUPER DINAMICO MONO LUCE CASA 3.2","first_seen":"2024-11-08","last_seen":"2024-12-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "038170ESVML02XXVLTLUCESOFCASA102": {"name":"VOLTA LUCE SOFT CASA 1.0","first_seen":"2026-01-15","last_seen":"2026-09-30","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "038170ESVML03XXVLTLUCEGOLCASA102": {"name":"VOLTA LUCE GOLD CASA 1.2","first_seen":"2026-01-15","last_seen":"2026-09-30","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "038170ESVML03XXVLTLUCELIGCASA102": {"name":"VOLTA LUCE LIGHT CASA 1.0","first_seen":"2026-01-15","last_seen":"2026-09-30","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "038170ESVML03XXVLTLUCEMEDCASA102": {"name":"VOLTA LUCE MEDIUM CASA 1.0","first_seen":"2026-01-15","last_seen":"2026-09-30","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "038170ESVML03XXVLTLUCESILCASA102": {"name":"VOLTA LUCE SILVER CASA 1.0","first_seen":"2026-01-15","last_seen":"2026-09-30","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false}
+  }
+}

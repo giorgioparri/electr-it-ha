@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "vat_number": "10027190015",
+  "offers": {
+    "003332ESFFL01XXEDSFDAXAF260510RX": {"name":"SICURA VERDE CASA FASCE","first_seen":"2026-05-06","last_seen":"2026-06-15","status":"complete","residence":"all","price_type":"fixed","time_bands":"f1_f2_f3","dual":false},
+    "003332ESFFL01XXEDSFDAXAF260910RX": {"name":"SICURA VERDE CASA FASCE - 36","first_seen":"2026-09-15","last_seen":"2026-09-15","status":"complete","residence":"all","price_type":"fixed","time_bands":"f1_f2_f3","dual":false},
+    "003332ESFFL01XXEDSFDAXAF260920RX": {"name":"SICURA VERDE CASA FASCE - 36","first_seen":"2026-09-16","last_seen":"2026-09-22","status":"complete","residence":"all","price_type":"fixed","time_bands":"f1_f2_f3","dual":false},
+    "003332ESFFL01XXEDSFDAXAF260930RX": {"name":"SICURA VERDE CASA FASCE - 37","first_seen":"2026-10-07","last_seen":"2026-10-07","status":"complete","residence":"all","price_type":"fixed","time_bands":"f1_f2_f3","dual":false},
+    "003332ESFFL01XXEDSFDLXAF260510RX": {"name":"SICURA VERDE CASA FASCE","first_seen":"2026-05-06","last_seen":"2026-06-15","status":"complete","residence":"all","price_type":"fixed","time_bands":"f1_f2_f3","dual":false},
+    "003332ESFFL01XXEDSFDLXAF260910RX": {"name":"SICURA VERDE CASA FASCE - 36","first_seen":"2026-09-15","last_seen":"2026-09-15","status":"complete","residence":"all","price_type":"fixed","time_bands":"f1_f2_f3","dual":false},
+    "003332ESFFL01XXEDSFDLXAF260920RX": {"name":"SICURA VERDE CASA FASCE - 36","first_seen":"2026-09-16","last_seen":"2026-09-22","status":"complete","residence":"all","price_type":"fixed","time_bands":"f1_f2_f3","dual":false},
+    "003332ESFFL01XXEDSFDLXAF260930RX": {"name":"SICURA VERDE CASA FASCE - 37","first_seen":"2026-10-07","last_seen":"2026-10-07","status":"complete","residence":"all","price_type":"fixed","time_bands":"f1_f2_f3","dual":false},
+    "003332ESFFL01XXEDSFDSXAF260510RX": {"name":"SICURA VERDE CASA FASCE","first_seen":"2026-05-06","last_seen":"2026-06-15","status":"complete","residence":"all","price_type":"fixed","time_bands":"f1_f2_f3","dual":false},
+    "003332ESVFL01XXD000000EDMIAU2312": {"name":"PER NOI","first_seen":"2023-04-05","last_seen":"2023-12-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "003332ESVFL01XXD000000EDMIXX2301": {"name":"SEMPRE VERDE CASA","first_seen":"2022-10-18","last_seen":"2023-01-14","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "003332ESVFL01XXD000000EDMIXX2304": {"name":"SEMPRE VERDE CASA","first_seen":"2023-01-25","last_seen":"2023-04-14","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "003332ESVFL01XXD000000EDMIXX2401": {"name":"SEMPRE VERDE CASA","first_seen":"2024-01-11","last_seen":"2024-01-12","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "003332ESVFL01XXEDSIDAXAF26071SRX": {"name":"SEMPRE VERDE CASA SPREAD FASCE","first_seen":"2026-05-05","last_seen":"2026-07-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "003332ESVFL01XXEDSIDAXAF26101SRX": {"name":"SEMPRE VERDE CASA SPREAD FASCE","first_seen":"2026-10-07","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "003332ESVFL01XXEDSIDLXAF26071SRX": {"name":"SEMPRE VERDE CASA SPREAD FASCE","first_seen":"2026-05-06","last_seen":"2026-07-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "003332ESVFL01XXEDSIDLXAF26101SRX": {"name":"SEMPRE VERDE CASA SPREAD FASCE","first_seen":"2026-10-07","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "003332ESVFL01XXEDSIDSXAF26071SRX": {"name":"SEMPRE VERDE CASA SPREAD FASCE","first_seen":"2026-05-06","last_seen":"2026-07-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "EDMIMX2204": {"name":"SEMPRE VERDE CASA","first_seen":"2022-02-02","last_seen":"2022-04-29","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "EDMIMX2204_1": {"name":"SEMPRE VERDE CASA","first_seen":"2022-05-01","last_seen":"2022-06-29","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "EDMITX2204": {"name":"SEMPRE VERDE CASA","first_seen":"2022-02-02","last_seen":"2022-04-29","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "EDMITX2204_1": {"name":"SEMPRE VERDE CASA","first_seen":"2022-05-01","last_seen":"2022-06-29","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false}
+  }
+}

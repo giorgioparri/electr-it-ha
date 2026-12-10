@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "vat_number": "01476410624",
+  "offers": {
+    "002955ESVFL02XXMIWAFAMILTRIOPLUS": {"name":"LUCE FAMILY TRIO PLUS","first_seen":"2026-10-01","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "002955ESVFL02XXMIWAFAMITRIOEXTRA": {"name":"LUCE FAMILY TRIO EXTRA","first_seen":"2026-10-01","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "002955ESVFL02XXMIWFAMITRIOSTRONG": {"name":"LUCE FAMILY TRIO STRONG","first_seen":"2026-10-01","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "002955ESVML01XXFA_MO_BAS_MIWA_EN": {"name":"Family Luce Basic","first_seen":"2022-09-28","last_seen":"2024-12-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "002955ESVML01XXMIWAFAMILMONOPLUS": {"name":"LUCE FAMILY MONO PLUS","first_seen":"2026-10-01","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "002955ESVML01XXMIWAFAMIMONOBASIC": {"name":"LUCE FAMILY BASIC","first_seen":"2026-04-21","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "002955ESVML01XXMIWALUCFAMFLATNOW": {"name":"LUCE FAMILY FLAT NOW","first_seen":"2026-09-19","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "002955ESVML01XXMIWALUCFAMIFLATSP": {"name":"LUCE FAMILY FLAT SPECIAL","first_seen":"2026-09-12","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "002955ESVML02XXFAMILYLUCEFLATWEB": {"name":"MIWA FLAT LUCE WEB","first_seen":"2026-05-01","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "002955ESVML02XXMIWAFAMILMONOPLUS": {"name":"LUCE FAMILY MONO PLUS","first_seen":"2026-10-01","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "002955ESVML02XXMIWAFAMIMONOEXTRA": {"name":"LUCE FAMILY MONO EXTRA","first_seen":"2026-10-01","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "002955ESVML02XXMIWAFAMMONOSTRONG": {"name":"LUCE FAMILY MONO STRONG","first_seen":"2026-10-01","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "Fam_Pun_22": {"name":"Fam_Pun_22","first_seen":"2022-01-05","last_seen":"2022-06-29","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "MIWAENESVFL01XXFABASIC": {"name":"Family Luce Basic","first_seen":"2022-07-01","last_seen":"2022-09-20","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false}
+  }
+}

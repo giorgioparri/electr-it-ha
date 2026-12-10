@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "vat_number": "03763540121",
+  "offers": {
+    "5256": {"name":"Canone Zero Verde","first_seen":"2022-03-18","last_seen":"2022-04-14","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "5257": {"name":"Insieme a te casa","first_seen":"2022-03-18","last_seen":"2022-04-14","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false}
+  }
+}

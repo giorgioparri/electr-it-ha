@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "vat_number": "09264091217",
+  "offers": {
+    "029749ESVFL01XX000000000000CSP20": {"name":"CENTRO SERVIZI POSTALI PUN 20","first_seen":"2023-10-24","last_seen":"2024-08-31","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "029749ESVFL01XX000000000EDL0122A": {"name":"EVO PUN FAMILY","first_seen":"2023-09-30","last_seen":"2023-12-31","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "029749ESVFL01XX000000000EVOPUN20": {"name":"EVO PUN 20 CASA","first_seen":"2023-10-20","last_seen":"2024-09-30","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "029749ESVFL01XX00000000LD202305V": {"name":"EVO PUN LUCE (SOCI)","first_seen":"2023-08-01","last_seen":"2023-12-31","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "029749ESVFL01XX00000000LD202310V": {"name":"EVO PUN 20 (SOCI)","first_seen":"2023-12-07","last_seen":"2024-05-31","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "029749ESVFL01XX00000000NEWSOCI20": {"name":"EVO NEW SOCI 20","first_seen":"2023-10-20","last_seen":"2024-09-30","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "029749ESVFL01XX0000000NEWPUN2324": {"name":"NEW EVO PUN 23-24","first_seen":"2023-10-04","last_seen":"2024-12-31","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "029749ESVFL01XX000000EDL20230908": {"name":"EVO PUN FAMILY 20K","first_seen":"2023-09-14","last_seen":"2023-12-31","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "029749ESVFL01XX000PUNDOM20230601": {"name":"CENTRO SERVIZI POSTALI HOME","first_seen":"2023-09-30","last_seen":"2023-12-31","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "029749ESVFL02XX000000000000CSP24": {"name":"CENTRO SERVIZI POSTALI PUN 20-2024 CASA","first_seen":"2024-01-25","last_seen":"2024-08-31","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "029749ESVFL02XX00000EVOPUN202024": {"name":"EVO PUN 20 CASA 2024","first_seen":"2024-01-25","last_seen":"2024-09-30","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "029749ESVFL08XXOGMEPUN2001042026": {"name":"EVO CASA PUN 20 GME 2026","first_seen":"2026-05-15","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false}
+  }
+}

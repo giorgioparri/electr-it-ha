@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "vat_number": "02673140691",
+  "offers": {
+    "030297ESVFL01XXz0SEMPLICEzFIXzZE": {"name":"DOMESTICO_SEMPLICE_FIX_ZELO","first_seen":"2026-05-10","last_seen":"2026-11-10","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "030297ESVFL01XXz0TOPzCASAzVRBzRV": {"name":"ZELO CASA TOP","first_seen":"2026-05-09","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "030297ESVFL01XXzDEIM200000000000": {"name":"Energia Domestici PUN FASCE","first_seen":"2024-07-22","last_seen":"2024-12-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "030297ESVFL01XXzUNICOCASAzVRBzZE": {"name":"DOMESTICO_UNICO_VARIABILE_ZELO","first_seen":"2026-05-10","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "030297ESVFL01XXzVARzBONUSCASAzZE": {"name":"ZELO Manutenzione Protetta LUCE (Manutenzione caldaia inclusa)","first_seen":"2026-05-24","last_seen":"2026-05-30","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false}
+  }
+}

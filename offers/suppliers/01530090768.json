@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "vat_number": "01530090768",
+  "offers": {
+    "041130ESVOL01XX0000000000000DPOX": {"name":"DIPENDENTI OX","first_seen":"2025-12-02","last_seen":"2025-12-10","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false}
+  }
+}

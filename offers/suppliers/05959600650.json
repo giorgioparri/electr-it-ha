@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "vat_number": "05959600650",
+  "offers": {
+    "036156ESVFL01XX00000000000000E99": {"name":"POWER DIGITAL","first_seen":"2024-11-06","last_seen":"2026-09-02","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "036156ESVFL01XX0000000000000E104": {"name":"036156ESVFL01XX0000000000000E104-ENERGIA FAMIGLIA RESIDENZIALE","first_seen":"2023-03-01","last_seen":"2024-11-15","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "036156ESVFL01XX0000000000000E111": {"name":"ENERGIA FAMIGLIA RESIDENZIALE","first_seen":"2023-07-05","last_seen":"2024-08-07","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "036156ESVFL01XX0000000000000E215": {"name":"POWER PREZZO FISSO BUSINESS","first_seen":"2024-11-15","last_seen":"2025-09-09","status":"complete","residence":"all","price_type":"fixed","time_bands":"f1_f2_f3","dual":false},
+    "036156ESVFL01XX0000000000000E216": {"name":"POWER FISSO 021 RESIDENZIALE","first_seen":"2024-11-15","last_seen":"2026-09-02","status":"complete","residence":"all","price_type":"fixed","time_bands":"f1_f2_f3","dual":false},
+    "036156ESVFL01XX0000000000000E230": {"name":"ENERGIA AMICI","first_seen":"2024-11-15","last_seen":"2024-11-15","status":"complete","residence":"all","price_type":"fixed","time_bands":"f1_f2_f3","dual":false}
+  }
+}

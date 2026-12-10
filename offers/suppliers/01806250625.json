@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "vat_number": "01806250625",
+  "offers": {
+    "038693ESFML01XX00000000000028174": {"name":"LUCE SPAZIALE","first_seen":"2026-01-24","last_seen":"2026-05-04","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "038693ESFML01XX00000000000031181": {"name":"LUCE SPAZIALE","first_seen":"2026-05-16","last_seen":"2026-07-30","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "038693ESFML01XX00000000000032462": {"name":"LUCE GALATTICA","first_seen":"2026-07-15","last_seen":"2026-09-30","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "038693ESFML01XX00000000000033911": {"name":"GALATTICA 2.0","first_seen":"2026-10-07","last_seen":"2026-10-28","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "038693ESFML01XX00000000000034737": {"name":"GALATTICA 2.0.","first_seen":"2026-11-03","last_seen":null,"status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "038693ESVOL01XX00000000000028970": {"name":"TERRA PUBBLICA","first_seen":"2026-01-24","last_seen":"2026-05-15","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "038693ESVOL01XX00000000000031208": {"name":"TERRA PUBBLICA","first_seen":"2026-05-16","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false}
+  }
+}

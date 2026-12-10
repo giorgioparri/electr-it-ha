@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "vat_number": "03469240547",
+  "offers": {
+    "025348ESVFL00XX025348ESVFL00XX13": {"name":"202309_EE_DOMESTICO","first_seen":"2024-05-10","last_seen":"2026-04-10","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "025348ESVFL48XXENERGIA0000000001": {"name":"2026_EE_STD_DOM","first_seen":"2026-04-11","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false}
+  }
+}

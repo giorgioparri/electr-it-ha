@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "vat_number": "03272140231",
+  "offers": {
+    "001715ESFML01XXOFFERTAEEFISSODOM": {"name":"PREZZO FISSO EE DOMESTICHE","first_seen":"2025-10-08","last_seen":"2026-01-31","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "001715ESFML01XXOFFERTAEEFIXDOME2": {"name":"PREZZO FISSO EE DOMESTICHE 2","first_seen":"2026-02-01","last_seen":"2026-03-20","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "001715ESFML01XXPREZZOFISSOCASAEE": {"name":"PREZZO FISSO CASA ENERGIA ELETTRICA","first_seen":"2026-10-23","last_seen":"2026-10-23","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "001715ESFML01XXPREZZOFIX02CASAEE": {"name":"PREZZO FIX CASA ENERGIA ELETTRICA","first_seen":"2026-10-24","last_seen":"2026-11-03","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "001715ESFML01XXPREZZOFIX03CASAEE": {"name":"PREZZO FIX CASA ENERGIA ELETTRICA","first_seen":"2026-11-04","last_seen":null,"status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "001715ESVFL01XXENERGIAVERDECASAV": {"name":"ENERGIA VERDE CASA","first_seen":"2026-10-23","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "001715ESVFL01XXLUCECASAVARIABILE": {"name":"LUCE CASA VARIABILE","first_seen":"2026-04-03","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "001715ESVFL01XXLUCECASAWEBVARIAB": {"name":"LUCE CASA WEB VARIABILE","first_seen":"2026-06-26","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "001715ESVFL01XXSCONTO20DOMESTIEE": {"name":"SCONTO 20 DOM EE","first_seen":"2024-04-20","last_seen":"2026-04-02","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f23","dual":false},
+    "001715ESVFL01XXSCONTO20PCVVERDEW": {"name":"SCONTO20PCVVERDEWEB","first_seen":"2022-10-07","last_seen":"2022-12-30","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f23","dual":false},
+    "001715ESVFL01XXSCONTO20PCV_VERDE": {"name":"SCONTO20PCVVERDE","first_seen":"2022-10-04","last_seen":"2022-12-30","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f23","dual":false},
+    "001715ESVFL01XX_SCONTO_20_DOM_EE": {"name":"SCONTO 20 DOM EE","first_seen":"2023-06-11","last_seen":"2024-04-18","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f23","dual":false},
+    "001715ESVFL01XX_SCONTO_20_PCV_EE": {"name":"SCONTO20PCV","first_seen":"2022-10-04","last_seen":"2023-06-08","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f23","dual":false},
+    "SCONTO20PCV": {"name":"SCONTO20PCV","first_seen":"2022-01-01","last_seen":"2022-10-03","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f23","dual":false},
+    "SCONTO20PCVVERDE": {"name":"SCONTO20PCVVERDE","first_seen":"2022-01-01","last_seen":"2022-10-03","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f23","dual":false},
+    "SCONTO20PCVVERDEWEB": {"name":"SCONTO20PCVVERDEWEB","first_seen":"2022-01-01","last_seen":"2022-10-03","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f23","dual":false},
+    "SCONTO6PERCENTO": {"name":"SCONTO6PERCENTO","first_seen":"2022-01-01","last_seen":"2022-03-30","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f23","dual":false},
+    "SCONTO6PERCENTOPEVERDE": {"name":"SCONTO6PERCENTOPEVERDE","first_seen":"2022-01-27","last_seen":"2022-03-30","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f23","dual":false},
+    "SCONTO6PERCENTOVERDE": {"name":"SCONTO6PERCENTOVERDE","first_seen":"2022-01-01","last_seen":"2022-01-15","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f23","dual":false},
+    "SCONTO6PERCENTOVERDEWEB": {"name":"SCONTO6PERCENTOVERDEWEB","first_seen":"2022-01-01","last_seen":"2022-01-15","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f23","dual":false},
+    "SCONTO6PERCENTOVERDE_WEB": {"name":"SCONTO6PERCENTOVERDEWEB","first_seen":"2022-01-27","last_seen":"2022-03-30","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f23","dual":false}
+  }
+}

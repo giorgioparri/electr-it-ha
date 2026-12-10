@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "vat_number": "05276040655",
+  "offers": {
+    "022801ESVFL01XXLUCECHIARAFD3FX01": {"name":"MSG LUCE CHIARA FLEX","first_seen":"2026-01-23","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "022801ESVFL01XXPUNDOMMET2024EE01": {"name":"MSG_LUCE_PUN_D","first_seen":"2024-08-08","last_seen":"2024-09-09","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "PUN_multi_UD_04_20_Rev1.2": {"name":"MSG_LUCE_PUN_D","first_seen":"2022-01-01","last_seen":"2022-05-25","status":"partial","residence":"all","price_type":"indexed","time_bands":"mono","dual":false}
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "vat_number": "09416200963",
+  "offers": {
+    "030445ESVML01XX000000PUNRES0MONO": {"name":"PUN_RES mono","first_seen":"2024-09-06","last_seen":"2024-12-31","status":"partial","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "030445ESVML01XX00000PUN10RESCONV": {"name":"PUN10_RES_convenzione","first_seen":"2024-09-05","last_seen":"2024-09-06","status":"partial","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "030445ESVML01XX0000PUN10RES0MONO": {"name":"PUN10_RES mono","first_seen":"2024-09-06","last_seen":"2024-09-06","status":"partial","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "030445ESVML01XX000PUNRES0MONOSIC": {"name":"PUN_RES mono_SICILIA","first_seen":"2024-09-06","last_seen":"2024-09-06","status":"partial","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "030445ESVML01XX00PUN10RES0MONO60": {"name":"PUN10_RES mono-60","first_seen":"2024-09-06","last_seen":"2024-09-06","status":"partial","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "030445ESVML01XX0PUNRES0MONOSIC10": {"name":"PUN_RES mono SIC 10","first_seen":"2024-09-06","last_seen":"2024-09-06","status":"partial","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "030445ESVML01XXPUN10RES0MONO0SIC": {"name":"PUN10_RES mono SICILIA","first_seen":"2024-09-06","last_seen":"2024-09-06","status":"partial","residence":"all","price_type":"indexed","time_bands":"mono","dual":false}
+  }
+}

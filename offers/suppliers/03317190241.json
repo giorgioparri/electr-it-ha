@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "vat_number": "03317190241",
+  "offers": {
+    "018125ESVFL01XX0000EEDOMESTICOIA": {"name":"ENERGIA DOMESTICO INDEX A","first_seen":"2024-11-07","last_seen":"2026-03-31","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "018125ESVFL01XX0000EEDOMESTICOIB": {"name":"ENERGIA DOMESTICO INDEX B","first_seen":"2024-11-07","last_seen":"2026-03-31","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "018125ESVFL01XX0000EEDOMESTICOIC": {"name":"ENERGIA DOMESTICO INDEX C","first_seen":"2024-11-12","last_seen":"2026-03-31","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "018125ESVFL01XX0000EEDOMESTICOID": {"name":"ENERGIA DOMESTICO INDEX D","first_seen":"2025-03-18","last_seen":"2026-03-31","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "018125ESVFL01XX0000EEDOMESTICOIE": {"name":"ENERGIA DOMESTICO INDEX E","first_seen":"2025-03-18","last_seen":"2026-09-29","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "018125ESVFL01XX0DOMESTICOEA0824A": {"name":"ENERGIA DOMESTICO VARIABILE","first_seen":"2024-08-01","last_seen":"2026-03-31","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "018125ESVFL01XX0DOMESTICOEA0824B": {"name":"ENERGIA DOMESTICO VARIABILE","first_seen":"2024-08-01","last_seen":"2026-03-31","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "018125ESVFL01XX0DOMESTICOEA0824C": {"name":"ENERGIA DOMESTICO VARIABILE","first_seen":"2025-07-16","last_seen":"2026-03-31","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "018125ESVFL01XX0DOMESTICOEA0824F": {"name":"ENERGIA DOMESTICO VARIABILE FIORESE","first_seen":"2024-08-01","last_seen":"2026-03-31","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "018125ESVFL01XXDOMESTICOENE0824S": {"name":"DOMESTICO ENERGIA FIORESE","first_seen":"2026-10-21","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "018125ESVFL02XX0DOMESTICOEA0824A": {"name":"ENERGIA DOMESTICO VARIABILE","first_seen":"2024-11-05","last_seen":"2025-08-31","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false}
+  }
+}

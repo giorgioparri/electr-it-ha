@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "vat_number": "05265590652",
+  "offers": {
+    "022188ESFML01XX0000OEPROCASA0726": {"name":"Protecta Casa","first_seen":"2026-07-07","last_seen":null,"status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "022188ESVFL01XX00000000000OCEC25": {"name":"COMFORT ENERGIA CASA","first_seen":"2025-06-25","last_seen":"2026-03-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "022188ESVFL01XX00000000000OECC22": {"name":"COMFORT ENERGIA CASA","first_seen":"2024-04-17","last_seen":"2026-03-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "022188ESVFL01XX00000000000OERC22": {"name":"RELAX CASA","first_seen":"2023-01-19","last_seen":"2023-12-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "022188ESVFL01XX00000000000OEVC22": {"name":"RELAX CASA� ENERGIA VERDE 100%","first_seen":"2023-01-19","last_seen":"2023-12-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "022188ESVFL01XX00000000ODCEV0426": {"name":"DYNAMIC+ Casa – ENERGIA VERDE 100%","first_seen":"2026-04-10","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "022188ESVFL01XX0000OEREVCASA0726": {"name":"Revolution Casa","first_seen":"2026-07-07","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "022188ESVFL01XX000OECOMFCASA0426": {"name":"Comfort casa","first_seen":"2026-04-10","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "022188ESVML01XX00000000000OECC22": {"name":"COMFORT ENERGIA CASA","first_seen":"2024-04-17","last_seen":"2025-12-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "OEVC22": {"name":"RELAX CASA � ENERGIA VERDE","first_seen":"2022-01-22","last_seen":"2022-01-25","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "OEVC22_": {"name":"RELAX CASA� ENERGIA VERDE 100%","first_seen":"2022-01-26","last_seen":"2022-10-24","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false}
+  }
+}

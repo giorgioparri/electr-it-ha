@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "vat_number": "02621100219",
+  "offers": {
+    "039372ESVFL09XX_TELMEKOMHOME00TD": {"name":"TELMEKOM HOME","first_seen":"2023-12-02","last_seen":"2026-05-15","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f23","dual":false},
+    "039372ESVFL09XXxTELMEKOMHOME00TD": {"name":"TELMEKOM HOME","first_seen":"2026-05-16","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f23","dual":false}
+  }
+}

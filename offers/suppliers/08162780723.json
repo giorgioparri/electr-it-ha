@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "vat_number": "08162780723",
+  "offers": {
+    "027870ESFML03XX0000ENERGYHOMEFIX": {"name":"ENERGY HOME FIX","first_seen":"2024-09-01","last_seen":"2024-09-30","status":"partial","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "027870ESFML04XX0000ENERGYHOMEFIX": {"name":"ENERGY HOME FIX","first_seen":"2024-07-25","last_seen":"2024-09-30","status":"partial","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "027870ESFML05XX0000ENERGYHOMEFIX": {"name":"ENERGY HOME FIX","first_seen":"2024-10-24","last_seen":"2024-10-31","status":"partial","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "027870ESFML06XX0000ENERGYHOMEFIX": {"name":"ENERGY HOME FIX","first_seen":"2024-11-08","last_seen":"2024-12-31","status":"partial","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "027870ESVML01XX0000000WEBSPECIAL": {"name":"WEBSPECIAL","first_seen":"2026-02-17","last_seen":"2026-10-02","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "027870ESVML01XX0000SIENERGIACASA": {"name":"SIENERGIA CASA ONLINE","first_seen":"2025-01-24","last_seen":"2025-12-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "027870ESVML01XX0SUMMERENERGYFLEX": {"name":"SUMMER ENERGY FLEX","first_seen":"2024-07-12","last_seen":"2024-07-24","status":"partial","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "027870ESVML01XXENERGIAONLINEFLEX": {"name":"ENERGIA ONLINE FLEX","first_seen":"2026-01-03","last_seen":"2026-10-02","status":"partial","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "027870ESVML02XX0000000WEBSPECIAL": {"name":"WEBSPECIAL","first_seen":"2026-07-28","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "027870ESVML02XX0SUMMERENERGYFLEX": {"name":"SUMMER ENERGY FLEX","first_seen":"2024-07-19","last_seen":"2024-07-24","status":"partial","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "027870ESVML03XX0SUMMERENERGYFLEX": {"name":"SUMMER ENERGY FLEX","first_seen":"2024-07-25","last_seen":"2024-09-30","status":"partial","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "027870ESVML03XXENERGIAONLINEFLEX": {"name":"ENERGIA ONLINE FLEX","first_seen":"2026-05-09","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "027870ESVML04XX0000SIENERGIACASA": {"name":"SIENERGIA CASA ONLINE","first_seen":"2025-10-30","last_seen":"2025-12-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "027870ESVML06XX0SUMMERENERGYFLEX": {"name":"SUMMER ENERGY FLEX","first_seen":"2024-10-24","last_seen":"2024-12-31","status":"partial","residence":"all","price_type":"indexed","time_bands":"mono","dual":false}
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "vat_number": "03556900045",
+  "offers": {
+    "023701ESVFL01XX1006_ZZZZZZZZZZZZ": {"name":"SOLOVERDE BIO","first_seen":"2022-10-18","last_seen":"2022-11-22","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f23","dual":false},
+    "023701ESVFL01XX1011_ZZZZZZZZZZZZ": {"name":"CASA VIRTUOSA","first_seen":"2022-10-18","last_seen":"2023-01-23","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "023701ESVFL01XX101401MULTIZZZ000": {"name":"SOLOVERDE MULTI","first_seen":"2026-05-15","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "023701ESVFL01XX1014_01_MULTI_ZZZ": {"name":"SOLOVERDE MULTI","first_seen":"2023-01-24","last_seen":"2024-12-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "023701ESVFL01XX101601MULTIZZZ000": {"name":"SOLOVERDE MULTI","first_seen":"2025-02-12","last_seen":"2026-05-14","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "023701ESVML01XX1005_ZZZZZZZZZZZZ": {"name":"SOLOVERDE MONO","first_seen":"2022-10-14","last_seen":"2022-11-22","status":"partial","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "023701ESVML01XX101701MONOZZZZ000": {"name":"SOLOVERDE MONO","first_seen":"2025-02-12","last_seen":"2026-05-14","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "023701ESVML02XX100502MONOZZZZ000": {"name":"SOLOVERDE MONO","first_seen":"2026-05-15","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "023701ESVML02XX1005_02_MONO_ZZZZ": {"name":"SOLOVERDE MONO","first_seen":"2023-01-24","last_seen":"2024-12-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "023701ESVML02XX1005__ZZZZZZZZZZZ": {"name":"SOLOVERDE MONO","first_seen":"2022-11-23","last_seen":"2023-01-23","status":"partial","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "023701ESVML02XX1006__ZZZZZZZZZZZ": {"name":"SOLOVERDE BIO","first_seen":"2022-11-23","last_seen":"2023-01-23","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f23","dual":false},
+    "1005": {"name":"SOLOVERDE MONO","first_seen":"2022-01-01","last_seen":"2022-10-13","status":"partial","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "1006": {"name":"SOLOVERDE BIO","first_seen":"2022-01-01","last_seen":"2022-10-17","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f23","dual":false},
+    "1011": {"name":"CASA VIRTUOSA","first_seen":"2022-01-01","last_seen":"2022-10-17","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false}
+  }
+}

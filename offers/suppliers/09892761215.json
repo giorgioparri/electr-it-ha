@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "vat_number": "09892761215",
+  "offers": {
+    "037617ESFML01XX00SENZAPENSIERI05": {"name":"SENZAPENSIERI05","first_seen":"2025-05-10","last_seen":"2025-06-06","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "037617ESFML01XX0IRPINIALUCEFISSA": {"name":"IRPINIA LUCE FISSA","first_seen":"2024-11-26","last_seen":"2024-12-05","status":"partial","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "037617ESFML03XXSENZAPENSIERILUCE": {"name":"SENZAPENSIERILUCE","first_seen":"2024-09-10","last_seen":"2024-10-04","status":"partial","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "037617ESFML05XXSENZAPENSIERILUCE": {"name":"SENZAPENSIERILUCE","first_seen":"2025-02-12","last_seen":"2025-03-05","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "037617ESFML06XXSENZAPENSIERILUCE": {"name":"SENZAPENSIERILUCE03","first_seen":"2025-03-07","last_seen":"2025-04-05","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "037617ESFML07XXSENZAPENSIERILUCE": {"name":"SENZAPENSIERILUCE04","first_seen":"2025-04-15","last_seen":"2025-05-05","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "037617ESFML08XXSENZAPENSIERILUCE": {"name":"SENZAPENSIERILUCE06","first_seen":"2025-06-26","last_seen":"2025-07-05","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "037617ESFML09XXSENZAPENSIERILUCE": {"name":"SENZAPENSIERILUCE07","first_seen":"2025-07-10","last_seen":"2025-08-05","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "037617ESVML01XX00000000FLEXYLUCE": {"name":"FLEXYLUCE","first_seen":"2025-02-15","last_seen":"2026-05-14","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "037617ESVML01XX00000000SIRIOFLEX": {"name":"SIRIO FLEX","first_seen":"2026-02-03","last_seen":"2026-03-02","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "037617ESVML01XX00000000UNICALUCE": {"name":"UNICALUCE","first_seen":"2024-07-03","last_seen":"2025-01-31","status":"partial","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "037617ESVML01XX000000UNICASTELLA": {"name":"UNICA STELLA","first_seen":"2025-02-11","last_seen":"2025-12-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "037617ESVML01XXIRPINIALUCEVARIAB": {"name":"IRPINIA LUCE VARIABILE","first_seen":"2024-11-26","last_seen":"2024-12-31","status":"partial","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "037617ESVML02XX00000000FLEXYLUCE": {"name":"FLEXYLUCE","first_seen":"2024-07-03","last_seen":"2025-02-28","status":"partial","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "037617ESVML02XX00000000SIRIOFLEX": {"name":"SIRIO FLEX","first_seen":"2026-03-05","last_seen":"2026-03-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "037617ESVML02XX00000000UNICALUCE": {"name":"UNICALUCE","first_seen":"2025-02-11","last_seen":"2025-12-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "037617ESVML02XX000000UNICASTELLA": {"name":"UNICA STELLA","first_seen":"2026-01-03","last_seen":"2026-05-14","status":"partial","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "037617ESVML02XXIRPINIALUCERETSUB": {"name":"IRPINIA LUCE RETSUB","first_seen":"2024-11-26","last_seen":"2024-12-31","status":"partial","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "037617ESVML03XX00000000FLEXYLUCE": {"name":"FLEXYLUCE","first_seen":"2026-05-16","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "037617ESVML03XX00000000UNICALUCE": {"name":"UNICALUCE","first_seen":"2026-01-03","last_seen":"2026-05-14","status":"partial","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "037617ESVML03XX000000UNICASTELLA": {"name":"UNICASTELLA","first_seen":"2024-08-06","last_seen":"2024-12-31","status":"partial","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "037617ESVML03XXIRPINIALUCESPECIA": {"name":"IRPINIA LUCE SPECIAL","first_seen":"2024-11-26","last_seen":"2024-12-31","status":"partial","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "037617ESVML04XX00000000SIRIOFLEX": {"name":"SIRIO FLEX","first_seen":"2026-05-20","last_seen":"2026-06-16","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "037617ESVML04XX00000000UNICALUCE": {"name":"UNICALUCE","first_seen":"2026-05-16","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "037617ESVML04XX000000UNICASTELLA": {"name":"UNICA STELLA","first_seen":"2026-05-16","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "037617ESVML05XX00VGENERGYPREMIUM": {"name":"VG ENERGY PREMIUM","first_seen":"2024-10-05","last_seen":"2024-12-31","status":"partial","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "037617ESVML06XXVGENERGYEXECUTIVE": {"name":"VG ENERGY EXECUTIVE","first_seen":"2024-10-05","last_seen":"2024-12-31","status":"partial","residence":"all","price_type":"indexed","time_bands":"mono","dual":false}
+  }
+}

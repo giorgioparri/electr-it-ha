@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "vat_number": "01274390309",
+  "offers": {
+    "000710ESVFL01XXDPUN2302000000000": {"name":"CHIURLO EVOLUTO","first_seen":"2024-01-23","last_seen":"2024-02-10","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "000710ESVFL01XXDPUN2405000000000": {"name":"CHIURLO EVOLUTO","first_seen":"2024-05-15","last_seen":"2024-07-10","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "000710ESVFL01XXDPUN2408000000000": {"name":"CHIURLO EVOLUTO","first_seen":"2024-08-14","last_seen":"2024-12-31","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "000710ESVFL01XXDPUN2501000000000": {"name":"CHIURLO EVOLUTO","first_seen":"2025-02-28","last_seen":"2025-06-30","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "000710ESVFL01XXDPUN2508000000000": {"name":"CHIURLO EVOLUTO","first_seen":"2025-08-19","last_seen":"2025-12-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false}
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "vat_number": "04039180759",
+  "offers": {
+    "001010ESFFL01XX00LWFISSOEEHOME27": {"name":"00LWFISSOEEHOME27","first_seen":"2026-11-12","last_seen":"2026-11-13","status":"complete","residence":"all","price_type":"fixed","time_bands":"f1_f2_f3","dual":false},
+    "001010ESFFL01XXFISSOENERGIADOM26": {"name":"FISSOENERGIADOM26","first_seen":"2026-01-16","last_seen":"2026-03-03","status":"complete","residence":"all","price_type":"fixed","time_bands":"f1_f2_f3","dual":false},
+    "001010ESFFL01XXFISSOENERGIAMAG26": {"name":"FISSOENERGIAMAG26","first_seen":"2026-03-17","last_seen":"2026-03-27","status":"complete","residence":"all","price_type":"fixed","time_bands":"f1_f2_f3","dual":false},
+    "001010ESFFL01XXLWERELAXINGHOME27": {"name":"LWERELAXINGHOME27","first_seen":"2026-09-19","last_seen":"2026-11-11","status":"complete","residence":"all","price_type":"fixed","time_bands":"f1_f2_f3","dual":false},
+    "001010ESVFL01XXENERGIACASAPLUS26": {"name":"ENERGIACASAPLUS26","first_seen":"2026-05-23","last_seen":"2026-11-17","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "001010ESVFL01XXHOMEVARIABILE2027": {"name":"HOMEVARIABILE2027","first_seen":"2026-11-18","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "001010ESVFL01XXLWFLEXYEENERGY023": {"name":"LW FLEXY EE","first_seen":"2023-03-18","last_seen":"2024-05-10","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":true},
+    "001010ESVFL01XXLWTRENDCASADO2024": {"name":"LWTRENDCASADO2024","first_seen":"2024-05-10","last_seen":"2024-11-19","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "001010ESVFL01XXLWTRENDCASADO2026": {"name":"LWTRENDCASADO2026","first_seen":"2026-04-03","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "001010ESVFL01XXLW_SUMMERPUN_DO22": {"name":"LW_SUMMERPUN_DO22","first_seen":"2022-10-01","last_seen":"2024-04-16","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "001010ESVFL01XXLW_WINTERPUN_DO22": {"name":"LW_WINTERPUN_DO22","first_seen":"2022-11-09","last_seen":"2024-05-10","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "001010ESVFL01XXTEMPODITUTELADO24": {"name":"TEMPODITUTELADO24","first_seen":"2024-05-09","last_seen":"2024-11-19","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "001010ESVFL01XXTEMPODITUTELADO26": {"name":"TEMPODITUTELADO26","first_seen":"2026-04-03","last_seen":"2026-11-17","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "001010ESVFL02XXLWFLEXYEENERGY024": {"name":"LWFLEXYEENERGY023","first_seen":"2024-11-16","last_seen":"2024-11-18","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "001010ESVFL02XXLWSUMMERPUNDO22V2": {"name":"LWSUMMERPUNDO22V2","first_seen":"2024-04-17","last_seen":"2024-05-10","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "001010ESVFL02XXLWTRENDCASADO2024": {"name":"LWTRENDCASADO2024","first_seen":"2024-11-19","last_seen":"2026-04-02","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "001010ESVFL02XXTEMPODITUTELADO24": {"name":"TEMPODITUTELADO24","first_seen":"2024-11-19","last_seen":"2026-04-02","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "AUTPUNDO01": {"name":"AUTPUNDO01","first_seen":"2022-01-01","last_seen":"2022-09-30","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "SPRINGPUNDO01": {"name":"SPRINGPUNDO01","first_seen":"2022-01-01","last_seen":"2022-09-30","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "SUMPUNDO22": {"name":"SUMPUNDO22","first_seen":"2022-08-30","last_seen":"2022-10-18","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "WINPUNDO01": {"name":"WINPUNDO01","first_seen":"2022-01-14","last_seen":"2022-09-30","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false}
+  }
+}

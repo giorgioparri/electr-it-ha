@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "vat_number": "07624531211",
+  "offers": {
+    "025376ESFML01XXXXXXXXXXXINTESAEE": {"name":"Offerta Neg Intesa Luce","first_seen":"2025-12-11","last_seen":"2025-12-31","status":"partial","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "025376ESVFL01XXXXCONSSMFIFTYE815": {"name":"Offerta Consumer Smart Fifty Pun","first_seen":"2025-12-11","last_seen":"2025-12-31","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "025376ESVFL01XXXXXXXCONSMZERO710": {"name":"Offerta Consumer Smart Zero Pun","first_seen":"2025-12-11","last_seen":"2025-12-31","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "025376ESVFL01XXXXXXXEASYFAMILYEE": {"name":"OFFERTA EASY FAMILY LUCE","first_seen":"2025-12-11","last_seen":"2025-12-31","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "025376ESVFL01XXXXXXXXEEDOFB1223T": {"name":"FAMILY AND FRIENDS BIMESTRALE","first_seen":"2025-12-11","last_seen":"2025-12-31","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "025376ESVFL01XXXXXXXXEEDOFF1223T": {"name":"FAMILY AND FRIENDS MENSILE","first_seen":"2025-12-11","last_seen":"2025-12-31","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "025376ESVFL01XXXXXXXXEEDOMV1223T": {"name":"FAMILY PUN15","first_seen":"2025-12-11","last_seen":"2025-12-31","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "025376ESVFL01XXXXXXXXXEASYZEROEE": {"name":"OFFERTA EASY FAMILY LUCE ZERO","first_seen":"2025-12-11","last_seen":"2025-12-31","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "025376ESVFL01XXXXXXXXXXXCOSM1719": {"name":"Consumer Smart Pun","first_seen":"2025-12-11","last_seen":"2025-12-31","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "025376ESVFL01XXXXXXXXXXXEASYEEF2": {"name":"OFFERTA EASY FAMILY LUCE 2.0","first_seen":"2025-12-11","last_seen":"2025-12-31","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false}
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "vat_number": "09533760964",
+  "offers": {
+    "025389ESVFL01XX000000AECDPBAA023": {"name":"DOMESTICO VARIABILE","first_seen":"2023-01-06","last_seen":"2023-01-30","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f23","dual":false},
+    "025389ESVFL01XX000000AECDPBAB023": {"name":"DOMESTICO VARIABILE","first_seen":"2023-02-14","last_seen":"2023-02-27","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f23","dual":false},
+    "025389ESVFL01XX000000AECDPBAC023": {"name":"DOMESTICO VARIABILE","first_seen":"2023-03-11","last_seen":"2023-03-30","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f23","dual":false},
+    "025389ESVFL01XX000000AECDPBAD023": {"name":"DOMESTICO VARIABILE","first_seen":"2023-04-14","last_seen":"2023-04-29","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f23","dual":false},
+    "025389ESVFL01XX000000AECDPBAG022": {"name":"DOMESTICO VARIABILE","first_seen":"2022-07-13","last_seen":"2022-07-30","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f23","dual":false},
+    "025389ESVFL01XX000000AECDPBAH022": {"name":"DOMESTICO VARIABILE","first_seen":"2022-08-20","last_seen":"2022-08-30","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f23","dual":false},
+    "025389ESVFL01XX000000AECDPBAI022": {"name":"DOMESTICO VARIABILE","first_seen":"2022-09-17","last_seen":"2022-09-29","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f23","dual":false},
+    "025389ESVFL01XX000000AECDPBAL022": {"name":"DOMESTICO VARIABILE","first_seen":"2022-10-11","last_seen":"2022-10-30","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f23","dual":false},
+    "025389ESVFL01XX000000AECDPBAM022": {"name":"DOMESTICO VARIABILE","first_seen":"2022-11-04","last_seen":"2022-11-29","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f23","dual":false},
+    "025389ESVFL01XX000000AECDPBAN022": {"name":"DOMESTICO VARIABILE","first_seen":"2022-12-10","last_seen":"2022-12-30","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f23","dual":false},
+    "025389ESVFL01XX000000AECDPHAE023": {"name":"DOMESTICO VARIABILE","first_seen":"2023-05-13","last_seen":"2023-05-30","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f23","dual":false},
+    "025389ESVFL01XX000000AECDPHAF023": {"name":"DOMESTICO VARIABILE","first_seen":"2023-06-01","last_seen":"2023-06-29","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f23","dual":false},
+    "025389ESVFL01XX000000AECDPHAG023": {"name":"DOMESTICO VARIABILE","first_seen":"2023-07-01","last_seen":"2023-07-30","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f23","dual":false},
+    "025389ESVOL01XX000000AECDPOAD023": {"name":"DOMESTICO_VARIBILE","first_seen":"2023-04-22","last_seen":"2023-04-29","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false}
+  }
+}

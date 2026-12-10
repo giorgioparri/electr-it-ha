@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "vat_number": "04211550241",
+  "offers": {
+    "030231ESVFL01XX000EPLATNOVDOMNEW": {"name":"E_PLAT_NOV_DOM_NEW2","first_seen":"2024-07-27","last_seen":"2026-03-11","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":true},
+    "030231ESVFL01XX105EINDFSTDSMALL1": {"name":"E_PLUS_NOV_DOM_NEW2","first_seen":"2026-03-11","last_seen":"2026-09-24","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "030231ESVFL01XX105EINDFSTDSMALL2": {"name":"105EINDFSTDSMALL2","first_seen":"2026-08-05","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "E_PLU_V_DIR2105": {"name":"E_PLU_V_DIR2105","first_seen":"2022-05-04","last_seen":"2022-06-14","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false}
+  }
+}

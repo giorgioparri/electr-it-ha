@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "vat_number": "02118330428",
+  "offers": {
+    "001366ESVML01XX-DOMESTI-CASA2_V2": {"name":"Casa Pi�� 2 Mono V2","first_seen":"2023-09-07","last_seen":"2023-09-19","status":"partial","residence":"all","price_type":"indexed","time_bands":"mono","dual":false}
+  }
+}

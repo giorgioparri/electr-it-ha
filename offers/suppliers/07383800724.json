@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "vat_number": "07383800724",
+  "offers": {
+    "013783ESFFL01XX00000000000017490": {"name":"BARI FIX LUCE","first_seen":"2025-10-17","last_seen":"2025-12-31","status":"complete","residence":"all","price_type":"fixed","time_bands":"f1_f2_f3","dual":false},
+    "013783ESFFL01XX00000000000017529": {"name":"BARI FIX 26","first_seen":"2026-02-14","last_seen":"2026-10-09","status":"complete","residence":"all","price_type":"fixed","time_bands":"f1_f2_f3","dual":false},
+    "013783ESVFL01XX00000000000009391": {"name":"Energia Libera 001","first_seen":"2022-10-22","last_seen":"2023-01-02","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "013783ESVFL01XX00000000000009392": {"name":"Promo Family 001","first_seen":"2022-10-22","last_seen":"2023-01-02","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "013783ESVFL01XX00000000000011314": {"name":"BARI ENERGIA LUCE SCUDO PRIVATO VARIABILE Q22023","first_seen":"2022-10-22","last_seen":"2023-01-02","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "013783ESVFL01XX00000000000014050": {"name":"ENERGIA PUN CASA","first_seen":"2022-10-22","last_seen":"2023-01-02","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "013783ESVFL01XX00000000000014654": {"name":"PUN LUCE CASA","first_seen":"2023-01-14","last_seen":"2023-12-31","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "013783ESVFL01XX00000000000014659": {"name":"ENERGIA LIBERA CASA","first_seen":"2023-01-14","last_seen":"2023-12-31","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "013783ESVFL01XX00000000000016876": {"name":"ENERGIA LIBERA CASA NEW","first_seen":"2024-04-18","last_seen":"2024-12-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "013783ESVFL01XX00000000000017009": {"name":"B-Fix LUCE","first_seen":"2024-10-22","last_seen":"2024-10-31","status":"complete","residence":"all","price_type":"fixed","time_bands":"f1_f2_f3","dual":false},
+    "013783ESVFL01XX00000000000017120": {"name":"B-FLEX LUCE","first_seen":"2025-02-06","last_seen":"2026-10-09","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "013783ESVFL01XX00000000000017121": {"name":"B-FLEX MICRO LUCE","first_seen":"2025-02-06","last_seen":"2025-12-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "013783ESVFL01XX00000000000017229": {"name":"NEW MISTER PUN LUCE 1000 CASA","first_seen":"2025-02-06","last_seen":"2025-12-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "013783ESVFL01XX00000000000017231": {"name":"NEW MISTER PUN LUCE CASA","first_seen":"2025-02-11","last_seen":"2025-12-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "013783ESVFL01XX00000000000017506": {"name":"FAMILY POWER","first_seen":"2025-11-13","last_seen":"2026-10-09","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "11314": {"name":"BARI ENERGIA LUCE SCUDO PRIVATO VARIABILE Q22021","first_seen":"2022-01-14","last_seen":"2022-10-21","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "14050": {"name":"ENERGIA PUN CASA","first_seen":"2022-06-10","last_seen":"2022-10-21","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "9391": {"name":"Energia Libera 001","first_seen":"2022-01-01","last_seen":"2022-10-21","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "9392": {"name":"Promo Family 001","first_seen":"2022-01-01","last_seen":"2022-10-21","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false}
+  }
+}

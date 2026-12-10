@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "vat_number": "08667430725",
+  "offers": {
+    "037820ESVFL06XX0E0FRIEND20250101": {"name":"FRIENDS POWER 0125.1","first_seen":"2025-02-27","last_seen":"2025-03-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "037820ESVFL07XX0E0FRIEND20250101": {"name":"FRIENDS POWER 0125.2","first_seen":"2025-04-01","last_seen":"2025-06-30","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "037820ESVFL08XX0E0FRIEND20250101": {"name":"FRIENDS POWER 0125.1","first_seen":"2025-07-01","last_seen":"2025-09-30","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "037820ESVFL09XX0E0FRIEND20250101": {"name":"FRIENDS POWER 0125.1","first_seen":"2025-10-01","last_seen":"2025-12-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "037820ESVFL10XX0E0FRIEND20250101": {"name":"FRIENDS POWER 0125.1","first_seen":"2026-01-01","last_seen":"2026-03-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "037820ESVFL11XX0E0FRIEND20250101": {"name":"FRIENDS POWER 0125.1","first_seen":"2026-04-01","last_seen":"2026-06-30","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false}
+  }
+}

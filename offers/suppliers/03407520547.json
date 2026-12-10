@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "vat_number": "03407520547",
+  "offers": {
+    "022760ESVFL01XX000000XLCPUNA0001": {"name":"INDEX PUN CASA SITO","first_seen":"2025-08-08","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false}
+  }
+}

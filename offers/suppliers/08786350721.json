@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "vat_number": "08786350721",
+  "offers": {
+    "042389ESVFL01XX00000000PECRESA31": {"name":"LUCE CASA STANDARD","first_seen":"2026-05-22","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "042389ESVFL01XX000000PECRESA0112": {"name":"RESIDENZIALE STANDARD.","first_seen":"2026-07-22","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "042389ESVFL01XX000000PECRESA0726": {"name":"HOME LIGHT.","first_seen":"2026-07-28","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "042389ESVFL01XX000000PECRESA1442": {"name":"RESIDENZIALE EE LIGHT","first_seen":"2026-09-01","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "042389ESVFL01XX000000PECRESA1444": {"name":"RESIDENZIALE SUPERFLEX.","first_seen":"2026-08-01","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "042389ESVFL01XX00000PECRESA13332": {"name":"RESIDENZIALE TUTELA.","first_seen":"2026-07-31","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "042389ESVFL01XX00000PECRESA14446": {"name":"RESIDENZIALE SFERA GOLD.","first_seen":"2026-08-01","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "042389ESVFL01XX00000PECRESA14447": {"name":"RESIDENZIALE SFERA SILVER.","first_seen":"2026-08-01","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "042389ESVFL01XX00000PECRESA14448": {"name":"RESIDENZIALE SFERA BRONZE.","first_seen":"2026-08-01","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "042389ESVFL02XX000000000PECRESA3": {"name":"LUCE CASA BASE","first_seen":"2026-05-22","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false}
+  }
+}

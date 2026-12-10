@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "vat_number": "04055830618",
+  "offers": {
+    "026545ESVFL01XXEEDOMVARTRI072026": {"name":"Gestim PUN Triorario Luce","first_seen":"2026-08-01","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "026545ESVFL01XXGESTIMPUNBIORCASA": {"name":"Gestim PUN Biorario Luce","first_seen":"2024-07-10","last_seen":"2025-11-10","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f23","dual":false},
+    "026545ESVFL01XXGESTIMPUNTRIOCASA": {"name":"Gestim PUN Triorario Luce","first_seen":"2024-07-10","last_seen":"2025-11-10","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "026545ESVFL02XXGESTIMPUNBIORCASA": {"name":"Gestim PUN Biorario Luce","first_seen":"2025-11-11","last_seen":"2026-05-04","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f23","dual":false},
+    "026545ESVFL02XXGESTIMPUNTRIOCASA": {"name":"Gestim PUN Triorario Luce","first_seen":"2025-11-11","last_seen":"2026-05-04","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "026545ESVML01XXGESTIMPUNMONOCASA": {"name":"Gestim PUN Monorario Luce","first_seen":"2024-07-10","last_seen":"2025-11-10","status":"partial","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "026545ESVML02XXGESTIMPUNMONOCASA": {"name":"Gestim PUN Monorario Luce","first_seen":"2025-11-11","last_seen":"2026-05-04","status":"partial","residence":"all","price_type":"indexed","time_bands":"mono","dual":false}
+  }
+}

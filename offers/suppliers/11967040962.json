@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "vat_number": "11967040962",
+  "offers": {
+    "037294ESVFL00XXM3bENEbCASASICURA": {"name":"M1 ENE CASA SICURA","first_seen":"2026-08-18","last_seen":"2026-10-10","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "037294ESVFL01XXM1bENEbCASASICURA": {"name":"M1 ENERGIA - CASA SICURA","first_seen":"2025-10-04","last_seen":"2025-12-06","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "037294ESVFL01XXM1bENEbIMPRbSICUR": {"name":"M1 ENERGIA - IMPRESA SICURA","first_seen":"2025-10-08","last_seen":"2026-10-10","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "037294ESVFL01XXM2bENEbCASASICURA": {"name":"M1ENE CASA SICURA","first_seen":"2026-04-14","last_seen":"2026-05-10","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "037294ESVFL01XXM3bENEbCASASICURA": {"name":"M1 ENE CASA SICURA","first_seen":"2026-05-12","last_seen":"2026-08-10","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "M1_ESCLUSIVA_CASA": {"name":"M1_ESCLUSIVA_CASA","first_seen":"2022-04-01","last_seen":"2022-10-26","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "M1_UNICA_CASA": {"name":"M1_UNICA_CASA","first_seen":"2022-01-01","last_seen":"2022-10-26","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false}
+  }
+}

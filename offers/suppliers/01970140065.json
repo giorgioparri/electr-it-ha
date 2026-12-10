@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "vat_number": "01970140065",
+  "offers": {
+    "000895ESVML03XX000ADO24RLV251009": {"name":"ALEGAS REVOLUTION SALUTE LUCE VARIABILE","first_seen":"2025-09-11","last_seen":"2025-09-11","status":"partial","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "000895ESVML04XX00ALEDONULD250115": {"name":"ALEGAS NUOVA LUCE DOMESTICO","first_seen":"2024-11-08","last_seen":"2025-03-14","status":"partial","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "000895ESVML05XX000000ALSLV250610": {"name":"ALEGAS EXTRA SMALL LUCE","first_seen":"2025-04-12","last_seen":"2025-09-11","status":"partial","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "000895ESVML05XX00000ALECSD250610": {"name":"ALEGAS ENERGIA 50 SPECIAL DOMESTICO","first_seen":"2025-04-12","last_seen":"2025-10-09","status":"partial","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "000895ESVML05XX0000ALESMLV250610": {"name":"ALEGAS EXTRA LARGE LUCE","first_seen":"2025-04-12","last_seen":"2025-06-10","status":"partial","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "000895ESVML05XX0000ALLLVAR250610": {"name":"ALEGAS SMALL LUCE","first_seen":"2025-04-12","last_seen":"2025-09-10","status":"partial","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "000895ESVML05XX00ALEDONULD250610": {"name":"ALEGAS NUOVA LUCE DOMESTICO","first_seen":"2025-04-12","last_seen":"2025-10-09","status":"partial","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "000895ESVML06XX0000ALLLVAR251009": {"name":"ALEGAS SMALL LUCE","first_seen":"2025-09-11","last_seen":"2025-09-11","status":"partial","residence":"all","price_type":"indexed","time_bands":"mono","dual":false}
+  }
+}

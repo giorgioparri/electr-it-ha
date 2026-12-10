@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "vat_number": "04245030285",
+  "offers": {
+    "000657ESVFL01XX000000STEDX122307": {"name":"STEDX122307","first_seen":"2023-07-11","last_seen":"2023-09-29","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "000657ESVFL01XX000000STEDX122310": {"name":"SMART EE - DOMESTICO","first_seen":"2023-10-03","last_seen":"2024-01-16","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "000657ESVFL01XX000000STEDX122401": {"name":"SMART EE - DOMESTICO","first_seen":"2024-01-13","last_seen":"2024-04-24","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "000657ESVFL01XX000000STEDX122404": {"name":"SMART EE - DOMESTICO","first_seen":"2024-04-18","last_seen":"2024-07-24","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "000657ESVFL01XX000000STEDX122407": {"name":"SMART EE - DOMESTICO","first_seen":"2024-07-23","last_seen":"2024-10-24","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "000657ESVFL01XX000000STEX12F2210": {"name":"000657ESVFL01XX000000STEX12F2210","first_seen":"2022-10-06","last_seen":"2022-12-30","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "000657ESVFL01XX000000STEX12F2301": {"name":"STEX12F2301","first_seen":"2023-01-04","last_seen":"2023-03-30","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "000657ESVFL01XX000000STEX12F2304": {"name":"STEX12F2304","first_seen":"2023-04-19","last_seen":"2023-06-29","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "000657ESVFL01XX00000ST3EDX122410": {"name":"SMART 3 EE - DOMESTICO","first_seen":"2024-10-23","last_seen":"2025-01-29","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "000657ESVFL01XX00000ST3EDX122501": {"name":"SMART 3 EE - DOMESTICO","first_seen":"2025-01-31","last_seen":"2025-04-29","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "000657ESVFL01XX00000ST3EDX122504": {"name":"SMART 3 EE - DOMESTICO","first_seen":"2025-04-23","last_seen":"2025-07-29","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "000657ESVFL01XX00000ST3EDX122507": {"name":"SMART 3 EE - DOMESTICO","first_seen":"2025-07-23","last_seen":"2025-10-29","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "000657ESVFL01XX00000ST3EDX122510": {"name":"SMART 3 EE - DOMESTICO","first_seen":"2025-10-29","last_seen":"2026-02-26","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "000657ESVFL01XX00000ST3EDX122602": {"name":"SMART 3 EE - DOMESTICO","first_seen":"2026-02-17","last_seen":"2026-06-30","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "000657ESVFL01XX00000ST3EDX122606": {"name":"SMART 3 EE - DOMESTICO","first_seen":"2026-07-03","last_seen":"2026-10-30","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "000657ESVFL01XX00000ST3EDX122611": {"name":"SMART 3 EE - DOMESTICO","first_seen":"2026-10-30","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "PORTALEEE0421DOM": {"name":"ENERGIA LUCE INDEX DOM","first_seen":"2022-01-01","last_seen":"2022-06-29","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "STEX12F2206": {"name":"STEX12F2206","first_seen":"2022-08-03","last_seen":"2022-12-30","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false}
+  }
+}

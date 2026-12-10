@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "vat_number": "01117120574",
+  "offers": {
+    "023136ESVFL01XXCONVENZIONECASAXX": {"name":"ENERGIA Conv Domestico - Prezzo PUN + SPREAD","first_seen":"2026-01-21","last_seen":"2026-03-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "023136ESVFL01XXEEPLUSDOMSLIM0000": {"name":"Energia Plus Domestico Slim","first_seen":"2026-04-15","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "023136ESVFL01XXENE00PLUS00CASA00": {"name":"ENERGIA Plus Domestico - Prezzo PUN + SPREAD","first_seen":"2026-01-17","last_seen":"2026-03-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "023136ESVFL01XXENE00PLUSCASASLIM": {"name":"ENERGIA Plus Domestico SLIM","first_seen":"2026-01-21","last_seen":"2026-03-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "023136ESVFL01XXENERGIAPLUSDOM000": {"name":"Energia Plus Domestico","first_seen":"2026-07-08","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "023136ESVFL01XXOVER0ENERGIA00000": {"name":"ENERGIA Over 75 Domestico - Prezzo PUN + SPREAD","first_seen":"2026-01-29","last_seen":"2026-03-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "023136ESVFL02XXENERGIAPLUSDOM000": {"name":"Energia Plus Domestico","first_seen":"2026-05-16","last_seen":"2026-06-30","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false}
+  }
+}

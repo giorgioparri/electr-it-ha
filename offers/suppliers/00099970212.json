@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "vat_number": "00099970212",
+  "offers": {
+    "000640ESVFL01XXDZEDOMML000000001": {"name":"3 Zinnen Energy Privat","first_seen":"2026-01-10","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f23","dual":false}
+  }
+}

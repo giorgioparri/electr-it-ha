@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "vat_number": "09788660968",
+  "offers": {
+    "028754ESVFL01XX00RECPUNACASA2024": {"name":"CASA-STANDARD","first_seen":"2024-07-16","last_seen":"2024-12-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "028754ESVFL01XX00RECPUNACASA2025": {"name":"CASA-STANDARD","first_seen":"2025-01-01","last_seen":"2025-12-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "028754ESVFL01XX00RECPUNACASA2026": {"name":"CASA-STANDARD","first_seen":"2026-01-01","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "028754ESVFL01XX00RECPUNACO702025": {"name":"privati-over-70","first_seen":"2025-01-22","last_seen":"2025-12-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "028754ESVFL01XX00RECPUNACO702026": {"name":"privati-over-70","first_seen":"2026-01-01","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false}
+  }
+}

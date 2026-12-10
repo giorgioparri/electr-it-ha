@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "vat_number": "14180050966",
+  "offers": {
+    "043841ESFML01XX0HAPPYHOURDOM0726": {"name":"HAPPY HOUR 20-23","first_seen":"2026-07-15","last_seen":"2026-09-15","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "043841ESVFL01XXADAPTADOMDIN00526": {"name":"ADAPTA CASA DINAMICA","first_seen":"2026-05-27","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "043841ESVFL01XXADAPTADOMSIC00526": {"name":"ADAPTA CASA SICURA","first_seen":"2026-05-27","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "043841ESVFL01XXADAPTADOMUNI00526": {"name":"ADAPTA CASA UNICA","first_seen":"2026-05-27","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "043841ESVFL01XXCASCADAPTA6001052": {"name":"ADAPTA CASA CONV","first_seen":"2026-01-17","last_seen":"2026-03-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "043841ESVFL01XXCASDADAPTA6001052": {"name":"ADAPTA CASA DINAMICA","first_seen":"2026-01-17","last_seen":"2026-03-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "043841ESVFL01XXCASSADAPTA6001052": {"name":"ADAPTA CASA SICURA","first_seen":"2026-01-17","last_seen":"2026-03-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "043841ESVFL01XXCASUADAPTA6001052": {"name":"ADAPTA CASA UNICA","first_seen":"2026-01-17","last_seen":"2026-03-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "043841ESVFL01XXCONDADAPTA1000052": {"name":"ADAPTA 100","first_seen":"2026-01-17","last_seen":"2026-03-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "043841ESVFL01XXCONDADAPTA1001052": {"name":"ADAPTA 10","first_seen":"2026-01-17","last_seen":"2026-03-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "043841ESVFL01XXCONDADAPTA2001052": {"name":"ADAPTA 20","first_seen":"2026-01-17","last_seen":"2026-03-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "043841ESVFL01XXCONDADAPTA3001052": {"name":"ADAPTA 30","first_seen":"2026-01-17","last_seen":"2026-03-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "043841ESVFL01XXCONDADAPTA4001052": {"name":"ADAPTA 40","first_seen":"2026-01-17","last_seen":"2026-03-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "043841ESVFL01XXCONDADAPTA5001052": {"name":"ADAPTA 50","first_seen":"2026-01-17","last_seen":"2026-03-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "043841ESVFL01XXCONDADAPTA6001052": {"name":"ADAPTA 60","first_seen":"2026-01-17","last_seen":"2026-03-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "043841ESVFL01XXCONDADAPTA7001052": {"name":"ADAPTA 70","first_seen":"2026-01-17","last_seen":"2026-03-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "043841ESVFL01XXCONDADAPTA8001052": {"name":"ADAPTA 80","first_seen":"2026-01-17","last_seen":"2026-03-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "043841ESVFL01XXCONDADAPTA9001052": {"name":"ADAPTA 90","first_seen":"2026-01-17","last_seen":"2026-03-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "043841ESVFL01XXHAPPYHFLEXDOM0926": {"name":"HAPPY HOUR 20-23 FLEX","first_seen":"2026-09-18","last_seen":"2026-09-30","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false}
+  }
+}

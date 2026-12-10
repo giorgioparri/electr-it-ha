@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "vat_number": "02355520640",
+  "offers": {
+    "000035ESFOL01XXFISSIAMODOMEE1126": {"name":"FISSIAMO","first_seen":"2026-11-21","last_seen":null,"status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "000035ESVFL01XXDOMESTICIVALORE26": {"name":"VALORE","first_seen":"2026-02-25","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "000035ESVOL01XXDOMESTICIPUNTIAMO": {"name":"PUNTIAMO","first_seen":"2024-01-23","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "000035ESVOL01XXDOMESTICIVALORE26": {"name":"VALORE","first_seen":"2026-02-24","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "000035ESVOL01XXPUNTIAMODOMESTICO": {"name":"PUNTIAMO","first_seen":"2022-12-03","last_seen":"2023-12-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "000035ESVOL01XXPUNTIAMO_DOM_9999": {"name":"PUNTIAMO","first_seen":"2022-10-07","last_seen":"2022-12-30","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "E08PUN2022": {"name":"PUNTIAMO","first_seen":"2022-01-12","last_seen":"2022-12-30","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false}
+  }
+}

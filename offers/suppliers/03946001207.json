@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "vat_number": "03946001207",
+  "offers": {
+    "037078ESVFL01XX000000000VERALUCE": {"name":"VERA LUCE","first_seen":"2026-04-14","last_seen":"2026-11-30","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "037078ESVFL01XX00000VERALUCEPLUS": {"name":"VERA LUCE PLUS","first_seen":"2026-04-18","last_seen":"2026-11-30","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false}
+  }
+}

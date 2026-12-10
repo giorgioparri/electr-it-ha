@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "vat_number": "07718881217",
+  "offers": {
+    "022113ESFML03XX0EEDOMEEASYFX2404": {"name":"EE IDEA DOMESTICO EASY FIX","first_seen":"2024-04-18","last_seen":"2024-04-30","status":"partial","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "022113ESFML04XX0EEDOMEEASYFX0425": {"name":"EE IDEA DOMESTICO EASY FIX 0425","first_seen":"2025-02-13","last_seen":"2025-02-28","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "022113ESFML04XX0EEDOMEMEDIFX2404": {"name":"EE IDEA DOMESTICO MEDIUM FIX","first_seen":"2024-04-13","last_seen":"2024-04-30","status":"partial","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "022113ESFML04XX0EEDOMESTARFX2404": {"name":"EE IDEA DOMESTICO START FIX","first_seen":"2024-04-18","last_seen":"2024-04-30","status":"partial","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "022113ESFML05XX0EEDOMEEASYFX0525": {"name":"EE IDEA DOMESTICO EASY FIX 0525","first_seen":"2025-03-07","last_seen":"2025-03-31","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "022113ESFML05XX0EEDOMEMEDIFX2507": {"name":"EE IDEA DOMESTICO MEDIUM FIX 0725","first_seen":"2025-05-15","last_seen":"2025-05-31","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "022113ESFML05XX0EEDOMESMARFX2404": {"name":"EE IDEA DOMESTICO SMART FIX","first_seen":"2024-04-13","last_seen":"2024-04-30","status":"partial","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "022113ESFML05XX0EEDOMESTARFX0425": {"name":"EE IDEA DOMESTICO START FIX 0425","first_seen":"2025-02-13","last_seen":"2025-02-28","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "022113ESFML06XX0EEDOMEEASYFX0725": {"name":"EE IDEA DOMESTICO EASY FIX 0725","first_seen":"2025-05-08","last_seen":"2025-05-31","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "022113ESFML06XX0EEDOMESMARFX2507": {"name":"EE IDEA DOMESTICO SMART FIX 0725","first_seen":"2025-05-15","last_seen":"2025-05-31","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "022113ESFML06XX0EEDOMESTARFX0525": {"name":"EE IDEA DOMESTICO START FIX 0525","first_seen":"2025-03-07","last_seen":"2025-03-31","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "022113ESFML07XX0EEDAQUALEFIX0525": {"name":"EE IDEA D'AQUALE FIX 0525","first_seen":"2025-03-27","last_seen":"2025-03-31","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "022113ESFML07XX0EEDOMESTARFX0725": {"name":"EE IDEA DOMESTICO START FIX 0725","first_seen":"2025-05-08","last_seen":"2025-05-31","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "022113ESFML07XX0EEDOSWITCHFX0825": {"name":"EE IDEA DOMESTICO SWITCH FIX 0825","first_seen":"2025-06-07","last_seen":"2025-06-30","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "022113ESFML08XX0EEDOCONNSFIX0825": {"name":"EE IDEA DOMESTICO CONNESSIONI FIX 0825","first_seen":"2025-06-07","last_seen":"2025-06-30","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "022113ESFML08XX0EQDOSWITCHFX0825": {"name":"EE IDEA QUARTO DOMESTICO SWITCH FIX 0825","first_seen":"2025-06-10","last_seen":"2025-06-30","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "022113ESVFL01XX000000CASAOPTIMUM": {"name":"EE IDEA CASA OPTIMUM","first_seen":"2023-08-26","last_seen":"2025-11-30","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false}
+  }
+}

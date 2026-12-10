@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "vat_number": "03596861207",
+  "offers": {
+    "026091ESFML01XXD0520250000000000": {"name":"L-501","first_seen":"2025-05-28","last_seen":"2025-06-09","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "026091ESFML01XXD072022": {"name":"Energia a prezzo fisso","first_seen":"2022-07-05","last_seen":"2022-08-03","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "026091ESFML01XXD092022_000000000": {"name":"Energia a prezzo fisso","first_seen":"2022-10-07","last_seen":"2022-10-07","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "026091ESFML01XXD102022_000000000": {"name":"Energia a prezzo fisso","first_seen":"2022-10-08","last_seen":"2022-10-28","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "026091ESVFL01XXD032023_000000000": {"name":"Energia al prezzo di costo","first_seen":"2023-03-07","last_seen":"2025-03-10","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "026091ESVFL01XXD0320250000000000": {"name":"L-102","first_seen":"2025-03-11","last_seen":"2025-09-18","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "026091ESVFL01XXD062022": {"name":"Energia al prezzo di costo","first_seen":"2022-06-14","last_seen":"2022-10-28","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "026091ESVFL01XXDMIX0220240000000": {"name":"L-201","first_seen":"2024-02-27","last_seen":"2025-03-10","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "026091ESVFL01XXDMIX0320250000000": {"name":"L-202","first_seen":"2025-03-11","last_seen":"2025-09-18","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "TEDFIX_01_2022": {"name":"Energia a prezzo fisso","first_seen":"2022-01-05","last_seen":"2022-02-02","status":"partial","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "TEDFIX_02_2022": {"name":"Energia a prezzo fisso","first_seen":"2022-02-04","last_seen":"2022-03-02","status":"partial","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "TEDFIX_03_2022": {"name":"Energia a prezzo fisso","first_seen":"2022-03-08","last_seen":"2022-04-02","status":"partial","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "TEDFIX_04_2022": {"name":"Energia a prezzo fisso","first_seen":"2022-04-05","last_seen":"2022-05-02","status":"partial","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "TEDFIX_12_2021": {"name":"Energia a prezzo fisso","first_seen":"2022-01-01","last_seen":"2022-01-02","status":"partial","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "TEDVAR_04_2019": {"name":"Energia al prezzo di costo","first_seen":"2022-01-01","last_seen":"2022-07-22","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false}
+  }
+}

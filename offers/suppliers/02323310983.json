@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "vat_number": "02323310983",
+  "offers": {
+    "000607ESFFL01XX20230927FISSOELEN": {"name":"Domestico - Prezzo Sicuro Luce","first_seen":"2023-11-24","last_seen":"2024-01-11","status":"partial","residence":"all","price_type":"fixed","time_bands":"f1_f2_f3","dual":false},
+    "000607ESFFL01XX20230927FISSOELER": {"name":"Domestico - Prezzo Sicuro Luce","first_seen":"2023-11-24","last_seen":"2024-01-11","status":"partial","residence":"all","price_type":"fixed","time_bands":"f1_f2_f3","dual":false},
+    "000607ESFFL01XX20240112PUNTOLUXR": {"name":"Punto Fisso Luce","first_seen":"2024-01-16","last_seen":"2024-03-05","status":"partial","residence":"all","price_type":"fixed","time_bands":"f1_f2_f3","dual":false},
+    "000607ESFFL01XX20240306PUNTOLUXD": {"name":"Punto Fisso Luce","first_seen":"2024-03-14","last_seen":"2024-06-05","status":"partial","residence":"all","price_type":"fixed","time_bands":"f1_f2_f3","dual":false},
+    "000607ESFFL01XX20240606PUNTOLUXD": {"name":"Punto Fisso Luce","first_seen":"2024-07-03","last_seen":"2024-09-05","status":"partial","residence":"all","price_type":"fixed","time_bands":"f1_f2_f3","dual":false},
+    "000607ESFFL01XX20240906PUNTOLUXD": {"name":"Punto Fisso Luce","first_seen":"2024-09-14","last_seen":"2024-10-10","status":"partial","residence":"all","price_type":"fixed","time_bands":"f1_f2_f3","dual":false},
+    "000607ESFFL01XX20241011ECOSUNFIX": {"name":"EcoSun FIX","first_seen":"2024-10-19","last_seen":"2024-12-05","status":"partial","residence":"all","price_type":"fixed","time_bands":"f1_f2_f3","dual":false},
+    "000607ESFFL01XX20250819PASSAAFIX": {"name":"Passa a Benaco FIX","first_seen":"2025-09-19","last_seen":"2025-09-30","status":"complete","residence":"all","price_type":"fixed","time_bands":"f1_f2_f3","dual":false},
+    "000607ESFFL01XX20251025PASSAAFIX": {"name":"Passa a Benaco FIX","first_seen":"2025-10-30","last_seen":"2025-11-17","status":"complete","residence":"all","price_type":"fixed","time_bands":"f1_f2_f3","dual":false},
+    "000607ESFFL02XX20261107SAFEFIXEE": {"name":"BENACO SAFE ENERGIA","first_seen":"2026-11-12","last_seen":"2026-11-16","status":"complete","residence":"all","price_type":"fixed","time_bands":"f1_f2_f3","dual":false},
+    "000607ESFFL02XX20261117SAFEFIXEE": {"name":"BENACO SAFE ENERGIA","first_seen":"2026-11-25","last_seen":"2026-11-30","status":"complete","residence":"all","price_type":"fixed","time_bands":"f1_f2_f3","dual":false},
+    "000607ESFFL02XX20261201SAFEFIXEE": {"name":"BENACO SAFE ENERGIA","first_seen":"2026-12-05","last_seen":null,"status":"complete","residence":"all","price_type":"fixed","time_bands":"f1_f2_f3","dual":false},
+    "000607ESVFL01XX20221008100_GREEN": {"name":"100% Green","first_seen":"2022-11-22","last_seen":"2022-11-22","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "000607ESVFL01XX20221008100_GREnd": {"name":"100% Green","first_seen":"2022-11-22","last_seen":"2022-11-22","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "000607ESVFL01XX20230413LuceXte_N": {"name":"Offerta di energia elettrica a prezzo variabile","first_seen":"2023-04-14","last_seen":"2023-05-15","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "000607ESVFL01XX20230413LuceXte_R": {"name":"Offerta di energia elettrica a prezzo variabile","first_seen":"2023-04-14","last_seen":"2023-05-15","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "000607ESVFL01XX20230927BENACONNR": {"name":"Domestico-Passa a Benaco Luce","first_seen":"2023-11-03","last_seen":"2023-11-09","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "000607ESVFL01XX20230927BENACORES": {"name":"Domestico-Passa a Benaco Luce","first_seen":"2023-11-03","last_seen":"2023-11-09","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "000607ESVFL01XX20231112BENACONNR": {"name":"Domestico-Passa a Benaco Luce","first_seen":"2023-11-24","last_seen":"2024-01-11","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "000607ESVFL01XX20231112BENACORES": {"name":"Domestico-Passa a Benaco Luce","first_seen":"2023-11-24","last_seen":"2024-01-11","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "000607ESVFL01XX20240112CHANGERES": {"name":"Change4Benaco Luce","first_seen":"2024-01-13","last_seen":"2024-03-05","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "000607ESVFL01XX20240306CHANGEDOM": {"name":"Change4Benaco Luce","first_seen":"2024-03-13","last_seen":"2024-06-05","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "000607ESVFL01XX20240606CHANGEDOM": {"name":"Change4Benaco Luce","first_seen":"2024-07-03","last_seen":"2024-09-05","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "000607ESVFL01XX20240906CHANGEDOM": {"name":"Change4Benaco Luce","first_seen":"2024-09-14","last_seen":"2025-01-09","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "000607ESVFL01XX20250111ECOSUNVAR": {"name":"EcoSun VAR","first_seen":"2025-01-23","last_seen":"2025-02-17","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "000607ESVFL01XX20250718PASSAFLEX": {"name":"Passa a Benaco Flex Domestico","first_seen":"2025-09-19","last_seen":"2025-11-17","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "000607ESVFL01XX20261001MOVFLEXEE": {"name":"BENACO MOVE FLEX","first_seen":"2026-11-12","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false}
+  }
+}

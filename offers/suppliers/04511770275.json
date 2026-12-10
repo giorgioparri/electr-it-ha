@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "vat_number": "04511770275",
+  "offers": {
+    "COMMIECASA22": {"name":"COMMIE CASA","first_seen":"2022-01-19","last_seen":"2022-08-23","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "COMMIECOMMCASA22": {"name":"COMMIECOMM CASA","first_seen":"2022-01-19","last_seen":"2022-08-23","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false}
+  }
+}

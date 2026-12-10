@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "vat_number": "08961560961",
+  "offers": {
+    "024482ESVOL01XXDINE1W01241240313": {"name":"DINAMICA LUCE CASA","first_seen":"2024-03-23","last_seen":"2024-06-05","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "024482ESVOL01XXDINE1W01251250116": {"name":"DINAMICA LUCE CASA","first_seen":"2025-02-08","last_seen":"2026-03-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "024482ESVOL01XXDINE1W01261260401": {"name":"DINAMICA LUCE CASA","first_seen":"2026-06-19","last_seen":"2026-10-28","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "024482ESVOL01XXDINE1W02241240606": {"name":"DINAMICA LUCE CASA","first_seen":"2024-06-15","last_seen":"2025-01-15","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "024482ESVOL01XXDINE1W02261261029": {"name":"DINAMICA LUCE CASA","first_seen":"2026-11-14","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "024482ESVOL01XXDINE1W04231231207": {"name":"DINAMICA LUCE CASA","first_seen":"2024-01-04","last_seen":"2024-03-06","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "024482ESVOL01XXGIUE1WB1241240313": {"name":"GIUSTA LUCE CASA","first_seen":"2024-03-23","last_seen":"2024-06-05","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "024482ESVOL01XXGIUE1WB1251250116": {"name":"GIUSTA LUCE CASA","first_seen":"2025-02-08","last_seen":"2025-07-08","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "024482ESVOL01XXGIUE1WB1261260401": {"name":"GIUSTA LUCE CASA","first_seen":"2026-06-19","last_seen":"2026-10-28","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "024482ESVOL01XXGIUE1WB2241240606": {"name":"GIUSTA LUCE CASA","first_seen":"2024-06-15","last_seen":"2025-01-15","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "024482ESVOL01XXGIUE1WB2251250709": {"name":"GIUSTA LUCE CASA","first_seen":"2025-08-15","last_seen":"2026-03-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "024482ESVOL01XXGIUE1WB2261261029": {"name":"GIUSTA LUCE CASA","first_seen":"2026-11-14","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "024482ESVOL01XXGIUE1WB4231231207": {"name":"GIUSTA LUCE CASA","first_seen":"2024-01-04","last_seen":"2024-03-06","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "COME100322-001-20220404_V1": {"name":"COMODA CASA Monoraria","first_seen":"2022-05-07","last_seen":"2022-05-30","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "COME100322-001-20220404_V2": {"name":"COMODA CASA Monoraria","first_seen":"2022-06-11","last_seen":"2022-06-29","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "PUNE000121-001-20210709_V1": {"name":"FLUIDA PUN Multioraria Altri Usi BT","first_seen":"2022-01-13","last_seen":"2022-02-02","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f23","dual":false},
+    "PUNE000121-001-20210709_V2": {"name":"FLUIDA PUN Multioraria Altri Usi BT","first_seen":"2022-02-09","last_seen":"2022-02-27","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f23","dual":false}
+  }
+}

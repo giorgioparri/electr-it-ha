@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "vat_number": "03161350214",
+  "offers": {
+    "038069ESVFL09XXXXXXLIMEONOFFTD04": {"name":"Limeon Flex","first_seen":"2025-11-08","last_seen":"2025-11-10","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f23","dual":false},
+    "038069ESVFL09XX_LIME0N_0FF_TD_03": {"name":"Limeon Flex","first_seen":"2023-01-31","last_seen":"2023-03-30","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f23","dual":false},
+    "038069ESVFL09XX_LIME0N_OFF_TD_03": {"name":"Limeon Flex","first_seen":"2023-01-29","last_seen":"2023-01-30","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f23","dual":false},
+    "038069ESVFL09XX_LIME0N_OFF_TD_04": {"name":"Limeon Flex","first_seen":"2023-04-05","last_seen":"2023-11-19","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f23","dual":false},
+    "038069ESVFL09XX_LIME0N_OFF_TD_O4": {"name":"Limeon Flex","first_seen":"2023-11-23","last_seen":"2025-11-07","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f23","dual":false},
+    "038069ESVFL09XX_LIMEON_0FF_TD_03": {"name":"Limeon Flex","first_seen":"2023-01-28","last_seen":"2023-01-28","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f23","dual":false},
+    "038069ESVFL09XX_LIMEON_OFF_LibRe": {"name":"Limeon Free","first_seen":"2024-08-28","last_seen":"2024-08-30","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f23","dual":false},
+    "038069ESVFL09XX_LIMEON_OFF_TD_01": {"name":"Limeon Flex","first_seen":"2022-10-05","last_seen":"2022-10-05","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f23","dual":false},
+    "038069ESVFL09XX_LIMEON_OFF_TD_02": {"name":"Limeon Flex","first_seen":"2022-10-06","last_seen":"2022-10-06","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f23","dual":false},
+    "038069ESVFL09XX_LIMEON_OFF_TD_03": {"name":"Limeon Flex","first_seen":"2022-10-07","last_seen":"2023-01-28","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f23","dual":false},
+    "038069ESVFL09XX_LIMEON_OFF_TD_04": {"name":"Limeon Flex","first_seen":"2023-04-01","last_seen":"2023-04-04","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f23","dual":false},
+    "038069ESVFL09XX_LIMEON_OFF_TD_05": {"name":"Limeon Free","first_seen":"2023-06-22","last_seen":"2023-10-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f23","dual":false},
+    "038069ESVFL09XXxLIMEONxOFFxTDx04": {"name":"Limeon Flex","first_seen":"2025-11-11","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f23","dual":false}
+  }
+}

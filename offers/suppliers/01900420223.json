@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "vat_number": "01900420223",
+  "offers": {
+    "000204ESVFL01XXENERGIADOMESFUORI": {"name":"ENERGIA CASA TRENTINO","first_seen":"2024-04-11","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "000204ESVFL02XXENERGIADOMCOMSOCI": {"name":"ENERGIA CASA PRIMIERO","first_seen":"2024-01-24","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false}
+  }
+}

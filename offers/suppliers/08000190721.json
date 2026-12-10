@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "vat_number": "08000190721",
+  "offers": {
+    "028056ESVFL01XX000000000LUCEZERO": {"name":"LUCE ZERO","first_seen":"2026-03-17","last_seen":"2026-04-08","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "028056ESVFL01XX0000TRISLUCEGREEN": {"name":"TRIS LUCE GREEN","first_seen":"2026-03-19","last_seen":"2026-04-05","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "028056ESVFL01XX00FAMILYLUCEGREEN": {"name":"FAMILY LUCE GREEN","first_seen":"2026-03-19","last_seen":"2026-04-05","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "028056ESVFL02XX000000000LUCEZERO": {"name":"LUCE ZERO","first_seen":"2026-04-09","last_seen":"2026-06-30","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "028056ESVFL02XX0000TRISLUCEGREEN": {"name":"TRIS LUCE GREEN","first_seen":"2026-04-06","last_seen":"2026-06-30","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "028056ESVFL02XX00FAMILYLUCEGREEN": {"name":"FAMILY LUCE GREEN","first_seen":"2026-04-06","last_seen":"2026-06-30","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "028056ESVFL03XX000000000LUCEZERO": {"name":"LUCE ZERO","first_seen":"2026-07-07","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "028056ESVFL03XX0000TRISLUCEGREEN": {"name":"TRIS LUCE GREEN","first_seen":"2026-07-07","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "028056ESVFL03XX00FAMILYLUCEGREEN": {"name":"FAMILY LUCE GREEN","first_seen":"2026-07-07","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "028056ESVML01XX00000000000ENERGY": {"name":"ENERGY PLUS LUCE","first_seen":"2023-06-09","last_seen":"2023-12-31","status":"partial","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "028056ESVML01XX00000000000FAMILY": {"name":"FAMILY RELAX LUCE","first_seen":"2023-06-02","last_seen":"2024-07-17","status":"partial","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "028056ESVML02XX00000000000ENERGY": {"name":"ENERGY PLUS_LUCE","first_seen":"2024-02-14","last_seen":"2024-12-31","status":"partial","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "028056ESVML02XX00000000000FAMILY": {"name":"FAMILY RELAX LUCE 2024","first_seen":"2024-08-02","last_seen":"2024-12-31","status":"partial","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "028056ESVML03XX00000000000ENERGY": {"name":"ENERGY PLUS_LUCE 2024","first_seen":"2024-08-02","last_seen":"2024-12-31","status":"partial","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "028056ESVML03XX00000000000FAMILY": {"name":"FAMILY RELAX LUCE 2025","first_seen":"2025-01-22","last_seen":"2025-12-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "028056ESVML04XX00000000000ENERGY": {"name":"ENERGY PLUS LUCE 2025","first_seen":"2025-01-22","last_seen":"2025-12-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "028056ESVML04XX00000000000FAMILY": {"name":"FAMILY RELAX LUCE 2026","first_seen":"2026-01-01","last_seen":"2026-05-01","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "028056ESVML05XX00000000000ENERGY": {"name":"ENERGY PLUS LUCE 2026","first_seen":"2026-01-01","last_seen":"2026-05-01","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "SPT_ECO_LUCE": {"name":"SPT ECO LUCE","first_seen":"2022-06-14","last_seen":"2022-12-29","status":"partial","residence":"all","price_type":"indexed","time_bands":"mono","dual":false}
+  }
+}

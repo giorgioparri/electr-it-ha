@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "vat_number": "06727890961",
+  "offers": {
+    "002415ESVFL01XXG123UDVAR2407CAEE": {"name":"123GASWAY EE VAR ASSICURAZIONE","first_seen":"2024-07-10","last_seen":"2024-09-30","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "002415ESVFL01XXG123UDVAR2407SAEE": {"name":"123GASWAY EE VAR","first_seen":"2024-07-09","last_seen":"2024-09-30","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "002415ESVFL01XXG123UDVAR2410CAEE": {"name":"123GASWAY EE VAR ASSICURAZIONE","first_seen":"2024-10-02","last_seen":"2024-12-31","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "002415ESVFL01XXG123UDVAR2410SAEE": {"name":"123GASWAY EE VAR","first_seen":"2024-10-02","last_seen":"2024-12-31","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "002415ESVFL01XXGGLDUDVAR2407CAEE": {"name":"GOLD EE VAR ASSICURAZIONE","first_seen":"2024-07-10","last_seen":"2024-09-30","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "002415ESVFL01XXGGLDUDVAR2407SAEE": {"name":"GOLD EE VAR","first_seen":"2024-07-09","last_seen":"2024-09-30","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "002415ESVFL01XXGGLDUDVAR2410CAEE": {"name":"GOLD EE VAR ASSICURAZIONE","first_seen":"2024-10-02","last_seen":"2024-12-31","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "002415ESVFL01XXGGLDUDVAR2410SAEE": {"name":"GOLD EE VAR","first_seen":"2024-12-11","last_seen":"2024-12-31","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "002415ESVFL01XXGPLAUDVAR2407CAEE": {"name":"PLATINUM EE VAR ASSICURAZIONE","first_seen":"2024-07-10","last_seen":"2024-09-30","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "002415ESVFL01XXGPLAUDVAR2407SAEE": {"name":"PLATINUM EE VAR","first_seen":"2024-07-09","last_seen":"2024-09-30","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "002415ESVFL01XXGPLAUDVAR2410CAEE": {"name":"PLATINUM EE VAR ASSICURAZIONE","first_seen":"2024-10-08","last_seen":"2024-12-31","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "002415ESVFL01XXGPLAUDVAR2410SAEE": {"name":"PLATINUM EE VAR","first_seen":"2024-12-11","last_seen":"2024-12-31","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "002415ESVFL01XXGSLVUDVAR2407CAEE": {"name":"SILVER EE VAR ASSICURAZIONE","first_seen":"2024-07-10","last_seen":"2024-09-30","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "002415ESVFL01XXGSLVUDVAR2407SAEE": {"name":"SILVER EE VAR","first_seen":"2024-07-09","last_seen":"2024-09-30","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "002415ESVFL01XXGSLVUDVAR2410CAEE": {"name":"SILVER EE VAR ASSICURAZIONE","first_seen":"2024-10-08","last_seen":"2024-12-31","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "002415ESVFL01XXGSLVUDVAR2410SAEE": {"name":"SILVER EE VAR","first_seen":"2024-10-08","last_seen":"2024-12-31","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false}
+  }
+}

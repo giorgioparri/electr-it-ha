@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "vat_number": "01585230996",
+  "offers": {
+    "RDPUHA22010813": {"name":"HOME ENERGY AMICO","first_seen":"2022-01-01","last_seen":"2022-01-30","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "RDPUHA22020813": {"name":"HOME ENERGY AMICO","first_seen":"2022-02-01","last_seen":"2022-02-27","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "RDPUHA22030813": {"name":"HOME ENERGY AMICO","first_seen":"2022-03-08","last_seen":"2022-03-30","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "RDPUHA22040813": {"name":"HOME ENERGY AMICO","first_seen":"2022-04-05","last_seen":"2022-04-29","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "RDPUHA22050473": {"name":"HOME ENERGY AMICO","first_seen":"2022-05-01","last_seen":"2022-06-09","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "RDPUHA22060383": {"name":"HOME ENERGY AMICO","first_seen":"2022-06-11","last_seen":"2022-06-29","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "RDPUHA22070383": {"name":"HOME ENERGY AMICO","first_seen":"2022-07-04","last_seen":"2022-09-08","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false}
+  }
+}

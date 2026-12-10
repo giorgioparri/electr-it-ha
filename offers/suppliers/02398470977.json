@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "vat_number": "02398470977",
+  "offers": {
+    "026837ESFML01XX00000EE144HOME145": {"name":"EE144HOME145","first_seen":"2026-05-09","last_seen":"2026-10-01","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "026837ESFML01XX00000EE144HOME159": {"name":"EE144HOME159","first_seen":"2026-10-16","last_seen":null,"status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "026837ESVFL01XX00000000000009473": {"name":"Energia Libera 001","first_seen":"2022-10-26","last_seen":"2023-01-02","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "026837ESVFL01XX00000000000009474": {"name":"Promo Family 001","first_seen":"2022-10-26","last_seen":"2023-01-02","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "026837ESVFL01XX00000000000011407": {"name":"SET LUCE SCUDO PRIVATO VARIABILE Q22023","first_seen":"2022-10-26","last_seen":"2023-01-02","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "026837ESVFL01XX00000000000014063": {"name":"ENERGIA PUN CASA","first_seen":"2022-10-26","last_seen":"2023-01-02","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "026837ESVFL01XX00000000000014699": {"name":"PUN LUCE CASA","first_seen":"2023-01-24","last_seen":"2023-05-09","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "026837ESVFL01XX00000000000014704": {"name":"ENERGIA LIBERA CASA","first_seen":"2023-01-24","last_seen":"2023-05-09","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "11407": {"name":"SET LUCE SCUDO PRIVATO VARIABILE Q22021","first_seen":"2022-01-04","last_seen":"2022-10-25","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "14063": {"name":"ENERGIA PUN CASA","first_seen":"2022-06-10","last_seen":"2022-10-25","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "9473": {"name":"Energia Libera 001","first_seen":"2022-01-01","last_seen":"2022-10-25","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "9474": {"name":"Promo Family 001","first_seen":"2022-01-01","last_seen":"2022-10-25","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false}
+  }
+}

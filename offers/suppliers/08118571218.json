@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "vat_number": "08118571218",
+  "offers": {
+    "023997ESVFL01XXFLUXDMx15x0724xxx": {"name":"CASA LUCE","first_seen":"2024-07-03","last_seen":"2026-05-19","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "023997ESVFL01XXFLUXDMxxxLIGHTx20": {"name":"LIGHT_20_FAMILY","first_seen":"2026-05-23","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "023997ESVFL01XX_MLIBDM_SPREAD_10": {"name":"DOM SPREAD +10","first_seen":"2022-09-17","last_seen":"2022-09-20","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "023997ESVFL01XX_MLIBDM_SPREAD_14": {"name":"DOM SPREAD +14","first_seen":"2022-09-17","last_seen":"2022-09-20","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false}
+  }
+}

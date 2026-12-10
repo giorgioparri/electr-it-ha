@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "vat_number": "06757700965",
+  "offers": {
+    "024687ESVFL00XXEERETAIL100010000": {"name":"POWERTOEARTH_10010","first_seen":"2025-07-09","last_seen":"2026-01-19","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "024687ESVFL00XXEERETAIL100050000": {"name":"POWERTOEARTH_10005","first_seen":"2025-07-09","last_seen":"2026-01-19","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "024687ESVFL00XXEERETAIL100052026": {"name":"POWERTOEARTH_2026_10005","first_seen":"2026-07-24","last_seen":"2026-09-24","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "024687ESVFL00XXEERETAIL100102026": {"name":"POWERTOEARTH_2026_10010","first_seen":"2026-07-24","last_seen":"2026-09-24","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "024687ESVFL00XXEERETAIL150100000": {"name":"POWERTOEARTH_15010","first_seen":"2025-07-09","last_seen":"2026-01-19","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "024687ESVFL00XXEERETAIL150102026": {"name":"POWERTOEARTH_2026_15010","first_seen":"2026-07-24","last_seen":"2026-09-24","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "024687ESVFL00XXGREENHOURS0013215": {"name":"POWER_GREENHOURS_13215","first_seen":"2025-07-09","last_seen":"2026-09-24","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false}
+  }
+}

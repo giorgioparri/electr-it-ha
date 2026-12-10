@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "vat_number": "12103490962",
+  "offers": {
+    "037434ESVFL01XX__________P02333D": {"name":"WithU Luce Super","first_seen":"2022-10-10","last_seen":"2022-10-28","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "037434ESVFL01XX___________P0217D": {"name":"LUCE WITHU WEB","first_seen":"2022-07-01","last_seen":"2022-08-30","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "037434ESVFL01XX___________P0218D": {"name":"LUCE WITHU SUPER","first_seen":"2022-07-01","last_seen":"2022-08-30","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "037434ESVFL01XX___________P0230D": {"name":"WithU Luce WEB","first_seen":"2022-10-10","last_seen":"2022-11-29","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "037434ESVFL01XX___________P0233D": {"name":"WithU Luce Super","first_seen":"2022-10-29","last_seen":"2022-11-29","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false}
+  }
+}

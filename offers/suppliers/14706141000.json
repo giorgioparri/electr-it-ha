@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "vat_number": "14706141000",
+  "offers": {
+    "035755ESVFL01XXE.STARTGREEN.2210": {"name":"Start Luce Green","first_seen":"2022-10-01","last_seen":"2023-12-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "035755ESVFL01XXE.STARTGREEN.2908": {"name":"Start Luce Green","first_seen":"2022-09-22","last_seen":"2022-09-29","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "035755ESVFL01XXE.STARTGREENT0404": {"name":"Start Luce Green + Sconto Torna in Massima Energia Luce","first_seen":"2022-09-22","last_seen":"2022-09-29","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "035755ESVFL01XXE.STARTGREENTORNA": {"name":"Start Luce Green + Sconto Torna in Massima Energia Luce","first_seen":"2022-10-01","last_seen":"2023-12-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "035755ESVFL01XXEPSTARTGREEN.2210": {"name":"Start Luce Green + Massima Tranquillità Advanced","first_seen":"2022-10-01","last_seen":"2023-12-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "035755ESVFL01XXEPSTARTGREEN.2908": {"name":"Start Luce Green + Massima Tranquillità Advanced","first_seen":"2022-09-22","last_seen":"2022-09-29","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "035755ESVFL01XXEPSTARTGREENT0404": {"name":"Start Luce Green + Sconto Torna in Massima Energia Luce + Massima Tranquillità Advanced","first_seen":"2022-09-22","last_seen":"2022-09-29","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "035755ESVFL01XXEPSTARTGREENTORNA": {"name":"Start Luce Green + Sconto Torna in Massima Energia Luce + Massima Tranquillità Advanced","first_seen":"2022-10-01","last_seen":"2023-12-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "035755ESVFL01XXESTARTGREENXV252C": {"name":"Start Luce Green Seconda Fornitura Massima Tranquillità","first_seen":"2025-06-25","last_seen":"2026-06-24","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "035755ESVFL01XXESTARTGREENXX252C": {"name":"Start Luce Green Seconda Fornitura","first_seen":"2025-06-25","last_seen":"2026-06-26","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "035755ESVFL01XXXESRTGRNXBASEXX1A": {"name":"Start Luce Green","first_seen":"2023-12-16","last_seen":"2026-10-02","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "035755ESVFL01XXXESRTGRNXVASXXX1A": {"name":"Start Luce Green + Massima Tranquillità Advanced","first_seen":"2023-12-16","last_seen":"2026-10-02","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "035755ESVFL01XXXLUCEGREENVAS2026": {"name":"Start Luce Green+Massima Tranquillità","first_seen":"2026-04-03","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "035755ESVFL01XXXXXXLUCEGREEN2026": {"name":"Start Luce Green","first_seen":"2026-04-03","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "E.StartGreen.2107": {"name":"Start Luce Green","first_seen":"2022-01-01","last_seen":"2022-09-29","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false}
+  }
+}

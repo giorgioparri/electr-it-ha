@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "vat_number": "10555170967",
+  "offers": {
+    "029290ESVFL04XX2026DOMFAMILYWEBX": {"name":"NEX_EE_CF_PUN_DOM WEB - Pun Domestico","first_seen":"2026-05-12","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "029290ESVFL04XX2026DOMSICURAWEBX": {"name":"NEX_EE_CF_PUN_DOM_CS WEB - Pun Domestico Logicard","first_seen":"2026-05-12","last_seen":"2026-11-11","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "029290ESVFL08XX2024DOMFAMILYWEBX": {"name":"NEX EE CF PUN DOM WEB Pun Domestico","first_seen":"2024-08-08","last_seen":"2024-08-31","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "029290ESVFL09XX2024DOMFAMILYWEBX": {"name":"NEX EE CF PUN DOM WEB Pun Domestico","first_seen":"2024-09-01","last_seen":"2026-05-11","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "029290ESVFL11XX2024DOMSICURAWEBX": {"name":"NEX EE CF PUN DOM CS WEB - Pun Domestico Logicard","first_seen":"2024-11-08","last_seen":"2026-05-11","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "029290ESVFL11XX2026DOMSICURAWEBX": {"name":"NEX_EE_CF_PUN_DOM_CS WEB - Pun Domestico Logicard","first_seen":"2026-11-11","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false}
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "vat_number": "03053070219",
+  "offers": {
+    "030019ESVFL01XX000000DOM.PUNF.10": {"name":"Elettricita' mia Domestico / Mein Strom Haushalte","first_seen":"2022-10-27","last_seen":"2023-04-03","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "030019ESVFL01XX000002DOM.PUNF.10": {"name":"Elettricita'; mia Domestico / Mein Strom Haushalte","first_seen":"2023-04-07","last_seen":"2023-12-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "030019ESVFL01XX000002DOMPUNF1001": {"name":"Energy Domestico / Energy Haushalte","first_seen":"2024-01-13","last_seen":"2026-04-02","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "030019ESVFL01XX000002DOMPUNOHQ10": {"name":"Oetzi Energy Domestico / Oetzi Energy Haushalte","first_seen":"2026-04-03","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "DOM.PUNF.10": {"name":"Elettricità mia Domestico / Mein Strom Haushalte","first_seen":"2022-01-01","last_seen":"2022-10-28","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false}
+  }
+}

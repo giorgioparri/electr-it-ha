@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "vat_number": "01847020227",
+  "offers": {
+    "001028ESVFL01XX00000000000020815": {"name":"20815_PUN_CASA","first_seen":"2023-11-24","last_seen":"2024-10-14","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "001028ESVFL01XXCASAFACILELUX2501": {"name":"CASA FACILE LUCE","first_seen":"2025-10-04","last_seen":"2026-03-03","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "001028ESVFL01XXCASAFACILELUXV201": {"name":"CASA FACILE LUCE","first_seen":"2026-03-04","last_seen":"2026-09-29","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "001028ESVFL01XXCASAFACILELUXV301": {"name":"CASA FACILE LUCE","first_seen":"2026-07-28","last_seen":"2026-11-03","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "001028ESVFL01XXCASAFACILELUXV401": {"name":"CASA FACILE LUCE","first_seen":"2026-09-30","last_seen":"2026-11-03","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "001028ESVFL01XXCASAFACILELUXV501": {"name":"CASA FACILE LUCE","first_seen":"2026-11-04","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "001028ESVFL01XXCASATUTELALUXV001": {"name":"CASA TUTELA","first_seen":"2026-09-02","last_seen":"2026-11-03","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "001028ESVFL01XXCASATUTELALUXV201": {"name":"CASA TUTELA","first_seen":"2026-11-04","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "001028ESVFL01XXPUNCASA0002024001": {"name":"PUN CASA 001","first_seen":"2024-10-15","last_seen":"2025-09-12","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "001028ESVFL01XXTRENTINALUXNC2501": {"name":"TRENTINA LUCE","first_seen":"2025-10-04","last_seen":"2026-03-03","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "001028ESVFL01XXTRENTINALUXNCV201": {"name":"TRENTINA LUCE","first_seen":"2026-03-04","last_seen":"2026-09-29","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "001028ESVFL01XXTRENTINALUXNCV301": {"name":"TRENTINA LUCE","first_seen":"2026-09-30","last_seen":"2026-11-03","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "001028ESVFL01XXTRENTINALUXNCV401": {"name":"TRENTINA LUCE","first_seen":"2026-11-04","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false}
+  }
+}

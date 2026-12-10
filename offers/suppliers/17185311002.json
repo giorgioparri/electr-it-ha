@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "vat_number": "17185311002",
+  "offers": {
+    "039786ESVFL01XXCASAGREENDYNAMIC1": {"name":"CASA GREEN DYNAMIC","first_seen":"2024-10-03","last_seen":"2026-05-16","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "039786ESVFL01XXCASAGREENDYNAMIC2": {"name":"CASA GREEN DYNAMIC ++","first_seen":"2024-09-22","last_seen":"2025-12-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "039786ESVFL01XXCASAGREENDYNAMICP": {"name":"CASA GREEN DYNAMIC PLUS","first_seen":"2024-09-11","last_seen":"2025-12-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "039786ESVFL01XXCSGRDYNPR09241024": {"name":"CASA GREEN DYNAMIC PRIME","first_seen":"2024-10-03","last_seen":"2026-05-16","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "039786ESVFL01XXCSGRDYNPR09241224": {"name":"CASA GREEN DYNAMIC PRIME","first_seen":"2024-12-06","last_seen":"2025-12-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "039786ESVFL01XXCSGRDYNSM10241024": {"name":"CASA GREEN DYNAMIC SMART","first_seen":"2024-10-18","last_seen":"2025-12-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "039786ESVFL01XXCSGRDYNST09241024": {"name":"CASA GREEN DYNAMIC START","first_seen":"2024-10-03","last_seen":"2026-05-16","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "039786ESVFL01XXCSGRDYNST09241224": {"name":"CASA GREEN DYNAMIC START","first_seen":"2024-12-06","last_seen":"2025-12-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "039786ESVFL01XXCSGRPUNFREE102410": {"name":"CASA GREEN PUN FREE","first_seen":"2024-10-22","last_seen":"2025-12-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "039786ESVFL01XXCSGRPUNNET1024102": {"name":"CASA GREEN PUN NET","first_seen":"2024-10-22","last_seen":"2025-12-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "039786ESVFL01XXCSGRPUNNET1024122": {"name":"CASA GREEN PUN NET","first_seen":"2024-12-06","last_seen":"2025-12-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "039786ESVFL01XXCSGRPUNZERO102410": {"name":"CASA GREEN PUN ZERO","first_seen":"2024-10-22","last_seen":"2025-12-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false}
+  }
+}

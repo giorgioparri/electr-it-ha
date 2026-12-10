@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "vat_number": "10085410966",
+  "offers": {
+    "043755ESVML01XX000000EGCGEHO1126": {"name":"GO-EASY 1126","first_seen":"2026-11-01","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "043755ESVML01XX000000EGCGMHO1126": {"name":"GO-SETTE E MEZZO 1126","first_seen":"2026-11-01","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false}
+  }
+}

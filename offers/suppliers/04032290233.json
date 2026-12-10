@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "vat_number": "04032290233",
+  "offers": {
+    "034642ESVFL01XXE007AD1A240300000": {"name":"E007 +GREEN DOMESTICO PLATINUM VAR","first_seen":"2024-08-03","last_seen":"2024-08-06","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "034642ESVFL01XXE007AD1A2403M0000": {"name":"E007 +GREEN DOMESTICO PLATINUM VAR","first_seen":"2024-08-03","last_seen":"2024-08-06","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "034642ESVFL01XXE033BD1A240500000": {"name":"E033 +NATURA LUCE VAR","first_seen":"2024-08-07","last_seen":"2024-12-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "034642ESVFL01XXE042AD1A240700000": {"name":"E042 +GREEN IRON VAR","first_seen":"2024-08-03","last_seen":"2024-08-06","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "034642ESVFL01XXE173AD1A260300000": {"name":"SPRING POWER","first_seen":"2026-05-07","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "034642ESVFL01XXEUFWBA24V02230000": {"name":"+NATURA LUCE VAR","first_seen":"2023-05-05","last_seen":"2023-06-03","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "034642ESVFL02XXE195AD1A260500000": {"name":"SPRING POWER","first_seen":"2026-06-05","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false}
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "vat_number": "01960170494",
+  "offers": {
+    "035765ESFML02XX0000CONTEDOMEFIX2": {"name":"Energia Con - Te Domestica Special Fix Dicembre 28","first_seen":"2026-11-24","last_seen":null,"status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "035765ESFML03XX0000CONTEDOMEFIX2": {"name":"Energia Con - Te Domestica Special Fix Dicembre 28","first_seen":"2026-12-03","last_seen":null,"status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "035765ESVFL01XX00000000000000024": {"name":"GIGA CHIARA DOMESTICO FASCE","first_seen":"2023-03-11","last_seen":"2023-07-03","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "035765ESVFL01XX00000DCHIARA3FNEW": {"name":"Giga Chiara Domestico Fasce New","first_seen":"2026-04-23","last_seen":"2026-09-30","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "035765ESVFL01XX0GOLDDCHIARA3FNEW": {"name":"Giga Energia Casa Triorario Gold New","first_seen":"2026-04-23","last_seen":"2026-09-30","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "035765ESVFL01XXGIGAEGOLDCASATREF": {"name":"Energia Casa Triorario Gold","first_seen":"2025-07-02","last_seen":"2026-04-22","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "035765ESVFL02XX00000000000000056": {"name":"GIGA CHIARA DOMESTICO FASCE","first_seen":"2023-07-08","last_seen":"2026-04-22","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "035765ESVML01XX000DCHIARAMONONEW": {"name":"Giga Chiara Domestico Mono New","first_seen":"2026-04-23","last_seen":"2026-09-30","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "035765ESVML01XXGIGAEGOLDCASAMONO": {"name":"Energia Casa Monorario Gold","first_seen":"2025-07-02","last_seen":"2026-04-22","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "035765ESVML01XXGLDDCHIARAMONONEW": {"name":"Giga Energia Casa Monorario Gold New","first_seen":"2026-04-23","last_seen":"2026-09-30","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "035765ESVML02XX00000000000000057": {"name":"GIGA CHIARA DOMESTICO MONO","first_seen":"2023-08-04","last_seen":"2026-04-22","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false}
+  }
+}

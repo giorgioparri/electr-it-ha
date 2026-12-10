@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "vat_number": "03755770546",
+  "offers": {
+    "035730ESVFL01XX2610DOEEPUNFORTON": {"name":"FLEX LUCE FORESTERIA TONALE","first_seen":"2026-10-27","last_seen":null,"status":"complete","residence":"non_resident","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "035730ESVFL03XX2610DOEEPUNXFRSTR": {"name":"FLEX LUCE FORESTERIA GREEN","first_seen":"2026-10-01","last_seen":null,"status":"complete","residence":"non_resident","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "035730ESVFL09XXY2307DOE3FPUNFLEG": {"name":"FLEX LUCE CASA GREEN GOLD","first_seen":"2023-08-04","last_seen":"2023-09-29","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "035730ESVFL09XXYY2307DOE3FPUNFLE": {"name":"FLEX LUCE CASA GREEN","first_seen":"2023-08-03","last_seen":"2023-09-29","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "035730ESVFL10XXY2310DOE3FPUNFLEG": {"name":"FLEX LUCE CASA GREEN GOLD","first_seen":"2023-09-30","last_seen":"2023-12-31","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "035730ESVFL10XXYY2310DOE3FPUNFLE": {"name":"FLEX LUCE CASA GREEN","first_seen":"2023-09-30","last_seen":"2023-12-31","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "035730ESVFL11XXY2401DOE3FPUNFLEG": {"name":"FLEX LUCE CASA GREEN GOLD","first_seen":"2023-12-31","last_seen":"2024-03-31","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "035730ESVFL11XXYY2401DOE3FPUNFLE": {"name":"FLEX LUCE CASA GREEN","first_seen":"2023-12-31","last_seen":"2024-03-31","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "035730ESVFL12XXY2404DOE3FPUNFLEG": {"name":"FLEX LUCE CASA GREEN GOLD","first_seen":"2024-03-31","last_seen":"2024-06-30","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "035730ESVFL12XXYY2404DOE3FPUNFLE": {"name":"FLEX LUCE CASA GREEN","first_seen":"2024-03-31","last_seen":"2024-06-30","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "035730ESVFL13XXY2407DOE3FPUNFLEG": {"name":"FLEX LUCE CASA GREEN GOLD","first_seen":"2024-06-30","last_seen":"2024-09-30","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "035730ESVFL13XXYY2407DOE3FPUNFLE": {"name":"FLEX LUCE CASA GREEN","first_seen":"2024-06-30","last_seen":"2024-09-30","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "035730ESVFL14XXY2410DOE3FPUNFLEG": {"name":"FLEX LUCE CASA GREEN GOLD","first_seen":"2024-09-30","last_seen":"2024-12-31","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "035730ESVFL14XXYY2410DOE3FPUNFLE": {"name":"FLEX LUCE CASA GREEN","first_seen":"2024-09-30","last_seen":"2024-12-31","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "035730ESVFL15XXY2501DOE3FPUNFLEG": {"name":"FLEX LUCE CASA GREEN GOLD","first_seen":"2024-12-31","last_seen":"2025-02-10","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "035730ESVFL15XXYY2501DOE3FPUNFLE": {"name":"FLEX LUCE CASA GREEN","first_seen":"2024-12-31","last_seen":"2025-02-10","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "035730ESVFL16XXY2502DOE3FPUNFLEG": {"name":"FLEX LUCE CASA GREEN GOLD","first_seen":"2025-02-11","last_seen":"2025-06-30","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "035730ESVFL16XXYY2502DOE3FPUNFLE": {"name":"FLEX LUCE CASA GREEN","first_seen":"2025-02-11","last_seen":"2025-06-30","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "035730ESVFL17XXY2507DOE3FPUNFLEG": {"name":"FLEX LUCE CASA GREEN GOLD","first_seen":"2025-06-30","last_seen":"2026-01-11","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "035730ESVFL17XXYY2507DOE3FPUNFLE": {"name":"FLEX LUCE CASA GREEN","first_seen":"2025-06-30","last_seen":"2026-01-11","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false}
+  }
+}

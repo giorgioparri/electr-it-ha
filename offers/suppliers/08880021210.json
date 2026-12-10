@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "vat_number": "08880021210",
+  "offers": {
+    "027278ESVFL01XX2604EELDOMUSTOP10": {"name":"DOMUS 10","first_seen":"2026-05-07","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "027278ESVFL01XXLISTINOEELDOMUS10": {"name":"DOMUS TOP","first_seen":"2024-03-30","last_seen":"2025-12-31","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "027278ESVFL01XXTOPCASAWEB0124EEL": {"name":"TOP CASA WEB LUCE","first_seen":"2024-01-23","last_seen":"2024-05-31","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "027278ESVFL01XX_DOMUS15_2023_IND": {"name":"DOMUS15_2023","first_seen":"2023-10-10","last_seen":"2024-02-25","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "027278ESVFL01XX_DOMUSTOP052S_000": {"name":"DOMUSTOP052S","first_seen":"2022-10-01","last_seen":"2023-06-19","status":"partial","residence":"resident","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "027278ESVFL01XX_DOMUSTOP052S_MUS": {"name":"DOMUSTOP052S_MUS","first_seen":"2022-10-01","last_seen":"2023-06-19","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "027278ESVFL01XX_ELITE_CASA_GOLD_": {"name":"ELITE CASA GOLD EE","first_seen":"2023-02-28","last_seen":"2024-02-25","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "027278ESVFL01XX_ELITE_CASA_PLUS_": {"name":"ELITE CASA PLUS","first_seen":"2023-02-28","last_seen":"2024-02-25","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "027278ESVFL01XX_ELITE_CASA_PREM_": {"name":"ELITE CASA PREMIUM","first_seen":"2023-02-28","last_seen":"2024-02-25","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "027278ESVFL01XX_IDEA_ECASA_MEDIU": {"name":"IDEA CASA MEDIUM EE","first_seen":"2023-03-17","last_seen":"2023-05-02","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "027278ESVFL01XX_IDEA_ECASA_SMART": {"name":"IDEA CASA SMART EE","first_seen":"2023-03-17","last_seen":"2023-05-02","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "027278ESVFL01XX_IDEA_ECASA_START": {"name":"IDEA CASA START EE","first_seen":"2023-03-17","last_seen":"2023-05-02","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "027278ESVFL01XX_IDEA_EECASA_EASY": {"name":"IDEA CASA EASY EE","first_seen":"2023-03-17","last_seen":"2023-05-02","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "027278ESVFL01XX_PROCONS_EEL_CASA": {"name":"PROCONSUMATORE CASA EE","first_seen":"2023-05-25","last_seen":"2023-10-20","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "027278ESVFL01XX_TOP10_2023_DOM10": {"name":"DOMUSTOP_2023","first_seen":"2023-03-14","last_seen":"2024-03-29","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "027278ESVFL01XX_TOPEN_CASAWEB_08": {"name":"TOP CASA WEB","first_seen":"2023-06-17","last_seen":"2023-07-30","status":"partial","residence":"resident","price_type":"indexed","time_bands":"f1_f2_f3","dual":false}
+  }
+}

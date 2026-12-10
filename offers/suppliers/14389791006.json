@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "vat_number": "14389791006",
+  "offers": {
+    "026814ESVFL01XX2025EGPNO00000001": {"name":"Link0_EE","first_seen":"2025-11-05","last_seen":"2025-12-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "026814ESVFL01XX2025EGPNO00000002": {"name":"Link120_EE","first_seen":"2025-11-06","last_seen":"2026-03-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "026814ESVFL01XX2025EGPNOSTRESS04": {"name":"NO STRESS 2.0","first_seen":"2026-01-17","last_seen":"2026-03-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "026814ESVFL01XX2025MYANO00000001": {"name":"Link0_EE","first_seen":"2025-11-06","last_seen":"2026-03-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "026814ESVFL01XX2025MYANO00000002": {"name":"Link120_EE","first_seen":"2025-11-06","last_seen":"2026-03-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "026814ESVFL01XX2025PHLNO00000001": {"name":"Link0_EE","first_seen":"2025-11-06","last_seen":"2026-03-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "026814ESVFL01XX2025PHLNO00000002": {"name":"Link120_EE","first_seen":"2025-11-06","last_seen":"2026-03-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "026814ESVFL01XX2025SICNO00000001": {"name":"Link0_EE","first_seen":"2025-11-06","last_seen":"2026-03-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "026814ESVFL01XX2025SICNO00000002": {"name":"Link120_EE","first_seen":"2025-11-06","last_seen":"2026-03-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "026814ESVFL01XX2026EGPNO00000001": {"name":"Link0_EE","first_seen":"2026-04-13","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "026814ESVFL01XX2026EGPNO00000002": {"name":"Link120_EE","first_seen":"2026-04-13","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "026814ESVFL01XX2026EGPNOSTRESS04": {"name":"NO STRESS 2.0","first_seen":"2026-04-13","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "026814ESVFL01XX2026PHLNO00000001": {"name":"Link0_EE","first_seen":"2026-04-13","last_seen":"2026-09-30","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "026814ESVFL01XX2026PHLNO00000002": {"name":"Link120_EE","first_seen":"2026-04-13","last_seen":"2026-09-30","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "026814ESVFL01XX2026SICNO00000001": {"name":"Link0_EE","first_seen":"2026-04-13","last_seen":"2026-09-30","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "026814ESVFL01XX2026SICNO00000002": {"name":"Link120_EE","first_seen":"2026-04-13","last_seen":"2026-09-30","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "026814ESVFL01XXLINK8DOM2026XX001": {"name":"ENERGIAPERTE","first_seen":"2026-10-26","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false}
+  }
+}

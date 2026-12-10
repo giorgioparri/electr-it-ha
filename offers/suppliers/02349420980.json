@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "vat_number": "02349420980",
+  "offers": {
+    "000113ESFFL01XXFERMALI2026FISSAE": {"name":"fermaLI'","first_seen":"2026-10-01","last_seen":"2026-10-15","status":"complete","residence":"all","price_type":"fixed","time_bands":"f1_f2_f3","dual":false},
+    "000113ESFFL02XXFERMALI2026FISSAE": {"name":"fermaLI'","first_seen":"2026-10-16","last_seen":"2026-10-31","status":"complete","residence":"all","price_type":"fixed","time_bands":"f1_f2_f3","dual":false},
+    "000113ESFFL03XXFERMALI2026FISSAE": {"name":"fermaLI'","first_seen":"2026-11-01","last_seen":"2026-11-15","status":"complete","residence":"all","price_type":"fixed","time_bands":"f1_f2_f3","dual":false},
+    "000113ESFFL04XXFERMALI2026FISSAE": {"name":"fermaLI'","first_seen":"2026-11-16","last_seen":"2026-11-30","status":"complete","residence":"all","price_type":"fixed","time_bands":"f1_f2_f3","dual":false},
+    "000113ESFFL05XXFERMALI2026FISSAE": {"name":"fermaLI'","first_seen":"2026-12-01","last_seen":null,"status":"complete","residence":"all","price_type":"fixed","time_bands":"f1_f2_f3","dual":false},
+    "000113ESVFL01XX2024ECCOLA24PUN12": {"name":"ECCOLA","first_seen":"2024-01-09","last_seen":"2025-01-07","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "000113ESVFL01XX2025ECCOLA24PUN12": {"name":"ECCOLA","first_seen":"2025-01-01","last_seen":"2026-04-02","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "000113ESVFL01XXECCOLANEXT2026PUN": {"name":"ECCOLA NEXT","first_seen":"2026-04-03","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "000113ESVFL01XX_23_ECCOLA_PUN_12": {"name":"ECCOLA","first_seen":"2023-01-10","last_seen":"2023-03-30","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "000113ESVFL01XX_QUI_ECCOLA_LUCE": {"name":"ECCOLA","first_seen":"2022-06-01","last_seen":"2022-06-29","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "000113ESVFL01XX_QUI_ECCOLA_LUCE_": {"name":"ECCOLA","first_seen":"2022-05-28","last_seen":"2022-05-31","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "000113ESVFL02XX_23_ECCOLA_PUN_12": {"name":"ECCOLA","first_seen":"2023-04-01","last_seen":"2023-06-29","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "000113ESVFL03XX_22_ECCOLA_PUN_12": {"name":"ECCOLA","first_seen":"2022-07-08","last_seen":"2022-10-04","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "000113ESVFL03XX_23_ECCOLA_PUN_12": {"name":"ECCOLA","first_seen":"2023-06-28","last_seen":"2023-12-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "000113ESVFL04XX_22_ECCOLA_PUN_12": {"name":"ECCOLA","first_seen":"2022-10-08","last_seen":"2023-01-08","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "QC2022": {"name":"ECCOLA","first_seen":"2022-01-01","last_seen":"2022-05-27","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "QQ2Trim2022": {"name":"QUI EQUILIBRATA","first_seen":"2022-04-27","last_seen":"2022-05-30","status":"complete","residence":"all","price_type":"fixed","time_bands":"f1_f23","dual":false},
+    "QQ2Trime22": {"name":"QUI EQUILIBRATA","first_seen":"2022-04-28","last_seen":"2022-05-30","status":"complete","residence":"all","price_type":"fixed","time_bands":"f1_f23","dual":false}
+  }
+}

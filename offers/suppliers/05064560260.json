@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "vat_number": "05064560260",
+  "offers": {
+    "037142ESFML02XX000000COMMSTREAM1": {"name":"COMMUNITY","first_seen":"2026-05-01","last_seen":"2026-09-28","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "037142ESFML02XX000000COMPSTREAM1": {"name":"COMPANY","first_seen":"2026-05-01","last_seen":"2026-09-28","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "037142ESFML02XX000000FAMISTREAM1": {"name":"FAMILY","first_seen":"2026-05-01","last_seen":"2026-09-28","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "037142ESFML02XX000000MEDISTREAM1": {"name":"MEDIUM","first_seen":"2026-05-01","last_seen":"2026-09-28","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "037142ESFML02XX000000SMALSTREAM1": {"name":"SMALL","first_seen":"2026-05-01","last_seen":"2026-09-28","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "037142ESVFL01XX000000000HOMEDIR1": {"name":"HOME_POWER_GDP","first_seen":"2024-09-06","last_seen":"2025-06-30","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "037142ESVFL02XX000000000HOMEHOLI": {"name":"HOME HOLIDAY","first_seen":"2025-04-01","last_seen":"2025-12-31","status":"partial","residence":"non_resident","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "037142ESVFL03XX000000000HOMEHOLR": {"name":"HOME HOLIDAY","first_seen":"2025-04-04","last_seen":"2025-12-31","status":"partial","residence":"non_resident","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "037142ESVOL01XX000000000HOMEDIR1": {"name":"HOME_POWER_GDP","first_seen":"2025-07-01","last_seen":"2025-12-31","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "037142ESVOL02XX000000000HOMEDIR1": {"name":"HOME_POWER_GDP","first_seen":"2026-01-01","last_seen":"2026-05-07","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "037142ESVOL03XX000000000HOMEDIR1": {"name":"HOME_POWER","first_seen":"2026-05-08","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "037142ESVOL07XX000000000HOMEHOLR": {"name":"HOME HOLIDAY","first_seen":"2026-05-08","last_seen":null,"status":"complete","residence":"non_resident","price_type":"indexed","time_bands":"f1_f2_f3","dual":false}
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "vat_number": "04639010752",
+  "offers": {
+    "039936ESFFL00XXFIXCASA0000000000": {"name":"FIXCASA","first_seen":"2026-05-14","last_seen":"2026-06-30","status":"complete","residence":"all","price_type":"fixed","time_bands":"f1_f2_f3","dual":false},
+    "039936ESFFL00XXFIXCASA1000000000": {"name":"FIXCASA1","first_seen":"2026-07-25","last_seen":"2026-08-04","status":"complete","residence":"all","price_type":"fixed","time_bands":"f1_f2_f3","dual":false},
+    "039936ESFFL00XXFIXDOMBUSS0000001": {"name":"FIXDOMBUSS01","first_seen":"2026-02-12","last_seen":"2026-03-02","status":"complete","residence":"all","price_type":"fixed","time_bands":"f1_f2_f3","dual":false},
+    "039936ESFFL00XXFIXPRIMAVERACASA0": {"name":"FIXPRIMAVERACASA","first_seen":"2026-03-19","last_seen":"2026-04-02","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "039936ESVFL00XXDOMESTICOLIGHT003": {"name":"DOMESTICO LIGHT 3","first_seen":"2026-02-14","last_seen":"2026-02-17","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "039936ESVFL00XXDOMESTICOLIGHT004": {"name":"DOMESTICO LIGHT 4","first_seen":"2026-02-14","last_seen":"2026-02-17","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "039936ESVFL00XXDOMESTICOPREMIUM1": {"name":"DOMESTICO PREMIUM 1","first_seen":"2026-02-14","last_seen":"2026-02-17","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "039936ESVFL00XXFREELINE010000000": {"name":"FREELINE01","first_seen":"2026-07-25","last_seen":"2026-08-04","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "039936ESVFL00XXGREENBIO000000024": {"name":"GREENBIO","first_seen":"2026-03-06","last_seen":"2026-04-02","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "039936ESVFL00XXGREENBIO010000000": {"name":"GREENBIO01","first_seen":"2026-07-25","last_seen":"2026-08-04","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "039936ESVFL00XXPREMIUMWASH000000": {"name":"PREMIUMWASH","first_seen":"2026-02-14","last_seen":"2026-04-02","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "039936ESVFL00XXRAOILSUMMER011000": {"name":"RAOILSUMMER011","first_seen":"2026-10-24","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "039936ESVFL00XXRAOILSUMMER100000": {"name":"RAOILSUMMER1","first_seen":"2026-02-14","last_seen":"2026-05-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "039936ESVFL00XXRAOILSUMMER110000": {"name":"RAOILSUMMER11","first_seen":"2026-07-25","last_seen":"2026-08-04","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "039936ESVFL00XXRELAXENERGY000001": {"name":"RELAXENERGY01","first_seen":"2026-02-14","last_seen":"2026-04-02","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "039936ESVFL00XXdomesticolight001": {"name":"DOMESTICO LIGHT 1","first_seen":"2026-02-14","last_seen":"2026-02-17","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false}
+  }
+}

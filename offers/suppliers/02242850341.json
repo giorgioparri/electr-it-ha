@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "vat_number": "02242850341",
+  "offers": {
+    "000024ESFFL01XXHOMEDINFIXEE20261": {"name":"SCG EE HOME DINAMICO FIX 01-2026","first_seen":"2026-10-13","last_seen":"2026-10-16","status":"complete","residence":"all","price_type":"fixed","time_bands":"f1_f2_f3","dual":false},
+    "000024ESFFL01XXHOMEDINFIXEE20262": {"name":"SCG EE HOME DINAMICO FIX 02-2026","first_seen":"2026-10-22","last_seen":"2026-10-30","status":"complete","residence":"all","price_type":"fixed","time_bands":"f1_f2_f3","dual":false},
+    "000024ESFFL01XXHOMEDINFIXEE20263": {"name":"SCG EE HOME DINAMICO FIX 03-2026","first_seen":"2026-10-31","last_seen":"2026-11-11","status":"complete","residence":"all","price_type":"fixed","time_bands":"f1_f2_f3","dual":false},
+    "000024ESFFL01XXHOMEFIXEE022026xx": {"name":"Socoplus Luce Home Fissa 2026","first_seen":"2026-02-02","last_seen":"2026-02-28","status":"complete","residence":"all","price_type":"fixed","time_bands":"f1_f2_f3","dual":false},
+    "000024ESVFL01XX000000HOMEEE2025A": {"name":"Socoplus Luce Home 2025 A","first_seen":"2025-04-01","last_seen":"2026-06-05","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "000024ESVFL01XX000000HOMEEE2025C": {"name":"Socoplus Luce Home 2025 C","first_seen":"2025-04-01","last_seen":"2026-06-05","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "000024ESVFL01XXQUOTALEGGERAEE26x": {"name":"Socoplus Luce Home Quota Leggera 2026","first_seen":"2026-02-23","last_seen":"2026-06-05","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "000024ESVFL01XXSCGEEHOME2026AXXX": {"name":"SCG Luce Home 2026A","first_seen":"2026-06-06","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "000024ESVFL01XXSCGEEHOME2026BXXX": {"name":"SCG LUCE HOME 2026 B","first_seen":"2026-06-06","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "000024ESVFL01XXSCGEEHOME2026CXXX": {"name":"Socoplus Luce Home 2025 C","first_seen":"2026-06-06","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "000024ESVFL01XXSCGEEHOME26BPLUSX": {"name":"Socoplus Luce Home 2025 B PLUS","first_seen":"2026-06-06","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "000024ESVFL01XXSCGLEGGERAEE2026x": {"name":"SCG LUCE HOME QUOTA LEGGERA 2026","first_seen":"2026-06-19","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "000024ESVFL01XXSOCOEEHOME25BPLUS": {"name":"Socoplus Luce Home 2025 B PLUS","first_seen":"2025-05-05","last_seen":"2026-06-05","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "000024ESVFL01XXSOCOEEHOMEGREEN26": {"name":"SCG HOME GREEN 2026","first_seen":"2026-05-22","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "000024ESVFL01XXSOCOLUCEHOME2025B": {"name":"Socoplus Luce Home 2025 B","first_seen":"2025-04-01","last_seen":"2025-04-18","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "000024ESVFL02XXSOCOLUCEHOME2025B": {"name":"Socoplus Luce Home 2025 B","first_seen":"2025-04-19","last_seen":"2026-06-05","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "000024ESVML01XXSCGEEHOME2026MONO": {"name":"SCG LUCE HOME MONORARIA 2026","first_seen":"2026-06-19","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "000024ESVML01XXSCGHOMEEEMONO2025": {"name":"Socoplus EE Home Monoraria 2025","first_seen":"2025-06-09","last_seen":"2026-06-05","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false}
+  }
+}

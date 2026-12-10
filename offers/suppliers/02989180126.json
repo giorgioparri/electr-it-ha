@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "vat_number": "02989180126",
+  "offers": {
+    "007970ESVOL01XX000000000LUCEDECA": {"name":"DECA","first_seen":"2025-10-08","last_seen":"2026-09-18","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "007970ESVOL01XX0000000LUCEDECAV2": {"name":"DECA","first_seen":"2026-09-19","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false}
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "vat_number": "02369461203",
+  "offers": {
+    "000616EPVFL02XX7794OFFERTA_10ENT": {"name":"OFFERTA 10 E LODE","first_seen":"2023-10-21","last_seen":"2023-11-09","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "000616ESVFL01XX6605Blufix____ENT": {"name":"Blufix","first_seen":"2022-07-16","last_seen":"2022-10-10","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "000616ESVFL01XX6606Privilege_ENT": {"name":"Privilege","first_seen":"2022-07-16","last_seen":"2022-10-10","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "000616ESVFL01XX6877SERENITA__ENT": {"name":"SERENITA'","first_seen":"2022-07-16","last_seen":"2022-10-10","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "000616ESVFL01XX7084SERENITA__ENT": {"name":"SERENITA'","first_seen":"2022-10-13","last_seen":"2023-01-10","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "000616ESVFL01XX7794OFFERTA_10ENT": {"name":"OFFERTA 10 E LODE","first_seen":"2023-01-13","last_seen":"2023-03-09","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "4233": {"name":"We Care Blufix","first_seen":"2022-01-01","last_seen":"2022-01-14","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "4235": {"name":"SERENITA'","first_seen":"2022-01-01","last_seen":"2022-01-14","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "4376": {"name":"Privilege","first_seen":"2022-01-01","last_seen":"2022-01-14","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "5175": {"name":"We Care Blufix","first_seen":"2022-02-04","last_seen":"2022-04-14","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "5176": {"name":"SERENITA'","first_seen":"2022-02-04","last_seen":"2022-04-14","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "5225": {"name":"Privilege","first_seen":"2022-02-04","last_seen":"2022-04-14","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "5619": {"name":"Blufix","first_seen":"2022-05-05","last_seen":"2022-07-14","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "5620": {"name":"SERENITA'","first_seen":"2022-05-05","last_seen":"2022-07-14","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "5630": {"name":"Privilege","first_seen":"2022-05-05","last_seen":"2022-07-14","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false}
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "vat_number": "03973800877",
+  "offers": {
+    "000328ESFFL01XX00000000000OP2060": {"name":"SICURA LUCE - MONORARIO DOMESTICO D2 RESIDENTE FINO 3 KW","first_seen":"2026-07-25","last_seen":null,"status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "000328ESVFL01XX00000000000OP1883": {"name":"LUCE DYNAMIC CASA - BIORARIO","first_seen":"2024-01-21","last_seen":"2025-12-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "000328ESVFL01XX00000000000OP2002": {"name":"ECOSPARK LUCE - MONORARIO","first_seen":"2025-09-01","last_seen":"2026-07-23","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "000328ESVFL01XX00000000000OP2005": {"name":"ECOSPARK LUCE - BIORARIO","first_seen":"2025-09-01","last_seen":"2026-07-23","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "000328ESVFL01XX00000000000OP2020": {"name":"ECOSPARK LUCE WEB - BIORARIO - RESIDENTE SOTTO 3 kW","first_seen":"2026-04-01","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "000328ESVFL01XX00000000000OP2026": {"name":"ECOSPARK LUCE - BIORARIO - RESIDENTE SOTTO 3 kW","first_seen":"2026-04-01","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "000328ESVML01XX00000000000OP1880": {"name":"LUCE DYNAMIC CASA - MONORARIO","first_seen":"2024-01-20","last_seen":"2025-12-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "000328ESVML01XX00000000000OP2023": {"name":"ECOSPARK LUCE WEB - MONORARIO - RESIDENTE SOTTO 3 kW","first_seen":"2026-04-01","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "000328ESVML01XX00000000000OP2029": {"name":"ECOSPARK LUCE - MONORARIO - RESIDENTE SOTTO 3 kW","first_seen":"2026-04-01","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false}
+  }
+}

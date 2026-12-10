@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "vat_number": "05019770261",
+  "offers": {
+    "029518ESVML01XXEE1DMSM0000001223": {"name":"E.0 DOMESTICO SMALL - BP","first_seen":"2024-01-03","last_seen":"2024-12-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "029518ESVML01XXEE1_DM_SM_000121_": {"name":"E.0 DOMESTICO SMALL - BP","first_seen":"2023-07-05","last_seen":"2023-07-24","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "029518ESVML01XXEE2DMSM0000001223": {"name":"E.0 DOMESTICO SMALL - RID","first_seen":"2024-01-03","last_seen":"2024-12-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "029518ESVML01XXEE2_DM_SM_000121_": {"name":"E.0 DOMESTICO SMALL - RID","first_seen":"2023-07-05","last_seen":"2023-07-24","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "029518ESVML01XXEE3DMBA0000001223": {"name":"E.0 DOMESTICO BASIC - BP","first_seen":"2024-01-03","last_seen":"2024-12-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "029518ESVML01XXEE3_DM_BA_000121_": {"name":"E.0 DOMESTICO BASIC - BP","first_seen":"2023-07-05","last_seen":"2023-07-24","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "029518ESVML01XXEE4DMBA0000001223": {"name":"E.0 DOMESTICO BASIC - RID","first_seen":"2024-01-03","last_seen":"2024-12-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "029518ESVML01XXEE4_DM_BA_000121_": {"name":"E.0 DOMESTICO BASIC - RID","first_seen":"2023-07-05","last_seen":"2023-07-24","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "029518ESVML01XXEE6DMPL0000001223": {"name":"E.0 DOMESTICO PLUS - BP","first_seen":"2024-01-03","last_seen":"2024-12-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "029518ESVML01XXEE6_DM_PL_000121_": {"name":"E.0 DOMESTICO PLUS - BP","first_seen":"2023-07-05","last_seen":"2023-07-24","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "029518ESVML01XXEE7DMPL0000001223": {"name":"E.0 DOMESTICO PLUS - RID","first_seen":"2024-01-03","last_seen":"2024-12-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "029518ESVML01XXEE7_DM_PL_000121_": {"name":"E.0 DOMESTICO PLUS - RID","first_seen":"2023-07-05","last_seen":"2023-07-24","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false}
+  }
+}

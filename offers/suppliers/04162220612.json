@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "vat_number": "04162220612",
+  "offers": {
+    "025468ESVFL01XX00000000000009436": {"name":"Energia Libera 001","first_seen":"2022-10-22","last_seen":"2023-01-02","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "025468ESVFL01XX00000000000009437": {"name":"Promo Family 001","first_seen":"2022-10-22","last_seen":"2023-01-02","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "025468ESVFL01XX00000000000009722": {"name":"Promo Energy Family Index","first_seen":"2022-12-30","last_seen":"2022-12-30","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "025468ESVFL01XX00000000000011388": {"name":"3VG LUCE SCUDO PRIVATO VARIABILE Q22023","first_seen":"2022-10-22","last_seen":"2023-01-02","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "025468ESVFL01XX00000000000011642": {"name":"Promo Energy Family Index 2023","first_seen":"2022-10-22","last_seen":"2023-01-02","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "025468ESVFL01XX00000000000014047": {"name":"ENERGIA PUN CASA","first_seen":"2022-10-22","last_seen":"2023-01-02","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "025468ESVFL01XX00000000000014618": {"name":"PUN LUCE CASA","first_seen":"2023-01-14","last_seen":"2023-12-31","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "025468ESVFL01XX00000000000014623": {"name":"ENERGIA LIBERA CASA","first_seen":"2023-01-14","last_seen":"2023-12-31","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "10148": {"name":"CPE5B","first_seen":"2022-01-14","last_seen":"2022-10-21","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "11107": {"name":"CPE500","first_seen":"2022-01-14","last_seen":"2022-10-21","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "11108": {"name":"CPE1000","first_seen":"2022-01-14","last_seen":"2022-10-21","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "11388": {"name":"3VG LUCE SCUDO PRIVATO VARIABILE Q22021","first_seen":"2022-01-04","last_seen":"2022-10-21","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "11642": {"name":"Promo Energy Family Index 2022","first_seen":"2022-01-26","last_seen":"2022-10-21","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "14047": {"name":"ENERGIA PUN CASA","first_seen":"2022-06-10","last_seen":"2022-10-21","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "9436": {"name":"Energia Libera 001","first_seen":"2022-01-01","last_seen":"2022-10-21","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "9437": {"name":"Promo Family 001","first_seen":"2022-01-01","last_seen":"2022-10-21","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false}
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "vat_number": "03905610246",
+  "offers": {
+    "023840ESFML01XXEEXXCASAXXSICURXX": {"name":"CASA MIA SICURA GREEN MONO_EE","first_seen":"2026-03-10","last_seen":"2026-03-31","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "023840ESFML01XXFIXEE2026VGPDOM2X": {"name":"CASA MIA FIX","first_seen":"2026-07-02","last_seen":"2026-07-31","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "023840ESFML01XXFIXEE2026VGPDOMCT": {"name":"CASA MIA FIX CONTROL","first_seen":"2026-09-01","last_seen":"2026-11-30","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "023840ESFML01XXXFIXEE2026VGPDOMX": {"name":"CASA MIA FIX EE","first_seen":"2026-05-29","last_seen":"2026-06-30","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "023840ESVFL01XXCAPEE2026VGPDOMXX": {"name":"EE - CASA PIU'","first_seen":"2026-10-08","last_seen":"2026-11-24","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "023840ESVFL01XXECCEE2026VGPDOMXX": {"name":"CASA MIA ECCO","first_seen":"2026-10-14","last_seen":"2026-11-24","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "023840ESVFL01XXEEXXCASAXXVACANXX": {"name":"CASA MIA GREEN VACANZA_EE","first_seen":"2026-03-10","last_seen":"2026-03-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "023840ESVFL01XXKLSEE2026VGPDOMXX": {"name":"CASA MIA SMART - KLASS","first_seen":"2026-05-29","last_seen":"2026-12-01","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "023840ESVFL01XXPROEE2026VGPDOMXX": {"name":"CASA MIA SMART - PROTETTA","first_seen":"2026-05-29","last_seen":"2026-12-01","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "023840ESVFL01XXRELEE2026VGPDOMXX": {"name":"CASA MIA SMART - RELAX","first_seen":"2026-05-29","last_seen":"2026-12-01","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "023840ESVFL01XXSMAEE2026VGPDOMXX": {"name":"CASA MIA SMART","first_seen":"2026-05-29","last_seen":"2026-12-01","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "023840ESVML01XXEEXXCASAXXGREENXX": {"name":"CASA MIA GREEN_EE","first_seen":"2026-03-05","last_seen":"2026-03-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false}
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "vat_number": "10961500963",
+  "offers": {
+    "039894ESVML01XX0000000000000E108": {"name":"POWER SOST SDD","first_seen":"2024-06-26","last_seen":"2026-05-01","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "039894ESVML02XX0000000000000E100": {"name":"POWER SOST SDD","first_seen":"2024-01-30","last_seen":"2026-01-01","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "039894ESVML02XX0000000000000E102": {"name":"POWER SOST PAGOPA","first_seen":"2024-01-30","last_seen":"2026-01-01","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "039894ESVML02XX0000000000000E301": {"name":"POWER DIGITAL SOSTENIBILE","first_seen":"2025-01-30","last_seen":"2026-11-01","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false}
+  }
+}

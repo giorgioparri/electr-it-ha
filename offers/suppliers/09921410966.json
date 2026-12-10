@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "vat_number": "09921410966",
+  "offers": {
+    "026756ESVML01XXBLACKVE2025EEXXXX": {"name":"Black VE 2025 EE","first_seen":"2025-11-22","last_seen":"2025-12-22","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "026756ESVML01XXBLACKVE2025ENERGI": {"name":"Black VE 2025 Energia","first_seen":"2025-11-21","last_seen":"2025-11-21","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "026756ESVML01XXFUT30_EE_CASAPLUS": {"name":"FUTURA 3.0 ENERGIA CASA","first_seen":"2023-10-10","last_seen":"2023-12-01","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "026756ESVML01XXFUTURA4EE2024EXTG": {"name":"FUTURA 4.1 ENERGIA CASA EXTG","first_seen":"2024-07-18","last_seen":"2024-07-18","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "026756ESVML01XXFUTURA4EECASA2024": {"name":"FUTURA 4.0 ENERGIA CASA","first_seen":"2024-05-18","last_seen":"2026-10-05","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "026756ESVML01XXFUTURA_30_EE_CASA": {"name":"FUTURA 3.0 ENERGIA CASA","first_seen":"2023-06-24","last_seen":"2026-10-05","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "026756ESVML01XXSECRET4CASAEE2024": {"name":"FUTURA 2.0 EE 2023 2 CASA","first_seen":"2024-07-06","last_seen":"2024-07-08","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "026756ESVML03XXFUTURA2ZEROEE2023": {"name":"FUTURA 2.0 EE","first_seen":"2022-10-05","last_seen":"2022-10-28","status":"partial","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "026756ESVML03XXFUTURAPLUS2023_03": {"name":"FUTURA 2.0 EE PLUS 2023","first_seen":"2023-02-03","last_seen":"2023-10-13","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "026756ESVML04XXFUTURA2023CASAEE2": {"name":"FUTURA 2.0 EE 2023 2","first_seen":"2023-02-03","last_seen":"2023-10-13","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "026756ESVML04XXFUTURA_2023CASAEE": {"name":"FUTURA 2.0 EE 2023","first_seen":"2022-10-26","last_seen":"2022-12-30","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":true},
+    "FUTURA2ZEROEE24": {"name":"FUTURA 2.0 EE","first_seen":"2022-01-01","last_seen":"2022-12-30","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":true},
+    "FUTURA2ZEROEECASA": {"name":"FUTURA 2.0 EE","first_seen":"2022-01-01","last_seen":"2022-10-25","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":true},
+    "FUTURA2ZEROEEPLUSCASA": {"name":"FUTURA 2.0 EE PLUS","first_seen":"2022-01-01","last_seen":"2022-12-30","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":true}
+  }
+}

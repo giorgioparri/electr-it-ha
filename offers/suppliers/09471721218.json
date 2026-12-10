@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "vat_number": "09471721218",
+  "offers": {
+    "035372ESFFL03XX2MEGDINAMICOFIX26": {"name":"FiX Luce Mega","first_seen":"2026-10-23","last_seen":null,"status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "035372ESFFL03XXMEGADINAMICOFIX26": {"name":"Mega Dinamico FiX","first_seen":"2026-10-15","last_seen":null,"status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "035372ESFFL04XXLMEGAFIXASMARTWEB": {"name":"Mega Fixa Smart Web Luce","first_seen":"2026-10-16","last_seen":"2026-11-30","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "035372ESFFL04XXXLDEIFIXASMARTWEB": {"name":"Dei Fixa Smart Web Luce","first_seen":"2026-10-31","last_seen":null,"status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "035372ESFFL05XXLMEGAFIXASMARTDIP": {"name":"Mega Fixa Smart Web Luce Dipendenti","first_seen":"2026-10-28","last_seen":"2026-11-11","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "035372ESFFL05XXLMEGAFIXASMARTWEB": {"name":"Mega Fixa Smart Web Luce","first_seen":"2026-12-01","last_seen":null,"status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false}
+  }
+}

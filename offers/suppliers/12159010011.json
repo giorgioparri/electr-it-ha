@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "vat_number": "12159010011",
+  "offers": {
+    "029837ESVFL01XXVULNERANBILIXCASA": {"name":"VULNERABILI_PUN_CASA","first_seen":"2024-10-01","last_seen":"2024-12-31","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false}
+  }
+}

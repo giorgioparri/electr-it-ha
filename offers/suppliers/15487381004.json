@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "vat_number": "15487381004",
+  "offers": {
+    "030367ESVFL01XXORANG000000004730": {"name":"OFFERTA LUCE MERCATO LIBERO FAMILY PO 82024 IPEX","first_seen":"2024-08-08","last_seen":"2024-12-31","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "030367ESVFL01XXORANG000000004841": {"name":"OFFERTA LUCE MERCATO LIBERO FAMILY PO 12025 IPEX","first_seen":"2026-05-21","last_seen":"2026-10-02","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "030367ESVFL01XXORANG000000004842": {"name":"OFFERTA LUCE MERCATO LIBERO FAMILY PO 12025 IPEX","first_seen":"2026-10-03","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false}
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "vat_number": "01756920441",
+  "offers": {
+    "15635_DOM": {"name":"STECA - TARIFFA PUN PA2001","first_seen":"2022-01-08","last_seen":"2023-02-06","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false}
+  }
+}

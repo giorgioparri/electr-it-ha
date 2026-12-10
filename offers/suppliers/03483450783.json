@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "vat_number": "03483450783",
+  "offers": {
+    "027119ESVML01XX00000000CASASMILE": {"name":"CASA SMILE","first_seen":"2024-08-03","last_seen":"2025-10-31","status":"partial","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "027119ESVML01XX00000000SMILEPLUS": {"name":"LUCE CASA SMILE PLUS","first_seen":"2025-07-11","last_seen":"2025-08-31","status":"partial","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "027119ESVML01XX000CASASMILEPRIME": {"name":"CASA SMILE PRIME","first_seen":"2024-08-03","last_seen":"2025-10-31","status":"partial","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "027119ESVML01XX000ILLUMINAMICASA": {"name":"ILLUMINAMI CASA","first_seen":"2024-08-07","last_seen":"2025-03-31","status":"partial","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "027119ESVML01XX00GIBBSLUCESUMMER": {"name":"GIBBS LUCE SUMMER","first_seen":"2024-08-03","last_seen":"2025-07-31","status":"partial","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "027119ESVML07XX027119ESVML01XX00": {"name":"CASA EASY PRIME","first_seen":"2024-09-24","last_seen":"2025-03-31","status":"partial","residence":"all","price_type":"indexed","time_bands":"mono","dual":false}
+  }
+}

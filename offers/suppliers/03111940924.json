@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "vat_number": "03111940924",
+  "offers": {
+    "020536ESFML01XX0EEDOCONNSFIX0926": {"name":"EE IDEA CASA CONNESSIONI FIX","first_seen":"2026-07-21","last_seen":"2026-11-13","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "020536ESFML01XXAGO2026FBPBOD0826": {"name":"FISSA CLASSIC","first_seen":"2026-08-06","last_seen":"2026-10-08","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "020536ESFML01XXAGO2026FSEPAD0826": {"name":"FISSA SMART","first_seen":"2026-08-06","last_seen":"2026-10-08","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "020536ESFML01XXMAG2026FBPBOD0526": {"name":"Fissa Classic","first_seen":"2026-05-06","last_seen":"2026-08-05","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "020536ESFML01XXMAG2026FSEPAD0526": {"name":"Fissa Smart","first_seen":"2026-05-06","last_seen":"2026-08-05","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "020536ESFML01XXOTT2026FBPBOD1026": {"name":"FISSA CLASSIC","first_seen":"2026-10-09","last_seen":"2026-12-02","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "020536ESFML01XXOTT2026FSEPAD1026": {"name":"FISSA SMART","first_seen":"2026-10-09","last_seen":"2026-12-02","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "020536ESVFL01XX0EEDOSWITCFIX0926": {"name":"EE IDEA CASA SWITCH FIX","first_seen":"2026-07-21","last_seen":"2026-11-13","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "020536ESVFL01XXAGO2024PUN49D0824": {"name":"PUN_PIU_SPREAD_0.049","first_seen":"2024-08-03","last_seen":"2025-01-31","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "020536ESVFL01XXDIC2025PUN12D1225": {"name":"Gold Family","first_seen":"2025-12-13","last_seen":"2026-11-09","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "020536ESVFL01XXDIC2025PUN22D1225": {"name":"Relax Family","first_seen":"2025-12-13","last_seen":"2026-11-09","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "020536ESVFL01XXDIC2025PUN52D1225": {"name":"Light Family","first_seen":"2025-12-13","last_seen":"2026-11-09","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "020536ESVFL01XXNOV2025PUN12D1125": {"name":"Enermed Casa","first_seen":"2025-11-27","last_seen":"2025-12-13","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "020536ESVFL01XXOTT2025PUN12D1025": {"name":"Enermed Casa","first_seen":"2025-10-23","last_seen":"2025-11-27","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "020536ESVFL02XX0000000EECASWITCH": {"name":"EE IDEA CASA SWITCH PUN","first_seen":"2026-06-27","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "020536ESVFL03XX0000000EECACONNSP": {"name":"EE IDEA CASA CONNESSIONI PUN","first_seen":"2026-06-27","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "020536ESVML01XXMAG2026VPNCAP0526": {"name":"Smart Cap","first_seen":"2026-05-21","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false}
+  }
+}

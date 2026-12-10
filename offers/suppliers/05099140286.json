@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "vat_number": "05099140286",
+  "offers": {
+    "027110ESVFL01XX000000DCVIP202312": {"name":"DCVIP202312","first_seen":"2023-12-16","last_seen":"2024-01-08","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "027110ESVFL01XX000000FPUNS202212": {"name":"Prezzo pun & spread casa","first_seen":"2022-10-18","last_seen":"2023-01-14","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "027110ESVFL01XX000000FPUNS202303": {"name":"Prezzo pun & spread casa","first_seen":"2023-03-01","last_seen":"2023-04-14","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "027110ESVFL01XX000000FPUNS202306": {"name":"Prezzo pun & spread casa","first_seen":"2023-04-07","last_seen":"2023-07-14","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "027110ESVFL01XX000000FPUNS202309": {"name":"Prezzo pun & spread casa","first_seen":"2023-07-11","last_seen":"2023-10-07","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "027110ESVFL01XX000000FPUNS202312": {"name":"Prezzo pun & spread casa","first_seen":"2023-10-04","last_seen":"2024-01-08","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "027110ESVFL01XX000000FPUNS202403": {"name":"Prezzo pun & spread casa","first_seen":"2024-01-16","last_seen":"2024-03-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "027110ESVFL01XX00000DCPLUS202312": {"name":"DCPLUS202312","first_seen":"2023-12-16","last_seen":"2024-01-08","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "027110ESVFL01XX00000DCPUNS202212": {"name":"DCPUNS202203","first_seen":"2022-10-18","last_seen":"2023-01-14","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "027110ESVFL01XX00000DCPUNS202306": {"name":"DCPUNS202203","first_seen":"2023-04-07","last_seen":"2023-07-14","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "027110ESVFL01XX00000DCPUNS202309": {"name":"DCPUNS202203","first_seen":"2023-07-11","last_seen":"2023-10-14","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "027110ESVFL01XX00000DCPUNS202312": {"name":"DCPUNS202203","first_seen":"2023-10-04","last_seen":"2024-01-08","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "027110ESVFL01XX0000DCPUNS202312D": {"name":"DCPUNS202203","first_seen":"2023-12-16","last_seen":"2024-01-08","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "027110ESVFL01XX0000DCWBACK202312": {"name":"DCWBACK202312","first_seen":"2023-12-16","last_seen":"2024-01-08","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "027110ESVFL02XX0000CASABIGEE2026": {"name":"CASA_BIG_EE_2026 Prezzo PUN & SPREAD","first_seen":"2026-04-25","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "027110ESVFL02XX0000FEDCASAEE2026": {"name":"PREMIO_FEDELTA’_CASA_EE_2026 PREZZO PUN & SPREAD","first_seen":"2026-05-01","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "027110ESVFL02XX000CASABASEEE2026": {"name":"CASA_BASE_EE_2026 PREZZO PUN & SPREAD","first_seen":"2026-05-01","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "027110ESVFL02XX00CASASMALLEE2026": {"name":"CASA_SMALL_EE_2026 PREZZO PUN & SPREAD","first_seen":"2026-05-01","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "027110ESVFL02XX00CASASMARTEE2026": {"name":"CASA_SMART_EE_2026 Prezzo PUN & SPREAD","first_seen":"2026-05-01","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "027110ESVFL02XX0CASAOVER70EE2026": {"name":"CASA_OVER_70_EE_2026 PREZZO PUN & SPREAD","first_seen":"2026-05-01","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "DCPUN-S-2022-03": {"name":"DCPUNS202203","first_seen":"2022-01-14","last_seen":"2022-04-29","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false}
+  }
+}

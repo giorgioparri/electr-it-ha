@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "vat_number": "07474890964",
+  "offers": {
+    "003865ESVOL01XXEEVMLDOAU20230710": {"name":"Offerta EVO20 Prezzo Variabile – Mercato Domestico","first_seen":"2023-07-21","last_seen":"2023-08-09","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "003865ESVOL01XXEEVMLDOAU20240403": {"name":"003865ESVOL01XXEEVMLDOAU20240403","first_seen":"2024-07-20","last_seen":"2024-12-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "003865ESVOL01XXEEVMLDOAU20250114": {"name":"Offerta PUN Semplice20 Domestico Prezzo Variabile","first_seen":"2025-02-12","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "EEVEVD03310101": {"name":"EEVEVD03310101","first_seen":"2022-02-08","last_seen":"2022-03-30","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false}
+  }
+}

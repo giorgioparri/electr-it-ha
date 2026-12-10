@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "vat_number": "07262970721",
+  "offers": {
+    "027851ESFFL01XXEPFIXDOM149231210": {"name":"ENERGIE CASA FIX149","first_seen":"2024-02-01","last_seen":"2024-02-20","status":"partial","residence":"all","price_type":"fixed","time_bands":"f1_f2_f3","dual":false},
+    "027851ESFFL01XXEPFIXDOM174231210": {"name":"ENERGIE SICURA CASA FIX","first_seen":"2024-02-01","last_seen":"2024-02-20","status":"partial","residence":"all","price_type":"fixed","time_bands":"f1_f2_f3","dual":false},
+    "027851ESFFL01XXoEFIX0159oC102DOM": {"name":"ENERGIE SICURA CASA159","first_seen":"2024-03-05","last_seen":"2026-05-16","status":"complete","residence":"all","price_type":"fixed","time_bands":"f1_f2_f3","dual":false},
+    "027851ESFFL01XXoEFIX0174oC102DOM": {"name":"ENERGIE SICURA CASA174","first_seen":"2024-03-05","last_seen":"2026-05-16","status":"complete","residence":"all","price_type":"fixed","time_bands":"f1_f2_f3","dual":false},
+    "027851ESVFL01XXEP165CC102S5PUNEX": {"name":"ENERGIE CASA PUN EX","first_seen":"2024-06-04","last_seen":"2026-05-16","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "027851ESVFL01XX_P10C1020SB5TUT23": {"name":"EP_TUTELA_PRIVATI","first_seen":"2023-10-25","last_seen":"2024-02-20","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "027851ESVFL01XX_P10CC84SB05_INTE": {"name":"ENERGIE INTERNA PUN","first_seen":"2023-07-24","last_seen":"2024-02-20","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "027851ESVFL01XX_P15CC150SB02_IMP": {"name":"ENERGIE IMPRESA PUN","first_seen":"2023-05-24","last_seen":"2026-10-05","status":"complete","residence":"resident","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "027851ESVFL01XX_P15CC84SB05_DOM1": {"name":"ENERGIE CASA PUN","first_seen":"2023-05-24","last_seen":"2024-01-30","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "027851ESVFL01XX_P165C150SB5AUDOM": {"name":"ENERGIE ALTRI USI CASA","first_seen":"2023-07-24","last_seen":"2024-01-30","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "027851ESVFL01XX_P165CC102S5_DOM1": {"name":"ENERGIE CASA PUNEX","first_seen":"2023-07-24","last_seen":"2024-01-30","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "027851ESVFL01XX_P195C150SB5AUDOM": {"name":"AU_CASA_AUTUNNO","first_seen":"2023-09-21","last_seen":"2024-02-20","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "027851ESVFL01XX_P195CC102S5_DOM1": {"name":"ENERGIE CASA PUN NEW","first_seen":"2023-07-24","last_seen":"2024-02-20","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "027851ESVFL01XXoP0010C1020SB5TUT": {"name":"EP_TUTELA_PRIVATI","first_seen":"2024-03-05","last_seen":"2026-05-16","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "027851ESVFL01XXoP195CC102S5oDOM1": {"name":"ENERGIE CASA PUN NEW","first_seen":"2024-03-05","last_seen":"2026-05-16","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "027851ESVFL01XXoP345CC102SPF2026": {"name":"ENERGIE CASA PUN 2026","first_seen":"2026-05-17","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false}
+  }
+}

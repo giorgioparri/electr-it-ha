@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "vat_number": "07173050480",
+  "offers": {
+    "037805ESVFL01XX000000000ATTPLDOM": {"name":"ATTIVA PLUS LUCE DOM","first_seen":"2022-11-02","last_seen":"2023-01-19","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "037805ESVFL01XXESVFL010000000000": {"name":"DINAMICA DOM","first_seen":"2022-07-08","last_seen":"2022-07-22","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "037805ESVFL02XX000000000ATTIVDOM": {"name":"ATTIVA LUCE DOM","first_seen":"2022-11-01","last_seen":"2023-01-19","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "037805ESVFL02XXESVFL010000000000": {"name":"DINAMICA DOM LUCE","first_seen":"2022-08-10","last_seen":"2022-08-10","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "037805ESVFL13XXESVFL0100ES02L010": {"name":"EXCLUSIVE DOM LUCE","first_seen":"2022-09-13","last_seen":"2022-10-27","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "037805ESVFL14XXESVFL0100ES02L010": {"name":"PRIVILEGE DOM LUCE","first_seen":"2022-09-13","last_seen":"2022-10-27","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false}
+  }
+}

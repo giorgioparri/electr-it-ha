@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "vat_number": "04476680162",
+  "offers": {
+    "036329ESVFL01XX0ONDABLUEEDOM10VA": {"name":"ONDA BLU LUCE 1.0","first_seen":"2024-08-01","last_seen":"2026-05-13","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f23","dual":false},
+    "036329ESVFL01XXONDABLUE0EE202620": {"name":"ONDA BLUE LUCE 2.0","first_seen":"2026-05-15","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f23","dual":false},
+    "036329ESVFL01XXONDABLUEDOMEE10VA": {"name":"ONDA BLUE LUCE 1.0 DOM","first_seen":"2026-05-15","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f23","dual":false},
+    "036329ESVFL01XXONDABLUEEDOM1.0VA": {"name":"ONDA BLU LUCE 1.0","first_seen":"2022-10-28","last_seen":"2023-01-09","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f23","dual":false}
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "vat_number": "03708400134",
+  "offers": {
+    "026727ESVFL01XX-GE-SVG-ZBC-23-ED": {"name":"026727ESVFL01XX-GE-SVG-ZBC-23-ED","first_seen":"2023-10-17","last_seen":"2023-12-31","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "026727ESVFL01XXZGEZSVGSZBCZ23ZED": {"name":"DOM_PUN_0426","first_seen":"2026-04-09","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "026727ESVFL01XXZGEZSVGZZBCZ23ZED": {"name":"DOM_PUN_0724","first_seen":"2024-07-10","last_seen":"2026-03-31","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "GESPU05_2022": {"name":"GESPU05_2022","first_seen":"2022-01-26","last_seen":"2022-12-30","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false}
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "vat_number": "12027260962",
+  "offers": {
+    "040350ESFML01XXESTARTDXFIXWEBXXX": {"name":"MUST FIX WEB","first_seen":"2026-09-16","last_seen":"2026-09-25","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "040350ESVFL01XXEGREENDXELIT202XX": {"name":"START GREEN CASA ÉLITE- FLEX","first_seen":"2026-04-09","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "040350ESVFL01XXEGREENDXELIT2XXXX": {"name":"START GREEN CASA ÉLITE- FLEX","first_seen":"2025-05-15","last_seen":"2026-04-03","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "040350ESVFL01XXEMUSTLIGHTWEBGOOD": {"name":"MUST LIGHT WEB GOOD","first_seen":"2026-09-25","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "040350ESVFL01XXEMUSTLIGHTWEBXXXX": {"name":"MUST LIGHT WEB","first_seen":"2026-09-12","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "040350ESVFL01XXEMUSTXHOLIDAYHOME": {"name":"MUST HOLIDAY HOME","first_seen":"2026-10-08","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "040350ESVFL01XXESTARTDXGREENELIT": {"name":"START GREEN CASA ÉLITE- FLEX","first_seen":"2025-01-17","last_seen":"2025-05-09","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "040350ESVFL01XXESTARTDXGREENELXX": {"name":"START GREEN CASA ÉLITE- FLEX","first_seen":"2025-05-13","last_seen":"2025-05-14","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "040350ESVFL01XXESTARTDXGREENPR02": {"name":"START GREEN CASA PREMIUM - FLEX","first_seen":"2026-04-09","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "040350ESVFL01XXESTARTDXGREENPREM": {"name":"START GREEN CASA PREMIUM - FLEX","first_seen":"2025-01-17","last_seen":"2026-04-03","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "040350ESVFL01XXESTARTDXGREENXXXX": {"name":"START GREEN CASA - FLEX","first_seen":"2025-01-15","last_seen":"2025-01-15","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "040350ESVFL02XXEGREENDXELIT2XXXX": {"name":"START GREEN CASA ÉLITE- FLEX","first_seen":"2026-04-08","last_seen":"2026-04-08","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "040350ESVFL02XXESTARTDXGREENPREM": {"name":"START GREEN CASA PREMIUM - FLEX","first_seen":"2026-04-08","last_seen":"2026-04-08","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false}
+  }
+}

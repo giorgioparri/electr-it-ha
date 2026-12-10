@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "vat_number": "04355290166",
+  "offers": {
+    "028704ESVFL01XX-PREMIUM-BUSINESS": {"name":"028704ESVFL01XX-PREMIUM-BUSINESS","first_seen":"2022-07-01","last_seen":"2022-12-07","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "028704ESVFL01XX-SEMPRE-FAM----NL": {"name":"POWER TUTELATIXSEMPRE NL FAMILY","first_seen":"2023-12-01","last_seen":"2024-01-30","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "028704ESVFL01XX0000000XSEMPREDOM": {"name":"POWER X SEMPRE TUTELATI EE","first_seen":"2026-04-03","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "028704ESVFL01XX00GREEN0FAM0000NL": {"name":"POWER TUTELATIXSEMPRE NL GREEN FAMILY 00","first_seen":"2024-05-01","last_seen":"2026-03-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "028704ESVFL01XX0SEMPRE0FAM0000NL": {"name":"POWER TUTELATIXSEMPRE NL FAMILY 00","first_seen":"2024-02-01","last_seen":"2026-03-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "028704ESVFL01XXER-BASIC-BUSINESS": {"name":"028704ESVFL01XXER-BASIC-BUSINESS","first_seen":"2022-07-01","last_seen":"2022-12-07","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "028704ESVFL01XXER-PREMIUM-FAM-SL": {"name":"POWER PREMIUM SL FAMILY","first_seen":"2023-04-01","last_seen":"2024-02-05","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "028704ESVFL01XXER-PREMIUM-FAMILY": {"name":"028704ESVFL01XXER-PREMIUM-FAMILY","first_seen":"2022-07-01","last_seen":"2023-12-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "028704ESVFL01XXER-SPECIAL-FAM-NL": {"name":"POWER SPECIAL NL FAMILY","first_seen":"2023-04-01","last_seen":"2024-02-05","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "028704ESVFL01XXER-SPECIAL-FAMILY": {"name":"POWER SPECIAL FAMILY","first_seen":"2023-04-01","last_seen":"2024-02-05","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "028704ESVFL01XXER0SPECIAL0FAM0NL": {"name":"POWER SPECIAL NL FAMILY 00","first_seen":"2024-02-01","last_seen":"2026-03-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "028704ESVFL01XXOWER-BASIC-FAMILY": {"name":"028704ESVFL01XXOWER-BASIC-FAMILY","first_seen":"2022-07-01","last_seen":"2023-12-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "028704ESVFL01XXPOWER-PLUS-FAMILY": {"name":"028704ESVFL01XXPOWER-PLUS-FAMILY","first_seen":"2022-07-01","last_seen":"2023-12-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "028704ESVFL01XXR-LUXURY-BUSINESS": {"name":"028704ESVFL01XXR-LUXURY-BUSINESS","first_seen":"2022-07-01","last_seen":"2022-12-07","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "028704ESVFL01XXWER-LUXURY-FAM-SL": {"name":"POWER LUXURY SL FAMILY","first_seen":"2023-04-01","last_seen":"2024-02-05","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "028704ESVFL01XXWER-LUXURY-FAMILY": {"name":"028704ESVFL01XXWER-LUXURY-FAMILY","first_seen":"2022-07-01","last_seen":"2023-12-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "028704ESVFL01XXWER-PLUS-BUSINESS": {"name":"028704ESVFL01XXWER-PLUS-BUSINESS","first_seen":"2022-07-01","last_seen":"2022-12-07","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "028704ESVFL01XXWER0LUXURY0FAM0NL": {"name":"POWER LUXURY NL FAMILY 00","first_seen":"2024-06-01","last_seen":"2026-03-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "028704ESVFL01XXWER0LUXURY0FAM0SL": {"name":"POWER LUXURY SL FAMILY 00","first_seen":"2024-02-01","last_seen":"2024-05-23","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false}
+  }
+}

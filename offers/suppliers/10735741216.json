@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "vat_number": "10735741216",
+  "offers": {
+    "044088ESVFL01XXENERLEGGERHOMEDIC": {"name":"Enermi Leggera Luce Casa","first_seen":"2026-12-01","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "044088ESVFL01XXENERMIGLIORECASAD": {"name":"Enermi Migliore Luce Casa","first_seen":"2026-12-01","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "044088ESVFL01XXENERMIWEBLUCECASV": {"name":"Enermi Web Luce Casa Var","first_seen":"2026-07-09","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false}
+  }
+}

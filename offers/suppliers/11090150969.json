@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "vat_number": "11090150969",
+  "offers": {
+    "036737ESVOL01XX2024101ONESMARTEE": {"name":"ONE SMART LUCE","first_seen":"2024-12-01","last_seen":"2024-12-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "036737ESVOL01XX2024101OPCCONDOMI": {"name":"OPC CONDOMINI LUCE","first_seen":"2024-12-01","last_seen":"2024-12-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "036737ESVOL01XX2024101OPCIMPRESA": {"name":"OPC IMPRESA LUCE","first_seen":"2024-12-01","last_seen":"2024-12-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "036737ESVOL01XX2024101OPCXTELUCE": {"name":"OPC X TE LUCE","first_seen":"2024-12-01","last_seen":"2024-12-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "036737ESVOL01XX2025101ONESMARTEE": {"name":"ONE SMART LUCE","first_seen":"2025-02-01","last_seen":"2026-09-25","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "036737ESVOL01XX2025101OPCCONDOMI": {"name":"OPC CONDOMINI LUCE","first_seen":"2025-02-01","last_seen":"2026-09-25","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "036737ESVOL01XX2025101OPCIMPRESA": {"name":"OPC IMPRESA LUCE","first_seen":"2025-02-01","last_seen":"2026-09-25","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "036737ESVOL01XX2025101OPCXTELUCE": {"name":"OPC X TE LUCE","first_seen":"2025-02-01","last_seen":"2026-09-25","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "036737ESVOL01XX2026OPCONESMARTEE": {"name":"ONE SMART LUCE","first_seen":"2026-10-01","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "036737ESVOL02XX2026OPCXTELUCEDOM": {"name":"OPC X TE LUCE","first_seen":"2026-10-01","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false}
+  }
+}

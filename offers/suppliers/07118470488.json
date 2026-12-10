@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "vat_number": "07118470488",
+  "offers": {
+    "037087ESFML00XXXXFISSOXMAF24AXDO": {"name":"FISSO_EE_DO","first_seen":"2024-08-30","last_seen":"2024-12-31","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "037087ESFML02XXXXXXXFISSOXMAFXDO": {"name":"FISSO_EE_DO","first_seen":"2024-10-30","last_seen":"2024-12-31","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "037087ESFML03XXXXXXXFISSOXMAFXDO": {"name":"FISSO_EE_DO","first_seen":"2025-01-01","last_seen":"2025-03-04","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "037087ESVFL02XXXXXXXXXXXXXMUDXDO": {"name":"PUN_SMALL_DO","first_seen":"2024-10-30","last_seen":"2024-12-03","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false}
+  }
+}

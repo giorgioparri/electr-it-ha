@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "vat_number": "02573970031",
+  "offers": {
+    "028626ESFFL00XXEEFXFAMF240700000": {"name":"EE_FX_FAM_F2407","first_seen":"2024-07-06","last_seen":"2024-08-06","status":"partial","residence":"all","price_type":"fixed","time_bands":"f1_f2_f3","dual":false},
+    "028626ESFFL00XXEEFXFAMF240800000": {"name":"EE_FX_FAM_F2408","first_seen":"2024-08-09","last_seen":"2024-08-31","status":"complete","residence":"all","price_type":"fixed","time_bands":"f1_f2_f3","dual":false},
+    "028626ESFML01XXEEFXFAMM240700000": {"name":"EE_FX_FAM_M2407","first_seen":"2024-07-06","last_seen":"2024-08-06","status":"partial","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "028626ESFML01XXEEFXFAMM240800000": {"name":"EE_FX_FAM_M2408","first_seen":"2024-08-09","last_seen":"2024-08-31","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "028626ESVFL00XXCASASMARTf0230000": {"name":"CASA_SMART_f023","first_seen":"2026-11-08","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "028626ESVFL01XXEEPUBUSf21VAR0000": {"name":"EE_PU_BUS_f21","first_seen":"2024-07-04","last_seen":"2026-11-08","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "028626ESVFL01XXEEPUFAMf23GREEN00": {"name":"EE_PU_FAM_f23_GREEN","first_seen":"2024-11-13","last_seen":"2026-05-04","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "028626ESVFL01XXEEPUFAMf23VAR0000": {"name":"EE_PU_FAM_f23","first_seen":"2024-07-04","last_seen":"2024-12-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "028626ESVFL01XXEEPUFAMf23aVAR000": {"name":"EE_PU_FAM_f23a","first_seen":"2026-05-06","last_seen":"2026-11-08","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "028626ESVML00XXCASASMARTm0230000": {"name":"CASA_SMART_m023","first_seen":"2026-11-08","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "028626ESVML01XXEEPUMONO23a000000": {"name":"EE_PU_MONO_23a","first_seen":"2026-05-07","last_seen":"2026-11-08","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false}
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "vat_number": "01454300524",
+  "offers": {
+    "033379ESVFL00XX24089COM36RES2026": {"name":"COMFORT 36","first_seen":"2026-05-06","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "033379ESVFL00XX24089COMFORT36RES": {"name":"COMFORT 36","first_seen":"2024-06-25","last_seen":"2025-06-24","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "033379ESVFL02XX24053WELCOME20242": {"name":"WELCOME LUCE","first_seen":"2024-06-25","last_seen":"2025-06-30","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "033379ESVFL02XX24053WELCOME20265": {"name":"WELCOME LUCE","first_seen":"2026-05-06","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false}
+  }
+}

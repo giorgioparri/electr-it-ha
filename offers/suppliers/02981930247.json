@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "vat_number": "02981930247",
+  "offers": {
+    "000473ESVFL01XX000000000EEPUNWEB": {"name":"WEB E.E.","first_seen":"2024-08-08","last_seen":"2024-12-31","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "000473ESVFL01XX000000001EEPUNWEB": {"name":"WEB E.E.","first_seen":"2024-08-08","last_seen":"2024-12-31","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false}
+  }
+}

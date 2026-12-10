@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "vat_number": "12747340961",
+  "offers": {
+    "038555ESVFL01XX000000DUEALUCENEW": {"name":"DUE A LUCE PO15 FIX15 DOM","first_seen":"2026-05-20","last_seen":null,"status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "038555ESVFL01XX000000DUEBLUCENEW": {"name":"DUE B LUCE PO13 FIX13 DOM","first_seen":"2026-05-20","last_seen":null,"status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "038555ESVFL01XX000000TREALUCENEW": {"name":"TRE A LUCE PO25 FIX20 DOM","first_seen":"2026-05-20","last_seen":null,"status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "038555ESVFL01XX000000TREBLUCENEW": {"name":"TRE B LUCE PO19 FIX 18 DOM","first_seen":"2026-05-20","last_seen":null,"status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "038555ESVFL01XX000000UNOALUCENEW": {"name":"UNO A LUCE PO09 FIX8 DOM","first_seen":"2026-05-20","last_seen":null,"status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "038555ESVFL01XX000000UNOBLUCENEW": {"name":"UNO B LUCE PO09 FIX6 DOM","first_seen":"2026-05-20","last_seen":null,"status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "038555ESVOL01XX000000DAPO20FIX10": {"name":"DAPO20FIX10DOM","first_seen":"2024-04-25","last_seen":"2024-12-31","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false}
+  }
+}

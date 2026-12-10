@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "vat_number": "10143100963",
+  "offers": {
+    "035759ESVFL04XX0000000CASAFLEX33": {"name":"CASAFLEX33","first_seen":"2022-12-28","last_seen":"2023-01-04","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "035759ESVFL05XX0000000CASAFLEX13": {"name":"CASAFLEX13","first_seen":"2023-03-10","last_seen":"2023-04-06","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "035759ESVFL05XX0000000CASAFLEX33": {"name":"CASAFLEX33","first_seen":"2023-01-05","last_seen":"2023-04-06","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "035759ESVFL06XX0000000CASAFLEX13": {"name":"CASAFLEX13","first_seen":"2023-04-07","last_seen":"2024-09-30","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "035759ESVFL06XX0000000CASAFLEX33": {"name":"CASAFLEX33","first_seen":"2023-04-07","last_seen":"2024-09-30","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "035759ESVFL07XX0000000CASAFLEX13": {"name":"CASAFLEX13","first_seen":"2024-10-08","last_seen":"2025-01-13","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "035759ESVFL07XX0000000CASAFLEX33": {"name":"CASAFLEX33","first_seen":"2024-10-08","last_seen":"2025-01-13","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false}
+  }
+}

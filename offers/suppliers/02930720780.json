@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "vat_number": "02930720780",
+  "offers": {
+    "002290ESVFL01XXEPCASAFELICE92026": {"name":"Offerta EP CASA FELICE EE DOM","first_seen":"2026-09-10","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "002290ESVFL01XXEPCASASEMPLICE926": {"name":"Offerta EP CASA SEMPLICE EE DOM","first_seen":"2026-09-10","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "002290ESVFL01XXEPRELAXDOME012024": {"name":"Offerta EP RELAX EE DOM","first_seen":"2024-01-26","last_seen":"2024-11-19","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "002290ESVFL01XXEPSEMPLICEDOM2024": {"name":"Offerta EP SEMPLICE DOMESTICI","first_seen":"2024-11-09","last_seen":"2025-01-15","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "002290ESVFL01XXEPSEMPLICEDOM2025": {"name":"Offerta EP SEMPLICE EE_DOM","first_seen":"2025-01-18","last_seen":"2026-09-09","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "002290ESVFL01XXEPSPRINGDOM032023": {"name":"Offerta EP SPRING EE DOM","first_seen":"2023-05-04","last_seen":"2023-12-31","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "002290ESVFL01XXEPSPRINGDOM052023": {"name":"Offerta EP SPRING EE DOM","first_seen":"2023-05-19","last_seen":"2023-07-06","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "002290ESVFL01XXEPSPRINGDOM062023": {"name":"Offerta EP SPRING EE DOM","first_seen":"2023-07-07","last_seen":"2023-07-13","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "002290ESVFL01XXEPWELLCOMED112023": {"name":"Offerta WELLCOME DOMESTICI","first_seen":"2023-11-22","last_seen":"2024-02-09","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "EPENERGYLUCEDOM2022": {"name":"Offerta EP ENERGY LUCE DOM","first_seen":"2022-06-18","last_seen":"2023-04-29","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "EPENERGYLUCEDOM22": {"name":"Offerta EP ENERGY LUCE DOM","first_seen":"2022-05-31","last_seen":"2022-06-16","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false}
+  }
+}

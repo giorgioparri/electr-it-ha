@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "vat_number": "14817591002",
+  "offers": {
+    "028185ESVFL01XXDYNAMIC00DOMESTIC": {"name":"SENEC CLOUD DYNAMIC HOME","first_seen":"2025-12-01","last_seen":"2026-04-17","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "028185ESVFL02XXDYNAMIC00DOMESTIC": {"name":"SENEC CLOUD DYNAMIC HOME","first_seen":"2026-04-18","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false}
+  }
+}

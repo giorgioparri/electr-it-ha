@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "vat_number": "07881061217",
+  "offers": {
+    "022955ESVFL01XX00UNCE19A00000000": {"name":"Unica LUCE FLESSIBILE","first_seen":"2024-05-08","last_seen":"2025-05-07","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "022955ESVOL01XX0000UNCE19A001001": {"name":"Unica Energia in Vacanza - Luce 4,5 Kw","first_seen":"2025-08-08","last_seen":"2025-10-07","status":"complete","residence":"non_resident","price_type":"indexed","time_bands":"mono","dual":false},
+    "022955ESVOL01XX0000UNCE19A002001": {"name":"Unica Energia in Vacanza - Luce 6 Kw","first_seen":"2025-08-08","last_seen":"2025-10-07","status":"complete","residence":"non_resident","price_type":"indexed","time_bands":"mono","dual":false},
+    "022955ESVOL01XX0000UNCE19A003001": {"name":"Unica Energia in Vacanza - Luce 3 Kw","first_seen":"2025-08-08","last_seen":"2025-10-07","status":"complete","residence":"non_resident","price_type":"indexed","time_bands":"mono","dual":false},
+    "022955ESVOL01XX00UNCE19A25100002": {"name":"Unica Energia in Vacanza","first_seen":"2025-10-08","last_seen":"2025-10-31","status":"complete","residence":"non_resident","price_type":"indexed","time_bands":"mono","dual":false},
+    "022955ESVOL01XX00UNCE19A25100003": {"name":"Unica Energia in Vacanza","first_seen":"2025-10-08","last_seen":"2025-10-31","status":"complete","residence":"non_resident","price_type":"indexed","time_bands":"mono","dual":false},
+    "022955ESVOL02XX00UNCE19A25100001": {"name":"Unica Energia in Vacanza","first_seen":"2025-10-08","last_seen":"2025-10-31","status":"complete","residence":"non_resident","price_type":"indexed","time_bands":"mono","dual":false}
+  }
+}

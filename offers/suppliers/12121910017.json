@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "vat_number": "12121910017",
+  "offers": {
+    "029596ENFML01XX000000EPCMPVA2022": {"name":"la Tua Energia Casa Fissa","first_seen":"2022-09-27","last_seen":"2022-09-28","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "029596ESVFL01XX000000EPCTMKA22P9": {"name":"la Tua Energia Casa PUN","first_seen":"2022-09-27","last_seen":"2022-12-30","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false}
+  }
+}

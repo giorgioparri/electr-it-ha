@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "vat_number": "03190670715",
+  "offers": {
+    "000802ESFFL01XX000CNE_NIZDSL_V17": {"name":"Nuova Impronta 0 Casa Luce Bioraria","first_seen":"2022-12-01","last_seen":"2023-01-17","status":"partial","residence":"all","price_type":"fixed","time_bands":"f1_f23","dual":false},
+    "000802ESFFL01XXIZEDX_SLV01_02_23": {"name":"Nuova Imp.Zero12 Extra Casa EE SL","first_seen":"2023-02-08","last_seen":"2023-02-21","status":"partial","residence":"all","price_type":"fixed","time_bands":"f1_f23","dual":false},
+    "000802ESFFL01XXIZEDX_SLV02_03_23": {"name":"Nuova Impronta Zero Extra Casa EE SL","first_seen":"2023-02-23","last_seen":"2023-03-21","status":"partial","residence":"all","price_type":"fixed","time_bands":"f1_f23","dual":false},
+    "000802ESFFL01XXIZ_ED_SLV18_01_23": {"name":"Nuova Impronta Zero Casa Luce SL","first_seen":"2023-01-16","last_seen":"2023-02-21","status":"partial","residence":"all","price_type":"fixed","time_bands":"f1_f23","dual":false},
+    "000802ESFFL01XXIZ_ED_SLV19_03_23": {"name":"Nuova Impronta Zero Casa Luce SL","first_seen":"2023-02-23","last_seen":"2023-03-21","status":"partial","residence":"all","price_type":"fixed","time_bands":"f1_f23","dual":false},
+    "000802ESFFL01XXIZ_ED_SLV20_03_23": {"name":"Nuova Impronta Zero Casa Luce SL","first_seen":"2023-03-23","last_seen":"2023-04-19","status":"partial","residence":"all","price_type":"fixed","time_bands":"f1_f23","dual":false},
+    "000802ESFFL01XXIZ_ED_SLV21_04_23": {"name":"Nuova Impronta Zero Casa Luce SL","first_seen":"2023-04-21","last_seen":"2023-05-24","status":"partial","residence":"all","price_type":"fixed","time_bands":"f1_f23","dual":false},
+    "000802ESFFL01XXIZ_ED_SLV22_05_23": {"name":"Nuova Impronta Zero Casa Luce SL","first_seen":"2023-05-26","last_seen":"2023-09-29","status":"partial","residence":"all","price_type":"fixed","time_bands":"f1_f23","dual":false},
+    "000802ESFFL01XXIZ_ED_SLV23_06_23": {"name":"Nuova Impronta Zero Casa Luce SL","first_seen":"2023-06-17","last_seen":"2023-07-18","status":"partial","residence":"all","price_type":"fixed","time_bands":"f1_f23","dual":false},
+    "000802ESFFL01XXIZ_ED_SLV26_09_23": {"name":"Nuova Impronta Zero Casa Luce SL","first_seen":"2023-09-28","last_seen":"2023-10-04","status":"partial","residence":"all","price_type":"fixed","time_bands":"f1_f23","dual":false},
+    "000802ESFML01XX000CNE_NIZD24_V17": {"name":"Nuova Impronta 0 Casa Luce Monoraria","first_seen":"2022-12-01","last_seen":"2023-01-17","status":"partial","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "000802ESFML01XXIZEDXP24V01_02_23": {"name":"Nuova Imp.Zero12 Extra Casa EE 24","first_seen":"2023-02-08","last_seen":"2023-02-21","status":"partial","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "000802ESFML01XXIZEDXP24V02_03_23": {"name":"Nuova Impronta Zero Extra Casa EE 24","first_seen":"2023-02-23","last_seen":"2023-03-21","status":"partial","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "000802ESFML01XXIZ_EDP24V18_01_23": {"name":"Nuova Impronta Zero Casa Luce 24","first_seen":"2023-01-16","last_seen":"2023-02-21","status":"partial","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "000802ESFML01XXIZ_EDP24V19_03_23": {"name":"Nuova Impronta Zero Casa Luce 24","first_seen":"2023-02-23","last_seen":"2023-03-21","status":"partial","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "000802ESFML01XXIZ_EDP24V20_03_23": {"name":"Nuova Impronta Zero Casa Luce 24","first_seen":"2023-03-23","last_seen":"2023-04-19","status":"partial","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "000802ESFML01XXIZ_EDP24V21_04_23": {"name":"Nuova Impronta Zero Casa Luce 24","first_seen":"2023-04-21","last_seen":"2023-05-24","status":"partial","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "000802ESFML01XXIZ_EDP24V22_05_23": {"name":"Nuova Impronta Zero Casa Luce 24","first_seen":"2023-05-26","last_seen":"2023-09-29","status":"partial","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "000802ESFML01XXIZ_EDP24V23_06_23": {"name":"Nuova Impronta Zero Casa Luce 24","first_seen":"2023-06-17","last_seen":"2023-07-18","status":"partial","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "000802ESFML01XXIZ_EDP24V26_09_23": {"name":"Nuova Impronta Zero Casa Luce 24","first_seen":"2023-09-28","last_seen":"2023-10-04","status":"partial","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "000802ESVFL01XX000PNNECASL_N_V49": {"name":"Prezzo Netto Casa Luce Bioraria A Natura","first_seen":"2023-09-28","last_seen":"2023-10-04","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f23","dual":false},
+    "000802ESVFL01XX000PNNECBSL_N_V49": {"name":"Prezzo Netto Casa Luce Bioraria B Natura","first_seen":"2023-09-28","last_seen":"2023-10-04","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f23","dual":false},
+    "000802ESVML01XX000PNNECA24_N_V49": {"name":"Prezzo Netto Casa Luce Monoraria A Natura","first_seen":"2023-09-28","last_seen":"2023-10-04","status":"partial","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "000802ESVML01XX000PNNECB24_N_V49": {"name":"Prezzo Netto Casa Luce Monoraria B Natura","first_seen":"2023-09-28","last_seen":"2023-10-04","status":"partial","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "CNE_NIZD24_V13": {"name":"Nuova Impronta 0 Casa Luce Monoraria","first_seen":"2022-08-04","last_seen":"2022-09-06","status":"partial","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "CNE_NIZDSL_V13": {"name":"Nuova Impronta 0 Casa Luce Bioraria","first_seen":"2022-08-04","last_seen":"2022-09-06","status":"partial","residence":"all","price_type":"fixed","time_bands":"f1_f23","dual":false}
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "vat_number": "11731670011",
+  "offers": {
+    "026823ESVFL01XX0000000ED426PCB24": {"name":"ED0426_P_CB24","first_seen":"2026-04-14","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "026823ESVFL01XX000000ED0426BCB24": {"name":"ED0426_B_CB24","first_seen":"2026-04-14","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "026823ESVFL01XX000000ED0426DCB24": {"name":"ED0426_D_CB24","first_seen":"2026-04-14","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "026823ESVFL01XX000000ED0426SCB24": {"name":"ED0426_S_CB24","first_seen":"2026-04-14","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "026823ESVFL01XX00000ED0426PLCB24": {"name":"ED0426_PL_CB24","first_seen":"2026-04-14","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "026823ESVFL01XXED0323BCB24000000": {"name":"ED0323-B-CB24","first_seen":"2024-08-27","last_seen":"2024-09-02","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "026823ESVFL01XXED0323DCB24000000": {"name":"ED0323-D-CB24","first_seen":"2024-08-27","last_seen":"2024-09-02","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "026823ESVFL01XXED0323PCB24000000": {"name":"ED0323-P-CB24","first_seen":"2024-08-27","last_seen":"2024-09-02","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "026823ESVFL01XXED0323PLCB2400000": {"name":"ED0323-PL-CB24","first_seen":"2024-08-27","last_seen":"2024-09-02","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "026823ESVFL01XXED0323SCB24000000": {"name":"ED0323-S-CB24","first_seen":"2024-08-27","last_seen":"2024-09-02","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false}
+  }
+}

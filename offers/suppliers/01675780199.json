@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "vat_number": "01675780199",
+  "offers": {
+    "027220ESFFL01XXP0000000000000140": {"name":"FIX MONO GIU 24 DOM","first_seen":"2025-05-06","last_seen":"2026-03-09","status":"complete","residence":"all","price_type":"fixed","time_bands":"f1_f2_f3","dual":false},
+    "027220ESFFL01XXP0000000000000149": {"name":"FIX MONO GEN 24 DOMP","first_seen":"2024-06-29","last_seen":"2026-10-22","status":"complete","residence":"all","price_type":"fixed","time_bands":"f1_f2_f3","dual":false},
+    "027220ESFFL01XXP0000000000000200": {"name":"FIX MONO NOV 21 DOMP","first_seen":"2025-01-30","last_seen":"2026-10-22","status":"complete","residence":"all","price_type":"fixed","time_bands":"f1_f2_f3","dual":false},
+    "027220ESVFL01XXP0000000000000144": {"name":"PUN DOMESTICO PUB","first_seen":"2025-05-06","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "027220ESVFL01XXP0000000000000147": {"name":"BT PUN 15 DOM PUB","first_seen":"2024-10-01","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false}
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "vat_number": "06567051211",
+  "offers": {
+    "003838ESVFL01XXDOMESTICOENERGIAA": {"name":"Altri Usi energia elettrica","first_seen":"2023-11-28","last_seen":"2024-03-07","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "003838ESVFL01XXDOMESTICOENERGIAM": {"name":"Domestico energia elettrica","first_seen":"2023-03-22","last_seen":"2023-06-29","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "003838ESVFL01XXDOMESTICOENERGIAP": {"name":"Altri Usi energia elettrica","first_seen":"2024-03-09","last_seen":"2024-03-21","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "003838ESVFL01XXDOMESTICOENERGIAR": {"name":"Domestico energia elettrica","first_seen":"2024-03-26","last_seen":"2024-12-31","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "DOMESTICO_ENERGIA22": {"name":"Domestico energia elettrica","first_seen":"2022-01-06","last_seen":"2022-12-30","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false}
+  }
+}

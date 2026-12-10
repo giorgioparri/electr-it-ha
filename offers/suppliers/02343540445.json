@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "vat_number": "02343540445",
+  "offers": {
+    "028305ESVFL01XXPICCHIO1GASASCOLI": {"name":"PICCHIOGASSPECIALBASECIVILI","first_seen":"2024-06-25","last_seen":"2024-12-31","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "028305ESVFL01XXPICCHIOINDEXEXTRA": {"name":"PICCHIO INDEX EXTRA 23","first_seen":"2026-09-01","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "028305ESVFL01XXSPECIAL10PICCHIOE": {"name":"SPECIAL10","first_seen":"2024-07-03","last_seen":"2025-12-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "028305ESVFL01XXSPECIALBASECIVILI": {"name":"Special base civili","first_seen":"2024-07-03","last_seen":"2025-12-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "028305ESVFL01XXSPECIALDINISIOALE": {"name":"SPECIALEXTRADINISIO","first_seen":"2024-07-03","last_seen":"2025-12-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "028305ESVFL01XXSPECIALEXTRAPICCH": {"name":"Special Extra","first_seen":"2024-07-03","last_seen":"2025-12-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "028305ESVFL01XXSPECIALONEPICCHIO": {"name":"Special one","first_seen":"2024-07-03","last_seen":"2025-12-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false}
+  }
+}

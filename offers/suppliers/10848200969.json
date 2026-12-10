@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "vat_number": "10848200969",
+  "offers": {
+    "035342ESVFL01XXEE_DIN_AMICI_PLUS": {"name":"ENERGIA DINAMICA AMICI PLUS","first_seen":"2024-02-07","last_seen":"2025-01-13","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "035342ESVFL01XXEE_DIN_CASA_EXTRA": {"name":"ENERGIA DINAMICA CASA EXTRA","first_seen":"2023-02-10","last_seen":"2024-12-31","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "035342ESVFL01XXXENERDINACASA2025": {"name":"ENERGIA DINAMICA CASA 2025","first_seen":"2025-03-04","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "035342ESVFL01XXXXEEDINAAMICIPLUS": {"name":"ENERGIA DINAMICA AMICI PLUS","first_seen":"2024-12-04","last_seen":"2025-01-07","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "035342ESVFL01XXXXXEEDINCASAEXTRA": {"name":"ENERGIA DINAMICA CASA EXTRA","first_seen":"2024-12-04","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "035342ESVFL01XXXXXENERGIADINCASA": {"name":"ENERGIA DINAMICA CASA","first_seen":"2024-12-04","last_seen":"2025-01-03","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "AMICI_EE": {"name":"OFFERTA AMICI EE","first_seen":"2022-09-17","last_seen":"2022-09-19","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "AMICI_VIP_NEW1_EE": {"name":"AMICI VIP LUCE NEW","first_seen":"2022-09-17","last_seen":"2022-10-25","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "ENERGIA_DIN_CASA": {"name":"ENERGIA DINAMICA CASA","first_seen":"2022-09-27","last_seen":"2022-10-25","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false}
+  }
+}

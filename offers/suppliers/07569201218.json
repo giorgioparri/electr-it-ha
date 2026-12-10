@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "vat_number": "07569201218",
+  "offers": {
+    "035715ESVFL01XXHSFYLC01012025V03": {"name":"HAPPY SWITCH FOR YOU LUCE CASA V03","first_seen":"2025-03-19","last_seen":"2025-05-05","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "035715ESVFL01XXHSFYLC010120POV03": {"name":"HAPPY SWITCH FOR YOU LUCE CASA V03 PO","first_seen":"2025-04-17","last_seen":"2025-05-05","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "035715ESVFL01XXHSLC01042024PUNDM": {"name":"HAPPY SWITCH LUCE CASA","first_seen":"2024-05-22","last_seen":"2024-12-16","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "035715ESVFL01XXHSLCDM01012025V01": {"name":"HAPPY SWITCH LUCE CASA V01","first_seen":"2025-01-14","last_seen":"2025-02-25","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "035715ESVFL01XXHSLCDM01012025V02": {"name":"HAPPY SWITCH LUCE CASA V02","first_seen":"2025-02-25","last_seen":"2025-05-05","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "035715ESVFL01XXNESWLC01052025V01": {"name":"NEW SWITCH LUCE CASA V01","first_seen":"2025-05-01","last_seen":"2025-06-04","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "035715ESVFL01XXNESWLC01052025V02": {"name":"NEW SWITCH LUCE CASA V02","first_seen":"2025-06-01","last_seen":"2025-07-04","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "035715ESVFL01XXNESWLCBP052025V04": {"name":"NEW SWITCH LUCE CASA BP V04","first_seen":"2025-10-24","last_seen":"2026-04-08","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "035715ESVFL01XXNESWLCBP052025V05": {"name":"NEW SWITCH LUCE CASA BP V05","first_seen":"2026-04-21","last_seen":"2026-09-08","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "035715ESVFL01XXNESWLCBP052025V06": {"name":"NEW SWITCH LUCE CASA BP V06","first_seen":"2026-09-08","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "035715ESVFL01XXNESWLL01052025V01": {"name":"NEW SWITCH LUCE LAVORO V01","first_seen":"2025-05-01","last_seen":"2025-06-04","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "035715ESVFL01XXNSLCRV01052025V01": {"name":"NEW SWITCH LUCE CASA RID V01","first_seen":"2025-07-03","last_seen":"2025-10-02","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "035715ESVFL01XXNSLCRV01052025V02": {"name":"NEW SWITCH LUCE CASA RID V02","first_seen":"2025-10-03","last_seen":"2026-04-08","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "035715ESVFL01XXNSLCRV01052025V03": {"name":"NEW SWITCH LUCE CASA RID V03","first_seen":"2026-04-21","last_seen":"2026-09-08","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "035715ESVFL01XXNSLCRV01052025V04": {"name":"NEW SWITCH LUCE CASA RID V04","first_seen":"2026-09-08","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "035715ESVFL01XXSLCW01042024PUNDM": {"name":"SWITCH LUCE CASA WEB","first_seen":"2024-05-22","last_seen":"2024-12-16","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "035715ESVFL01XXSLCWDM01012025V01": {"name":"SWITCH LUCE CASA WEB V01","first_seen":"2025-02-08","last_seen":"2025-02-25","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "035715ESVFL01XXSLCWDM01012025V02": {"name":"SWITCH LUCE CASA WEB V02","first_seen":"2025-02-22","last_seen":"2025-06-04","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "035715ESVFL01XXSLCWDM01012025V03": {"name":"SWITCH LUCE CASA WEB V03","first_seen":"2025-06-01","last_seen":"2025-10-23","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "035715ESVFL01XXSWPRLU01102026V01": {"name":"SWITCH WEB PREMIUM LUCE V01","first_seen":"2026-10-30","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "035715ESVFL02XXNESWLC01052025V01": {"name":"NEW SWITCH LUCE CASA V01","first_seen":"2025-05-01","last_seen":"2025-05-01","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false}
+  }
+}

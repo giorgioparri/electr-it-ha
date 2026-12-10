@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "vat_number": "02635680545",
+  "offers": {
+    "001233ESFML01XXCHRISMASFIXLUCXXX": {"name":"CHRISTMAS FIX","first_seen":"2025-11-04","last_seen":"2025-12-31","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "001233ESFML01XXDOMEEBLOCCA24PREZ": {"name":"EE BLOCCA IL PREZZO 24","first_seen":"2026-11-01","last_seen":"2026-11-30","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "001233ESFML01XXDOMEEBLOCCAILPREZ": {"name":"EE BLOCCA IL PREZZO 36","first_seen":"2026-11-01","last_seen":"2026-11-30","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "001233ESFML01XXDOMEEEBLOCCVUS36M": {"name":"EE BLOCCA IL PREZZO 36 VUS COM","first_seen":"2026-11-01","last_seen":"2026-11-30","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "001233ESFML01XXDOMEEPREZZOSICU12": {"name":"EE PREZZO SICURO 12 MESI","first_seen":"2026-10-05","last_seen":"2026-10-31","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "001233ESFML01XXDOMEEPREZZOSICU24": {"name":"EE PREZZO SICURO 24 MESI","first_seen":"2026-10-05","last_seen":"2026-10-31","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "001233ESFML01XXDOMEEPREZZOSICURO": {"name":"EE PREZZO SICURO 12 MESI","first_seen":"2026-10-02","last_seen":"2026-10-02","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "001233ESFML01XXDREAMFISSODOMXXXX": {"name":"DREAM FISSO LUCE DOM","first_seen":"2025-03-26","last_seen":"2025-08-31","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "001233ESFML01XXFIXISMAGICLUCXXX2": {"name":"FIX IS MAGIC LUCE DOM","first_seen":"2025-09-27","last_seen":"2025-10-31","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "001233ESFML01XXLUCEFISSOSMARTXXX": {"name":"FISSO SMART","first_seen":"2026-06-17","last_seen":"2026-09-30","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "001233ESFML01XXLUCESPRINTFIXDOMX": {"name":"FIX SPRINT","first_seen":"2026-06-17","last_seen":"2026-08-31","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "001233ESFML01XXPLATINUMFIXLUCEX1": {"name":"PLATINUM FIX","first_seen":"2026-03-02","last_seen":"2026-03-03","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "001233ESFML02XXDOMEEPREZZOSICURO": {"name":"EE PREZZO SICURO 24 MESI","first_seen":"2026-10-02","last_seen":"2026-10-02","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "001233ESVFL01XXDOMESTITRENDCASAD": {"name":"Trend Casa","first_seen":"2026-05-25","last_seen":"2026-11-30","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "001233ESVFL01XXDOMSEGUILMERCATO1": {"name":"SEGUI IL MERCATO 1","first_seen":"2023-02-09","last_seen":"2026-04-30","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "001233ESVFL01XXDOMSEGUILMERCATO2": {"name":"SEGUI IL MERCATO 2","first_seen":"2023-02-09","last_seen":"2026-04-30","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "001233ESVFL01XXDOMSEGUILMERCATO3": {"name":"SEGUI IL MERCATO 3","first_seen":"2023-02-09","last_seen":"2026-04-30","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "001233ESVML01XXDOMSEGUIMERCATO13": {"name":"Segui Mercato 1 - 386","first_seen":"2026-07-20","last_seen":"2026-09-30","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "001233ESVML01XXDOMSUMMERXXXXXXXX": {"name":"Summer","first_seen":"2026-07-20","last_seen":"2026-11-30","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "001233ESVML01XXDOMWELCOMEXXXXXXX": {"name":"Welcome","first_seen":"2026-07-20","last_seen":"2026-11-30","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "001233ESVML01XXLUCESPRINTLIFEDOM": {"name":"Day Sprint","first_seen":"2026-05-25","last_seen":"2026-11-30","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "001233ESVML01XXLUCESPRINTSPREADD": {"name":"Spread Sprint","first_seen":"2026-05-25","last_seen":"2026-11-30","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false}
+  }
+}

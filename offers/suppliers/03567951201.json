@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "vat_number": "03567951201",
+  "offers": {
+    "AMON0322": {"name":"ENNE ALL IN","first_seen":"2022-01-01","last_seen":"2022-01-12","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":true},
+    "AMON0422": {"name":"ENNE ALL IN","first_seen":"2022-01-14","last_seen":"2022-02-08","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":true},
+    "AMON0522": {"name":"ENNE ALL IN","first_seen":"2022-02-10","last_seen":"2022-03-08","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":true},
+    "AMON0622": {"name":"ENNE ALL IN","first_seen":"2022-03-10","last_seen":"2022-04-08","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":true},
+    "EBIO0322": {"name":"ENNE NEW ENERGY FLEX","first_seen":"2022-01-01","last_seen":"2022-01-12","status":"complete","residence":"all","price_type":"fixed","time_bands":"f1_f23","dual":false},
+    "EBIO0422": {"name":"ENNE NEW ENERGY FLEX","first_seen":"2022-01-14","last_seen":"2022-02-08","status":"complete","residence":"all","price_type":"fixed","time_bands":"f1_f23","dual":false},
+    "EBIO0522": {"name":"ENNE NEW ENERGY FLEX","first_seen":"2022-02-10","last_seen":"2022-02-21","status":"complete","residence":"all","price_type":"fixed","time_bands":"f1_f23","dual":false},
+    "EBIO0622": {"name":"ENNE NEW ENERGY FLEX","first_seen":"2022-03-10","last_seen":"2022-03-17","status":"complete","residence":"all","price_type":"fixed","time_bands":"f1_f23","dual":false},
+    "EBIO0622-": {"name":"ENNE NEW ENERGY FLEX","first_seen":"2022-03-18","last_seen":"2022-04-08","status":"complete","residence":"all","price_type":"fixed","time_bands":"f1_f23","dual":false},
+    "EBIO0622_": {"name":"ENNE NEW ENERGY FLEX","first_seen":"2022-02-22","last_seen":"2022-03-08","status":"complete","residence":"all","price_type":"fixed","time_bands":"f1_f23","dual":false},
+    "EMON0322": {"name":"ENNE NEW ENERGY FLAT","first_seen":"2022-01-01","last_seen":"2022-01-12","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "EMON0422": {"name":"ENNE NEW ENERGY FLAT","first_seen":"2022-01-14","last_seen":"2022-02-08","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "EMON0522": {"name":"ENNE NEW ENERGY FLAT","first_seen":"2022-02-10","last_seen":"2022-03-08","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "EMON0622": {"name":"ENNE NEW ENERGY FLAT","first_seen":"2022-03-10","last_seen":"2022-04-08","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false}
+  }
+}

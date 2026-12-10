@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "vat_number": "03747180713",
+  "offers": {
+    "021729ESVML01XXATSMONOWEBEE00001": {"name":"WEB ELETTRICO DOMESTICO","first_seen":"2025-07-31","last_seen":"2026-05-04","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "021729ESVML01XXESTATERELAXEEDO01": {"name":"WEB ESTATE RELAX LUCE","first_seen":"2026-04-14","last_seen":"2026-05-12","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "021729ESVML01XXGUESTFLEXEEDOM001": {"name":"GUEST STAR FLEX LUCE CASA","first_seen":"2026-09-01","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "021729ESVML01XXGUESTSTARLUCEDO01": {"name":"GUEST STAR LUCE","first_seen":"2026-03-26","last_seen":"2026-04-12","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "021729ESVML01XXPOWERFLEXLUCEDOM1": {"name":"POWER FLEX LUCE CASA","first_seen":"2026-09-17","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "021729ESVML01XXPRIMAVERAWEBDOM01": {"name":"PRIMAVERA WEB LUCE CASA","first_seen":"2026-03-26","last_seen":"2026-04-12","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "021729ESVML01XXSANSABINOLUCEDO01": {"name":"WEB SAN SABINO LUCE","first_seen":"2026-05-13","last_seen":"2026-06-25","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "021729ESVML01XXTRADITIONALDOMEE1": {"name":"GUEST TRADITIONAL FLEX LUCE CASA","first_seen":"2026-09-04","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "021729ESVML01XXWEBATSFLEXCASAEE1": {"name":"WEB ATS FLEX CASA LUCE","first_seen":"2026-09-01","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "021729ESVML02XXFRESCAESTATEEDO01": {"name":"WEB FRESCA ESTATE LUCE","first_seen":"2026-05-13","last_seen":"2026-08-28","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "021729ESVML02XXGUESTSANSABINOEE1": {"name":"GUEST STAR SAN SABINO LUCE","first_seen":"2026-06-03","last_seen":"2026-07-05","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "021729ESVML02XXGUESTSTARLUCEDO01": {"name":"GUEST STAR LUCE","first_seen":"2026-04-11","last_seen":"2026-04-12","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "021729ESVML02XXPRIMAVERAWEBDOM01": {"name":"PRIMAVERA WEB LUCE CASA","first_seen":"2026-04-11","last_seen":"2026-04-12","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "021729ESVML03XXFRESCAESTATEEDO01": {"name":"WEB FRESCA ESTATE LUCE","first_seen":"2026-08-29","last_seen":"2026-08-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "021729ESVML03XXGUESTSTARLUCEDO01": {"name":"GUEST STAR LUCE","first_seen":"2026-04-14","last_seen":"2026-08-27","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "021729ESVML04XXGUESTSTARLUCEDO01": {"name":"GUEST STAR LUCE","first_seen":"2026-08-28","last_seen":"2026-08-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false}
+  }
+}

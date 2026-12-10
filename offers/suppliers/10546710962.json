@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "vat_number": "10546710962",
+  "offers": {
+    "028583ESVFL01XX000000EVCPTFA2309": {"name":"PUN.to FLEX Special ���Power��� DOMESTICHE","first_seen":"2023-09-02","last_seen":"2023-09-29","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "028583ESVFL01XX000000EVCPTFA2310": {"name":"PUN.to FLEX Special ���Power��� DOMESTICHE","first_seen":"2023-10-01","last_seen":"2023-10-30","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "028583ESVFL01XX000000EVCPTFA2311": {"name":"PUN.to FLEX Special ���Power��� DOMESTICHE","first_seen":"2023-11-01","last_seen":"2023-11-29","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "028583ESVFL01XX000000EVCPTFA2312": {"name":"PUN.to FLEX Special ���Power��� DOMESTICHE","first_seen":"2023-12-01","last_seen":"2023-12-31","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "028583ESVFL01XX000000EVCPTFA2401": {"name":"PUN.to FLEX Special “Power” DOMESTICHE","first_seen":"2024-01-01","last_seen":"2024-01-31","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "028583ESVFL01XX000000EVCPTFA2402": {"name":"PUN.to FLEX Special “Power” DOMESTICHE","first_seen":"2024-02-01","last_seen":"2024-02-29","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "028583ESVFL01XX000000EVCPTFA2403": {"name":"PUN.to FLEX Special “Power” DOMESTICHE","first_seen":"2024-03-01","last_seen":"2024-03-31","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "028583ESVFL01XX000000EVCPTFA2404": {"name":"PUN.to FLEX Special “Power” DOMESTICHE","first_seen":"2024-04-03","last_seen":"2024-04-30","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "028583ESVFL01XX000000EVCPTFA2405": {"name":"PUN.to FLEX Special “Power” DOMESTICHE","first_seen":"2024-05-01","last_seen":"2024-05-31","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "028583ESVFL01XX000000EVCPTFA2406": {"name":"PUN.to FLEX Special “Power” DOMESTICHE","first_seen":"2024-06-05","last_seen":"2024-06-30","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "028583ESVFL01XX000000EVCPTFA2407": {"name":"PUN.to FLEX Special “Power” DOMESTICHE","first_seen":"2024-07-01","last_seen":"2024-07-31","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "028583ESVFL01XX000000EVCPTFA2408": {"name":"PUN.to FLEX Special “Power” DOMESTICHE","first_seen":"2024-08-01","last_seen":"2024-08-31","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "028583ESVFL01XX000000EVCPTFA2409": {"name":"PUN.to FLEX Special “Power” DOMESTICHE","first_seen":"2024-09-01","last_seen":"2024-09-30","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "028583ESVFL01XX000000EVCPTFA2410": {"name":"PUN.to FLEX Special “Power” DOMESTICHE","first_seen":"2024-10-01","last_seen":"2024-10-31","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "028583ESVFL01XX000000EVCPTFA2411": {"name":"PUN.to FLEX Special “Power” DOMESTICHE","first_seen":"2024-11-01","last_seen":"2024-11-30","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "028583ESVFL01XX000000EVCPTFA2412": {"name":"PUN.to FLEX Special “Power” DOMESTICHE","first_seen":"2024-12-01","last_seen":"2024-12-31","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "028583ESVFL01XX000000EVCPTFA2501": {"name":"PUN.to FLEX Special “Power” DOMESTICHE","first_seen":"2025-01-01","last_seen":"2025-01-31","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "028583ESVFL01XX000000EVCPTFA2503": {"name":"PUN.to FLEX Special “Power” DOMESTICHE","first_seen":"2025-03-01","last_seen":"2025-03-31","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "028583ESVFL01XX000000EVCPTFA2504": {"name":"PUN.to FLEX Special “Power” DOMESTICHE","first_seen":"2025-04-02","last_seen":"2025-04-30","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "028583ESVFL01XX000000EVCPTFA2505": {"name":"PUN.to FLEX Special “Power” DOMESTICHE","first_seen":"2025-05-01","last_seen":"2025-05-31","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false}
+  }
+}

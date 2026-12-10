@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "vat_number": "05347980657",
+  "offers": {
+    "042668ESVFL01XX00000000000029671": {"name":"Luce Flex Domestico","first_seen":"2026-04-29","last_seen":"2026-06-30","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false}
+  }
+}

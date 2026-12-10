@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "vat_number": "01968110203",
+  "offers": {
+    "003320EPVFL23XXCOMENOIEEWEB.2308": {"name":"LUCE COME NOI WEB","first_seen":"2023-08-16","last_seen":"2023-09-29","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "003320ESVFL23XXCOMENOIEEWEB22310": {"name":"LUCE COME NOI WEB","first_seen":"2023-10-12","last_seen":"2024-02-29","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false}
+  }
+}

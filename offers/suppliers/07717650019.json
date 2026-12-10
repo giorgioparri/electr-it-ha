@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "vat_number": "07717650019",
+  "offers": {
+    "026676ESVML01XXEEADOMAMOAPUNA010": {"name":"LUCE FLEX DOMESTICO ONE","first_seen":"2024-08-02","last_seen":"2024-12-31","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false}
+  }
+}

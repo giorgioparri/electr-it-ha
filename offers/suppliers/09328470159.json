@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "vat_number": "09328470159",
+  "offers": {
+    "000482ESVFL00XX2301CIPFLEXPLUSXX": {"name":"2301_CIPFLEX_PLUS_SCONTO50","first_seen":"2024-11-13","last_seen":"2024-11-30","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "000482ESVFL00XX2301EMERPLUS30DOM": {"name":"2301_EMERALDPLUS30_DOM","first_seen":"2024-08-03","last_seen":"2024-12-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "000482ESVFL00XX2309CIP35ANNIXXXX": {"name":"2309_CIP35_ANNI","first_seen":"2024-08-03","last_seen":"2024-12-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "000482ESVFL00XXCIPTRD2023NEW0DOM": {"name":"CIPTRADE2023_NEW_DOM","first_seen":"2024-08-03","last_seen":"2024-12-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "000482ESVFL02XX2301EMERPLUS30DOM": {"name":"2301_EMERALDPLUS30_DOM","first_seen":"2024-11-13","last_seen":"2024-11-30","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "000482ESVFL02XXCIPTRD2023NEW0DOM": {"name":"CIPTRADE2023_NEW_DOM","first_seen":"2023-12-16","last_seen":"2023-12-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "000482ESVFL03XX2309CIP35ANNIXXXX": {"name":"2309_CIP35_ANNI","first_seen":"2024-11-13","last_seen":"2024-11-30","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "000482ESVFL04XXCIPTRD2023NEW0DOM": {"name":"CIPTRADE2023_NEW_DOM","first_seen":"2024-11-13","last_seen":"2024-11-30","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "000482ESVFL07XX2504ERIDEMEGLIEMD": {"name":"2504_ERIDANAEMEGLIO_EME_DOM","first_seen":"2026-08-07","last_seen":"2026-09-15","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "000482ESVFL08XX2301CIPFLEXPLUSXX": {"name":"2301_CIPFLEX_PLUS_SCONTO50","first_seen":"2026-08-15","last_seen":"2026-09-15","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "000482ESVFL08XX2301EMERPLUS30DOM": {"name":"2301_EMERALDPLUS30_DOM","first_seen":"2026-08-07","last_seen":"2026-09-15","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "000482ESVFL08XX2411EMERERID10DOM": {"name":"2411_EMERALD_ERID10_DOM","first_seen":"2026-08-13","last_seen":"2026-09-15","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "000482ESVFL08XX2501CIPEMEGLIOEMD": {"name":"2501_CIPEMEGLIO_EME_DOM","first_seen":"2026-08-01","last_seen":"2026-09-15","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false}
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "vat_number": "14169961001",
+  "offers": {
+    "026487ESVFL01XXEEDOM010426PUNWEB": {"name":"DOMESTICO_EE_WEB_PUN_0426","first_seen":"2026-05-14","last_seen":"2026-11-30","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "026487ESVFL01XXEEDOM010625PUNWEB": {"name":"DOMESTICO_EE_WEB_PUN_0625","first_seen":"2025-07-18","last_seen":"2025-11-30","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "026487ESVFL07XX_RESIDENZIALE7WEB": {"name":"VARIABILE_RESIDENZIALE_07_WEB","first_seen":"2022-07-02","last_seen":"2022-12-30","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "026487ESVFL23XXRESIDENZIALE23WEB": {"name":"TRES FLEX_WEB23_RESIDENZIALE","first_seen":"2024-02-11","last_seen":"2024-12-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "RESIDENZIALE7_WEB": {"name":"VARIABILE_RESIDENZIALE_07_WEB","first_seen":"2022-06-02","last_seen":"2022-06-30","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false}
+  }
+}

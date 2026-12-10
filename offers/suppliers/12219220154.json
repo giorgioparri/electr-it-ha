@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "vat_number": "12219220154",
+  "offers": {
+    "035713ESVFL01XX000000GTCEGHF2604": {"name":"ECO GREEN HOME POWER  2604 FASCE","first_seen":"2026-05-09","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "035713ESVFL01XX000000GTCLHPF3112": {"name":"ECO LIGHT HOME POWER 3112 FASCE","first_seen":"2025-01-18","last_seen":"2025-06-30","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "035713ESVML01XX000000GTCEGHO2604": {"name":"ECO GREEN HOME POWER  2604 MONO","first_seen":"2026-05-09","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "035713ESVML01XX000000GTCLHPO2604": {"name":"ECO LIGHT HOME POWER 2604 MONO","first_seen":"2026-05-08","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "035713ESVML01XX000000GTCLHPO3112": {"name":"ECO LIGHT HOME POWER 3112 MONO","first_seen":"2025-01-18","last_seen":"2025-06-30","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false}
+  }
+}

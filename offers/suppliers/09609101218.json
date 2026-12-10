@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "vat_number": "09609101218",
+  "offers": {
+    "040164ESFML00XX000000FIXPRIME000": {"name":"Re-Fix Luce Prime","first_seen":"2025-09-21","last_seen":"2026-05-15","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "040164ESFML00XXREFIXLUCEPRIME000": {"name":"Re-Fix Luce Prime","first_seen":"2026-05-21","last_seen":"2026-09-30","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "040164ESFML00XXReProtettoLuceFIX": {"name":"Re-Protetto Luce FIX","first_seen":"2026-05-22","last_seen":"2026-09-30","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "040164ESVFL00XX000000ZEROFREE000": {"name":"Re-Zero Luce Free","first_seen":"2025-09-21","last_seen":"2026-05-15","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "040164ESVFL01XXBILUCECASA0000000": {"name":"BiLuce Casa","first_seen":"2026-05-20","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "040164ESVFL01XXCASAIMMOBILIARE00": {"name":"Re-Smart Casa Immobiliare","first_seen":"2026-05-21","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "040164ESVFL01XXCLEANHOME00000000": {"name":"CLEAN HOME EE","first_seen":"2026-05-21","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "040164ESVFL01XXLINEARHOME0000000": {"name":"LINEAR HOME EE","first_seen":"2026-05-21","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "040164ESVFL01XXNOSTRESSLUCECASA0": {"name":"NoStressLuce Casa","first_seen":"2026-05-20","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "040164ESVFL01XXRBPB0000000000000": {"name":"BiLuce Casa","first_seen":"2024-04-17","last_seen":"2026-05-15","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "040164ESVFL01XXRESMARTLUCECASA00": {"name":"Re-Smart Luce Casa","first_seen":"2026-05-20","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "040164ESVFL01XXREZEROLUCEFREE000": {"name":"Re-Zero Luce Free","first_seen":"2026-05-21","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "040164ESVFL01XXRMER0000000000000": {"name":"EcoSmart Luce Casa","first_seen":"2024-04-17","last_seen":"2026-05-15","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "040164ESVFL01XXRMPB0000000000000": {"name":"Eco Luce Casa","first_seen":"2024-04-17","last_seen":"2026-05-15","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "040164ESVFL01XXRMPR0000000000000": {"name":"NoStressLuce Casa","first_seen":"2024-07-07","last_seen":"2026-05-15","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "040164ESVFL01XXTOTALHOME00000000": {"name":"TOTAL HOME EE","first_seen":"2026-05-20","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false}
+  }
+}

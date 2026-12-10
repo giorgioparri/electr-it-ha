@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "vat_number": "03117430367",
+  "offers": {
+    "029766ESVFL01XXASSETENERGIA00DGT": {"name":"ZERO SPREAD LUCE","first_seen":"2025-03-01","last_seen":"2025-10-20","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "029766ESVFL01XXXLUCEZEROSPREAD26": {"name":"LUCE ZERO SPREAD GREEN  26","first_seen":"2026-12-02","last_seen":"2026-12-03","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "029766ESVFL01XX_ASSETENERGIA_V15": {"name":"SPREAD 15","first_seen":"2023-07-11","last_seen":"2024-07-27","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false}
+  }
+}

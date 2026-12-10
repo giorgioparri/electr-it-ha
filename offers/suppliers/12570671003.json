@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "vat_number": "12570671003",
+  "offers": {
+    "027850ESVML00XXMYZEUSLUCE00000WA": {"name":"MYZEUS LUCE","first_seen":"2026-07-09","last_seen":"2026-11-04","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "027850ESVML00XXMYZEUSLUCEDUALWEB": {"name":"MYZEUS LUCE DUAL WEB","first_seen":"2026-11-05","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":true},
+    "027850ESVML00XXMYZEUSLUCEWEB1010": {"name":"MYZEUS LUCE WEB 1010","first_seen":"2026-11-04","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false}
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "vat_number": "05288940280",
+  "offers": {
+    "035442ESVFL01XXWEB0E03F0DOM0V1PO": {"name":"+Libero LUCE WEB","first_seen":"2024-07-13","last_seen":"2025-12-31","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "035442ESVFL01XXWEB0E03F0DOM0V3PO": {"name":"+Libero LUCE WEB PO","first_seen":"2026-01-28","last_seen":"2026-04-17","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "035442ESVFL01XXWEB0E03F0DOM0V4PO": {"name":".+Libero LUCE WEB PO 26","first_seen":"2026-04-18","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "035442ESVFL01XX_DOM_TNEE_3F_0722": {"name":"TUTELO NATURA LUCE 3F DOMESTICO","first_seen":"2023-03-29","last_seen":"2023-12-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false}
+  }
+}

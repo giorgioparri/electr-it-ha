@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "vat_number": "05405530287",
+  "offers": {
+    "037445ESFML01XX0LUCECASAMONOFLAT": {"name":"luce casa mono flat","first_seen":"2025-08-06","last_seen":"2025-12-31","status":"partial","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "037445ESVFL01XXVAREECASAFIDELITY": {"name":"VAR LUCE CASA FIDELITY","first_seen":"2026-03-19","last_seen":"2026-04-27","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "037445ESVFL01XXVARLUCECASASPRINT": {"name":"LUCE CASA SPRINT 3 FASCE","first_seen":"2026-03-18","last_seen":"2026-05-06","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "037445ESVFL02XXLUCECASARELAXPOVE": {"name":"LUCE CASA RELAX PO VERDE","first_seen":"2024-04-06","last_seen":"2026-04-27","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "037445ESVFL02XXVARLUCEDOMSPRINT2": {"name":"LUCE CASA SPRINT 3 FASCE","first_seen":"2026-05-14","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "037445ESVFL02XXXXLUCECASARELAXPO": {"name":"LUCE CASA RELAX PO","first_seen":"2024-04-06","last_seen":"2026-04-27","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "037445ESVFL03XXVARLUCERELAXCASA3": {"name":"LUCE CASA RELAX","first_seen":"2025-09-03","last_seen":"2026-04-27","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "037445ESVML01XXVARLUCECASASPMONO": {"name":"LUCE CASA SPRINT MONO","first_seen":"2026-03-19","last_seen":"2026-05-13","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "037445ESVML02XXVARLUCDOMSPRMONO2": {"name":"LUCE CASA SPRINT MONO 2","first_seen":"2026-05-14","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false}
+  }
+}

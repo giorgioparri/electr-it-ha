@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "vat_number": "10781910962",
+  "offers": {
+    "029554ESVFL01XXVB0723S__________": {"name":"STAR B","first_seen":"2023-07-05","last_seen":"2023-12-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "029554ESVFL01XXVD0723S__________": {"name":"STAR DOM","first_seen":"2023-07-05","last_seen":"2023-12-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false}
+  }
+}

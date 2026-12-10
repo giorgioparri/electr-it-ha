@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "vat_number": "15022251001",
+  "offers": {
+    "028637ESVFL01XX000000EE_EGON_B2C": {"name":"DINAMICA B2C LUCE","first_seen":"2023-10-10","last_seen":"2024-09-30","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "028637ESVFL01XXE23_01_DOM_CARE00": {"name":"ENIT CARE FAMILY LIGHT - REV. 01/2023","first_seen":"2023-01-01","last_seen":"2023-05-30","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "028637ESVFL01XXE23_01_DOM_GOCARE": {"name":"UALÀ CARE FAMILY LIGHT - REV. 01/2023","first_seen":"2023-03-28","last_seen":"2023-05-30","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "028637ESVFL01XXE23_01_DOM_GOOSMO": {"name":"UALÀ CARE FAMILY POCKET OSMO - REV. 01/2023","first_seen":"2023-03-28","last_seen":"2023-05-30","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "028637ESVFL01XXE23_02_CASA_PRO00": {"name":"ENIT LUCE CASA PRO","first_seen":"2023-10-06","last_seen":"2024-06-30","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "028637ESVFL01XXE23_02_CASA_TOP00": {"name":"ENIT LUCE CASA TOP","first_seen":"2023-10-06","last_seen":"2024-06-30","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "028637ESVFL01XXE23_02_CASA_TREND": {"name":"ENIT LUCE CASA TREND","first_seen":"2023-10-06","last_seen":"2024-06-30","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "028637ESVFL01XXE23_02_DOM_000000": {"name":"FAMILY LIGHT - REV. 02/2023","first_seen":"2023-05-30","last_seen":"2023-09-29","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "028637ESVFL01XXE23_02_DOM_ENCARE": {"name":"ENIT CARE FAMILY LIGHT - REV. 02/2023","first_seen":"2023-04-22","last_seen":"2023-05-30","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "028637ESVFL01XXE23_02_DOM_GOCARE": {"name":"UALÀ CARE FAMILY LIGHT - REV. 02/2023","first_seen":"2023-04-22","last_seen":"2023-05-30","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "028637ESVFL01XXE23_02_DOM_PGLCAR": {"name":"PGL CARE FAMILY LIGHT - REV. 02/2023","first_seen":"2023-04-22","last_seen":"2023-05-30","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "028637ESVFL03XX00EE_R03_DOM_CARE": {"name":"ENIT CARE - FAMILY LIGHT -  REV. 03 DEL 28/06/2022","first_seen":"2022-07-27","last_seen":"2022-10-28","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "028637ESVFL04XX0000000EE_R04_DOM": {"name":"ENIT DOMESTICO LUCE - REV. 04 DEL 26/09/2022","first_seen":"2022-09-29","last_seen":"2022-12-30","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false}
+  }
+}

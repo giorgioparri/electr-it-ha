@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "vat_number": "08631701219",
+  "offers": {
+    "028175ESVOL01XX0PUN3FDOMSTD12025": {"name":"PUN_3F_DOM_STD","first_seen":"2025-06-07","last_seen":"2026-10-27","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false}
+  }
+}

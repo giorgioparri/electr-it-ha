@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "vat_number": "05378500754",
+  "offers": {
+    "042649ESVFL01XX00000000000000001": {"name":"SEP ECO LUCE","first_seen":"2025-05-21","last_seen":"2025-06-09","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "042649ESVFL01XX00000000000001000": {"name":"SEP UNICA","first_seen":"2025-05-21","last_seen":"2025-06-09","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "042649ESVFL01XX00000000000002025": {"name":"SEP ENERGIA PLUS","first_seen":"2025-05-21","last_seen":"2025-06-09","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "042649ESVFL01XX00000000000073026": {"name":"SEP ZERO PENSIERI","first_seen":"2025-05-21","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "042649ESVFL01XX00000000000073100": {"name":"DEDICATA CONFARTIGIANATO","first_seen":"2025-05-21","last_seen":"2025-06-09","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "042649ESVFL01XX0SOCCORSOBOLLETTE": {"name":"SOCCORSO BOLLETTE","first_seen":"2025-05-21","last_seen":"2025-06-09","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "042649ESVFL02XX73021CALIMERAENER": {"name":"DEDICATA ENERGIA","first_seen":"2025-05-21","last_seen":"2025-06-09","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "042649ESVFL03XX73021MARULLOENERG": {"name":"DEDICATA MARULLO","first_seen":"2025-05-21","last_seen":"2025-06-09","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "042649ESVFL06XX00000000000002025": {"name":"SE_ECO_APULIA","first_seen":"2025-05-21","last_seen":"2025-06-09","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "042649ESVFL09XX00000000000002025": {"name":"DEDICATA COMUNE","first_seen":"2025-05-21","last_seen":"2026-11-26","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false}
+  }
+}
