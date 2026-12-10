@@ -6,9 +6,13 @@
 Nothing is downloaded: the daily files of the Portale are built here from the
 real offers in tests/fixtures/portale_offerte_20261121.xml, and served by a
 fake download keyed by URL.
+
+The runs read the names of the suppliers shipped in tools/supplier_names.json;
+none of them is a supplier of the fixture, so they change no label there.
 """
 
 import contextlib
+import copy
 import io
 import json
 import os
@@ -137,20 +141,51 @@ def shard(code: str) -> str:
     return f"{shard_key(code, 2)}.json"
 
 
+def every_file(folder: Path) -> list[Path]:
+    """Every file of the folder and of its subfolders."""
+    return sorted(path for path in folder.rglob("*") if path.is_file())
+
+
 def contents(folder: Path) -> dict[str, bytes]:
-    """Every file of the folder, by name."""
-    return {path.name: path.read_bytes() for path in sorted(folder.iterdir())}
+    """Every file of the folder and of its subfolders, by path within it."""
+    return {
+        path.relative_to(folder).as_posix(): path.read_bytes()
+        for path in every_file(folder)
+    }
+
+
+def top(files: dict[str, Any]) -> dict[str, Any]:
+    """The entries of `files` at the top of the folder: the offers and the index."""
+    return {name: value for name, value in files.items() if "/" not in name}
 
 
 def age(folder: Path) -> None:
     """Set every file of the folder to the epoch, to tell later which are written."""
-    for path in folder.iterdir():
+    for path in every_file(folder):
         os.utime(path, ns=(0, 0))
 
 
 def written(folder: Path) -> set[str]:
-    """The files written since age()."""
-    return {path.name for path in folder.iterdir() if path.stat().st_mtime_ns != 0}
+    """The files written since age(), by path within the folder."""
+    return {
+        path.relative_to(folder).as_posix()
+        for path in every_file(folder)
+        if path.stat().st_mtime_ns != 0
+    }
+
+
+# The list of offers by supplier, in the suppliers/ subfolder.
+LISTING = "suppliers"
+LISTING_INDEX = f"{LISTING}/index.json"
+AJO_VAT = "03839870924"
+IREN_VAT = "01178580997"
+ENERMED_VAT = "03111940924"
+NOVA_VAT = "02616630022"
+
+
+def listed(folder: Path, name: str) -> dict[str, Any]:
+    """Read one file of the suppliers/ subfolder."""
+    return json.loads((folder / LISTING / name).read_text(encoding="utf-8"))
 
 
 # --- Tests ------------------------------------------------------------------------
@@ -206,9 +241,57 @@ def test_daily(root: Path) -> None:
     check("first day: one line per offer", out.count("added "), 18)
     check(
         "first day: one file per hash, only where there are offers",
-        set(contents(folder)) - {INDEX_FILE},
+        set(top(contents(folder))) - {INDEX_FILE},
         {shard(code) for code in data},
     )
+    suppliers = listed(folder, "index.json")
+    check("first day: list of suppliers, schema", suppliers["schema_version"], 1)
+    check("first day: list of suppliers, source", suppliers["source"], SOURCE)
+    check("first day: list of suppliers, updated", suppliers["updated"], "2026-11-21")
+    check(
+        "first day: one supplier per VAT number",
+        set(suppliers["suppliers"]),
+        {item["info"]["vat_number"] for item in data.values()},
+    )
+    check(
+        "first day: a supplier in the list",
+        suppliers["suppliers"][AJO_VAT],
+        {
+            "label": "ajoenergia.it",
+            "ceased": None,
+            "offers": 1,
+            "on_sale": 1,
+            "last_seen": None,
+        },
+    )
+    check(
+        "first day: a supplier with two offers",
+        suppliers["suppliers"][NOVA_VAT]["offers"],
+        2,
+    )
+    check(
+        "first day: one file per supplier",
+        {name for name in contents(folder) if name.startswith(f"{LISTING}/")},
+        {LISTING_INDEX} | {f"{LISTING}/{vat}.json" for vat in suppliers["suppliers"]},
+    )
+    nova = listed(folder, f"{NOVA_VAT}.json")
+    check("first day: supplier file, schema", nova["schema_version"], 1)
+    check("first day: supplier file, VAT number", nova["vat_number"], NOVA_VAT)
+    check(
+        "first day: supplier file, an offer",
+        nova["offers"]["025434ESFFL15XX00000001054940126"],
+        {
+            "name": "ENERWEB ENERGIA SENZA SORPRESE - bioraria",
+            "first_seen": "2026-11-21",
+            "last_seen": None,
+            "status": "complete",
+            "residence": "all",
+            "price_type": "fixed",
+            "time_bands": "f1_f23",
+            "dual": False,
+        },
+    )
+    check("first day: supplier file, both offers", len(nova["offers"]), 2)
     entry = data[AJO]
     check("first day: first seen", entry["first_seen"], "2026-11-21")
     check("first day: on sale", entry["last_seen"], None)
@@ -230,10 +313,53 @@ def test_daily(root: Path) -> None:
     data = offers(folder)
     check("second day: offers kept", len(data), 19)
     check("second day: other uses left out", BUSINESS in data, False)
+    # Ajo changed its spread only: nothing of its line in the list changed.
     check(
-        "second day: only the index and the files that changed are written",
+        "second day: only the indexes and the files that changed are written",
         written(folder),
-        {INDEX_FILE, shard(AJO), shard(TIERS), shard(NEW)},
+        {
+            INDEX_FILE,
+            shard(AJO),
+            shard(TIERS),
+            shard(NEW),
+            LISTING_INDEX,
+            f"{LISTING}/{IREN_VAT}.json",
+            f"{LISTING}/{ENERMED_VAT}.json",
+        },
+    )
+    suppliers = listed(folder, "index.json")["suppliers"]
+    check(
+        "second day: list updated",
+        listed(folder, "index.json")["updated"],
+        "2026-11-22",
+    )
+    check(
+        "second day: a supplier with its only offer withdrawn",
+        suppliers[IREN_VAT],
+        {
+            "label": "irenlucegas.it",
+            "ceased": None,
+            "offers": 1,
+            "on_sale": 0,
+            "last_seen": "2026-11-21",
+        },
+    )
+    check(
+        "second day: a supplier with a new offer", suppliers[ENERMED_VAT]["offers"], 2
+    )
+    check(
+        "second day: the withdrawn offer in its supplier file",
+        listed(folder, f"{IREN_VAT}.json")["offers"][TIERS],
+        {
+            "name": "IREN SOTTOCASA LUCE NEW",
+            "first_seen": "2026-11-21",
+            "last_seen": "2026-11-21",
+            "status": "partial",
+            "residence": "all",
+            "price_type": "fixed",
+            "time_bands": "mono",
+            "dual": False,
+        },
     )
     check("withdrawn: last seen", data[TIERS]["last_seen"], "2026-11-21")
     check("withdrawn: kept as it was", data[TIERS]["status"], "partial")
@@ -296,11 +422,64 @@ def test_format(root: Path) -> None:
     check("index: ends with a newline", head.endswith("}\n"), True)
     check("index: one key per line", head.count("\n") > 7, True)
 
+    model = u.merged(None, date(2026, 11, 21), u.read_day(DAY_1))
     check(
         "the folder is what files() returns",
-        {name: raw.decode() for name, raw in contents(folder).items()},
-        u.files(u.merged(None, date(2026, 11, 21), u.read_day(DAY_1))),
+        {name: raw.decode() for name, raw in top(contents(folder)).items()},
+        u.files(model),
     )
+    check(
+        "the suppliers folder is what listing() returns",
+        {
+            name.removeprefix(f"{LISTING}/"): raw.decode()
+            for name, raw in contents(folder).items()
+            if name.startswith(f"{LISTING}/")
+        },
+        u.listing(model, u.read_names(u.NAMES)),
+    )
+
+    # The list, like the offers: one line per supplier and per offer.
+    text = (folder / LISTING_INDEX).read_text(encoding="utf-8")
+    lines = text.split("\n")
+    data = json.loads(text)
+    check(
+        "list of suppliers: header",
+        lines[:5],
+        [
+            "{",
+            '  "schema_version": 1,',
+            f'  "source": "{SOURCE}",',
+            '  "updated": "2026-11-21",',
+            '  "suppliers": {',
+        ],
+    )
+    check(
+        "list of suppliers: 5 of header, one per supplier, 2 closing, final newline",
+        len(lines),
+        5 + len(data["suppliers"]) + 2 + 1,
+    )
+    vats = [line.split('"')[1] for line in lines if line.startswith('    "')]
+    check("list of suppliers: sorted by VAT number", vats, sorted(data["suppliers"]))
+    text = (folder / LISTING / f"{NOVA_VAT}.json").read_text(encoding="utf-8")
+    lines = text.split("\n")
+    data = json.loads(text)
+    check(
+        "supplier file: header",
+        lines[:4],
+        [
+            "{",
+            '  "schema_version": 1,',
+            f'  "vat_number": "{NOVA_VAT}",',
+            '  "offers": {',
+        ],
+    )
+    check(
+        "supplier file: 4 of header, one per offer, 2 closing, final newline",
+        len(lines),
+        4 + len(data["offers"]) + 2 + 1,
+    )
+    codes = [line.split('"')[1] for line in lines if line.startswith('    "')]
+    check("supplier file: sorted by code", codes, sorted(data["offers"]))
 
 
 def test_refusals(root: Path) -> None:
@@ -363,6 +542,11 @@ def test_backfill(root: Path) -> None:
     check("backfill: status", status, 0)
     check("backfill: missing days listed", "Missing: 2026-11-20" in err, True)
     check("backfill: updated to the last day", index(folder)["updated"], "2026-11-22")
+    check(
+        "backfill: list of suppliers written",
+        listed(folder, "index.json")["suppliers"][IREN_VAT]["last_seen"],
+        "2026-11-21",
+    )
     data = offers(folder)
     check("backfill: withdrawn", data[TIERS]["last_seen"], "2026-11-21")
     check("backfill: changed", data[AJO]["contract"]["energy_price"]["f1"], 0.06)
@@ -388,6 +572,11 @@ def test_backfill(root: Path) -> None:
         ("2026-11-19", "2026-11-19"),
     )
     check("older day: Ajo untouched", data[AJO]["first_seen"], "2026-11-21")
+    check(
+        "older day: the gone offer listed under its supplier",
+        listed(folder, f"{ENERMED_VAT}.json")["offers"][OLD]["last_seen"],
+        "2026-11-19",
+    )
 
     status, _, err = run(root / "fresh", portale, "--backfill", "2026-11-21:2026-11-22")
     check("backfill with no archive: status", status, 1)
@@ -447,7 +636,13 @@ def test_convert(root: Path) -> None:
     check(
         "convert: same files as the daily runs",
         {name: raw.decode() for name, raw in contents(folder).items()},
-        u.files(model),
+        {
+            **u.files(model),
+            **{
+                f"{LISTING}/{name}": text
+                for name, text in u.listing(model, u.read_names(u.NAMES)).items()
+            },
+        },
     )
 
     before = contents(folder)
@@ -464,10 +659,334 @@ def test_convert(root: Path) -> None:
     check("convert another schema: nothing created", (root / "other").exists(), False)
 
 
+def test_domain() -> None:
+    """The site of a supplier, as the Portale spells it, becomes a domain."""
+    for url, expected in (
+        ("https://ajoenergia.it/", "ajoenergia.it"),
+        ("www.enel.it", "enel.it"),
+        ("HTTPS://WWW.Secondo.IT:443/offerte?x=1", "secondo.it"),
+        # Seen on the Portale: the scheme typed twice, a trailing dot.
+        ("https://https://www.miogas.it/", "miogas.it"),
+        ("http://https://www.sija.it/", "sija.it"),
+        ("tuasrl.com.", "tuasrl.com"),
+        ("eurogas@eurogas.com", "eurogas.com"),
+        # Not a site at all.
+        ("https://None", ""),
+        ("https://", ""),
+        ("", ""),
+        (None, ""),
+    ):
+        check(f"domain of {url!r}", u.domain(url), expected)
+
+
+def model_offers() -> dict[str, Any]:
+    """The offers of two days, as merged() keeps them."""
+    model = u.merged(None, date(2026, 11, 21), u.read_day(DAY_1))
+    return u.merged(model, date(2026, 11, 22), u.read_day(DAY_2))
+
+
+def like(model: dict[str, Any], code: str, **changes: Any) -> dict[str, Any]:
+    """A copy of the offer `code` of `model`, with the given fields changed.
+
+    A field of the offer information goes by its own name; first_seen,
+    last_seen and status are fields of the offer itself.
+    """
+    item = copy.deepcopy(model["offers"][code])
+    for name, value in changes.items():
+        if name in ("first_seen", "last_seen", "status"):
+            item[name] = value
+        else:
+            item["info"][name] = value
+    if item["status"] == "unsupported":
+        item["contract"] = None
+    return item
+
+
+def test_listing() -> None:
+    """Which offers are listed, and the label of each supplier."""
+    model = model_offers()
+    x, y, z = "11111111111", "22222222222", "33333333333"
+    extra = {
+        # Three sites over time: the most recent offer with a site names it.
+        "X_OLD": like(
+            model,
+            AJO,
+            vat_number=x,
+            supplier_url="https://https://www.vecchio.it/",
+            first_seen="2026-01-01",
+            last_seen="2026-06-30",
+        ),
+        "X_ON_SALE": like(
+            model,
+            AJO,
+            vat_number=x,
+            supplier_url="www.primo.it",
+            first_seen="2026-02-01",
+        ),
+        "X_NEWEST": like(
+            model,
+            AJO,
+            vat_number=x,
+            supplier_url="HTTPS://WWW.Secondo.IT:443/offerte",
+            first_seen="2026-07-01",
+        ),
+        "X_NO_SITE": like(
+            model, AJO, vat_number=x, supplier_url=None, first_seen="2026-11-01"
+        ),
+        # No site in any offer: the name of the file, or nothing.
+        "Y_1": like(
+            model,
+            AJO,
+            vat_number=y,
+            supplier_url="https://None",
+            first_seen="2025-01-01",
+            last_seen="2025-12-31",
+        ),
+        "Z_1": like(
+            model,
+            AJO,
+            vat_number=z,
+            supplier_url=None,
+            first_seen="2024-01-01",
+            last_seen="2024-03-31",
+        ),
+        # Left out: unsupported, or a VAT number that cannot name a file.
+        "W_1": like(model, AJO, vat_number="44444444444", status="unsupported"),
+        "X_UNSUPPORTED": like(model, AJO, vat_number=x, status="unsupported"),
+        "NO_VAT": like(model, AJO, vat_number=""),
+        "BAD_VAT": like(model, AJO, vat_number="IT/123"),
+    }
+    data = {**model, "offers": {**model["offers"], **extra}}
+    names = {
+        y: {"name": "SOCIETA Y S.R.L.", "ceased": "2025-12-31"},
+        # A name never replaces a site; a cessation is shown all the same.
+        AJO_VAT: {"name": "AJO SOCIETA", "ceased": None},
+        "06655971007": {"name": "ENEL SOCIETA", "ceased": "2026-01-31"},
+    }
+    texts = u.listing(data, names)
+    suppliers = json.loads(texts["index.json"])["suppliers"]
+
+    check(
+        "list: updated as the offers",
+        json.loads(texts["index.json"])["updated"],
+        "2026-11-22",
+    )
+    check(
+        "list: label from the newest offer with a site",
+        suppliers[x],
+        {
+            "label": "secondo.it",
+            "ceased": None,
+            "offers": 4,
+            "on_sale": 3,
+            "last_seen": None,
+        },
+    )
+    check(
+        "list: no site, the name of the file",
+        suppliers[y],
+        {
+            "label": "SOCIETA Y S.R.L.",
+            "ceased": "2025-12-31",
+            "offers": 1,
+            "on_sale": 0,
+            "last_seen": "2025-12-31",
+        },
+    )
+    check("list: no site and no name, no label", suppliers[z]["label"], "")
+    check("list: a site wins over a name", suppliers[AJO_VAT]["label"], "ajoenergia.it")
+    check(
+        "list: ceased even with a site",
+        (suppliers["06655971007"]["label"], suppliers["06655971007"]["ceased"]),
+        ("enel.it", "2026-01-31"),
+    )
+    check(
+        "list: a supplier of unsupported offers only, left out",
+        "44444444444" in suppliers,
+        False,
+    )
+    check("list: no VAT number, left out", "" in suppliers, False)
+    check(
+        "list: a VAT number that is not a file name, left out",
+        "IT/123" in suppliers,
+        False,
+    )
+    check(
+        "list: one file per supplier listed",
+        set(texts),
+        {"index.json"} | {f"{vat}.json" for vat in suppliers},
+    )
+    x_offers = json.loads(texts[f"{x}.json"])["offers"]
+    check(
+        "list: unsupported offers left out of the supplier file",
+        sorted(x_offers),
+        ["X_NEWEST", "X_NO_SITE", "X_OLD", "X_ON_SALE"],
+    )
+    check(
+        "list: partial offers kept",
+        json.loads(texts[f"{IREN_VAT}.json"])["offers"][TIERS]["status"],
+        "partial",
+    )
+    check(
+        "list: a dual offer",
+        json.loads(texts[f"{x}.json"])["offers"]["X_OLD"]["dual"],
+        False,
+    )
+    dual = {
+        **data,
+        "offers": {
+            **data["offers"],
+            "X_DUAL": like(model, AJO, vat_number=x, single=False),
+        },
+    }
+    check(
+        "list: an offer sold with gas is dual",
+        json.loads(u.listing(dual, names)[f"{x}.json"])["offers"]["X_DUAL"]["dual"],
+        True,
+    )
+
+
+def refused(root: Path, text: str) -> str:
+    """The error read_names() gives for a file holding `text`; '' if none."""
+    path = root / "names.json"
+    path.write_text(text, encoding="utf-8")
+    try:
+        u.read_names(path)
+    except u.UpdateError as err:
+        return str(err)
+    return ""
+
+
+def test_names(root: Path) -> None:
+    """The names of the suppliers with no site, kept by hand."""
+    good = {
+        "schema_version": 1,
+        "source": "a source",
+        "suppliers": {
+            "01708930431": {"name": "CAST ENERGIE S.R.L.", "ceased": "2022-06-30"},
+            "12121910017": {"name": "ENERGY PROSUMER"},
+        },
+    }
+    path = root / "good.json"
+    path.write_text(json.dumps(good), encoding="utf-8")
+    check(
+        "names: read, a missing cessation is None",
+        u.read_names(path),
+        {
+            "01708930431": {"name": "CAST ENERGIE S.R.L.", "ceased": "2022-06-30"},
+            "12121910017": {"name": "ENERGY PROSUMER", "ceased": None},
+        },
+    )
+
+    def bad(what: str, change: dict[str, Any], said: str) -> None:
+        data = copy.deepcopy(good)
+        data.update(change)
+        error = refused(root, json.dumps(data))
+        check(f"names refused: {what}", said in error and "names.json" in error, True)
+
+    bad("another schema", {"schema_version": 2}, "schema")
+    bad("no suppliers", {"suppliers": []}, "suppliers")
+    bad(
+        "a VAT number of 10 digits",
+        {"suppliers": {"0170893043": {"name": "X"}}},
+        "0170893043",
+    )
+    bad("an empty name", {"suppliers": {"01708930431": {"name": " "}}}, "01708930431")
+    bad(
+        "a cessation not ISO",
+        {"suppliers": {"01708930431": {"name": "X", "ceased": "30/06/2022"}}},
+        "30/06/2022",
+    )
+    bad(
+        "a key misspelled",
+        {"suppliers": {"01708930431": {"nmae": "X"}}},
+        "nmae",
+    )
+    error = refused(root, "{ not JSON")
+    check("names refused: not JSON", "names.json" in error, True)
+    try:
+        u.read_names(root / "missing.json")
+    except u.UpdateError as err:
+        check("names refused: missing file", "missing.json" in str(err), True)
+    else:
+        check("names refused: missing file", "accepted", "refused")
+
+    shipped = u.read_names(u.NAMES)
+    check("shipped names: the suppliers with no site", len(shipped), 11)
+    check(
+        "shipped names: the one that ceased",
+        shipped["01708930431"],
+        {"name": "CAST ENERGIE S.R.L.", "ceased": "2022-06-30"},
+    )
+    check(
+        "shipped names: every other one active",
+        [vat for vat, item in shipped.items() if item["ceased"] is not None],
+        ["01708930431"],
+    )
+
+
+def test_listing_runs(root: Path) -> None:
+    """The list follows the archive, whatever happened to the subfolder."""
+    folder = root / "offers"
+    portale = Portale({date(2026, 11, 21): DAY_1})
+    run(folder, portale, "--today", "2026-11-21", "--init")
+    before = contents(folder)
+
+    # The first run after this change finds an archive with no list.
+    for path in every_file(folder / LISTING):
+        path.unlink()
+    (folder / LISTING).rmdir()
+    status, out, err = run(folder, portale, "--today", "2026-11-21")
+    check("no list yet: status", status, 0)
+    check("no list yet: written, with no offer changed", out, "Updated.\n")
+    check("no list yet: the same as a full run", contents(folder), before)
+
+    stale = folder / LISTING / "99999999999.json"
+    stale.write_text("{}\n", encoding="utf-8")
+    status, out, err = run(folder, portale, "--today", "2026-11-21")
+    check("a supplier no longer in the archive: status", status, 0)
+    check(
+        "a supplier no longer in the archive: its file removed", stale.exists(), False
+    )
+    check(
+        "a supplier no longer in the archive: the rest as before",
+        contents(folder),
+        before,
+    )
+
+    broken = root / "names.json"
+    broken.write_text('{"schema_version": 2}', encoding="utf-8")
+    status, out, err = run(
+        folder,
+        Portale({date(2026, 11, 22): DAY_2}),
+        "--today",
+        "2026-11-22",
+        "--names",
+        str(broken),
+    )
+    check("broken names: status", status, 1)
+    check("broken names: said", "names.json" in err, True)
+    check("broken names: nothing written", contents(folder), before)
+
+
 def main() -> int:
     """Run every test and report."""
-    test_url()
-    for test in (test_daily, test_format, test_refusals, test_backfill, test_convert):
+    for plain in (test_url, test_domain, test_listing):
+        try:
+            plain()
+        except Exception as err:  # a crash is a failed test, not the end of the run
+            print(f"FAIL  {plain.__name__}: {type(err).__name__}: {err}")
+            _failures.append(plain.__name__)
+    # The tests that write files take a folder of their own.
+    for test in (
+        test_daily,
+        test_format,
+        test_refusals,
+        test_backfill,
+        test_convert,
+        test_names,
+        test_listing_runs,
+    ):
         with tempfile.TemporaryDirectory() as folder:
             try:
                 test(Path(folder))

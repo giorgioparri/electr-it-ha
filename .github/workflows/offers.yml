@@ -6,6 +6,13 @@ name: Offers
 # code. The integration downloads the index and one file only while a
 # contract is being set up. The daily run writes only the files that changed.
 #
+# The same run keeps offers/suppliers/, the list of the offers by supplier
+# that lets a user pick an offer instead of typing its code: index.json plus
+# one file per VAT number. It is rebuilt from the whole archive every time, so
+# the first run after a change to it writes it even when no offer changed.
+# The names of the suppliers whose offers state no site come from
+# tools/supplier_names.json, kept by hand.
+#
 # offers.json, the single file of schema 1 that v0.1.0-beta.6 read, was
 # removed from the branch with the release of v0.1.0. tools/update_offers.py
 # --convert still turns a copy of it into the offers/ folder.
