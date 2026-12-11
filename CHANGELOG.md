@@ -10,7 +10,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Added
 
-- The contract can now be picked from a list, when the bill is not at hand: choose **Pick the offer from the list**, then the supplier, the offer and, when the offer has more than one, the version. Each list has a search box. Suppliers are listed by the domain of their website, with the VAT number printed on the bill when that is not enough to tell them apart; offers on sale come first, and withdrawn ones show the last day they were seen; each version shows when it was on sale, its kind of price, its time bands and its code. The contract then fills the same screen as a code typed, to be checked against the bill. Looking up the offer code works as before.
+- The contract can now be picked from a list, when the bill is not at hand: choose **Pick the offer from the list**, then the supplier, the offer and, when the offer has more than one, the version. Each list has a search box. Suppliers are listed by the domain of their website, with the VAT number printed on the bill when that is not enough to tell them apart; offers on sale come first, and withdrawn ones show the last day they were seen; each version shows when it was on sale and its code, then only what sets it apart from the other versions, with what they all share written once above the list. The contract then fills the same screen as a code typed, to be checked against the bill. Looking up the offer code works as before.
 
 ### Fixed
 
