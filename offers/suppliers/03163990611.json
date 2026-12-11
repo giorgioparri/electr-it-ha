@@ -7,6 +7,8 @@
     "001260ESFML01XX000000000IXSMFX26": {"name":"Smart Green Luce FIX","first_seen":"2025-11-11","last_seen":"2026-01-05","status":"partial","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
     "001260ESFML01XX000000000ULODAS26": {"name":"DolceCasa Luce Fix","first_seen":"2025-12-19","last_seen":"2026-01-05","status":"partial","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
     "001260ESFML01XX000000000USSTFX26": {"name":"Standard Plus FIX","first_seen":"2025-11-06","last_seen":"2026-01-05","status":"partial","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "001260ESFML01XX00000000SMGRPFX27": {"name":"Smart Green Luce Fix","first_seen":"2026-12-11","last_seen":null,"status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "001260ESFML01XX000000SMGRPFFXP27": {"name":"Smart Green Luce Free FIX","first_seen":"2026-12-11","last_seen":null,"status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
     "001260ESFML01XX00002CLICKPWEFX26": {"name":"UNION GREEN CLICK LUCE FIX","first_seen":"2025-11-11","last_seen":"2026-01-05","status":"partial","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
     "001260ESFML02XX000000000000FXM24": {"name":"FIX12 Mono","first_seen":"2024-01-06","last_seen":"2024-02-05","status":"partial","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
     "001260ESFML02XX000000000BRCFIX24": {"name":"FIX12 FAMILY ENERGIA","first_seen":"2024-01-06","last_seen":"2024-02-05","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},

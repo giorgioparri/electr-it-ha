@@ -5,7 +5,7 @@
     "022119ESFML01XXFIXDOME021PRATICA": {"name":"FIXDOME021PRATICA","first_seen":"2026-11-17","last_seen":"2026-12-01","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
     "022119ESFML01XXFIXDOME175RIDFWEB": {"name":"FIXDOME175RIDFWEB","first_seen":"2026-11-24","last_seen":null,"status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
     "022119ESFML01XXFIXDOME175RIDSWIN": {"name":"FIXDOME175RIDSWIN","first_seen":"2026-11-24","last_seen":null,"status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
-    "022119ESFML01XXFIXDOME195PRATICA": {"name":"FIXDOME195PRATICA","first_seen":"2026-11-24","last_seen":null,"status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "022119ESFML01XXFIXDOME195PRATICA": {"name":"FIXDOME195PRATICA","first_seen":"2026-11-24","last_seen":"2026-12-10","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
     "022119ESFML01XXFIXDOME199RIDSWIN": {"name":"FIXDOME199RIDSWIN","first_seen":"2026-11-17","last_seen":"2026-12-01","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
     "022119ESFML01XXFIXDOMESTICO202EE": {"name":"FIXDOMESTICO202EE","first_seen":"2026-10-29","last_seen":"2026-11-23","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
     "022119ESFML01XXFX12MESIDOMRID175": {"name":"FX12MESIDOMRID175","first_seen":"2026-10-07","last_seen":"2026-10-28","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
@@ -14,6 +14,7 @@
     "022119ESFML01XXMONOEEDOM26RID015": {"name":"MONOEEDOM26RID015","first_seen":"2026-08-06","last_seen":"2026-09-07","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
     "022119ESFML01XXMONOEEDOM26RID016": {"name":"MONOEEDOM26RID016","first_seen":"2026-08-06","last_seen":"2026-09-07","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
     "022119ESFML01XXMONOEEDOM26RID175": {"name":"MONOEEDOM26RID175","first_seen":"2026-09-05","last_seen":"2026-10-05","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "022119ESFML01XXPFIXXDOMESTICO195": {"name":"PFIXXDOMESTICO195","first_seen":"2026-12-11","last_seen":null,"status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
     "022119ESVFL01XXPOWERPUN15ORDOMBP": {"name":"POWERPUN15ORDOMBP","first_seen":"2026-10-07","last_seen":"2026-11-09","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
     "022119ESVFL01XXPUN08DOMPORTALEBP": {"name":"PUN08DOMPORTALEBP","first_seen":"2026-07-17","last_seen":"2026-08-05","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false}
   }

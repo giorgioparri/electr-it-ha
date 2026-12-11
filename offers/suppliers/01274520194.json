@@ -40,7 +40,7 @@
     "000224ESFML01XXEDRFIX3F261011A00": {"name":"Simecom FIX and GO Casa","first_seen":"2026-10-11","last_seen":"2026-10-25","status":"complete","residence":"all","price_type":"fixed","time_bands":"f1_f2_f3","dual":false},
     "000224ESFML01XXEDRFIX3F261101A00": {"name":"Simecom FIX and GO Casa","first_seen":"2026-10-26","last_seen":"2026-11-10","status":"complete","residence":"all","price_type":"fixed","time_bands":"f1_f2_f3","dual":false},
     "000224ESFML01XXEDRFIX3F261111A00": {"name":"Simecom FIX and GO Casa","first_seen":"2026-11-13","last_seen":"2026-11-25","status":"complete","residence":"all","price_type":"fixed","time_bands":"f1_f2_f3","dual":false},
-    "000224ESFML01XXEDRFIX3F261201A00": {"name":"Simecom FIX and GO Casa","first_seen":"2026-11-26","last_seen":null,"status":"complete","residence":"all","price_type":"fixed","time_bands":"f1_f2_f3","dual":false},
+    "000224ESFML01XXEDRFIX3F261201A00": {"name":"Simecom FIX and GO Casa","first_seen":"2026-11-26","last_seen":"2026-12-10","status":"complete","residence":"all","price_type":"fixed","time_bands":"f1_f2_f3","dual":false},
     "000224ESVFL01XXNV2210EDJLED3F000": {"name":"Simecom LED Casa","first_seen":"2022-10-11","last_seen":"2022-11-05","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
     "000224ESVFL01XXNV2210EDRPUN3F000": {"name":"Simecom SEGUIMI Casa","first_seen":"2022-10-11","last_seen":"2022-11-05","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
     "000224ESVFL01XXNV2210EDRZRS3F000": {"name":"Simecom ZERO RISCHI Casa","first_seen":"2022-10-11","last_seen":"2022-11-05","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},

@@ -6,7 +6,7 @@
     "000432ESFML01XXAPEBEEFLAT2026V02": {"name":"Bee Flat","first_seen":"2026-08-18","last_seen":"2026-09-24","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
     "000432ESFML01XXAPEBEEFLAT2026V03": {"name":"Bee Flat","first_seen":"2026-09-25","last_seen":"2026-10-09","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
     "000432ESFML01XXAPEBEEFLAT2026V04": {"name":"Bee Flat","first_seen":"2026-10-13","last_seen":"2026-11-09","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
-    "000432ESFML01XXAPEBEEFLAT2026V05": {"name":"Bee Flat","first_seen":"2026-11-09","last_seen":null,"status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "000432ESFML01XXAPEBEEFLAT2026V05": {"name":"Bee Flat","first_seen":"2026-11-09","last_seen":"2026-12-10","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
     "000432ESVML01XX.APE.BEEFREE.2024": {"name":"Bee Free","first_seen":"2024-01-01","last_seen":"2024-06-19","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
     "000432ESVML01XXAPEBEEREADYX24S20": {"name":"Bee Ready","first_seen":"2024-07-05","last_seen":"2024-12-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
     "000432ESVML01XXAPEBEEREADYX25S20": {"name":"Bee Ready","first_seen":"2025-01-25","last_seen":"2025-12-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},

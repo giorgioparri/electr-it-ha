@@ -10,7 +10,7 @@
     "037080ESFFL08XXEExxFISSOxxDOMX24": {"name":"FISSO ENERGIA DOMESTICO","first_seen":"2024-08-07","last_seen":"2024-09-05","status":"partial","residence":"all","price_type":"fixed","time_bands":"f1_f2_f3","dual":false},
     "037080ESFFL09XXXEEXXFIX12XDOMX26": {"name":"ENERGIA FISSO DOM Q12","first_seen":"2026-10-02","last_seen":"2026-10-05","status":"complete","residence":"all","price_type":"fixed","time_bands":"f1_f2_f3","dual":false},
     "037080ESFFL10XXXXEEXXFIX36DOMX26": {"name":"ENERGIA FISSO DOM  Q12 36M","first_seen":"2026-10-23","last_seen":"2026-11-09","status":"complete","residence":"all","price_type":"fixed","time_bands":"f1_f2_f3","dual":false},
-    "037080ESFFL11XXXXEEXXFIX12DOMX26": {"name":"ENERGIA FISSO DOM  Q12 24M","first_seen":"2026-11-13","last_seen":null,"status":"complete","residence":"all","price_type":"fixed","time_bands":"f1_f2_f3","dual":false},
+    "037080ESFFL11XXXXEEXXFIX12DOMX26": {"name":"ENERGIA FISSO DOM  Q12 24M","first_seen":"2026-11-13","last_seen":"2026-12-10","status":"complete","residence":"all","price_type":"fixed","time_bands":"f1_f2_f3","dual":false},
     "037080ESFML04XXXEEXFISSOXXDOMX26": {"name":"FISSO ENERGIA DOM","first_seen":"2026-04-21","last_seen":"2026-05-05","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
     "037080ESFML05XXXEEXFISSOXXDOMX26": {"name":"FISSO ENERGIA DOM","first_seen":"2026-05-07","last_seen":"2026-07-05","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
     "037080ESVFL01XXXXEEXXQUOT7DOMX26": {"name":"VAR ENERGIA Q7 DOM","first_seen":"2026-02-14","last_seen":"2026-10-02","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},

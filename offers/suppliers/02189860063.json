@@ -2,7 +2,7 @@
   "schema_version": 1,
   "vat_number": "02189860063",
   "offers": {
-    "000552ESFML01XX112026EXTRATOPDOM": {"name":"E.xtra Top Fix","first_seen":"2026-11-20","last_seen":null,"status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "000552ESFML01XX112026EXTRATOPDOM": {"name":"E.xtra Top Fix","first_seen":"2026-11-20","last_seen":"2026-12-10","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
     "000552ESFML01XX122026EXTRATOPDOM": {"name":"E.xtra Top Fix","first_seen":"2026-12-01","last_seen":null,"status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
     "000552ESFML01XX126ENERGICAKM0DOM": {"name":"Energica Km0","first_seen":"2026-01-01","last_seen":"2026-01-31","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
     "000552ESFML01XX226ENERGICAKM0DOM": {"name":"Energica Km0","first_seen":"2026-02-03","last_seen":"2026-02-28","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
