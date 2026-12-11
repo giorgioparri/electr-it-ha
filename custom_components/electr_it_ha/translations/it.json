@@ -12,9 +12,10 @@
       },
       "contract_source": {
         "title": "Contratto di fornitura",
-        "description": "Cerca il codice offerta stampato in bolletta tra le offerte pubblicate sul Portale Offerte, oppure incolla il contratto in JSON se l'offerta non c'è.",
+        "description": "Cerca il codice offerta stampato in bolletta tra le offerte pubblicate sul Portale Offerte, scegli l'offerta dall'elenco dei venditori, oppure incolla il contratto in JSON se l'offerta non c'è.",
         "menu_options": {
           "offer_code": "Cerca il codice offerta",
+          "offer_supplier": "Scegli l'offerta dall'elenco",
           "contract": "Incolla il contratto (JSON)"
         }
       },
@@ -23,6 +24,27 @@
         "description": "Scrivi il codice offerta stampato in bolletta, nel riquadro che descrive la tua offerta: 32 lettere e cifre. Spazi, maiuscole e minuscole non contano. Le offerte sono quelle pubblicate sul Portale Offerte di ARERA e Acquirente Unico, attuali e passate, convertite da electrITHA.\n\n{details}",
         "data": {
           "offer_code": "Codice offerta"
+        }
+      },
+      "offer_supplier": {
+        "title": "Venditore",
+        "description": "Scegli il venditore della tua offerta: scrivi nella casella per cercarlo. I venditori sono elencati con il dominio del loro sito, o con il loro nome quando il sito non è noto, e con la partita IVA quando non basta a distinguerli; la partita IVA è stampata in bolletta. L'elenco comprende anche le offerte non più in vendita, fino al 2022, ed è aggiornato al {updated}.",
+        "data": {
+          "supplier": "Venditore"
+        }
+      },
+      "offer_name": {
+        "title": "Offerta",
+        "description": "Le offerte di {supplier}, prima quelle in vendita. Scegli quella indicata in bolletta: il codice stampato lì distingue due offerte con lo stesso nome. Se il nome ha più versioni, la schermata successiva chiede quale.",
+        "data": {
+          "offer_name": "Offerta"
+        }
+      },
+      "offer_version": {
+        "title": "Versione dell'offerta",
+        "description": "{name} di {supplier} ha {versions} versioni sul Portale Offerte, ognuna con il suo codice. Scegli quella in vendita quando hai firmato il contratto, o quella con il codice stampato in bolletta: la schermata successiva ne mostra i prezzi da controllare.",
+        "data": {
+          "offer_version": "Versione"
         }
       },
       "offer_contract": {
@@ -109,6 +131,8 @@
       "offers_unavailable": "Non riesco a scaricare le offerte del Portale Offerte. Riprova più tardi, oppure chiudi questa finestra, ricomincia e scegli di incollare il contratto in JSON.",
       "offer_not_found": "Nessuna offerta con questo codice. Controllalo sulla bolletta; se è giusto, il Portale non ha pubblicato quell'offerta: chiudi questa finestra, ricomincia e scegli di incollare il contratto in JSON. Il README ha un prompt per farlo scrivere a un'AI a partire dalla bolletta.",
       "offer_unsupported": "Questa offerta non si può convertire in un contratto, per i motivi elencati sopra: chiudi questa finestra, ricomincia e scegli di incollare il contratto in JSON.",
+      "not_in_list": "Scegli una delle voci dell'elenco: quello che scrivi nella casella serve solo a cercarle.",
+      "offer_list_changed": "Nel frattempo le offerte del Portale Offerte sono state aggiornate. Scegli di nuovo l'offerta.",
       "offer_residents_only": "Sul Portale Offerte questa offerta è riservata ai residenti, e questa fornitura non è da residente. Controlla la bolletta: se è giusto così, invia di nuovo per proseguire.",
       "offer_non_residents_only": "Sul Portale Offerte questa offerta è riservata ai non residenti, e questa fornitura è da residente. Controlla la bolletta: se è giusto così, invia di nuovo per proseguire."
     },
@@ -314,6 +338,29 @@
         "monthly": "Mensile",
         "bimonthly_jan_feb": "Bimestrale: gennaio–febbraio, marzo–aprile, …",
         "bimonthly_feb_mar": "Bimestrale: febbraio–marzo, aprile–maggio, …, dicembre–gennaio"
+      }
+    },
+    "offer_list": {
+      "options": {
+        "supplier_counts": "{name} · {offers} offerte, {on_sale} in vendita",
+        "supplier_vat": "{label} (P.IVA {vat})",
+        "supplier_no_label": "P.IVA {vat}",
+        "supplier_ceased": "{name}, cessata il {date}",
+        "group_on_sale": "{name} · in vendita",
+        "group_withdrawn": "{name} · ritirata, vista l'ultima volta il {date}",
+        "group_versions": "{text} · {versions} versioni",
+        "version_on_sale": "Dal {first}, in vendita",
+        "version_withdrawn": "Dal {first} al {last}",
+        "price_fixed": "prezzo fisso",
+        "price_indexed": "prezzo indicizzato",
+        "price_regulated": "prezzo regolato",
+        "bands_mono": "monoraria",
+        "bands_f1_f23": "F1 e F23",
+        "bands_f1_f2_f3": "F1, F2 e F3",
+        "residence_resident": "solo residenti",
+        "residence_non_resident": "solo non residenti",
+        "dual_gas": "con il gas",
+        "status_partial": "da completare"
       }
     }
   }

@@ -7,9 +7,11 @@ straight to a supply.
 
 A supply takes three screens, the same for first setup and reconfiguration:
 1. the contract, validated on the spot. It is either pasted as JSON, or
-   found by the offer code printed on the bill among the offers of the
-   Portale Offerte (engine.catalogue): the converted contract then fills the
-   same JSON form, to be checked against the bill before going on;
+   found among the offers of the Portale Offerte (engine.catalogue): by the
+   offer code printed on the bill, or picked from the list by supplier, then
+   by name, then by version when the name has more than one. Either way the
+   converted contract then fills the same JSON form, to be checked against
+   the bill before going on;
 2. the supply (resident, committed power, how often it is billed) and the
    grid import meters. When the offer found by code is for residents only,
    or for non-residents only, and the supply is of the other kind, the
@@ -49,6 +51,7 @@ from homeassistant.const import CONF_PASSWORD, CONF_USERNAME
 from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers import selector
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
+from homeassistant.helpers.translation import async_get_translations
 
 from .const import (
     CONF_ADD_OFFICIAL,
@@ -67,19 +70,37 @@ from .const import (
     OFFICIAL_UNIQUE_ID,
 )
 from .engine.billing import Billing
-from .engine.catalogue import CatalogueOffer
+from .engine.catalogue import (
+    CatalogueOffer,
+    ListedOffer,
+    ListedSupplier,
+    OfferGroup,
+    SupplierList,
+    SupplierOffers,
+)
 from .engine.contract import Contract, ContractError
 from .engine.gme import GmeAuthError, GmeError
 from .engine.market import PUN_PREFIX, required_market_values
 from .engine.offers import Status
 from .engine.published import NAMES as PUBLISHED_NAMES
 from .gme_client import GmeClient
-from .offer_catalogue import OffersUnavailableError, async_get_catalogue
+from .offer_catalogue import (
+    OffersUnavailableError,
+    async_get_catalogue,
+    async_get_supplier_offers,
+    async_get_suppliers,
+)
 
 _LOGGER = logging.getLogger(__name__)
 
 CONF_CONTRACT_JSON = "contract_json"
 CONF_OFFER_CODE = "offer_code"
+CONF_SUPPLIER = "supplier"
+CONF_OFFER_NAME = "offer_name"
+CONF_OFFER_VERSION = "offer_version"
+# The texts the lists of offers are made of, in the selector section of the
+# translations: an option label cannot take a translation key of its own.
+LABELS_KEY = "offer_list"
 ENTITY_SUFFIX = "_entity"
 VALUE_SUFFIX = "_value"
 
@@ -107,6 +128,94 @@ def _contract_schema() -> vol.Schema:
 def _offer_code_schema() -> vol.Schema:
     """Return the form of the offer code screen."""
     return vol.Schema({vol.Required(CONF_OFFER_CODE): selector.TextSelector()})
+
+
+def _choice_schema(key: str, options: list[selector.SelectOptionDict]) -> vol.Schema:
+    """Return a form that picks one of `options`, with a search box.
+
+    Until Home Assistant 2027.1, a dropdown has a search box only when it
+    takes a value of its own too: what is typed instead of picked is refused
+    by the step, as a choice not in the list.
+    """
+    return vol.Schema(
+        {
+            vol.Required(key): selector.SelectSelector(
+                selector.SelectSelectorConfig(
+                    options=options,
+                    mode=selector.SelectSelectorMode.DROPDOWN,
+                    custom_value=True,
+                    sort=False,
+                )
+            )
+        }
+    )
+
+
+class _Labels:
+    """The words of the lists of offers, in the language of Home Assistant."""
+
+    def __init__(self, texts: dict[str, str]) -> None:
+        self._texts = texts
+
+    def text(self, key: str, **values: object) -> str:
+        """One translated text, filled in; the key when it is missing."""
+        template = self._texts.get(
+            f"component.{DOMAIN}.selector.{LABELS_KEY}.options.{key}", key
+        )
+        return template.format(**values)
+
+    def _word(self, key: str) -> str:
+        """A translated word for a value of the list; the value if unknown."""
+        name = f"component.{DOMAIN}.selector.{LABELS_KEY}.options.{key}"
+        return self._texts.get(name, key.partition("_")[2])
+
+    def name(self, suppliers: SupplierList, item: ListedSupplier) -> str:
+        """A supplier: its label, with the VAT number if that is not enough."""
+        if not item.label:
+            return self.text("supplier_no_label", vat=item.vat_number)
+        if suppliers.ambiguous(item.vat_number):
+            return self.text("supplier_vat", label=item.label, vat=item.vat_number)
+        return item.label
+
+    def supplier(self, suppliers: SupplierList, item: ListedSupplier) -> str:
+        """A supplier as the first list shows it."""
+        name = self.name(suppliers, item)
+        if item.ceased is not None:
+            name = self.text("supplier_ceased", name=name, date=item.ceased)
+        return self.text(
+            "supplier_counts", name=name, offers=item.offers, on_sale=item.on_sale
+        )
+
+    def group(self, group: OfferGroup) -> str:
+        """An offer, with all its versions, as the second list shows it."""
+        if group.on_sale:
+            text = self.text("group_on_sale", name=group.name)
+        else:
+            text = self.text("group_withdrawn", name=group.name, date=group.last_seen)
+        if len(group.versions) > 1:
+            text = self.text("group_versions", text=text, versions=len(group.versions))
+        return text
+
+    def version(self, offer: ListedOffer) -> str:
+        """One version of an offer, as the third list shows it."""
+        if offer.on_sale:
+            period = self.text("version_on_sale", first=offer.first_seen)
+        else:
+            period = self.text(
+                "version_withdrawn", first=offer.first_seen, last=offer.last_seen
+            )
+        details = [
+            self._word(f"price_{offer.price_type}"),
+            self._word(f"bands_{offer.time_bands}"),
+        ]
+        if offer.residence != "all":
+            details.append(self._word(f"residence_{offer.residence}"))
+        if offer.dual:
+            details.append(self._word("dual_gas"))
+        if offer.status is Status.PARTIAL:
+            details.append(self._word("status_partial"))
+        # Versions can differ by code only: the code is what the bill prints.
+        return " · ".join([period, *details, offer.code])
 
 
 def _bullets(lines: tuple[str, ...] | list[str]) -> str:
@@ -220,6 +329,9 @@ class ElectrIthaConfigFlow(ConfigFlow, domain=DOMAIN):
         self._contract: Contract | None = None
         self._offer: CatalogueOffer | None = None
         self._offer_seen_until: str = ""
+        self._supplier: str = ""
+        self._group: OfferGroup | None = None
+        self._labels: _Labels | None = None
         self._residence_warned = False
         self._add_official = False
         self._data: dict[str, Any] = {}
@@ -251,7 +363,8 @@ class ElectrIthaConfigFlow(ConfigFlow, domain=DOMAIN):
     ) -> ConfigFlowResult:
         """Find the contract by its offer code, or paste it."""
         return self.async_show_menu(
-            step_id="contract_source", menu_options=["offer_code", "contract"]
+            step_id="contract_source",
+            menu_options=["offer_code", "offer_supplier", "contract"],
         )
 
     async def async_step_reconfigure(
@@ -417,6 +530,159 @@ class ElectrIthaConfigFlow(ConfigFlow, domain=DOMAIN):
             ),
             errors=errors,
             description_placeholders={"details": details},
+        )
+
+    async def _labels_text(self) -> _Labels:
+        """The words of the lists, loaded once per flow."""
+        if self._labels is None:
+            texts = await async_get_translations(
+                self.hass, self.hass.config.language, "selector", {DOMAIN}
+            )
+            self._labels = _Labels(texts)
+        return self._labels
+
+    async def _pick(self, code: str) -> str | None:
+        """Take the offer picked from the list, as if its code were typed.
+
+        Return the error to show, or None when the offer is set.
+        """
+        try:
+            catalogue = await async_get_catalogue(self.hass, code)
+        except OffersUnavailableError as err:
+            _LOGGER.warning("Cannot read the offer picked: %s", err)
+            return "offers_unavailable"
+        offer = catalogue.find(code)
+        # The list and the offers are written together: a miss means the
+        # files changed in between, and picking again downloads them anew.
+        if offer is None or offer.status is Status.UNSUPPORTED:
+            return "offer_list_changed"
+        self._offer = offer
+        self._offer_seen_until = offer.seen_until(catalogue).isoformat()
+        return None
+
+    async def async_step_offer_supplier(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        """Pick the supplier of the offer from the list."""
+        errors: dict[str, str] = {}
+        try:
+            suppliers = await async_get_suppliers(self.hass)
+        except OffersUnavailableError as err:
+            _LOGGER.warning("Cannot download the list of suppliers: %s", err)
+            # Submitting the empty form tries again.
+            return self.async_show_form(
+                step_id="offer_supplier",
+                data_schema=vol.Schema({}),
+                errors={"base": "offers_unavailable"},
+            )
+        # An empty form, after a failed download, only tries again.
+        if user_input is not None and CONF_SUPPLIER in user_input:
+            vat = user_input[CONF_SUPPLIER]
+            if vat in suppliers.suppliers:
+                self._supplier = vat
+                return await self.async_step_offer_name()
+            errors[CONF_SUPPLIER] = "not_in_list"
+
+        labels = await self._labels_text()
+        options = [
+            selector.SelectOptionDict(
+                value=item.vat_number, label=labels.supplier(suppliers, item)
+            )
+            for item in suppliers.sorted()
+        ]
+        return self.async_show_form(
+            step_id="offer_supplier",
+            data_schema=_choice_schema(CONF_SUPPLIER, options),
+            errors=errors,
+            description_placeholders={"updated": suppliers.updated.isoformat()},
+        )
+
+    async def _supplier_offers(self) -> SupplierOffers | None:
+        """The offers of the supplier picked; None when they cannot be read."""
+        try:
+            return await async_get_supplier_offers(self.hass, self._supplier)
+        except OffersUnavailableError as err:
+            _LOGGER.warning("Cannot download the offers of a supplier: %s", err)
+            return None
+
+    async def _supplier_name(self) -> str:
+        """The supplier picked, as the first list shows it."""
+        try:
+            suppliers = await async_get_suppliers(self.hass)
+        except OffersUnavailableError:
+            # Only a title: the VAT number will do.
+            return self._supplier
+        labels = await self._labels_text()
+        return labels.name(suppliers, suppliers.suppliers[self._supplier])
+
+    async def async_step_offer_name(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        """Pick the offer of the supplier, by name."""
+        offers = await self._supplier_offers()
+        if offers is None:
+            return self.async_show_form(
+                step_id="offer_name",
+                data_schema=vol.Schema({}),
+                errors={"base": "offers_unavailable"},
+            )
+        errors: dict[str, str] = {}
+        # An empty form, after a failed download, only tries again.
+        if user_input is not None and CONF_OFFER_NAME in user_input:
+            group = offers.group(user_input[CONF_OFFER_NAME])
+            if group is None:
+                errors[CONF_OFFER_NAME] = "not_in_list"
+            elif len(group.versions) > 1:
+                self._group = group
+                return await self.async_step_offer_version()
+            elif (error := await self._pick(group.versions[0].code)) is None:
+                return await self.async_step_offer_contract()
+            else:
+                errors["base"] = error
+
+        labels = await self._labels_text()
+        options = [
+            selector.SelectOptionDict(value=group.key, label=labels.group(group))
+            for group in offers.groups()
+        ]
+        return self.async_show_form(
+            step_id="offer_name",
+            data_schema=_choice_schema(CONF_OFFER_NAME, options),
+            errors=errors,
+            description_placeholders={"supplier": await self._supplier_name()},
+        )
+
+    async def async_step_offer_version(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        """Pick the version of the offer: the one of the date of signing."""
+        assert self._group is not None
+        group = self._group
+        errors: dict[str, str] = {}
+        if user_input is not None and CONF_OFFER_VERSION in user_input:
+            codes = {offer.code for offer in group.versions}
+            code = user_input[CONF_OFFER_VERSION]
+            if code not in codes:
+                errors[CONF_OFFER_VERSION] = "not_in_list"
+            elif (error := await self._pick(code)) is None:
+                return await self.async_step_offer_contract()
+            else:
+                errors["base"] = error
+
+        labels = await self._labels_text()
+        options = [
+            selector.SelectOptionDict(value=offer.code, label=labels.version(offer))
+            for offer in group.versions
+        ]
+        return self.async_show_form(
+            step_id="offer_version",
+            data_schema=_choice_schema(CONF_OFFER_VERSION, options),
+            errors=errors,
+            description_placeholders={
+                "supplier": await self._supplier_name(),
+                "name": group.name,
+                "versions": str(len(group.versions)),
+            },
         )
 
     async def async_step_offer_contract(

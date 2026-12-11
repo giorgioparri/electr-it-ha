@@ -12,9 +12,10 @@
       },
       "contract_source": {
         "title": "Supply contract",
-        "description": "Look up the offer code printed on your bill among the offers published on the Portale Offerte, or paste the contract as JSON if the offer is not there.",
+        "description": "Look up the offer code printed on your bill among the offers published on the Portale Offerte, pick the offer from the list of suppliers, or paste the contract as JSON if the offer is not there.",
         "menu_options": {
           "offer_code": "Look up the offer code",
+          "offer_supplier": "Pick the offer from the list",
           "contract": "Paste the contract (JSON)"
         }
       },
@@ -23,6 +24,27 @@
         "description": "Type the offer code printed on your bill, in the box describing your offer: 32 letters and digits. Spaces and letter case do not matter. The offers are those published on the Portale Offerte of ARERA and Acquirente Unico, current and past, converted by electrITHA.\n\n{details}",
         "data": {
           "offer_code": "Offer code"
+        }
+      },
+      "offer_supplier": {
+        "title": "Supplier",
+        "description": "Pick the supplier of your offer: type in the box to search. Suppliers are listed by the domain of their website, or by their name when no website is known, with the VAT number when that is not enough to tell them apart; the VAT number is printed on your bill. The list includes the offers no longer on sale, back to 2022, and was updated on {updated}.",
+        "data": {
+          "supplier": "Supplier"
+        }
+      },
+      "offer_name": {
+        "title": "Offer",
+        "description": "The offers of {supplier}, on sale first. Pick the one named on your bill: the code printed there tells two offers with the same name apart. An offer whose name has more than one version asks for the version next.",
+        "data": {
+          "offer_name": "Offer"
+        }
+      },
+      "offer_version": {
+        "title": "Version of the offer",
+        "description": "{name} by {supplier} has {versions} versions on the Portale Offerte, each with a code of its own. Pick the one that was on sale when you signed the contract, or the one whose code is printed on your bill: the next screen shows its prices to check.",
+        "data": {
+          "offer_version": "Version"
         }
       },
       "offer_contract": {
@@ -109,6 +131,8 @@
       "offers_unavailable": "Cannot download the offers of the Portale Offerte. Try again later, or close this window, start again and choose to paste the contract as JSON.",
       "offer_not_found": "No offer with this code. Check it on the bill; if it is right, the Portale has not published that offer: close this window, start again and choose to paste the contract as JSON. The README has a prompt to have an AI write it from your bill.",
       "offer_unsupported": "This offer cannot be converted to a contract, for the reasons listed above: close this window, start again and choose to paste the contract as JSON.",
+      "not_in_list": "Pick one of the entries of the list: what is typed in the box only searches it.",
+      "offer_list_changed": "The offers of the Portale Offerte were updated in the meantime. Pick the offer again.",
       "offer_residents_only": "The Portale Offerte lists this offer for residents only, and this supply is not a resident one. Check the bill: if it is right, submit again to go on.",
       "offer_non_residents_only": "The Portale Offerte lists this offer for non-residents only, and this supply is a resident one. Check the bill: if it is right, submit again to go on."
     },
@@ -314,6 +338,29 @@
         "monthly": "Every month",
         "bimonthly_jan_feb": "Every two months: January–February, March–April, …",
         "bimonthly_feb_mar": "Every two months: February–March, April–May, …, December–January"
+      }
+    },
+    "offer_list": {
+      "options": {
+        "supplier_counts": "{name} · {offers} offers, {on_sale} on sale",
+        "supplier_vat": "{label} (VAT {vat})",
+        "supplier_no_label": "VAT {vat}",
+        "supplier_ceased": "{name}, ceased on {date}",
+        "group_on_sale": "{name} · on sale",
+        "group_withdrawn": "{name} · withdrawn, last seen on {date}",
+        "group_versions": "{text} · {versions} versions",
+        "version_on_sale": "From {first}, on sale",
+        "version_withdrawn": "From {first} to {last}",
+        "price_fixed": "fixed price",
+        "price_indexed": "indexed price",
+        "price_regulated": "regulated price",
+        "bands_mono": "single band",
+        "bands_f1_f23": "F1 and F23",
+        "bands_f1_f2_f3": "F1, F2 and F3",
+        "residence_resident": "residents only",
+        "residence_non_resident": "non-residents only",
+        "dual_gas": "with gas",
+        "status_partial": "to be completed"
       }
     }
   }
