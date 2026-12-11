@@ -130,18 +130,19 @@ def _offer_code_schema() -> vol.Schema:
     return vol.Schema({vol.Required(CONF_OFFER_CODE): selector.TextSelector()})
 
 
-def _choice_schema(key: str, options: list[selector.SelectOptionDict]) -> vol.Schema:
-    """Return a form that picks one of `options`, with a search box.
+def _choice_schema(key: str, labels: list[str]) -> vol.Schema:
+    """Return a form that picks one of `labels`, with a search box.
 
     Until Home Assistant 2027.1, a dropdown has a search box only when it
-    takes a value of its own too: what is typed instead of picked is refused
-    by the step, as a choice not in the list.
+    takes a value of its own too, and then it shows the value picked, not
+    its label: so the label is the value. The step maps it back, and refuses
+    what is typed instead of picked as a choice not in the list.
     """
     return vol.Schema(
         {
             vol.Required(key): selector.SelectSelector(
                 selector.SelectSelectorConfig(
-                    options=options,
+                    options=labels,
                     mode=selector.SelectSelectorMode.DROPDOWN,
                     custom_value=True,
                     sort=False,
@@ -332,6 +333,8 @@ class ElectrIthaConfigFlow(ConfigFlow, domain=DOMAIN):
         self._supplier: str = ""
         self._group: OfferGroup | None = None
         self._labels: _Labels | None = None
+        # What each label of the list last shown stands for, by field.
+        self._choices: dict[str, dict[str, str]] = {}
         self._residence_warned = False
         self._add_official = False
         self._data: dict[str, Any] = {}
@@ -541,6 +544,21 @@ class ElectrIthaConfigFlow(ConfigFlow, domain=DOMAIN):
             self._labels = _Labels(texts)
         return self._labels
 
+    def _choice_form(
+        self, step_id: str, key: str, choices: list[tuple[str, str]], **kwargs: Any
+    ) -> ConfigFlowResult:
+        """Show a list of (value, label) choices; remember what each label means."""
+        self._choices[key] = {label: value for value, label in choices}
+        return self.async_show_form(
+            step_id=step_id,
+            data_schema=_choice_schema(key, [label for _, label in choices]),
+            **kwargs,
+        )
+
+    def _chosen(self, user_input: dict[str, Any], key: str) -> str | None:
+        """The value of the label picked in the list shown; None if not one."""
+        return self._choices.get(key, {}).get(user_input[key])
+
     async def _pick(self, code: str) -> str | None:
         """Take the offer picked from the list, as if its code were typed.
 
@@ -577,22 +595,21 @@ class ElectrIthaConfigFlow(ConfigFlow, domain=DOMAIN):
             )
         # An empty form, after a failed download, only tries again.
         if user_input is not None and CONF_SUPPLIER in user_input:
-            vat = user_input[CONF_SUPPLIER]
+            vat = self._chosen(user_input, CONF_SUPPLIER)
             if vat in suppliers.suppliers:
                 self._supplier = vat
                 return await self.async_step_offer_name()
             errors[CONF_SUPPLIER] = "not_in_list"
 
         labels = await self._labels_text()
-        options = [
-            selector.SelectOptionDict(
-                value=item.vat_number, label=labels.supplier(suppliers, item)
-            )
+        choices = [
+            (item.vat_number, labels.supplier(suppliers, item))
             for item in suppliers.sorted()
         ]
-        return self.async_show_form(
-            step_id="offer_supplier",
-            data_schema=_choice_schema(CONF_SUPPLIER, options),
+        return self._choice_form(
+            "offer_supplier",
+            CONF_SUPPLIER,
+            choices,
             errors=errors,
             description_placeholders={"updated": suppliers.updated.isoformat()},
         )
@@ -629,7 +646,7 @@ class ElectrIthaConfigFlow(ConfigFlow, domain=DOMAIN):
         errors: dict[str, str] = {}
         # An empty form, after a failed download, only tries again.
         if user_input is not None and CONF_OFFER_NAME in user_input:
-            group = offers.group(user_input[CONF_OFFER_NAME])
+            group = offers.group(self._chosen(user_input, CONF_OFFER_NAME) or "")
             if group is None:
                 errors[CONF_OFFER_NAME] = "not_in_list"
             elif len(group.versions) > 1:
@@ -641,13 +658,11 @@ class ElectrIthaConfigFlow(ConfigFlow, domain=DOMAIN):
                 errors["base"] = error
 
         labels = await self._labels_text()
-        options = [
-            selector.SelectOptionDict(value=group.key, label=labels.group(group))
-            for group in offers.groups()
-        ]
-        return self.async_show_form(
-            step_id="offer_name",
-            data_schema=_choice_schema(CONF_OFFER_NAME, options),
+        choices = [(group.key, labels.group(group)) for group in offers.groups()]
+        return self._choice_form(
+            "offer_name",
+            CONF_OFFER_NAME,
+            choices,
             errors=errors,
             description_placeholders={"supplier": await self._supplier_name()},
         )
@@ -661,7 +676,7 @@ class ElectrIthaConfigFlow(ConfigFlow, domain=DOMAIN):
         errors: dict[str, str] = {}
         if user_input is not None and CONF_OFFER_VERSION in user_input:
             codes = {offer.code for offer in group.versions}
-            code = user_input[CONF_OFFER_VERSION]
+            code = self._chosen(user_input, CONF_OFFER_VERSION)
             if code not in codes:
                 errors[CONF_OFFER_VERSION] = "not_in_list"
             elif (error := await self._pick(code)) is None:
@@ -670,13 +685,11 @@ class ElectrIthaConfigFlow(ConfigFlow, domain=DOMAIN):
                 errors["base"] = error
 
         labels = await self._labels_text()
-        options = [
-            selector.SelectOptionDict(value=offer.code, label=labels.version(offer))
-            for offer in group.versions
-        ]
-        return self.async_show_form(
-            step_id="offer_version",
-            data_schema=_choice_schema(CONF_OFFER_VERSION, options),
+        choices = [(offer.code, labels.version(offer)) for offer in group.versions]
+        return self._choice_form(
+            "offer_version",
+            CONF_OFFER_VERSION,
+            choices,
             errors=errors,
             description_placeholders={
                 "supplier": await self._supplier_name(),
