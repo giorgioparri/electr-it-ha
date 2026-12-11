@@ -14,11 +14,21 @@ touches only the files that changed:
 
 This reads them and finds an offer by the code printed on a bill.
 
+The same workflow keeps the list of the offers by supplier, for a user who
+picks the offer instead of typing its code, in the suppliers/ subfolder:
+
+- suppliers/index.json: the suppliers, by VAT number, with the label to show;
+- suppliers/<VAT number>.json: the offers of one supplier, without contracts.
+
+This reads them too, and groups the offers of a supplier by name: the
+Portale lists the versions of an offer under codes of their own.
+
 Pure Python: no Home Assistant imports are allowed in this package.
 """
 
 import hashlib
 import json
+import re
 from collections.abc import Mapping
 from dataclasses import dataclass
 from datetime import date
@@ -31,6 +41,11 @@ INDEX_FILE = "index.json"
 HASH = "sha256"
 # How many hex digits of the hash name a file: 2 gives 256 files.
 MAX_DIGITS = 4
+# The list by supplier: a subfolder with a schema of its own.
+LISTING_INDEX_FILE = "suppliers/index.json"
+LISTING_SCHEMA_VERSION = 1
+# A VAT number names a file, and a part of an address: nothing else allowed.
+_FILE_NAME = re.compile(r"[0-9A-Za-z]+")
 # Who can take an offer, as engine.offers writes it in "info".
 RESIDENT = "resident"
 NON_RESIDENT = "non_resident"
@@ -157,11 +172,11 @@ def _schema(data: Any, what: str) -> dict[str, Any]:
     return data
 
 
-def _count(data: dict[str, Any], key: str) -> int:
-    """Read a count of the index."""
+def _count(data: dict[str, Any], key: str, what: str = INDEX_FILE) -> int:
+    """Read a count of an index."""
     value = data.get(key)
     if isinstance(value, bool) or not isinstance(value, int) or value < 0:
-        raise CatalogueError(f"{INDEX_FILE}: missing or bad {key}")
+        raise CatalogueError(f"{what}: missing or bad {key}")
     return value
 
 
@@ -263,3 +278,233 @@ class Catalogue:
         return max(
             matches, key=lambda offer: (offer.on_sale, offer.last_seen or date.min)
         )
+
+
+# --- The list by supplier ---------------------------------------------------------
+
+
+def supplier_file(vat_number: str) -> str:
+    """The file of the list that holds the offers of a supplier."""
+    return f"suppliers/{vat_number}.json"
+
+
+def group_key(name: str) -> str:
+    """What two versions of an offer share: the name, case and spaces aside."""
+    return " ".join(name.casefold().split())
+
+
+def _listing_schema(data: Any, what: str) -> dict[str, Any]:
+    """Check that `data` is an object of the schema of the list."""
+    if not isinstance(data, dict):
+        raise CatalogueError(f"{what}: not a JSON object")
+    if data.get("schema_version") != LISTING_SCHEMA_VERSION:
+        raise CatalogueError(
+            f"{what}: unsupported schema {data.get('schema_version')!r} "
+            f"(expected {LISTING_SCHEMA_VERSION})"
+        )
+    return data
+
+
+def _last(value: Any, what: str) -> date | None:
+    """Read a last day seen: None while on sale."""
+    return None if value is None else _date(value, what)
+
+
+@dataclass(frozen=True, slots=True)
+class ListedSupplier:
+    """One supplier of the list."""
+
+    vat_number: str
+    # The domain of its site, or its name, or "" when neither is known.
+    label: str
+    ceased: date | None
+    offers: int
+    on_sale: int
+    last_seen: date | None
+
+
+def _supplier(vat: str, item: Any) -> ListedSupplier:
+    """Read one supplier of the list."""
+    what = f"{LISTING_INDEX_FILE}: {vat}"
+    if not _FILE_NAME.fullmatch(vat):
+        raise CatalogueError(f"{what}: not a VAT number")
+    if not isinstance(item, dict):
+        raise CatalogueError(f"{what}: not an object")
+    try:
+        label, ceased = item["label"], item["ceased"]
+        last_seen = _last(item["last_seen"], f"{what}.last_seen")
+    except KeyError as err:
+        raise CatalogueError(f"{what}: missing {err}") from err
+    if not isinstance(label, str):
+        raise CatalogueError(f"{what}: label is not text")
+    return ListedSupplier(
+        vat_number=vat,
+        label=label,
+        ceased=None if ceased is None else _date(ceased, f"{what}.ceased"),
+        offers=_count(item, "offers", what),
+        on_sale=_count(item, "on_sale", what),
+        last_seen=last_seen,
+    )
+
+
+@dataclass(frozen=True, slots=True)
+class SupplierList:
+    """suppliers/index.json: every supplier with an offer to pick."""
+
+    updated: date
+    suppliers: Mapping[str, ListedSupplier]
+
+    @classmethod
+    def from_dict(cls, data: Any) -> Self:
+        """Read the content of suppliers/index.json, or raise CatalogueError."""
+        data = _listing_schema(data, LISTING_INDEX_FILE)
+        suppliers = data.get("suppliers")
+        if not isinstance(suppliers, dict):
+            raise CatalogueError(f"{LISTING_INDEX_FILE}: missing suppliers")
+        return cls(
+            updated=_date(data.get("updated"), f"{LISTING_INDEX_FILE}: updated"),
+            suppliers={vat: _supplier(vat, item) for vat, item in suppliers.items()},
+        )
+
+    def sorted(self) -> list[ListedSupplier]:
+        """The suppliers as a menu shows them: by label, those with none last."""
+        return sorted(
+            self.suppliers.values(),
+            key=lambda item: (not item.label, item.label.casefold(), item.vat_number),
+        )
+
+    def ambiguous(self, vat_number: str) -> bool:
+        """True when the label alone does not tell the supplier apart."""
+        label = self.suppliers[vat_number].label
+        if not label:
+            return True
+        return any(
+            item.label == label and item.vat_number != vat_number
+            for item in self.suppliers.values()
+        )
+
+
+@dataclass(frozen=True, slots=True)
+class ListedOffer:
+    """One offer of a supplier, as the list describes it: no contract."""
+
+    code: str
+    name: str
+    first_seen: date
+    last_seen: date | None
+    status: Status
+    residence: str
+    price_type: str
+    time_bands: str
+    dual: bool
+
+    @property
+    def on_sale(self) -> bool:
+        """True while the offer is on the Portale."""
+        return self.last_seen is None
+
+
+def _recency(offer: ListedOffer) -> tuple[bool, date, date, str]:
+    """Sort key, newest last: on sale, then seen last, then first seen last."""
+    return (
+        offer.on_sale,
+        offer.last_seen or date.max,
+        offer.first_seen,
+        offer.code,
+    )
+
+
+def _listed_offer(what: str, code: str, item: Any) -> ListedOffer:
+    """Read one offer of a supplier file."""
+    where = f"{what}: {code}"
+    if not isinstance(item, dict):
+        raise CatalogueError(f"{where}: not an object")
+    try:
+        status = Status(item["status"])
+        offer = ListedOffer(
+            code=code,
+            name=str(item["name"]),
+            first_seen=_date(item["first_seen"], f"{where}.first_seen"),
+            last_seen=_last(item["last_seen"], f"{where}.last_seen"),
+            status=status,
+            residence=_residence(item["residence"]),
+            price_type=str(item["price_type"]),
+            time_bands=str(item["time_bands"]),
+            dual=bool(item["dual"]),
+        )
+    except KeyError as err:
+        raise CatalogueError(f"{where}: missing {err}") from err
+    except ValueError as err:
+        raise CatalogueError(f"{where}: {err}") from err
+    if status is Status.UNSUPPORTED:
+        raise CatalogueError(f"{where}: an unsupported offer is never listed")
+    return offer
+
+
+@dataclass(frozen=True, slots=True)
+class OfferGroup:
+    """The versions of one offer: the codes of a supplier sharing a name."""
+
+    key: str
+    versions: tuple[ListedOffer, ...]
+
+    @property
+    def name(self) -> str:
+        """The name as the newest version spells it."""
+        return self.versions[0].name
+
+    @property
+    def on_sale(self) -> bool:
+        """True when a version is on sale."""
+        return self.versions[0].on_sale
+
+    @property
+    def last_seen(self) -> date | None:
+        """The last day a version was seen; None while one is on sale."""
+        return self.versions[0].last_seen
+
+
+@dataclass(frozen=True, slots=True)
+class SupplierOffers:
+    """suppliers/<VAT number>.json: the offers of one supplier."""
+
+    vat_number: str
+    offers: Mapping[str, ListedOffer]
+
+    @classmethod
+    def from_file(cls, vat_number: str, data: Any) -> Self:
+        """Read the file of `vat_number`, or raise CatalogueError."""
+        what = supplier_file(vat_number)
+        data = _listing_schema(data, what)
+        if data.get("vat_number") != vat_number:
+            raise CatalogueError(f"{what}: holds {data.get('vat_number')!r}")
+        offers = data.get("offers")
+        if not isinstance(offers, dict):
+            raise CatalogueError(f"{what}: missing offers")
+        return cls(
+            vat_number,
+            {code: _listed_offer(what, code, item) for code, item in offers.items()},
+        )
+
+    def groups(self) -> list[OfferGroup]:
+        """The offers by name: on sale first, by name; then the last seen first."""
+        versions: dict[str, list[ListedOffer]] = {}
+        for offer in self.offers.values():
+            versions.setdefault(group_key(offer.name), []).append(offer)
+        groups = [
+            OfferGroup(key, tuple(sorted(items, key=_recency, reverse=True)))
+            for key, items in versions.items()
+        ]
+        on_sale = sorted(
+            (group for group in groups if group.on_sale),
+            key=lambda group: (group.key, group.name),
+        )
+        withdrawn = sorted(
+            (group for group in groups if not group.on_sale),
+            key=lambda group: (-(group.last_seen or date.max).toordinal(), group.key),
+        )
+        return [*on_sale, *withdrawn]
+
+    def group(self, key: str) -> OfferGroup | None:
+        """The group with that key, or None."""
+        return next((group for group in self.groups() if group.key == key), None)

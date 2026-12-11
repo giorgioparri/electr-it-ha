@@ -5,7 +5,8 @@
 
 The files are the ones tools/update_offers.py writes, built here from the real
 offers in tests/fixtures/portale_offerte_20261121.xml, so the reader and the
-writer cannot drift apart unnoticed.
+writer cannot drift apart unnoticed. The same goes for the list of the offers
+by supplier, in the suppliers/ subfolder.
 """
 
 import copy
@@ -23,11 +24,16 @@ import update_offers as u
 
 from engine.catalogue import (
     INDEX_FILE,
+    LISTING_INDEX_FILE,
     Catalogue,
     CatalogueError,
     CatalogueIndex,
+    SupplierList,
+    SupplierOffers,
+    group_key,
     normalize_code,
     shard_key,
+    supplier_file,
 )
 from engine.contract import Contract
 from engine.offers import Status
@@ -102,8 +108,8 @@ def enel_block() -> str:
     return next(block for block in BLOCKS.values() if f">{ENEL}<" in block)
 
 
-def written() -> dict[str, Any]:
-    """The files after two days, as text read back into JSON, by name.
+def merged_days() -> dict[str, Any]:
+    """The offers after two days, as the workflow keeps them.
 
     On the first day ENEL is also on sale under ENEL_UPPER; on the second the
     tiered offer and ENEL_UPPER are withdrawn.
@@ -115,9 +121,19 @@ def written() -> dict[str, Any]:
     second = {
         code: item for code, item in first.items() if code not in (TIERS, ENEL_UPPER)
     }
-    data = u.merged(data, date(2026, 11, 22), second)
+    return u.merged(data, date(2026, 11, 22), second)
+
+
+def written() -> dict[str, Any]:
+    """The files after two days, as text read back into JSON, by name."""
     # Through the text, as Home Assistant downloads it.
-    return {name: json.loads(text) for name, text in u.files(data).items()}
+    return {name: json.loads(text) for name, text in u.files(merged_days()).items()}
+
+
+def listed(data: dict[str, Any] | None = None) -> dict[str, Any]:
+    """The files of the list by supplier, read back into JSON, by path."""
+    texts = u.listing(data or merged_days(), {})
+    return {f"suppliers/{name}": json.loads(text) for name, text in texts.items()}
 
 
 FILES = written()
@@ -410,6 +426,232 @@ def test_bad_shards() -> None:
     )
 
 
+# --- The list by supplier ----------------------------------------------------------
+
+ENEL_VAT = "06655971007"
+IREN_VAT = "01178580997"
+NOVA_VAT = "02616630022"
+ENERMED_VAT = "03111940924"
+LISTED = listed()
+SUPPLIERS = SupplierList.from_dict(LISTED[LISTING_INDEX_FILE])
+
+
+def offers_of(vat: str) -> SupplierOffers:
+    """The offers of one supplier, as its file lists them."""
+    return SupplierOffers.from_file(vat, LISTED[supplier_file(vat)])
+
+
+def test_supplier_list() -> None:
+    """The suppliers, read from suppliers/index.json."""
+    check("list: file", LISTING_INDEX_FILE, "suppliers/index.json")
+    check(
+        "list: file of a supplier",
+        supplier_file(ENEL_VAT),
+        f"suppliers/{ENEL_VAT}.json",
+    )
+    check("list: updated", SUPPLIERS.updated, date(2026, 11, 22))
+    check(
+        "list: the unsupported FLAT offer has no supplier of its own",
+        len(SUPPLIERS.suppliers),
+        17,
+    )
+    enel = SUPPLIERS.suppliers[ENEL_VAT]
+    check("list: label", enel.label, "enel.it")
+    check("list: VAT number", enel.vat_number, ENEL_VAT)
+    check("list: offers and on sale", (enel.offers, enel.on_sale), (2, 1))
+    check("list: on sale, no last day", enel.last_seen, None)
+    check("list: not ceased", enel.ceased, None)
+    iren = SUPPLIERS.suppliers[IREN_VAT]
+    check("list: withdrawn, last day as a date", iren.last_seen, date(2026, 11, 21))
+    labels = [supplier.label for supplier in SUPPLIERS.sorted()]
+    check("list: sorted by label", labels, sorted(labels, key=str.casefold))
+    check(
+        "list: a label of its own is not ambiguous",
+        SUPPLIERS.ambiguous(ENEL_VAT),
+        False,
+    )
+
+    data = copy.deepcopy(LISTED[LISTING_INDEX_FILE])
+    data["suppliers"]["99999999999"] = {
+        **data["suppliers"][ENEL_VAT],
+        "ceased": "2022-06-30",
+    }
+    data["suppliers"]["88888888888"] = {**data["suppliers"][ENEL_VAT], "label": ""}
+    shared = SupplierList.from_dict(data)
+    check(
+        "list: ceased, as a date",
+        shared.suppliers["99999999999"].ceased,
+        date(2022, 6, 30),
+    )
+    check(
+        "list: a label of two suppliers is ambiguous", shared.ambiguous(ENEL_VAT), True
+    )
+    check("list: ... for both", shared.ambiguous("99999999999"), True)
+    check("list: no label is ambiguous", shared.ambiguous("88888888888"), True)
+    check(
+        "list: no label sorts last, then by VAT number",
+        [supplier.vat_number for supplier in shared.sorted()][-1:],
+        ["88888888888"],
+    )
+    check(
+        "list: same label, by VAT number",
+        [
+            supplier.vat_number
+            for supplier in shared.sorted()
+            if supplier.label == "enel.it"
+        ],
+        [ENEL_VAT, "99999999999"],
+    )
+
+
+def test_supplier_offers() -> None:
+    """The offers of one supplier, grouped by name."""
+    enel = offers_of(ENEL_VAT)
+    check("offers: VAT number", enel.vat_number, ENEL_VAT)
+    check("offers: both codes", sorted(enel.offers), [ENEL_UPPER, ENEL])
+    offer = enel.offers[ENEL]
+    check("offers: name", offer.name, "ENEL FLEX LUCE")
+    check("offers: first seen", offer.first_seen, date(2026, 11, 21))
+    check("offers: on sale", (offer.last_seen, offer.on_sale), (None, True))
+    check("offers: status", offer.status, Status.COMPLETE)
+    check("offers: residence", offer.residence, "all")
+    check("offers: kind of price", offer.price_type, "indexed")
+    check("offers: time bands", offer.time_bands, "f1_f2_f3")
+    check("offers: not dual", offer.dual, False)
+
+    groups = enel.groups()
+    check("one name, one group", len(groups), 1)
+    group = groups[0]
+    check("group: name", group.name, "ENEL FLEX LUCE")
+    check("group: key", group.key, group_key("ENEL FLEX LUCE"))
+    check(
+        "group: versions, on sale first",
+        [o.code for o in group.versions],
+        [ENEL, ENEL_UPPER],
+    )
+    check("group: on sale", (group.on_sale, group.last_seen), (True, None))
+    check("group: found by key", enel.group(group.key), group)
+    check("group: unknown key", enel.group("nothing"), None)
+
+    iren = offers_of(IREN_VAT).groups()[0]
+    check(
+        "withdrawn group", (iren.on_sale, iren.last_seen), (False, date(2026, 11, 21))
+    )
+    check("withdrawn: partial kept", iren.versions[0].status, Status.PARTIAL)
+
+    check(
+        "two names, two groups, by name",
+        [group.name for group in offers_of(NOVA_VAT).groups()],
+        [
+            "ENERWEB ENERGIA SENZA SORPRESE - bioraria",
+            "ENERWEB ENERGIA SENZA SORPRESE - monoraria",
+        ],
+    )
+
+
+def test_groups() -> None:
+    """Names that differ in letter case or spaces only are one offer."""
+    check("key: case and spaces", group_key("  Luce   Casa "), group_key("LUCE CASA"))
+    check(
+        "key: other words differ",
+        group_key("Luce Casa 12M") == group_key("Luce Casa 24M"),
+        False,
+    )
+
+    data = merged_days()
+    model = data["offers"][ENEL]
+
+    def version(name: str, first: str, last: str | None) -> dict[str, Any]:
+        item = copy.deepcopy(model)
+        item["info"]["name"] = name
+        item["first_seen"], item["last_seen"] = first, last
+        return item
+
+    data["offers"] = {
+        **data["offers"],
+        "V_2024": version("Luce Casa", "2024-01-01", "2024-06-30"),
+        "V_2025": version("LUCE  CASA", "2025-01-01", "2025-06-30"),
+        "V_2026": version("Luce casa", "2026-01-01", "2026-03-31"),
+        "W_OLD": version("Vecchia", "2023-01-01", "2023-12-31"),
+        "W_NEW": version("Recente", "2026-04-01", "2026-09-30"),
+        "S_ZETA": version("Zeta", "2026-05-01", None),
+        "S_ALFA": version("alfa", "2026-05-01", None),
+    }
+    offers = SupplierOffers.from_file(ENEL_VAT, listed(data)[supplier_file(ENEL_VAT)])
+    groups = offers.groups()
+    check(
+        "groups: on sale by name, then withdrawn, last seen first",
+        [group.name for group in groups],
+        ["alfa", "ENEL FLEX LUCE", "Zeta", "Recente", "Luce casa", "Vecchia"],
+    )
+    casa = next(group for group in groups if group.key == group_key("luce casa"))
+    check(
+        "versions: newest first",
+        [o.code for o in casa.versions],
+        ["V_2026", "V_2025", "V_2024"],
+    )
+    check("group: the name of the newest version", casa.name, "Luce casa")
+    check("group: last seen of the newest", casa.last_seen, date(2026, 3, 31))
+
+
+def test_bad_list() -> None:
+    """A list that is not the one the workflow writes is refused."""
+    good = LISTED[LISTING_INDEX_FILE]
+
+    def bad(what: str, data: Any) -> None:
+        raises(f"bad list: {what}", CatalogueError, SupplierList.from_dict, data)
+
+    bad("not an object", [])
+    bad("another schema", {**good, "schema_version": 2})
+    bad("no suppliers", {k: v for k, v in good.items() if k != "suppliers"})
+    bad("no date", {**good, "updated": "yesterday"})
+    entry = good["suppliers"][ENEL_VAT]
+    bad("a VAT number that is not a file name", {**good, "suppliers": {"../x": entry}})
+    bad(
+        "a count missing",
+        {
+            **good,
+            "suppliers": {ENEL_VAT: {k: v for k, v in entry.items() if k != "offers"}},
+        },
+    )
+    bad(
+        "a bad cessation",
+        {**good, "suppliers": {ENEL_VAT: {**entry, "ceased": "30/06/2022"}}},
+    )
+
+    file = LISTED[supplier_file(ENEL_VAT)]
+    offer = file["offers"][ENEL]
+
+    def bad_file(what: str, vat: str, data: Any) -> None:
+        raises(
+            f"bad supplier file: {what}",
+            CatalogueError,
+            SupplierOffers.from_file,
+            vat,
+            data,
+        )
+
+    bad_file("not an object", ENEL_VAT, [])
+    bad_file("another schema", ENEL_VAT, {**file, "schema_version": 2})
+    bad_file("another supplier", IREN_VAT, file)
+    bad_file("no offers", ENEL_VAT, {k: v for k, v in file.items() if k != "offers"})
+    bad_file(
+        "an offer missing a field",
+        ENEL_VAT,
+        {**file, "offers": {ENEL: {k: v for k, v in offer.items() if k != "name"}}},
+    )
+    bad_file(
+        "a bad date",
+        ENEL_VAT,
+        {**file, "offers": {ENEL: {**offer, "first_seen": "21/11/2026"}}},
+    )
+    bad_file(
+        "an unsupported offer",
+        ENEL_VAT,
+        {**file, "offers": {ENEL: {**offer, "status": "unsupported"}}},
+    )
+
+
 def main() -> int:
     """Run every test and report."""
     for test in (
@@ -421,6 +663,10 @@ def main() -> int:
         test_contract_text,
         test_bad_index,
         test_bad_shards,
+        test_supplier_list,
+        test_supplier_offers,
+        test_groups,
+        test_bad_list,
     ):
         try:
             test()

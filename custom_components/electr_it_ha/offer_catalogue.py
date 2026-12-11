@@ -9,6 +9,11 @@ downloaded in the background, and nothing is saved to disk.
 
 Both are kept in memory for OFFERS_CACHE_MINUTES, so that a second lookup,
 after a mistyped code, downloads only a file it does not have yet.
+
+A user who picks the offer from a list instead downloads the list of the
+suppliers (suppliers/index.json, a few tens of KB) and the file of the one
+supplier picked; the contract then comes from the offers/ files as for a
+typed code. The list is cached the same way.
 """
 
 import asyncio
@@ -29,7 +34,15 @@ from .const import (
     OFFERS_CACHE_MINUTES,
     OFFERS_TIMEOUT_SECONDS,
 )
-from .engine.catalogue import INDEX_FILE, Catalogue, CatalogueIndex
+from .engine.catalogue import (
+    INDEX_FILE,
+    LISTING_INDEX_FILE,
+    Catalogue,
+    CatalogueIndex,
+    SupplierList,
+    SupplierOffers,
+    supplier_file,
+)
 
 
 @dataclass(slots=True)
@@ -38,6 +51,10 @@ class _Cache:
 
     index: tuple[datetime, CatalogueIndex] | None = None
     shards: dict[str, tuple[datetime, Catalogue]] = field(default_factory=dict)
+    suppliers: tuple[datetime, SupplierList] | None = None
+    supplier_offers: dict[str, tuple[datetime, SupplierOffers]] = field(
+        default_factory=dict
+    )
 
 
 _CACHE: HassKey[_Cache] = HassKey(f"{DOMAIN}_offers")
@@ -103,6 +120,74 @@ async def async_get_catalogue(hass: HomeAssistant, text: str) -> Catalogue:
             raise OffersUnavailableError(f"cannot read {name}: {err}") from err
         cache.shards[name] = (now, catalogue)
         return catalogue
+
+
+def _read_suppliers(text: str) -> SupplierList:
+    """Parse suppliers/index.json (runs in the executor: a few tens of KB)."""
+    return SupplierList.from_dict(json.loads(text))
+
+
+def _read_supplier_offers(vat_number: str, text: str) -> SupplierOffers:
+    """Parse the file of one supplier (runs in the executor: up to 350 KB)."""
+    return SupplierOffers.from_file(vat_number, json.loads(text))
+
+
+async def async_get_suppliers(hass: HomeAssistant) -> SupplierList:
+    """Return the list of the suppliers.
+
+    Raise OffersUnavailableError when it cannot be downloaded or read.
+    """
+    lock = hass.data.setdefault(_LOCK, asyncio.Lock())
+    async with lock:
+        return await _suppliers(hass, hass.data.setdefault(_CACHE, _Cache()))
+
+
+async def _suppliers(hass: HomeAssistant, cache: _Cache) -> SupplierList:
+    """The list of the suppliers, from the cache or downloaded (lock held)."""
+    now = dt_util.utcnow()
+    if cache.suppliers is not None and _fresh(cache.suppliers, now):
+        return cache.suppliers[1]
+    raw = await _download(hass, LISTING_INDEX_FILE)
+    try:
+        suppliers = await hass.async_add_executor_job(_read_suppliers, raw)
+    except ValueError as err:
+        raise OffersUnavailableError(
+            f"cannot read {LISTING_INDEX_FILE}: {err}"
+        ) from err
+    # A new list may come with suppliers gone: forget their files.
+    cache.suppliers, cache.supplier_offers = (now, suppliers), {}
+    return suppliers
+
+
+async def async_get_supplier_offers(
+    hass: HomeAssistant, vat_number: str
+) -> SupplierOffers:
+    """Return the offers of one supplier of the list.
+
+    Raise OffersUnavailableError when the supplier is not in the list, or
+    when its file cannot be downloaded or read.
+    """
+    lock = hass.data.setdefault(_LOCK, asyncio.Lock())
+    async with lock:
+        cache = hass.data.setdefault(_CACHE, _Cache())
+        suppliers = await _suppliers(hass, cache)
+        if vat_number not in suppliers.suppliers:
+            # Only a VAT number of the list ever becomes part of an address.
+            raise OffersUnavailableError(f"{vat_number!r} is not in the list")
+        now = dt_util.utcnow()
+        cached = cache.supplier_offers.get(vat_number)
+        if cached is not None and _fresh(cached, now):
+            return cached[1]
+        name = supplier_file(vat_number)
+        raw = await _download(hass, name)
+        try:
+            offers = await hass.async_add_executor_job(
+                _read_supplier_offers, vat_number, raw
+            )
+        except ValueError as err:
+            raise OffersUnavailableError(f"cannot read {name}: {err}") from err
+        cache.supplier_offers[vat_number] = (now, offers)
+        return offers
 
 
 async def _download(hass: HomeAssistant, name: str) -> str:
