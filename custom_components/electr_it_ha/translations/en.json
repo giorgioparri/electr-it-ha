@@ -42,7 +42,7 @@
       },
       "offer_version": {
         "title": "Version of the offer",
-        "description": "{name} by {supplier} has {versions} versions on the Portale Offerte, each with a code of its own. Pick the one that was on sale when you signed the contract, or the one whose code is printed on your bill: the next screen shows its prices to check.",
+        "description": "{name} by {supplier} has {versions} versions on the Portale Offerte, each with a code of its own. Pick the one that was on sale when you signed the contract, or the one whose code is printed on your bill: the next screen shows its prices to check. Each line shows the period it was on sale and the code, then only what sets it apart; all versions share: {common}.",
         "data": {
           "offer_version": "Version"
         }
@@ -345,12 +345,12 @@
         "supplier_counts": "{name} · {offers} offers, {on_sale} on sale",
         "supplier_vat": "{label} (VAT {vat})",
         "supplier_no_label": "VAT {vat}",
-        "supplier_ceased": "{name}, ceased on {date}",
+        "supplier_ceased": "{name}, ceased {date}",
         "group_on_sale": "{name} · on sale",
-        "group_withdrawn": "{name} · withdrawn, last seen on {date}",
+        "group_withdrawn": "{name} · until {date}",
         "group_versions": "{text} · {versions} versions",
-        "version_on_sale": "From {first}, on sale",
-        "version_withdrawn": "From {first} to {last}",
+        "version_on_sale": "{first} → on sale",
+        "version_withdrawn": "{first} → {last}",
         "price_fixed": "fixed price",
         "price_indexed": "indexed price",
         "price_regulated": "regulated price",

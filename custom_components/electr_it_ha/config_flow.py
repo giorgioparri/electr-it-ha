@@ -36,6 +36,7 @@ values its contract needs whether they are added or not.
 import json
 import logging
 from collections.abc import Mapping
+from datetime import date
 from typing import Any
 
 import voluptuous as vol
@@ -152,6 +153,16 @@ def _choice_schema(key: str, labels: list[str]) -> vol.Schema:
     )
 
 
+# What a version shows besides its period and code: only those that differ
+# among the versions of the offer, the others are said once above the list.
+_TRAITS = ("price_type", "time_bands", "residence", "dual", "status")
+
+
+def _short(day: date | None) -> str:
+    """A day as the lists show it: short, so that a label fits a phone."""
+    return "" if day is None else day.strftime("%d/%m/%y")
+
+
 class _Labels:
     """The words of the lists of offers, in the language of Home Assistant."""
 
@@ -182,7 +193,7 @@ class _Labels:
         """A supplier as the first list shows it."""
         name = self.name(suppliers, item)
         if item.ceased is not None:
-            name = self.text("supplier_ceased", name=name, date=item.ceased)
+            name = self.text("supplier_ceased", name=name, date=_short(item.ceased))
         return self.text(
             "supplier_counts", name=name, offers=item.offers, on_sale=item.on_sale
         )
@@ -192,31 +203,58 @@ class _Labels:
         if group.on_sale:
             text = self.text("group_on_sale", name=group.name)
         else:
-            text = self.text("group_withdrawn", name=group.name, date=group.last_seen)
+            text = self.text(
+                "group_withdrawn", name=group.name, date=_short(group.last_seen)
+            )
         if len(group.versions) > 1:
             text = self.text("group_versions", text=text, versions=len(group.versions))
         return text
 
-    def version(self, offer: ListedOffer) -> str:
-        """One version of an offer, as the third list shows it."""
+    def _traits(self, offer: ListedOffer, traits: tuple[str, ...]) -> list[str]:
+        """The words for the given traits of an offer, the default ones left out."""
+        words = []
+        for trait in traits:
+            if trait == "price_type":
+                words.append(self._word(f"price_{offer.price_type}"))
+            elif trait == "time_bands":
+                words.append(self._word(f"bands_{offer.time_bands}"))
+            elif trait == "residence" and offer.residence != "all":
+                words.append(self._word(f"residence_{offer.residence}"))
+            elif trait == "dual" and offer.dual:
+                words.append(self._word("dual_gas"))
+            elif trait == "status" and offer.status is Status.PARTIAL:
+                words.append(self._word("status_partial"))
+        return words
+
+    @staticmethod
+    def varying(group: OfferGroup) -> tuple[str, ...]:
+        """The traits that differ among the versions of an offer."""
+        return tuple(
+            trait
+            for trait in _TRAITS
+            if len({getattr(offer, trait) for offer in group.versions}) > 1
+        )
+
+    def common(self, group: OfferGroup) -> str:
+        """What all the versions of an offer share, for the text above the list."""
+        same = tuple(trait for trait in _TRAITS if trait not in self.varying(group))
+        return " · ".join(self._traits(group.versions[0], same)) or "—"
+
+    def version(self, offer: ListedOffer, varying: tuple[str, ...]) -> str:
+        """One version of an offer, as the third list shows it.
+
+        The period and the code come first, since they tell versions apart
+        (the code is what the bill prints); then only the traits that differ.
+        """
         if offer.on_sale:
-            period = self.text("version_on_sale", first=offer.first_seen)
+            period = self.text("version_on_sale", first=_short(offer.first_seen))
         else:
             period = self.text(
-                "version_withdrawn", first=offer.first_seen, last=offer.last_seen
+                "version_withdrawn",
+                first=_short(offer.first_seen),
+                last=_short(offer.last_seen),
             )
-        details = [
-            self._word(f"price_{offer.price_type}"),
-            self._word(f"bands_{offer.time_bands}"),
-        ]
-        if offer.residence != "all":
-            details.append(self._word(f"residence_{offer.residence}"))
-        if offer.dual:
-            details.append(self._word("dual_gas"))
-        if offer.status is Status.PARTIAL:
-            details.append(self._word("status_partial"))
-        # Versions can differ by code only: the code is what the bill prints.
-        return " · ".join([period, *details, offer.code])
+        return " · ".join([period, offer.code, *self._traits(offer, varying)])
 
 
 def _bullets(lines: tuple[str, ...] | list[str]) -> str:
@@ -592,6 +630,7 @@ class ElectrIthaConfigFlow(ConfigFlow, domain=DOMAIN):
                 step_id="offer_supplier",
                 data_schema=vol.Schema({}),
                 errors={"base": "offers_unavailable"},
+                description_placeholders={"updated": "—"},
             )
         # An empty form, after a failed download, only tries again.
         if user_input is not None and CONF_SUPPLIER in user_input:
@@ -611,7 +650,7 @@ class ElectrIthaConfigFlow(ConfigFlow, domain=DOMAIN):
             CONF_SUPPLIER,
             choices,
             errors=errors,
-            description_placeholders={"updated": suppliers.updated.isoformat()},
+            description_placeholders={"updated": _short(suppliers.updated)},
         )
 
     async def _supplier_offers(self) -> SupplierOffers | None:
@@ -642,6 +681,7 @@ class ElectrIthaConfigFlow(ConfigFlow, domain=DOMAIN):
                 step_id="offer_name",
                 data_schema=vol.Schema({}),
                 errors={"base": "offers_unavailable"},
+                description_placeholders={"supplier": self._supplier},
             )
         errors: dict[str, str] = {}
         # An empty form, after a failed download, only tries again.
@@ -685,7 +725,10 @@ class ElectrIthaConfigFlow(ConfigFlow, domain=DOMAIN):
                 errors["base"] = error
 
         labels = await self._labels_text()
-        choices = [(offer.code, labels.version(offer)) for offer in group.versions]
+        varying = labels.varying(group)
+        choices = [
+            (offer.code, labels.version(offer, varying)) for offer in group.versions
+        ]
         return self._choice_form(
             "offer_version",
             CONF_OFFER_VERSION,
@@ -695,6 +738,7 @@ class ElectrIthaConfigFlow(ConfigFlow, domain=DOMAIN):
                 "supplier": await self._supplier_name(),
                 "name": group.name,
                 "versions": str(len(group.versions)),
+                "common": labels.common(group),
             },
         )
 

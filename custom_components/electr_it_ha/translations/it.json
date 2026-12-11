@@ -42,7 +42,7 @@
       },
       "offer_version": {
         "title": "Versione dell'offerta",
-        "description": "{name} di {supplier} ha {versions} versioni sul Portale Offerte, ognuna con il suo codice. Scegli quella in vendita quando hai firmato il contratto, o quella con il codice stampato in bolletta: la schermata successiva ne mostra i prezzi da controllare.",
+        "description": "{name} di {supplier} ha {versions} versioni sul Portale Offerte, ognuna con il suo codice. Scegli quella in vendita quando hai firmato il contratto, o quella con il codice stampato in bolletta: la schermata successiva ne mostra i prezzi da controllare. Ogni riga mostra il periodo in vendita e il codice, poi solo ciò che la distingue; comune a tutte: {common}.",
         "data": {
           "offer_version": "Versione"
         }
@@ -347,10 +347,10 @@
         "supplier_no_label": "P.IVA {vat}",
         "supplier_ceased": "{name}, cessata il {date}",
         "group_on_sale": "{name} · in vendita",
-        "group_withdrawn": "{name} · ritirata, vista l'ultima volta il {date}",
+        "group_withdrawn": "{name} · fino al {date}",
         "group_versions": "{text} · {versions} versioni",
-        "version_on_sale": "Dal {first}, in vendita",
-        "version_withdrawn": "Dal {first} al {last}",
+        "version_on_sale": "{first} → in vendita",
+        "version_withdrawn": "{first} → {last}",
         "price_fixed": "prezzo fisso",
         "price_indexed": "prezzo indicizzato",
         "price_regulated": "prezzo regolato",
