@@ -27,7 +27,7 @@ A [Home Assistant](https://www.home-assistant.io/) integration that tells you wh
 - **Not applied yet:** discounts, optional green energy, time-limited prices, consumption tiers, Peak/Off-Peak bands.
 - The **excise allowance** for residents up to 3 kW follows the law (first 150 kWh per month exempt, reduced above the threshold) but has not been checked against a detailed bill yet.
 - **The PUN can be downloaded from GME with your own account.** GME's official API is free but personal: each user registers and gets their own credentials, which must not be shared. Without an account you can take the PUN from any entity you already have, or type it in.
-- **Your contract can be found by the offer code on your bill**, among the offers published on the ARERA Portale Offerte. The Portale does not say everything a bill does: always check the result against your bill. See [Finding the contract by offer code](#finding-the-contract-by-offer-code). If it is not there, an AI chat can write it from your bill: see [Writing the contract with an AI](#writing-the-contract-with-an-ai).
+- **Your contract can be found by the offer code on your bill**, among the offers published on the ARERA Portale Offerte, or picked from the list of suppliers and their offers. The Portale does not say everything a bill does: always check the result against your bill. See [Finding the contract by offer code](#finding-the-contract-by-offer-code) and [Picking the offer from the list](#picking-the-offer-from-the-list). If it is not there, an AI chat can write it from your bill: see [Writing the contract with an AI](#writing-the-contract-with-an-ai).
 - **Dispatching, capacity market and CDispD are downloaded for you**, with no account: Terna publishes the first two every quarter, ARERA the CDispD every month. See [Market values](#market-values).
 - Unofficial project, not affiliated with ARERA, GME, Acquirente Unico, Terna or any supplier.
 
@@ -43,7 +43,7 @@ A [Home Assistant](https://www.home-assistant.io/) integration that tells you wh
 - **PUN from GME**: with a GME account the monthly average PUN by band is downloaded from the official API, once for every supply, usually once a day
 - **Dispatching, capacity market and CDispD** as Terna and ARERA publish them, downloaded once a day with no account; the last copy is kept in your Home Assistant
 - **Official values**: the regulated and market values in force today, on five devices grouped like the sections of the bill, with their source, their period and the value before; for display only
-- **Any contract** that fits the model, found by the offer code printed on the bill or pasted as JSON, and validated on the spot; reconfigurable at any time without losing the month's counters
+- **Any contract** that fits the model, found by the offer code printed on the bill, picked from the list of the offers of the Portale Offerte, or pasted as JSON, and validated on the spot; reconfigurable at any time without losing the month's counters
 - English and Italian
 
 ## Sensors
@@ -122,7 +122,7 @@ Requires Home Assistant 2026.8.0 or later.
 
 A supply takes three screens:
 
-1. **Supply contract** — look up the offer code printed on your bill (see [Finding the contract by offer code](#finding-the-contract-by-offer-code)), or paste the contract as JSON (see [The contract](#the-contract), and [Writing the contract with an AI](#writing-the-contract-with-an-ai) to get it from your bill). Either way you see the JSON before going on: it is validated at once and every problem is listed.
+1. **Supply contract** — look up the offer code printed on your bill (see [Finding the contract by offer code](#finding-the-contract-by-offer-code)), pick the offer from the list (see [Picking the offer from the list](#picking-the-offer-from-the-list)), or paste the contract as JSON (see [The contract](#the-contract), and [Writing the contract with an AI](#writing-the-contract-with-an-ai) to get it from your bill). Either way you see the JSON before going on: it is validated at once and every problem is listed.
 2. **Supply and meters** — whether you are a resident, the committed power in kW, and one or more cumulative energy sensors that measure what you draw from the grid (kWh, Wh or MWh). Residence belongs to the supply, not to the offer: take it from the bill. It decides the excise allowance, which only residents up to 3 kW have (the first 150 kWh a month exempt, fewer above the threshold), and the fixed ASOS system charge, which only non-residents pay. If the offer found by code is for residents only, or for non-residents only, and the supply is of the other kind, the screen warns once: check the bill, and submit again to go on. **Billing** says how often the supplier bills and, every two months, which months go together (January–February or February–March): read the period on the bill. It only decides *Current bill* and *Last bill*; the monthly sensors stay monthly. Supplies set up before v0.2.0 are billed monthly until you choose otherwise with Reconfigure. While the official values are missing, a box checked by default adds them too, once the supply is created: they do not change its cost.
 3. **Market values** — only the ones your contract is priced with. For each, choose an entity or type a fixed number in €/kWh. An entity may report €/kWh or €/MWh. The PUN sensors of the GME account, if you added it, are already filled in. Dispatching, capacity market and CDispD can be left empty: the published values are used. This screen is skipped when the contract needs none.
 
@@ -156,6 +156,18 @@ The offers come from the open data of the Portale, which publishes every offer o
 - Prices per kWh and fees per year are summed whatever the Portale files them under, and the `notes` of the contract list the components they come from. Data the supplier sent wrong is passed on as it is.
 
 If the code is not found, the Portale never published that offer, or it left before the archive starts: paste the contract as JSON, or have an AI write it (see [Writing the contract with an AI](#writing-the-contract-with-an-ai)).
+
+### Picking the offer from the list
+
+When the bill is not at hand, choose **Pick the offer from the list**. Three lists follow, each with a search box: type part of a name to narrow it down.
+
+1. **The supplier.** Suppliers are listed by the domain of their website, as the Portale gives it, with how many offers they have and how many are on sale. When two suppliers share a domain, or the Portale gives none, the VAT number tells them apart: it is printed on your bill. A few suppliers with no website carry their name instead, and those known to have ceased say so.
+2. **The offer.** The offers of that supplier, on sale first, then the withdrawn ones from the most recent, with the last day they were seen.
+3. **The version.** Suppliers often publish an offer again under a new code, with other prices, and keep its name: the Portale counts hundreds of versions for some offers. Each version shows when it was on sale, the kind of price, the time bands, whether it is for residents or non-residents only, whether it is sold with gas, and its code. Pick the one that was on sale when you signed, or the one whose code is on your bill. With a single version this list is skipped.
+
+The contract of the version picked then fills the same screen as a code typed, with the same checks against your bill. Offers that cannot be converted to a contract are not listed.
+
+The list is kept by the same workflow as the offers, in the `offers/suppliers/` folder of the [`market-data`](https://github.com/giorgioparri/electr-it-ha/tree/market-data) branch: one file with the suppliers, a few tens of KB, and one per supplier with its offers, without contracts. The integration downloads the first and the one of the supplier you pick, only while you set up a supply.
 
 ### The contract
 

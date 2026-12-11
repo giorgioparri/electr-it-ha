@@ -27,7 +27,7 @@ Un'integrazione per [Home Assistant](https://www.home-assistant.io/) che ti dice
 - **Non ancora applicati:** sconti, energia verde opzionale, prezzi validi per un periodo, scaglioni di consumo, fasce Peak/Off-Peak.
 - La **franchigia delle accise** per i residenti fino a 3 kW segue la legge (primi 150 kWh al mese esenti, ridotti oltre la soglia) ma non è ancora stata verificata su una bolletta con il dettaglio.
 - **Il PUN si può scaricare dal GME con il tuo account.** Le API ufficiali del GME sono gratuite ma personali: ogni utente si registra e riceve le sue credenziali, che non vanno condivise. Senza account puoi prendere il PUN da qualsiasi entità che hai già, oppure scriverlo a mano.
-- **Il contratto si trova con il codice offerta della bolletta**, tra le offerte pubblicate sul Portale Offerte di ARERA. Il Portale non dice tutto quello che dice una bolletta: confronta sempre il risultato con la tua. Vedi [Trovare il contratto con il codice offerta](#trovare-il-contratto-con-il-codice-offerta). Se non c'è, può scriverlo un'AI a partire dalla bolletta: vedi [Scrivere il contratto con un'AI](#scrivere-il-contratto-con-unai).
+- **Il contratto si trova con il codice offerta della bolletta**, tra le offerte pubblicate sul Portale Offerte di ARERA, oppure scegliendo l'offerta dall'elenco dei venditori. Il Portale non dice tutto quello che dice una bolletta: confronta sempre il risultato con la tua. Vedi [Trovare il contratto con il codice offerta](#trovare-il-contratto-con-il-codice-offerta) e [Scegliere l'offerta dall'elenco](#scegliere-lofferta-dallelenco). Se non c'è, può scriverlo un'AI a partire dalla bolletta: vedi [Scrivere il contratto con un'AI](#scrivere-il-contratto-con-unai).
 - **Dispacciamento, capacity market e CDispD vengono scaricati per te**, senza account: Terna pubblica i primi due ogni trimestre, ARERA il CDispD ogni mese. Vedi [Valori di mercato](#valori-di-mercato).
 - Progetto non ufficiale, non affiliato ad ARERA, GME, Acquirente Unico, Terna né ad alcun venditore.
 
@@ -43,7 +43,7 @@ Un'integrazione per [Home Assistant](https://www.home-assistant.io/) che ti dice
 - **PUN dal GME**: con un account GME la media mensile del PUN per fascia viene scaricata dalle API ufficiali, una volta per tutte le forniture, di solito una volta al giorno
 - **Dispacciamento, capacity market e CDispD** come li pubblicano Terna e ARERA, scaricati una volta al giorno senza account; l'ultima copia resta nel tuo Home Assistant
 - **Valori ufficiali**: i valori regolati e di mercato in vigore oggi, su cinque dispositivi raggruppati come le sezioni della bolletta, con la fonte, il periodo e il valore precedente; solo da vedere
-- **Qualsiasi contratto** che rientri nel modello, trovato con il codice offerta stampato in bolletta oppure incollato in JSON, e validato subito; riconfigurabile in ogni momento senza perdere i contatori del mese
+- **Qualsiasi contratto** che rientri nel modello, trovato con il codice offerta stampato in bolletta, scelto dall'elenco delle offerte del Portale Offerte oppure incollato in JSON, e validato subito; riconfigurabile in ogni momento senza perdere i contatori del mese
 - Italiano e inglese
 
 ## Sensori
@@ -122,7 +122,7 @@ Richiede Home Assistant 2026.8.0 o successivo.
 
 Una fornitura richiede tre schermate:
 
-1. **Contratto di fornitura**: cerca il codice offerta stampato in bolletta (vedi [Trovare il contratto con il codice offerta](#trovare-il-contratto-con-il-codice-offerta)), oppure incolla il contratto in JSON (vedi [Il contratto](#il-contratto), e [Scrivere il contratto con un'AI](#scrivere-il-contratto-con-unai) per ricavarlo dalla bolletta). In entrambi i casi vedi il JSON prima di andare avanti: viene validato subito e ogni problema è elencato.
+1. **Contratto di fornitura**: cerca il codice offerta stampato in bolletta (vedi [Trovare il contratto con il codice offerta](#trovare-il-contratto-con-il-codice-offerta)), scegli l'offerta dall'elenco (vedi [Scegliere l'offerta dall'elenco](#scegliere-lofferta-dallelenco)), oppure incolla il contratto in JSON (vedi [Il contratto](#il-contratto), e [Scrivere il contratto con un'AI](#scrivere-il-contratto-con-unai) per ricavarlo dalla bolletta). In entrambi i casi vedi il JSON prima di andare avanti: viene validato subito e ogni problema è elencato.
 2. **Fornitura e contatori**: se sei residente, la potenza impegnata in kW, e uno o più sensori di energia cumulativi che misurano il prelievo dalla rete (kWh, Wh o MWh). La residenza è un dato della fornitura, non dell'offerta: prendila dalla bolletta. Decide la franchigia delle accise, che hanno solo i residenti fino a 3 kW (primi 150 kWh al mese esenti, meno oltre la soglia), e la quota fissa ASOS degli oneri di sistema, che pagano solo i non residenti. Se l'offerta trovata con il codice è riservata ai residenti o ai non residenti e la fornitura è dell'altro tipo, la schermata avvisa una volta: controlla la bolletta e invia di nuovo per proseguire. **Fatturazione** dice ogni quanto fattura il venditore e, se bimestrale, quali mesi stanno insieme (gennaio–febbraio o febbraio–marzo): guarda il periodo in bolletta. Decide solo *Bolletta in corso* e *Ultima bolletta*; i sensori mensili restano mensili. Le forniture configurate prima della v0.2.0 sono mensili finché non scegli altro con Riconfigura. Finché i valori ufficiali mancano, una casella attiva di default li aggiunge insieme alla fornitura: non cambiano il suo costo.
 3. **Valori di mercato**: solo quelli da cui dipende il prezzo del tuo contratto. Per ciascuno scegli un'entità oppure scrivi un valore fisso in €/kWh. Un'entità può essere in €/kWh o in €/MWh. Se hai aggiunto l'account GME, i suoi sensori del PUN sono già indicati. Dispacciamento, capacity market e CDispD si possono lasciare vuoti: si usano i valori pubblicati. La schermata viene saltata se il contratto non ne richiede.
 
@@ -156,6 +156,18 @@ Le offerte arrivano dagli open data del Portale, che pubblica ogni giorno un fil
 - I prezzi per kWh e le quote annue vengono sommati qualunque sia la voce sotto cui il Portale li riporta, e le `notes` del contratto elencano le componenti da cui vengono. I dati inviati sbagliati dal venditore restano come sono.
 
 Se il codice non si trova, il Portale non ha mai pubblicato quell'offerta, oppure è uscita prima dell'inizio dell'archivio: incolla il contratto in JSON, oppure fallo scrivere a un'AI (vedi [Scrivere il contratto con un'AI](#scrivere-il-contratto-con-unai)).
+
+### Scegliere l'offerta dall'elenco
+
+Se non hai la bolletta sotto mano, scegli **Scegli l'offerta dall'elenco**. Seguono tre elenchi, ognuno con una casella di ricerca: scrivi una parte del nome per restringerlo.
+
+1. **Il venditore.** I venditori sono elencati con il dominio del loro sito, come lo indica il Portale, con quante offerte hanno e quante sono in vendita. Quando due venditori hanno lo stesso dominio, o il Portale non ne indica nessuno, li distingue la partita IVA, che è stampata in bolletta. Alcuni venditori senza sito compaiono con il loro nome, e quelli che risultano cessati lo dicono.
+2. **L'offerta.** Le offerte di quel venditore, prima quelle in vendita, poi quelle ritirate dalla più recente, con l'ultimo giorno in cui sono state viste.
+3. **La versione.** Spesso i venditori ripubblicano un'offerta con un codice nuovo e altri prezzi, mantenendo il nome: per alcune offerte il Portale conta centinaia di versioni. Ogni versione mostra quando è stata in vendita, il tipo di prezzo, le fasce, se è solo per residenti o non residenti, se è venduta con il gas, e il suo codice. Scegli quella in vendita quando hai firmato, o quella con il codice stampato in bolletta. Se la versione è una sola, questo elenco si salta.
+
+Il contratto della versione scelta riempie poi la stessa schermata di un codice digitato, con gli stessi controlli da fare sulla bolletta. Le offerte che non si possono convertire in un contratto non sono elencate.
+
+L'elenco è tenuto dallo stesso workflow delle offerte, nella cartella `offers/suppliers/` del branch [`market-data`](https://github.com/giorgioparri/electr-it-ha/tree/market-data): un file con i venditori, qualche decina di KB, e uno per ogni venditore con le sue offerte, senza contratti. L'integrazione scarica il primo e quello del venditore che scegli, solo mentre configuri una fornitura.
 
 ### Il contratto
 
