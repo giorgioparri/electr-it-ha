@@ -28,7 +28,7 @@ body:
             I have checked, via HACS' 3-dot menu → "Update Information" on this
             integration, that I am running the **latest** released version.
           required: true
-        - label: I have read the integration's README before opening this issue.
+        - label: I have read the integration's README and documentation before opening this issue.
           required: true
         - label: >-
             I have checked existing issues (including closed ones) to make sure

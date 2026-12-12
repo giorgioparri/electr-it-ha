@@ -1,15 +1,15 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""The AI prompt of the README, and the contracts an AI writes with it.
+"""The AI prompt of the documentation, and the contracts an AI writes with it.
 
 Run as a script:
 
-    python3 tests/test_prompt.py                     check the prompt in both READMEs
+    python3 tests/test_prompt.py                     check the prompt in both DOCS
     python3 tests/test_prompt.py ajo answer.json     compare an AI answer with a bill
     python3 tests/test_prompt.py enel answer.json
     python3 tests/test_prompt.py sen answer.json
 
-The prompt sits between the markers below, in a fenced block, in README.md and
-README.it.md. Its contract model must be a valid contract, name every field
+The prompt sits between the markers below, in a fenced block, in DOCS.md and
+DOCS.it.md. Its contract model must be a valid contract, name every field
 and every allowed value of the schema, and be the same in both languages but
 for its placeholders, so the prompt cannot drift from engine.contract.
 
@@ -46,7 +46,7 @@ from engine.contract import (
 from test_bills import AJO_CONTRACT, ENEL_CONTRACT, SEN_CONTRACT
 
 ROOT = Path(__file__).parents[1]
-READMES = (ROOT / "README.md", ROOT / "README.it.md")
+DOCS = (ROOT / "DOCS.md", ROOT / "DOCS.it.md")
 START = "<!-- ai-prompt:start -->"
 END = "<!-- ai-prompt:end -->"
 
@@ -73,7 +73,7 @@ ENUMS: tuple[type[StrEnum], ...] = (
 )
 BILLS = {"ajo": AJO_CONTRACT, "enel": ENEL_CONTRACT, "sen": SEN_CONTRACT}
 NOT_COMPARED = ("supplier", "offer_name", "offer_code", "discounts", "notes")
-# Placeholders of the model, written in the language of each README.
+# Placeholders of the model, written in the language of each document.
 TRANSLATED = ("supplier", "offer_name")
 
 _failures: list[str] = []
@@ -88,9 +88,9 @@ def check(case: str, what: str, ok: bool, detail: str = "") -> None:
         _failures.append(f"{case}: {what}")
 
 
-def prompt_of(readme: Path) -> str | None:
+def prompt_of(doc: Path) -> str | None:
     """Return the fenced block between the markers, or None."""
-    text = readme.read_text(encoding="utf-8")
+    text = doc.read_text(encoding="utf-8")
     if text.count(START) != 1 or text.count(END) != 1:
         return None
     section = text.split(START, 1)[1].split(END, 1)[0]
@@ -109,10 +109,10 @@ def model_of(prompt: str) -> dict[str, Any] | None:
         return None
 
 
-def check_readme(readme: Path) -> dict[str, Any] | None:
-    """Check the prompt of one README; return its model."""
-    case = readme.name
-    prompt = prompt_of(readme)
+def check_doc(doc: Path) -> dict[str, Any] | None:
+    """Check the prompt of one document; return its model."""
+    case = doc.name
+    prompt = prompt_of(doc)
     check(case, "one prompt between the markers, in a fenced block", prompt is not None)
     if prompt is None:
         return None
@@ -141,14 +141,14 @@ def check_readme(readme: Path) -> dict[str, Any] | None:
 
 
 def check_prompts() -> None:
-    """Check both READMEs, then that they carry the same model."""
-    models = [check_readme(readme) for readme in READMES]
+    """Check both documents, then that they carry the same model."""
+    models = [check_doc(doc) for doc in DOCS]
     if all(model is not None for model in models):
         english, italian = (
             {key: value for key, value in model.items() if key not in TRANSLATED}
             for model in models
         )
-        check("README", "same model in English and Italian", english == italian)
+        check("DOCS", "same model in English and Italian", english == italian)
 
 
 def compared(contract: Contract) -> dict[str, Any]:

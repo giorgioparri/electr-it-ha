@@ -19,7 +19,7 @@ body:
             capitare che la mia issue venga chiusa rapidamente se mancano
             informazioni essenziali (nessuna descrizione, nessun caso d'uso, ecc.).
           required: true
-        - label: Ho letto il README dell'integrazione e questa richiesta non è già coperta.
+        - label: Ho letto il README e la documentazione dell'integrazione e questa richiesta non è già coperta.
           required: true
         - label: >-
             Ho controllato le issue esistenti (comprese quelle chiuse) per
