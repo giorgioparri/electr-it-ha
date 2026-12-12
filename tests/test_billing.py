@@ -16,14 +16,19 @@ sys.path.insert(
 
 from engine.bands import Band
 from engine.billing import (
+    DEFAULT_KEEP_MONTHS,
+    MAX_KEEP_MONTHS,
+    MIN_KEEP_MONTHS,
     Billing,
     ClosedMonth,
     ContractRef,
     PeriodBill,
+    keep_months,
     period_bill,
     period_of,
     previous_period,
     remember,
+    trimmed,
 )
 from engine.calculator import Bill, Category, Line, Unit
 from engine.contract import Contract
@@ -335,14 +340,24 @@ def test_period_bill() -> None:
     check("a period bill", isinstance(one, PeriodBill), True)
 
 
+def months_from(first: date, count: int) -> list[date]:
+    """`count` consecutive months starting from `first`."""
+    return [
+        date(
+            first.year + (first.month - 1 + n) // 12, (first.month - 1 + n) % 12 + 1, 1
+        )
+        for n in range(count)
+    ]
+
+
 def test_remember() -> None:
-    """The last three months billed are kept, one bill per month."""
+    """The months billed are kept, one bill per month, up to `keep` months."""
     history: tuple[ClosedMonth, ...] = ()
     for number in (8, 9, 10, 11):
-        history = remember(history, billed(month(2026, number)))
+        history = remember(history, billed(month(2026, number)), keep=3)
     check("three kept", [c.energy.month.month for c in history], [9, 10, 11])
     again = ClosedMonth.failed(MonthEnergy.empty(month(2026, 10)), "redone")
-    history = remember(history, again)
+    history = remember(history, again, keep=3)
     check(
         "a month billed again replaces it",
         [c.problem for c in history],
@@ -351,6 +366,64 @@ def test_remember() -> None:
     history = remember((), billed(month(2026, 11)))
     history = remember(history, billed(month(2026, 9)))
     check("kept in month order", [c.energy.month.month for c in history], [9, 11])
+
+    history = ()
+    for first in months_from(month(2025, 1), 30):
+        history = remember(history, billed(first))
+    check("two years by default", len(history), 24)
+    check("the oldest of two years", history[0].energy.month, month(2025, 7))
+    check("the newest", history[-1].energy.month, month(2027, 6))
+
+    # Calendar months, not bills: a month the supply was not billed counts.
+    gap = (billed(month(2025, 1)),)
+    check(
+        "a year back is out of 12 months",
+        [c.energy.month for c in remember(gap, billed(month(2026, 1)), keep=12)],
+        [month(2026, 1)],
+    )
+    check(
+        "a year back is in 13 months",
+        [c.energy.month for c in remember(gap, billed(month(2026, 1)), keep=13)],
+        [month(2025, 1), month(2026, 1)],
+    )
+    check(
+        "an older month billed late does not push out newer ones",
+        [
+            c.energy.month
+            for c in remember(
+                (billed(month(2026, 6)),), billed(month(2025, 1)), keep=12
+            )
+        ],
+        [month(2026, 6)],
+    )
+
+
+def test_trimmed() -> None:
+    """Fewer months chosen: the oldest go, counted from the newest kept."""
+    history: tuple[ClosedMonth, ...] = ()
+    for first in months_from(month(2025, 1), 24):
+        history = remember(history, billed(first))
+    shorter = trimmed(history, 12)
+    check("twelve left", len(shorter), 12)
+    check("the oldest left", shorter[0].energy.month, month(2026, 1))
+    check("the newest left", shorter[-1].energy.month, month(2026, 12))
+    check("more months than kept: unchanged", trimmed(history, 36), history)
+    check("nothing kept", trimmed((), 12), ())
+
+
+def test_keep_months() -> None:
+    """How many months to keep, as the configuration stores it."""
+    check(
+        "limits", (MIN_KEEP_MONTHS, DEFAULT_KEEP_MONTHS, MAX_KEEP_MONTHS), (12, 24, 120)
+    )
+    check("not set: two years", keep_months(None), 24)
+    check("not a number: two years", keep_months("many"), 24)
+    check("a number", keep_months(36), 36)
+    check("as the number selector stores it", keep_months(36.0), 36)
+    check("less than a year", keep_months(6), 12)
+    check("a year", keep_months(12), 12)
+    check("ten years", keep_months(120), 120)
+    check("more than ten years", keep_months(500), 120)
 
 
 def main() -> int:
@@ -364,6 +437,8 @@ def main() -> int:
         test_periods,
         test_period_bill,
         test_remember,
+        test_trimmed,
+        test_keep_months,
     ):
         test()
     if _failures:

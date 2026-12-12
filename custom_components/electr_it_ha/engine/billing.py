@@ -7,7 +7,9 @@ section of the bill (engine.calculator.Category), every line of the bill, the
 contract it was billed with and the market values used. They are saved as
 computed, never computed again: the market values of a past month may no
 longer be at hand, and the regulated tables may change. A month that could
-not be billed keeps the reason instead. The last few months are kept.
+not be billed keeps the reason instead. The supply chooses how many months
+are kept: two years unless set otherwise, never less than one year, which is
+what a comparison with other offers needs.
 
 A supply is billed every month or every two months. A billing period of two
 months is the sum of the bills of its months, as computed month by month: VAT
@@ -221,9 +223,12 @@ class ClosedMonth:
         )
 
 
-# How many months that ended are kept: enough for the running period and the
-# one before it, also while the month that just ended waits for its values.
-KEEP_MONTHS = 3
+# How many calendar months that ended are kept. The minimum covers a year,
+# which also leaves room for the running period and the one before it while
+# the month that just ended waits for its values.
+MIN_KEEP_MONTHS = 12
+DEFAULT_KEEP_MONTHS = 24
+MAX_KEEP_MONTHS = 120
 
 _ZERO = Decimal(0)
 
@@ -319,11 +324,33 @@ def period_bill(
     return PeriodBill(tuple(months), taxable, vat, sections)
 
 
-def remember(
-    history: Sequence[ClosedMonth], closed: ClosedMonth, keep: int = KEEP_MONTHS
+def keep_months(value: Any) -> int:
+    """Read how many months to keep; missing or not a number means the default."""
+    if isinstance(value, bool) or not isinstance(value, int | float):
+        return DEFAULT_KEEP_MONTHS
+    return max(MIN_KEEP_MONTHS, min(MAX_KEEP_MONTHS, int(value)))
+
+
+def trimmed(
+    history: Sequence[ClosedMonth], keep: int = DEFAULT_KEEP_MONTHS
 ) -> tuple[ClosedMonth, ...]:
-    """Add a month that ended to the history, keeping the last `keep` months."""
+    """Keep the months within `keep` calendar months of the newest, in order.
+
+    A month the supply was not billed counts: after a gap fewer bills stay.
+    """
+    ordered = sorted(history, key=lambda bill: bill.energy.month)
+    if not ordered:
+        return ()
+    oldest = _shift(ordered[-1].energy.month, 1 - keep)
+    return tuple(bill for bill in ordered if bill.energy.month >= oldest)
+
+
+def remember(
+    history: Sequence[ClosedMonth],
+    closed: ClosedMonth,
+    keep: int = DEFAULT_KEEP_MONTHS,
+) -> tuple[ClosedMonth, ...]:
+    """Add a month that ended to the history, keeping `keep` calendar months."""
     by_month = {bill.energy.month: bill for bill in history}
     by_month[closed.energy.month] = closed
-    ordered = sorted(by_month.values(), key=lambda bill: bill.energy.month)
-    return tuple(ordered[-keep:])
+    return trimmed(list(by_month.values()), keep)
