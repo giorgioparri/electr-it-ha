@@ -365,5 +365,30 @@
         "status_partial": "da completare"
       }
     }
+  },
+  "exceptions": {
+    "not_a_supply": {
+      "message": "Il dispositivo non è una fornitura di electrITHA, oppure la fornitura non è caricata. Scegli il dispositivo di una fornitura, che porta il nome del suo contratto."
+    }
+  },
+  "services": {
+    "get_bills": {
+      "name": "Leggi le bollette",
+      "description": "Restituisce i mesi conservati dalla fornitura, dal più vecchio, poi il mese in corso fino a ora: contratto, consumi per fascia, totali, voci, valori di mercato e tutte le righe della bolletta.",
+      "fields": {
+        "device_id": {
+          "name": "Fornitura",
+          "description": "Il dispositivo della fornitura."
+        },
+        "from": {
+          "name": "Dal",
+          "description": "Primo mese da restituire: un giorno qualsiasi del mese. Se vuoto, tutti i mesi conservati."
+        },
+        "to": {
+          "name": "Al",
+          "description": "Ultimo mese da restituire: un giorno qualsiasi del mese. Se vuoto, fino al mese in corso."
+        }
+      }
+    }
   }
 }

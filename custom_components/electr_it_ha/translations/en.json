@@ -365,5 +365,30 @@
         "status_partial": "to be completed"
       }
     }
+  },
+  "exceptions": {
+    "not_a_supply": {
+      "message": "The device is not an electrITHA supply, or the supply is not loaded. Choose the device of a supply, named after its contract."
+    }
+  },
+  "services": {
+    "get_bills": {
+      "name": "Get bills",
+      "description": "Returns the months the supply keeps, oldest first, then the running month so far: contract, energy by band, totals, sections, market values and every line of the bill.",
+      "fields": {
+        "device_id": {
+          "name": "Supply",
+          "description": "The device of the supply."
+        },
+        "from": {
+          "name": "From",
+          "description": "First month to return: any day of it. All the months kept if empty."
+        },
+        "to": {
+          "name": "To",
+          "description": "Last month to return: any day of it. Up to the running month if empty."
+        }
+      }
+    }
   }
 }
