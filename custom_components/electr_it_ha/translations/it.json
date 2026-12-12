@@ -68,6 +68,7 @@
           "resident": "Residente",
           "power_kw": "Potenza impegnata",
           "billing": "Fatturazione",
+          "keep_months": "Mesi di bollette da conservare",
           "meters": "Contatori di prelievo dalla rete",
           "add_official_values": "Aggiungi anche i valori ufficiali"
         },
@@ -75,6 +76,7 @@
           "resident": "Decide la franchigia delle accise (residenti fino a 3 kW) e la quota fissa degli oneri di sistema (non residenti). È un dato della fornitura, scritto in bolletta, non dell'offerta.",
           "power_kw": "La potenza impegnata del contratto, in kW.",
           "billing": "Ogni quanto fattura il venditore, e quali mesi stanno insieme: guarda il periodo in bolletta. Decide solo i sensori Bolletta in corso e Ultima bolletta.",
+          "keep_months": "Quanti mesi di bollette chiuse conservare, con righe, contratto e valori di mercato: almeno un anno, due se non scegli. Abbassarlo cancella subito i mesi più vecchi.",
           "meters": "Uno o più sensori di energia cumulativi che misurano il prelievo dalla rete. I loro incrementi vengono sommati.",
           "add_official_values": "Crea i dispositivi con i valori ARERA, del Portale Offerte e di Terna in vigore oggi, per vederli e tenerne la storia. Servono solo a mostrarli: il calcolo usa comunque i valori che il tuo contratto richiede, che tu li crei o no, e anche se poi ne disattivi alcuni."
         }
@@ -361,6 +363,31 @@
         "residence_non_resident": "solo non residenti",
         "dual_gas": "con il gas",
         "status_partial": "da completare"
+      }
+    }
+  },
+  "exceptions": {
+    "not_a_supply": {
+      "message": "Il dispositivo non è una fornitura di electrITHA, oppure la fornitura non è caricata. Scegli il dispositivo di una fornitura, che porta il nome del suo contratto."
+    }
+  },
+  "services": {
+    "get_bills": {
+      "name": "Leggi le bollette",
+      "description": "Restituisce i mesi conservati dalla fornitura, dal più vecchio, poi il mese in corso fino a ora: contratto, consumi per fascia, totali, voci, valori di mercato e tutte le righe della bolletta.",
+      "fields": {
+        "device_id": {
+          "name": "Fornitura",
+          "description": "Il dispositivo della fornitura."
+        },
+        "from": {
+          "name": "Dal",
+          "description": "Primo mese da restituire: un giorno qualsiasi del mese. Se vuoto, tutti i mesi conservati."
+        },
+        "to": {
+          "name": "Al",
+          "description": "Ultimo mese da restituire: un giorno qualsiasi del mese. Se vuoto, fino al mese in corso."
+        }
       }
     }
   }

@@ -1,0 +1,15 @@
+get_bills:
+  fields:
+    device_id:
+      required: true
+      selector:
+        device:
+          integration: electr_it_ha
+    from:
+      required: false
+      selector:
+        date:
+    to:
+      required: false
+      selector:
+        date:

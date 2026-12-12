@@ -68,6 +68,7 @@ from homeassistant.util.unit_conversion import EnergyConverter
 
 from .const import (
     ATTR_MONTH,
+    CONF_KEEP_MONTHS,
     CONF_METERS,
     CONF_POWER_KW,
     CONF_RESIDENT,
@@ -84,6 +85,7 @@ from .engine.billing import (
     ClosedMonth,
     ContractRef,
     PeriodBill,
+    keep_months,
     period_bill,
     remember,
 )
@@ -122,7 +124,12 @@ type ElectrIthaConfigEntry = ConfigEntry[ElectrIthaCoordinator]
 
 @dataclass(frozen=True, slots=True)
 class ElectrIthaData:
-    """What the sensors show. A None value has its reason in `problems`."""
+    """What the sensors show. A None value has its reason in `problems`.
+
+    `bills` holds the months kept, oldest first, then the running month so far.
+    `billing` is how the running period is billed, `last_billing` the last one:
+    they differ after a change of contract.
+    """
 
     moment: datetime
     band: Band
@@ -133,10 +140,12 @@ class ElectrIthaData:
     closed_month: ClosedMonth | None
     pending_month: date | None
     billing: Billing
+    last_billing: Billing
     current_bill: PeriodBill
     last_bill: PeriodBill
     estimated: bool
     problems: tuple[str, ...]
+    bills: tuple[ClosedMonth, ...]
 
 
 class ElectrIthaCoordinator(DataUpdateCoordinator[ElectrIthaData]):
@@ -165,6 +174,7 @@ class ElectrIthaCoordinator(DataUpdateCoordinator[ElectrIthaData]):
             power_kw=Decimal(str(entry.data[CONF_POWER_KW])),
         )
         self._meters: list[str] = list(entry.data[CONF_METERS])
+        self._keep = keep_months(entry.data.get(CONF_KEEP_MONTHS))
         self._regulated = regulated
         self._published = published
         self._store: Store[dict[str, Any]] = Store(
@@ -214,7 +224,10 @@ class ElectrIthaCoordinator(DataUpdateCoordinator[ElectrIthaData]):
             if months is None and saved.get(_CLOSED_MONTH):
                 months = [saved[_CLOSED_MONTH]]
             for month in months or ():
-                self._history = remember(self._history, ClosedMonth.from_dict(month))
+                # Fewer months chosen: the older ones go now.
+                self._history = remember(
+                    self._history, ClosedMonth.from_dict(month), self._keep
+                )
         self._counters.keep_meters(self._meters)
         now = dt_util.now()
         self._roll(now)
@@ -324,7 +337,9 @@ class ElectrIthaCoordinator(DataUpdateCoordinator[ElectrIthaData]):
                 f"{ended.month:%Y-%m}",
                 estimated_from.isoformat(),
             )
-        self._history = remember(self._history, self._close(ended, term, values, rates))
+        self._history = remember(
+            self._history, self._close(ended, term, values, rates), self._keep
+        )
         self._store.async_delay_save(self._data_to_save, SAVE_DELAY_SECONDS)
 
     def _rates(self, term: Term, until: date) -> tuple[tuple[Rate, ...], date | None]:
@@ -527,6 +542,7 @@ class ElectrIthaCoordinator(DataUpdateCoordinator[ElectrIthaData]):
         else:
             running = ClosedMonth.failed(energy, "; ".join(problems), reference)
         bills = (*self._history, running)
+        last_period = self.timeline.previous_period(energy.month)
 
         return ElectrIthaData(
             moment=now,
@@ -538,12 +554,14 @@ class ElectrIthaCoordinator(DataUpdateCoordinator[ElectrIthaData]):
             closed_month=self._closed_month(),
             pending_month=None if pending is None else pending.month,
             billing=term.billing,
+            last_billing=self._term(last_period[0]).billing,
             current_bill=period_bill(
                 self.timeline.period(energy.month), bills, until=energy.month
             ),
-            last_bill=period_bill(self.timeline.previous_period(energy.month), bills),
+            last_bill=period_bill(last_period, bills),
             estimated=(bool(term.market) or bool(provisional) or regulated_estimated),
             problems=tuple(problems),
+            bills=bills,
         )
 
     def _data_to_save(self) -> dict[str, Any]:

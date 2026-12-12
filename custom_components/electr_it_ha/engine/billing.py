@@ -7,7 +7,9 @@ section of the bill (engine.calculator.Category), every line of the bill, the
 contract it was billed with and the market values used. They are saved as
 computed, never computed again: the market values of a past month may no
 longer be at hand, and the regulated tables may change. A month that could
-not be billed keeps the reason instead. The last few months are kept.
+not be billed keeps the reason instead. The supply chooses how many months
+are kept: two years unless set otherwise, never less than one year, which is
+what a comparison with other offers needs.
 
 A supply is billed every month or every two months. A billing period of two
 months is the sum of the bills of its months, as computed month by month: VAT
@@ -25,6 +27,7 @@ from decimal import Decimal
 from enum import StrEnum
 from typing import Any, Self
 
+from .bands import Band
 from .calculator import Bill, Category, Line, Unit
 from .contract import Contract
 from .counters import MonthEnergy
@@ -221,9 +224,12 @@ class ClosedMonth:
         )
 
 
-# How many months that ended are kept: enough for the running period and the
-# one before it, also while the month that just ended waits for its values.
-KEEP_MONTHS = 3
+# How many calendar months that ended are kept. The minimum covers a year,
+# which also leaves room for the running period and the one before it while
+# the month that just ended waits for its values.
+MIN_KEEP_MONTHS = 12
+DEFAULT_KEEP_MONTHS = 24
+MAX_KEEP_MONTHS = 120
 
 _ZERO = Decimal(0)
 
@@ -319,11 +325,113 @@ def period_bill(
     return PeriodBill(tuple(months), taxable, vat, sections)
 
 
-def remember(
-    history: Sequence[ClosedMonth], closed: ClosedMonth, keep: int = KEEP_MONTHS
+def keep_months(value: Any) -> int:
+    """Read how many months to keep; missing or not a number means the default."""
+    if isinstance(value, bool) or not isinstance(value, int | float):
+        return DEFAULT_KEEP_MONTHS
+    return max(MIN_KEEP_MONTHS, min(MAX_KEEP_MONTHS, int(value)))
+
+
+def trimmed(
+    history: Sequence[ClosedMonth], keep: int = DEFAULT_KEEP_MONTHS
 ) -> tuple[ClosedMonth, ...]:
-    """Add a month that ended to the history, keeping the last `keep` months."""
+    """Keep the months within `keep` calendar months of the newest, in order.
+
+    A month the supply was not billed counts: after a gap fewer bills stay.
+    """
+    ordered = sorted(history, key=lambda bill: bill.energy.month)
+    if not ordered:
+        return ()
+    oldest = _shift(ordered[-1].energy.month, 1 - keep)
+    return tuple(bill for bill in ordered if bill.energy.month >= oldest)
+
+
+def remember(
+    history: Sequence[ClosedMonth],
+    closed: ClosedMonth,
+    keep: int = DEFAULT_KEEP_MONTHS,
+) -> tuple[ClosedMonth, ...]:
+    """Add a month that ended to the history, keeping `keep` calendar months."""
     by_month = {bill.energy.month: bill for bill in history}
     by_month[closed.energy.month] = closed
-    ordered = sorted(by_month.values(), key=lambda bill: bill.energy.month)
-    return tuple(ordered[-keep:])
+    return trimmed(list(by_month.values()), keep)
+
+
+def _number(value: Decimal | None, digits: int) -> float | None:
+    """Round a Decimal to a plain number, keeping None."""
+    return None if value is None else round(float(value), digits)
+
+
+def _line_report(line: Line) -> dict[str, Any]:
+    """Return a line of the bill as plain values."""
+    return {
+        "code": line.code,
+        "category": line.category.value,
+        "start": line.start.isoformat(),
+        "end": line.end.isoformat(),
+        "quantity": _number(line.quantity, 3),
+        "unit": line.unit.value,
+        "unit_price": _number(line.unit_price, 6),
+        "amount": _number(line.amount, 2),
+        "vat": _number(line.vat, 2),
+    }
+
+
+def report(month: ClosedMonth, running: bool = False) -> dict[str, Any]:
+    """Return a month as plain, JSON-ready values: what get_bills answers.
+
+    Amounts in EUR to the cent, energy in kWh, market values and unit prices
+    in their own unit to six decimals. What is not known is None: how a month
+    closed up to v0.4.0 was billed, the detail of a month that failed.
+    """
+    contract = month.contract
+    energy = month.energy
+    status = "running" if running else "failed" if month.problem else "billed"
+    return {
+        "month": f"{energy.month:%Y-%m}",
+        "status": status,
+        "problem": month.problem,
+        "supplier": None if contract is None else contract.supplier,
+        "offer_name": None if contract is None else contract.offer_name,
+        "offer_code": None if contract is None else contract.offer_code,
+        "energy": {
+            "total": _number(energy.total, 3),
+            **{band.value: _number(energy.kwh[band], 3) for band in Band},
+        },
+        "taxable": _number(month.taxable, 2),
+        "vat": _number(month.vat, 2),
+        "total": _number(month.total, 2),
+        "sections": (
+            None
+            if month.sections is None
+            else {
+                category.value: _number(month.section(category), 2)
+                for category in Category
+            }
+        ),
+        "market": (
+            None
+            if month.market is None
+            else {name: _number(value, 6) for name, value in month.market.items()}
+        ),
+        "lines": (
+            None
+            if month.lines is None
+            else [_line_report(line) for line in month.lines]
+        ),
+        "warnings": list(month.warnings),
+    }
+
+
+def select_months(
+    bills: Iterable[ClosedMonth], first: date | None = None, last: date | None = None
+) -> tuple[ClosedMonth, ...]:
+    """Return the months from the month of `first` to the month of `last`."""
+    start = None if first is None else first.replace(day=1)
+    end = None if last is None else last.replace(day=1)
+    return tuple(
+        bill
+        for bill in bills
+        if (start is None or bill.energy.month >= start)
+        and (end is None or bill.energy.month <= end)
+    )

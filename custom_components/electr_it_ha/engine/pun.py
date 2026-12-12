@@ -7,13 +7,18 @@ The monthly value of a band is the simple mean of the prices of its slots,
 rounded to the cent of EUR/MWh, half up. F23 is the mean over the F2 and F3
 slots together, F0 the mean over every slot of the month.
 
+The averages of the months that ended are kept for two years: a comparison
+with other offers needs the PUN of every band, also of the bands the
+contract of the supply does not use.
+
 Pure Python: no Home Assistant imports are allowed in this package.
 """
 
-from collections.abc import Iterable
+from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass
 from datetime import UTC, date, datetime, timedelta
 from decimal import ROUND_HALF_UP, Decimal
+from typing import Any, Self
 
 from .bands import ITALY, Band, band_at
 from .market import PUN_PREFIX
@@ -21,6 +26,10 @@ from .market import PUN_PREFIX
 _CENT = Decimal("0.01")
 _MWH_TO_KWH = Decimal(1000)
 _SLOT_MINUTES = (15, 60)
+_AVERAGES = ("f0", "f1", "f2", "f3", "f23")
+
+# How many calendar months of averages are kept.
+PUN_KEEP_MONTHS = 24
 
 
 class PunError(ValueError):
@@ -45,10 +54,34 @@ class PunAverages:
         """True when every slot of the month has a price."""
         return self.slots == self.expected
 
+    def to_dict(self) -> dict[str, Any]:
+        """Return a JSON-serializable dict, averages as text."""
+        data: dict[str, Any] = {"month": self.month.isoformat()}
+        for band in _AVERAGES:
+            average = getattr(self, band)
+            data[band] = None if average is None else str(average)
+        data["slots"] = self.slots
+        data["expected"] = self.expected
+        return data
+
+    @classmethod
+    def from_dict(cls, data: Mapping[str, Any]) -> Self:
+        """Rebuild the averages from `to_dict` output."""
+        bands = {
+            band: None if data.get(band) is None else Decimal(data[band])
+            for band in _AVERAGES
+        }
+        return cls(
+            month=date.fromisoformat(data["month"]),
+            slots=int(data["slots"]),
+            expected=int(data["expected"]),
+            **bands,
+        )
+
     def market_values(self) -> dict[str, Decimal]:
         """Return the known averages as market values in EUR/kWh."""
         values: dict[str, Decimal] = {}
-        for band in ("f0", "f1", "f2", "f3", "f23"):
+        for band in _AVERAGES:
             average = getattr(self, band)
             if average is not None:
                 values[f"{PUN_PREFIX}{band}"] = average / _MWH_TO_KWH
@@ -139,3 +172,18 @@ def monthly_averages(
         slots=len(seen),
         expected=slots_in_month(month, minutes),
     )
+
+
+def remember_averages(
+    history: Sequence[PunAverages],
+    averages: PunAverages,
+    keep: int = PUN_KEEP_MONTHS,
+) -> tuple[PunAverages, ...]:
+    """Add the averages of a month, keeping `keep` calendar months of them."""
+    by_month = {item.month: item for item in history}
+    by_month[averages.month] = averages
+    ordered = sorted(by_month.values(), key=lambda item: item.month)
+    newest = ordered[-1].month
+    index = newest.year * 12 + newest.month - keep
+    oldest = date(index // 12, index % 12 + 1, 1)
+    return tuple(item for item in ordered if item.month >= oldest)

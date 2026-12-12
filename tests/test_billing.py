@@ -16,14 +16,21 @@ sys.path.insert(
 
 from engine.bands import Band
 from engine.billing import (
+    DEFAULT_KEEP_MONTHS,
+    MAX_KEEP_MONTHS,
+    MIN_KEEP_MONTHS,
     Billing,
     ClosedMonth,
     ContractRef,
     PeriodBill,
+    keep_months,
     period_bill,
     period_of,
     previous_period,
     remember,
+    report,
+    select_months,
+    trimmed,
 )
 from engine.calculator import Bill, Category, Line, Unit
 from engine.contract import Contract
@@ -335,14 +342,24 @@ def test_period_bill() -> None:
     check("a period bill", isinstance(one, PeriodBill), True)
 
 
+def months_from(first: date, count: int) -> list[date]:
+    """`count` consecutive months starting from `first`."""
+    return [
+        date(
+            first.year + (first.month - 1 + n) // 12, (first.month - 1 + n) % 12 + 1, 1
+        )
+        for n in range(count)
+    ]
+
+
 def test_remember() -> None:
-    """The last three months billed are kept, one bill per month."""
+    """The months billed are kept, one bill per month, up to `keep` months."""
     history: tuple[ClosedMonth, ...] = ()
     for number in (8, 9, 10, 11):
-        history = remember(history, billed(month(2026, number)))
+        history = remember(history, billed(month(2026, number)), keep=3)
     check("three kept", [c.energy.month.month for c in history], [9, 10, 11])
     again = ClosedMonth.failed(MonthEnergy.empty(month(2026, 10)), "redone")
-    history = remember(history, again)
+    history = remember(history, again, keep=3)
     check(
         "a month billed again replaces it",
         [c.problem for c in history],
@@ -351,6 +368,172 @@ def test_remember() -> None:
     history = remember((), billed(month(2026, 11)))
     history = remember(history, billed(month(2026, 9)))
     check("kept in month order", [c.energy.month.month for c in history], [9, 11])
+
+    history = ()
+    for first in months_from(month(2025, 1), 30):
+        history = remember(history, billed(first))
+    check("two years by default", len(history), 24)
+    check("the oldest of two years", history[0].energy.month, month(2025, 7))
+    check("the newest", history[-1].energy.month, month(2027, 6))
+
+    # Calendar months, not bills: a month the supply was not billed counts.
+    gap = (billed(month(2025, 1)),)
+    check(
+        "a year back is out of 12 months",
+        [c.energy.month for c in remember(gap, billed(month(2026, 1)), keep=12)],
+        [month(2026, 1)],
+    )
+    check(
+        "a year back is in 13 months",
+        [c.energy.month for c in remember(gap, billed(month(2026, 1)), keep=13)],
+        [month(2025, 1), month(2026, 1)],
+    )
+    check(
+        "an older month billed late does not push out newer ones",
+        [
+            c.energy.month
+            for c in remember(
+                (billed(month(2026, 6)),), billed(month(2025, 1)), keep=12
+            )
+        ],
+        [month(2026, 6)],
+    )
+
+
+def test_trimmed() -> None:
+    """Fewer months chosen: the oldest go, counted from the newest kept."""
+    history: tuple[ClosedMonth, ...] = ()
+    for first in months_from(month(2025, 1), 24):
+        history = remember(history, billed(first))
+    shorter = trimmed(history, 12)
+    check("twelve left", len(shorter), 12)
+    check("the oldest left", shorter[0].energy.month, month(2026, 1))
+    check("the newest left", shorter[-1].energy.month, month(2026, 12))
+    check("more months than kept: unchanged", trimmed(history, 36), history)
+    check("nothing kept", trimmed((), 12), ())
+
+
+def test_keep_months() -> None:
+    """How many months to keep, as the configuration stores it."""
+    check(
+        "limits", (MIN_KEEP_MONTHS, DEFAULT_KEEP_MONTHS, MAX_KEEP_MONTHS), (12, 24, 120)
+    )
+    check("not set: two years", keep_months(None), 24)
+    check("not a number: two years", keep_months("many"), 24)
+    check("a number", keep_months(36), 36)
+    check("as the number selector stores it", keep_months(36.0), 36)
+    check("less than a year", keep_months(6), 12)
+    check("a year", keep_months(12), 12)
+    check("ten years", keep_months(120), 120)
+    check("more than ten years", keep_months(500), 120)
+
+
+def test_report() -> None:
+    """A month as the get_bills action returns it: plain numbers, JSON-ready."""
+    data = report(detailed())
+    lines = data.pop("lines")
+    check(
+        "a month billed",
+        data,
+        {
+            "month": "2026-10",
+            "status": "billed",
+            "problem": None,
+            "supplier": "Enel Energia",
+            "offer_name": "Flex",
+            "offer_code": "ENEL_FLEX_01",
+            "energy": {"total": 300.5, "f1": 100.5, "f2": 80.0, "f3": 120.0},
+            "taxable": 42.05,
+            "vat": 4.21,
+            "total": 46.26,
+            "sections": {
+                "sale_energy": 17.34,
+                "sale_fixed": 7.5,
+                "network": 5.49,
+                "system_charges": 9.45,
+                "excise": 2.27,
+            },
+            "market": {
+                "pun_f1": 0.123456,
+                "pun_f2": 0.111,
+                "pun_f3": 0.098765,
+                "cdispd": 0.0123,
+            },
+            "warnings": ["discounts are not applied: Welcome"],
+        },
+    )
+    check("every line", len(lines), 7)
+    check(
+        "a line",
+        lines[0],
+        {
+            "code": "index_f1",
+            "category": "sale_energy",
+            "start": "2026-10-01",
+            "end": "2026-10-31",
+            "quantity": 1.0,
+            "unit": "month",
+            "unit_price": 12.34,
+            "amount": 12.34,
+            "vat": 1.23,
+        },
+    )
+    check("JSON-ready", json.loads(json.dumps(report(detailed()))), report(detailed()))
+    check("the running month", report(detailed(), running=True)["status"], "running")
+
+    failed = report(ClosedMonth.failed(ENERGY, "no PUN", ContractRef.of(CONTRACT)))
+    check(
+        "a month that failed",
+        {key: failed[key] for key in ("status", "problem", "offer_code", "total")},
+        {
+            "status": "failed",
+            "problem": "no PUN",
+            "offer_code": "ENEL_FLEX_01",
+            "total": None,
+        },
+    )
+    check(
+        "a month that failed: no detail",
+        (failed["sections"], failed["market"], failed["lines"]),
+        (None, None, None),
+    )
+    check("a month that failed: its energy", failed["energy"]["total"], 300.5)
+
+    old = report(ClosedMonth.billed(ENERGY, BILL))
+    check(
+        "a month of v0.4.0: how it was billed is unknown",
+        (old["supplier"], old["offer_code"], old["market"], old["warnings"]),
+        (None, None, None, []),
+    )
+    old_saved = {
+        key: value
+        for key, value in detailed().to_dict().items()
+        if key in ("energy", "taxable", "vat", "sections", "problem")
+    }
+    check(
+        "a month of v0.4.0: no lines, totals kept",
+        (
+            report(ClosedMonth.from_dict(old_saved))["lines"],
+            report(ClosedMonth.from_dict(old_saved))["total"],
+        ),
+        (None, 46.26),
+    )
+
+
+def test_select_months() -> None:
+    """The months asked for, by any day of the first and of the last."""
+    bills = tuple(billed(month(2026, number)) for number in (8, 9, 10, 11))
+
+    def months(*args: date | None) -> list[int]:
+        return [bill.energy.month.month for bill in select_months(bills, *args)]
+
+    check("all", months(), [8, 9, 10, 11])
+    check("from", months(date(2026, 9, 15)), [9, 10, 11])
+    check("to", months(None, date(2026, 9, 3)), [8, 9])
+    check("from and to", months(date(2026, 9, 30), date(2026, 10, 1)), [9, 10])
+    check("one month", months(date(2026, 10, 7), date(2026, 10, 20)), [10])
+    check("none", months(date(2027, 1, 1)), [])
+    check("the wrong way round", months(date(2026, 11, 1), date(2026, 8, 1)), [])
 
 
 def main() -> int:
@@ -364,6 +547,10 @@ def main() -> int:
         test_periods,
         test_period_bill,
         test_remember,
+        test_trimmed,
+        test_keep_months,
+        test_report,
+        test_select_months,
     ):
         test()
     if _failures:
