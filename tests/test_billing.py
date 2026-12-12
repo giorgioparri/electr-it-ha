@@ -28,6 +28,8 @@ from engine.billing import (
     period_of,
     previous_period,
     remember,
+    report,
+    select_months,
     trimmed,
 )
 from engine.calculator import Bill, Category, Line, Unit
@@ -426,6 +428,114 @@ def test_keep_months() -> None:
     check("more than ten years", keep_months(500), 120)
 
 
+def test_report() -> None:
+    """A month as the get_bills action returns it: plain numbers, JSON-ready."""
+    data = report(detailed())
+    lines = data.pop("lines")
+    check(
+        "a month billed",
+        data,
+        {
+            "month": "2026-10",
+            "status": "billed",
+            "problem": None,
+            "supplier": "Enel Energia",
+            "offer_name": "Flex",
+            "offer_code": "ENEL_FLEX_01",
+            "energy": {"total": 300.5, "f1": 100.5, "f2": 80.0, "f3": 120.0},
+            "taxable": 42.05,
+            "vat": 4.21,
+            "total": 46.26,
+            "sections": {
+                "sale_energy": 17.34,
+                "sale_fixed": 7.5,
+                "network": 5.49,
+                "system_charges": 9.45,
+                "excise": 2.27,
+            },
+            "market": {
+                "pun_f1": 0.123456,
+                "pun_f2": 0.111,
+                "pun_f3": 0.098765,
+                "cdispd": 0.0123,
+            },
+            "warnings": ["discounts are not applied: Welcome"],
+        },
+    )
+    check("every line", len(lines), 7)
+    check(
+        "a line",
+        lines[0],
+        {
+            "code": "index_f1",
+            "category": "sale_energy",
+            "start": "2026-10-01",
+            "end": "2026-10-31",
+            "quantity": 1.0,
+            "unit": "month",
+            "unit_price": 12.34,
+            "amount": 12.34,
+            "vat": 1.23,
+        },
+    )
+    check("JSON-ready", json.loads(json.dumps(report(detailed()))), report(detailed()))
+    check("the running month", report(detailed(), running=True)["status"], "running")
+
+    failed = report(ClosedMonth.failed(ENERGY, "no PUN", ContractRef.of(CONTRACT)))
+    check(
+        "a month that failed",
+        {key: failed[key] for key in ("status", "problem", "offer_code", "total")},
+        {
+            "status": "failed",
+            "problem": "no PUN",
+            "offer_code": "ENEL_FLEX_01",
+            "total": None,
+        },
+    )
+    check(
+        "a month that failed: no detail",
+        (failed["sections"], failed["market"], failed["lines"]),
+        (None, None, None),
+    )
+    check("a month that failed: its energy", failed["energy"]["total"], 300.5)
+
+    old = report(ClosedMonth.billed(ENERGY, BILL))
+    check(
+        "a month of v0.4.0: how it was billed is unknown",
+        (old["supplier"], old["offer_code"], old["market"], old["warnings"]),
+        (None, None, None, []),
+    )
+    old_saved = {
+        key: value
+        for key, value in detailed().to_dict().items()
+        if key in ("energy", "taxable", "vat", "sections", "problem")
+    }
+    check(
+        "a month of v0.4.0: no lines, totals kept",
+        (
+            report(ClosedMonth.from_dict(old_saved))["lines"],
+            report(ClosedMonth.from_dict(old_saved))["total"],
+        ),
+        (None, 46.26),
+    )
+
+
+def test_select_months() -> None:
+    """The months asked for, by any day of the first and of the last."""
+    bills = tuple(billed(month(2026, number)) for number in (8, 9, 10, 11))
+
+    def months(*args: date | None) -> list[int]:
+        return [bill.energy.month.month for bill in select_months(bills, *args)]
+
+    check("all", months(), [8, 9, 10, 11])
+    check("from", months(date(2026, 9, 15)), [9, 10, 11])
+    check("to", months(None, date(2026, 9, 3)), [8, 9])
+    check("from and to", months(date(2026, 9, 30), date(2026, 10, 1)), [9, 10])
+    check("one month", months(date(2026, 10, 7), date(2026, 10, 20)), [10])
+    check("none", months(date(2027, 1, 1)), [])
+    check("the wrong way round", months(date(2026, 11, 1), date(2026, 8, 1)), [])
+
+
 def main() -> int:
     """Run every case and report."""
     for test in (
@@ -439,6 +549,8 @@ def main() -> int:
         test_remember,
         test_trimmed,
         test_keep_months,
+        test_report,
+        test_select_months,
     ):
         test()
     if _failures:
