@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.5.0]
+
+### Changed
+
+- Each month billed now keeps the contract it was billed with (supplier, offer name and code), every line of its bill and the market values it was priced with, as they were when the month was closed: they are never computed again. Months closed before this version keep their totals and sections only. Nothing to do, and installing 0.4.0 again still works: it ignores what it does not know.
+
 ## [0.4.0] - 2026-12-11
 
 ### Added
@@ -78,6 +84,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - English and Italian.
 
 [Unreleased]: https://github.com/giorgioparri/electr-it-ha/compare/v0.4.0...HEAD
+[0.5.0]: https://github.com/giorgioparri/electr-it-ha/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/giorgioparri/electr-it-ha/compare/v0.3.1...v0.4.0
 [0.3.1]: https://github.com/giorgioparri/electr-it-ha/compare/v0.3.0...v0.3.1
 [0.3.0]: https://github.com/giorgioparri/electr-it-ha/compare/v0.2.0...v0.3.0
