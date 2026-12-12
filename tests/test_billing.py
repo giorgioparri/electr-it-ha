@@ -5,6 +5,7 @@ Run as a script: python3 tests/test_billing.py
 """
 
 import json
+import math
 import sys
 from datetime import date
 from decimal import Decimal
@@ -26,6 +27,7 @@ from engine.billing import (
     keep_months,
     period_bill,
     period_of,
+    plain_number,
     previous_period,
     remember,
     report,
@@ -520,6 +522,37 @@ def test_report() -> None:
     )
 
 
+def test_plain_number() -> None:
+    """Rounded for display, never a zero with a minus sign."""
+    check("rounded", plain_number(D("0.1234567"), 6), 0.123457)
+    check("negative", plain_number(D("-1.005"), 2), -1.0)
+    check("unknown", plain_number(None, 2), None)
+    for what, value in (
+        ("zero kWh at a negative price", D(0) * D(-1)),
+        ("a negative amount rounded to zero", D("-0.001")),
+    ):
+        number = plain_number(value, 2)
+        check(f"{what}: zero", number, 0.0)
+        check(f"{what}: no minus sign", math.copysign(1, number or 0.0), 1.0)
+    negative = Line(
+        "index_f3",
+        Category.SALE_ENERGY,
+        OCTOBER,
+        date(2026, 10, 31),
+        D(0),
+        Unit.KWH,
+        D(-1),
+        D("-0.00"),
+        D("-0.00"),
+    )
+    lines = report(ClosedMonth.billed(ENERGY, Bill((negative,))))["lines"]
+    check(
+        "a line of 0 kWh at a negative price",
+        json.dumps({key: lines[0][key] for key in ("unit_price", "amount", "vat")}),
+        '{"unit_price": -1.0, "amount": 0.0, "vat": 0.0}',
+    )
+
+
 def test_select_months() -> None:
     """The months asked for, by any day of the first and of the last."""
     bills = tuple(billed(month(2026, number)) for number in (8, 9, 10, 11))
@@ -550,6 +583,7 @@ def main() -> int:
         test_trimmed,
         test_keep_months,
         test_report,
+        test_plain_number,
         test_select_months,
     ):
         test()
