@@ -18,6 +18,7 @@ from engine.bands import Band
 from engine.billing import (
     Billing,
     ClosedMonth,
+    ContractRef,
     PeriodBill,
     period_bill,
     period_of,
@@ -25,6 +26,7 @@ from engine.billing import (
     remember,
 )
 from engine.calculator import Bill, Category, Line, Unit
+from engine.contract import Contract
 from engine.counters import MonthEnergy
 
 D = Decimal
@@ -89,6 +91,69 @@ def test_billed() -> None:
         closed.taxable,
     )
     check("section()", closed.section(Category.NETWORK), D("5.49"))
+    check("every line", closed.lines, BILL.lines)
+    check("no warnings", closed.warnings, ())
+    check("contract not given", closed.contract, None)
+    check("market values not given", closed.market, None)
+
+
+CONTRACT = Contract.from_dict(
+    {
+        "schema_version": 1,
+        "supplier": "Enel Energia",
+        "offer_name": "Flex",
+        "offer_code": "ENEL_FLEX_01",
+        "price_type": "indexed",
+        "time_bands": "f1_f2_f3",
+        "index": {"name": "pun_index_gme", "period": "monthly", "coefficient": 1},
+        "dispatching": {
+            "mode": "cdispd",
+            "fixed_value": None,
+            "capacity_market": False,
+        },
+    }
+)
+MARKET = {
+    "pun_f1": D("0.123456"),
+    "pun_f2": D("0.111"),
+    "pun_f3": D("0.098765"),
+    "cdispd": D("0.0123"),
+}
+WARNED = Bill(BILL.lines, ("discounts are not applied: Welcome",))
+
+
+def detailed() -> ClosedMonth:
+    """A month billed with its contract, market values and warnings."""
+    return ClosedMonth.billed(ENERGY, WARNED, ContractRef.of(CONTRACT), MARKET)
+
+
+def test_details() -> None:
+    """A billed month keeps how it was billed: contract, values, lines."""
+    closed = detailed()
+    check("supplier", closed.contract.supplier, "Enel Energia")
+    check("offer code", closed.contract.offer_code, "ENEL_FLEX_01")
+    check("offer name", closed.contract.offer_name, "Flex")
+    check("market values", dict(closed.market), MARKET)
+    check("lines", closed.lines, BILL.lines)
+    check("warnings", closed.warnings, ("discounts are not applied: Welcome",))
+    check("totals unchanged", closed.total, D("46.26"))
+    bare = ContractRef.of(
+        Contract.from_dict(
+            {**CONTRACT.to_dict(), "offer_code": None, "offer_name": None}
+        )
+    )
+    check(
+        "a contract pasted without code",
+        (bare.supplier, bare.offer_code, bare.offer_name),
+        ("Enel Energia", None, None),
+    )
+    failed = ClosedMonth.failed(ENERGY, "no PUN", ContractRef.of(CONTRACT))
+    check(
+        "a month that failed keeps its contract",
+        failed.contract,
+        ContractRef.of(CONTRACT),
+    )
+    check("a month that failed has no lines", failed.lines, None)
 
 
 def test_failed() -> None:
@@ -104,18 +169,44 @@ def test_failed() -> None:
 
 def test_round_trip() -> None:
     """Saved to disk as JSON and read back, nothing changes."""
-    for closed in (
-        ClosedMonth.billed(ENERGY, BILL),
-        ClosedMonth.failed(ENERGY, "no PUN"),
+    for what, closed in (
+        ("billed", ClosedMonth.billed(ENERGY, BILL)),
+        ("failed", ClosedMonth.failed(ENERGY, "no PUN")),
+        ("detailed", detailed()),
+        (
+            "failed with contract",
+            ClosedMonth.failed(ENERGY, "no PUN", ContractRef.of(CONTRACT)),
+        ),
     ):
         text = json.dumps(closed.to_dict())
-        check(
-            f"read back ({closed.problem or 'billed'})",
-            ClosedMonth.from_dict(json.loads(text)),
-            closed,
-        )
-    data = ClosedMonth.billed(ENERGY, BILL).to_dict()
+        check(f"read back ({what})", ClosedMonth.from_dict(json.loads(text)), closed)
+    data = detailed().to_dict()
     check("amounts as strings", data["sections"]["network"], "5.49")
+    check("market values as strings", data["market"]["pun_f1"], "0.123456")
+    check(
+        "a line as saved",
+        data["lines"][0],
+        {
+            "code": "index_f1",
+            "category": "sale_energy",
+            "start": "2026-10-01",
+            "end": "2026-10-31",
+            "quantity": "1",
+            "unit": "month",
+            "unit_price": "12.34",
+            "amount": "12.34",
+            "vat": "1.23",
+        },
+    )
+    check(
+        "contract as saved",
+        data["contract"],
+        {
+            "supplier": "Enel Energia",
+            "offer_code": "ENEL_FLEX_01",
+            "offer_name": "Flex",
+        },
+    )
 
 
 def test_saved_by_older_versions() -> None:
@@ -137,6 +228,25 @@ def test_saved_by_older_versions() -> None:
         "a section of a later version is ignored",
         ClosedMonth.from_dict(newer),
         ClosedMonth.billed(ENERGY, BILL),
+    )
+    # v0.2.0 to v0.4.0 saved the sections, not the lines nor how they billed.
+    v040 = {
+        key: value
+        for key, value in detailed().to_dict().items()
+        if key in ("energy", "taxable", "vat", "sections", "problem")
+    }
+    closed = ClosedMonth.from_dict(v040)
+    check("v0.4.0: sections kept", closed.section(Category.NETWORK), D("5.49"))
+    check("v0.4.0: lines unknown", closed.lines, None)
+    check("v0.4.0: contract unknown", closed.contract, None)
+    check("v0.4.0: market values unknown", closed.market, None)
+    check("v0.4.0: no warnings", closed.warnings, ())
+    later = detailed().to_dict()
+    later["lines"] = [*later["lines"], {**later["lines"][0], "category": "later"}]
+    check(
+        "a line of a later version: lines unknown, totals kept",
+        (ClosedMonth.from_dict(later).lines, ClosedMonth.from_dict(later).total),
+        (None, D("46.26")),
     )
 
 
@@ -247,6 +357,7 @@ def main() -> int:
     """Run every case and report."""
     for test in (
         test_billed,
+        test_details,
         test_failed,
         test_round_trip,
         test_saved_by_older_versions,

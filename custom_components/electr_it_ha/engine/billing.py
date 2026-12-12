@@ -2,9 +2,12 @@
 """The bill of a month that ended, and of a billing period.
 
 At the month change the coordinator bills the month that just ended and keeps
-the result: the energy by band, the taxable amount, VAT and the subtotal of
-each section of the bill (engine.calculator.Category). A month that could not
-be billed keeps the reason instead. The last few months are kept.
+the result: the energy by band, the taxable amount, VAT, the subtotal of each
+section of the bill (engine.calculator.Category), every line of the bill, the
+contract it was billed with and the market values used. They are saved as
+computed, never computed again: the market values of a past month may no
+longer be at hand, and the regulated tables may change. A month that could
+not be billed keeps the reason instead. The last few months are kept.
 
 A supply is billed every month or every two months. A billing period of two
 months is the sum of the bills of its months, as computed month by month: VAT
@@ -22,8 +25,76 @@ from decimal import Decimal
 from enum import StrEnum
 from typing import Any, Self
 
-from .calculator import Bill, Category
+from .calculator import Bill, Category, Line, Unit
+from .contract import Contract
 from .counters import MonthEnergy
+
+
+@dataclass(frozen=True, slots=True)
+class ContractRef:
+    """Which contract a month was billed with: enough to find it again."""
+
+    supplier: str
+    offer_code: str | None
+    offer_name: str | None
+
+    @classmethod
+    def of(cls, contract: Contract) -> Self:
+        """Refer to `contract`."""
+        return cls(contract.supplier, contract.offer_code, contract.offer_name)
+
+    def to_dict(self) -> dict[str, Any]:
+        """Return a JSON-serializable dict."""
+        return {
+            "supplier": self.supplier,
+            "offer_code": self.offer_code,
+            "offer_name": self.offer_name,
+        }
+
+    @classmethod
+    def from_dict(cls, data: Mapping[str, Any]) -> Self:
+        """Rebuild a reference from `to_dict` output."""
+        return cls(data["supplier"], data.get("offer_code"), data.get("offer_name"))
+
+
+def _line_to_dict(line: Line) -> dict[str, Any]:
+    """Return a line of the bill as a JSON-serializable dict."""
+    return {
+        "code": line.code,
+        "category": line.category.value,
+        "start": line.start.isoformat(),
+        "end": line.end.isoformat(),
+        "quantity": str(line.quantity),
+        "unit": line.unit.value,
+        "unit_price": str(line.unit_price),
+        "amount": str(line.amount),
+        "vat": str(line.vat),
+    }
+
+
+def _line_from_dict(data: Mapping[str, Any]) -> Line:
+    """Rebuild a line; raise ValueError when a later version wrote it."""
+    return Line(
+        data["code"],
+        Category(data["category"]),
+        date.fromisoformat(data["start"]),
+        date.fromisoformat(data["end"]),
+        Decimal(data["quantity"]),
+        Unit(data["unit"]),
+        Decimal(data["unit_price"]),
+        Decimal(data["amount"]),
+        Decimal(data["vat"]),
+    )
+
+
+def _lines_from_list(saved: Any) -> tuple[Line, ...] | None:
+    """Rebuild the lines, or None when any of them cannot be read."""
+    if not isinstance(saved, list):
+        return None
+    try:
+        return tuple(_line_from_dict(item) for item in saved)
+    except KeyError, TypeError, ValueError, ArithmeticError:
+        return None
 
 
 @dataclass(frozen=True, slots=True)
@@ -31,7 +102,10 @@ class ClosedMonth:
     """The bill of a month that ended, as computed when it was closed.
 
     `sections` is None for a month that could not be billed, and for a month
-    saved by v0.1.0, which kept the totals only.
+    saved by v0.1.0, which kept the totals only. `lines`, `contract` and
+    `market` are None when not known: months saved up to v0.4.0 have none of
+    them, and a month that could not be billed has no lines. `market` holds
+    the market values used, by name (engine.market), in EUR/kWh.
     """
 
     energy: MonthEnergy
@@ -39,17 +113,39 @@ class ClosedMonth:
     vat: Decimal | None
     sections: Mapping[Category, Decimal] | None = None
     problem: str | None = None
+    contract: ContractRef | None = None
+    lines: tuple[Line, ...] | None = None
+    market: Mapping[str, Decimal] | None = None
+    warnings: tuple[str, ...] = ()
 
     @classmethod
-    def billed(cls, energy: MonthEnergy, bill: Bill) -> Self:
-        """Keep the totals and the section subtotals of a bill."""
+    def billed(
+        cls,
+        energy: MonthEnergy,
+        bill: Bill,
+        contract: ContractRef | None = None,
+        market: Mapping[str, Decimal] | None = None,
+    ) -> Self:
+        """Keep a bill whole: totals, section subtotals, lines and warnings."""
         sections = {category: bill.subtotal(category) for category in Category}
-        return cls(energy, bill.taxable, bill.vat, sections)
+        return cls(
+            energy,
+            bill.taxable,
+            bill.vat,
+            sections,
+            None,
+            contract,
+            bill.lines,
+            None if market is None else dict(market),
+            bill.warnings,
+        )
 
     @classmethod
-    def failed(cls, energy: MonthEnergy, problem: str) -> Self:
+    def failed(
+        cls, energy: MonthEnergy, problem: str, contract: ContractRef | None = None
+    ) -> Self:
         """A month that could not be billed, and why."""
-        return cls(energy, None, None, None, problem)
+        return cls(energy, None, None, None, problem, contract)
 
     @property
     def total(self) -> Decimal | None:
@@ -79,11 +175,23 @@ class ClosedMonth:
                 }
             ),
             "problem": self.problem,
+            "contract": None if self.contract is None else self.contract.to_dict(),
+            "lines": (
+                None
+                if self.lines is None
+                else [_line_to_dict(line) for line in self.lines]
+            ),
+            "market": (
+                None
+                if self.market is None
+                else {name: str(value) for name, value in self.market.items()}
+            ),
+            "warnings": list(self.warnings),
         }
 
     @classmethod
     def from_dict(cls, data: Mapping[str, Any]) -> Self:
-        """Rebuild a closed month from `to_dict` output, or from v0.1.0's."""
+        """Rebuild a closed month from `to_dict` output, or an older version's."""
         taxable, vat = data.get("taxable"), data.get("vat")
         saved = data.get("sections")
         sections = None
@@ -94,12 +202,22 @@ class ClosedMonth:
                 for name, amount in saved.items()
                 if name in known
             }
+        contract = data.get("contract")
+        market = data.get("market")
         return cls(
             MonthEnergy.from_dict(data["energy"]),
             None if taxable is None else Decimal(taxable),
             None if vat is None else Decimal(vat),
             sections,
             data.get("problem"),
+            ContractRef.from_dict(contract) if isinstance(contract, Mapping) else None,
+            _lines_from_list(data.get("lines")),
+            (
+                {name: Decimal(value) for name, value in market.items()}
+                if isinstance(market, Mapping)
+                else None
+            ),
+            tuple(data.get("warnings") or ()),
         )
 
 
