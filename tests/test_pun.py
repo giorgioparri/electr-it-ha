@@ -4,6 +4,7 @@
 Every price here is synthetic: no GME data is stored in the repository.
 """
 
+import json
 import sys
 from collections.abc import Callable
 from datetime import date, datetime, timedelta
@@ -18,9 +19,11 @@ from engine.bands import ITALY, Band, band_at
 from engine.contract import Contract
 from engine.market import build_market
 from engine.pun import (
+    PUN_KEEP_MONTHS,
     PunAverages,
     PunError,
     monthly_averages,
+    remember_averages,
     slot_start,
     slots_in_day,
     slots_in_month,
@@ -272,6 +275,84 @@ def test_market_values() -> None:
     )
 
 
+def averages(month: date, f1: str = "100.00", slots: int = 720) -> PunAverages:
+    """Averages of a month, complete unless `slots` says otherwise."""
+    return PunAverages(
+        month=month,
+        f0=D("150.00"),
+        f1=D(f1),
+        f2=D("160.00"),
+        f3=D("140.00"),
+        f23=D("150.00"),
+        slots=slots,
+        expected=720,
+    )
+
+
+def first_days(first: date, count: int) -> list[date]:
+    """`count` consecutive months starting from `first`."""
+    return [
+        date(
+            first.year + (first.month - 1 + n) // 12, (first.month - 1 + n) % 12 + 1, 1
+        )
+        for n in range(count)
+    ]
+
+
+def test_saved_averages() -> None:
+    """The averages of a month are saved as text and read back the same."""
+    whole = averages(NOVEMBER)
+    data = whole.to_dict()
+    check(
+        "as saved",
+        data,
+        {
+            "month": "2026-11-01",
+            "f0": "150.00",
+            "f1": "100.00",
+            "f2": "160.00",
+            "f3": "140.00",
+            "f23": "150.00",
+            "slots": 720,
+            "expected": 720,
+        },
+    )
+    check("read back", PunAverages.from_dict(json.loads(json.dumps(data))), whole)
+    empty = monthly_averages(OCTOBER, [])
+    check("a band with no price", empty.to_dict()["f1"], None)
+    check("read back with no price", PunAverages.from_dict(empty.to_dict()), empty)
+
+
+def test_remember_averages() -> None:
+    """The GME account keeps the averages of two years of months."""
+    check("two years", PUN_KEEP_MONTHS, 24)
+    history: tuple[PunAverages, ...] = ()
+    for first in first_days(date(2025, 1, 1), 30):
+        history = remember_averages(history, averages(first))
+    check("24 months kept", len(history), 24)
+    check("the oldest", history[0].month, date(2025, 7, 1))
+    check("the newest", history[-1].month, date(2027, 6, 1))
+    again = remember_averages(history, averages(date(2027, 6, 1), f1="99.00"))
+    check("a month again replaces it", (len(again), again[-1].f1), (24, D("99.00")))
+    check(
+        "kept in month order",
+        [a.month for a in remember_averages((averages(NOVEMBER),), averages(OCTOBER))],
+        [OCTOBER, NOVEMBER],
+    )
+    check(
+        "calendar months, not averages",
+        [
+            a.month
+            for a in remember_averages(
+                (averages(date(2024, 11, 1)),), averages(NOVEMBER)
+            )
+        ],
+        [NOVEMBER],
+    )
+    partial = remember_averages((), averages(NOVEMBER, slots=700))
+    check("a month left incomplete says so", partial[0].complete, False)
+
+
 def main() -> int:
     """Run every case and report."""
     for test in (
@@ -281,6 +362,8 @@ def main() -> int:
         test_partial_month,
         test_errors,
         test_market_values,
+        test_saved_averages,
+        test_remember_averages,
     ):
         test()
     if _failures:
