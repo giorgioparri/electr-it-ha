@@ -122,6 +122,35 @@
       "official_values": {
         "title": "Valori ufficiali",
         "description": "Aggiunge cinque dispositivi, uno per sezione della bolletta, con i valori ARERA, del Portale Offerte e di Terna in vigore oggi, la loro fonte, le date e il valore precedente.\n\nServono solo a mostrarli: il costo di ogni fornitura è calcolato con i valori che il contratto della stessa richiede. Che tu li aggiunga o no, e anche se poi ne disattivi alcuni, il calcolo non cambierà.\n\nI sensori che riguardano poche forniture o cambiano poco (servizio di tutela, quota dei non residenti, UC3 e UC6) partono disattivati: se ti servono, attivali dalla pagina del dispositivo."
+      },
+      "reconfigure": {
+        "title": "Riconfigura la fornitura",
+        "description": "Cambio programmato: {change}",
+        "menu_options": {
+          "correct_contract": "Correggi il contratto in vigore",
+          "supply_settings": "Fornitura e contatori",
+          "schedule_change": "Programma un cambio di contratto",
+          "edit_change": "Modifica il cambio programmato",
+          "cancel_change": "Annulla il cambio programmato"
+        }
+      },
+      "change_month": {
+        "title": "Nuovo contratto: decorrenza",
+        "description": "Il mese da cui vale il nuovo contratto, come indicato dal nuovo venditore o dalla lettera di variazione dell'offerta: un cambio di venditore decorre sempre dal primo del mese. Fino ad allora il costo è calcolato con il contratto in vigore, da allora con quello nuovo, senza fare altro. Il primo mese possibile è {earliest}: un mese già fatturato non viene mai rifatturato.",
+        "data": {
+          "start": "Decorre da"
+        }
+      },
+      "change_billing": {
+        "title": "Nuovo contratto: fatturazione",
+        "description": "Ogni quanto fattura il nuovo venditore, e quali mesi stanno insieme. L'ultima bolletta del vecchio contratto si chiude dove inizia quello nuovo.",
+        "data": {
+          "billing": "Fatturazione"
+        }
+      },
+      "cancel_change": {
+        "title": "Annulla il cambio",
+        "description": "Il cambio programmato viene tolto: {change}. Il costo resta calcolato con il contratto in vigore."
       }
     },
     "error": {
