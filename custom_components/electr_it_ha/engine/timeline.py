@@ -89,6 +89,58 @@ def earliest_start(running: date, pending: date | None) -> date:
     return pending if pending is not None else running
 
 
+_MONTH_NAMES = {
+    "it": (
+        "gennaio",
+        "febbraio",
+        "marzo",
+        "aprile",
+        "maggio",
+        "giugno",
+        "luglio",
+        "agosto",
+        "settembre",
+        "ottobre",
+        "novembre",
+        "dicembre",
+    ),
+    "en": (
+        "January",
+        "February",
+        "March",
+        "April",
+        "May",
+        "June",
+        "July",
+        "August",
+        "September",
+        "October",
+        "November",
+        "December",
+    ),
+}
+
+
+def month_choices(
+    earliest: date, scheduled: date | None = None, count: int = 13
+) -> list[date]:
+    """Return the months a change may start from, for a menu.
+
+    `count` months from `earliest`, plus the month of the change already
+    scheduled when it falls further on, so that editing it shows it picked.
+    """
+    months = [_shift(earliest, step) for step in range(count)]
+    if scheduled is not None and scheduled > months[-1]:
+        months.append(scheduled)
+    return months
+
+
+def month_label(month: date, language: str) -> str:
+    """Name a month in Italian or, for any other language, in English."""
+    names = _MONTH_NAMES.get(language.split("-")[0].lower(), _MONTH_NAMES["en"])
+    return f"{names[month.month - 1]} {month.year}"
+
+
 def _term(item: Any, start: date | None, what: str) -> Term:
     """Read a contract with its billing and market sources."""
     try:

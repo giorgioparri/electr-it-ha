@@ -16,7 +16,15 @@ sys.path.insert(
 
 from engine.billing import Billing
 from engine.contract import Contract
-from engine.timeline import CHANGES, Term, Timeline, TimelineError, earliest_start
+from engine.timeline import (
+    CHANGES,
+    Term,
+    Timeline,
+    TimelineError,
+    earliest_start,
+    month_choices,
+    month_label,
+)
 
 D = Decimal
 _failures: list[str] = []
@@ -401,6 +409,38 @@ def test_to_data() -> None:
     check("read back", Timeline.from_data(written), timeline)
 
 
+def test_month_choices() -> None:
+    """The months a change may start from, as the menu lists them."""
+    months = month_choices(month(2026, 11))
+    check("thirteen months", len(months), 13)
+    check("from the first allowed", months[0], month(2026, 11))
+    check("to a year later", months[-1], month(2027, 11))
+    check("across the year", months[1:3], [month(2026, 12), month(2027, 1)])
+    check(
+        "the month of a change already scheduled, further on",
+        month_choices(month(2026, 12), month(2028, 3))[-1],
+        month(2028, 3),
+    )
+    check(
+        "... once only when it is in the list",
+        len(month_choices(month(2026, 12), month(2027, 1))),
+        13,
+    )
+    check(
+        "... not before the first allowed",
+        month_choices(month(2026, 12), month(2026, 10))[0],
+        month(2026, 12),
+    )
+
+
+def test_month_label() -> None:
+    """The months by name, in Italian or in English."""
+    check("Italian", month_label(month(2027, 1), "it"), "gennaio 2027")
+    check("Italian, regional", month_label(month(2026, 12), "it-IT"), "dicembre 2026")
+    check("English", month_label(month(2027, 1), "en"), "January 2027")
+    check("any other language", month_label(month(2027, 8), "de"), "August 2027")
+
+
 def main() -> int:
     """Run every case and report."""
     for test in (
@@ -416,6 +456,8 @@ def main() -> int:
         test_without_change,
         test_corrected,
         test_to_data,
+        test_month_choices,
+        test_month_label,
     ):
         test()
     if _failures:
