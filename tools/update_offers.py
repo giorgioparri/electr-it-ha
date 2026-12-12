@@ -23,8 +23,12 @@ running the same day again completes it.
 With --backfill, the daily files of a range of days are read in order, to
 fill the archive once; days with no file, or with a file that cannot be read
 (the Portale serves some past days as an empty file), are listed and skipped.
-A backfill holds the whole archive in memory: run it on a desktop, not on
-the small machine of the daily update.
+A backfill keeps in memory only the dates and a fingerprint of the content of
+every offer: each day it rewrites only the files of the folder where an offer
+changes, in a temporary folder, and the folder itself is written once all the
+days are read, the index last. Its memory stays close to the daily update's,
+so it can run on the same small machine; the temporary folder takes at most
+the size of the folder on disk. A run stopped half way writes nothing.
 
 Every run also writes the list of the offers by supplier, in the suppliers/
 subfolder, for the configuration screens that let a user pick a supplier,
@@ -65,11 +69,13 @@ Standard library only.
 """
 
 import argparse
+import hashlib
 import io
 import json
 import os
 import re
 import sys
+import tempfile
 import urllib.error
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -358,23 +364,6 @@ def shard_names(folder: Path) -> set[str]:
     return {path.name for path in folder.glob("*.json") if path.name != INDEX_FILE}
 
 
-def read_folder(folder: Path, init: bool) -> dict[str, Any] | None:
-    """The whole archive in memory, as merged() works on it."""
-    index = read_index(folder, init)
-    if index is None:
-        return None
-    offers: dict[str, Entry] = {}
-    for name in sorted(shard_names(folder)):
-        offers.update(read_shard(folder / name))
-    return {
-        "schema_version": SCHEMA_VERSION,
-        "source": SOURCE,
-        "updated": index["updated"],
-        "file": index["file"],
-        "offers": offers,
-    }
-
-
 def write(folder: Path, name: str, text: str) -> bool:
     """Write one file unless it already holds `text`; True when written.
 
@@ -632,32 +621,183 @@ def daily(
     return written, by_code(lines)
 
 
+type State = tuple[str, str | None, bytes]
+
+_DATES = ("first_seen", "last_seen")
+
+
+def fingerprint(content: Entry) -> bytes:
+    """A digest of an offer's content as a file of the folder writes it.
+
+    Taken on the text, not on the values: the same values with the keys in
+    another order make another file.
+    """
+    text = json.dumps(content, ensure_ascii=False, separators=(",", ":"))
+    return hashlib.blake2b(text.encode("utf-8"), digest_size=16).digest()
+
+
+def state(item: Entry) -> State:
+    """What a backfill keeps in memory of one offer of the folder."""
+    content = {key: value for key, value in item.items() if key not in _DATES}
+    return item["first_seen"], item["last_seen"], fingerprint(content)
+
+
+def moves(before: State | None, day: date, forward: bool, content: Entry) -> bool:
+    """Whether merging `content` on `day` changes an offer, as merged() does it."""
+    if before is None:
+        return True
+    first, last, digest = before
+    iso = day.isoformat()
+    if iso < first:
+        return True
+    if forward:
+        return last is not None or fingerprint(content) != digest
+    return (
+        last is not None
+        and iso >= last
+        and (iso > last or fingerprint(content) != digest)
+    )
+
+
+class Backfill:
+    """Merge daily files into the folder, one file of the folder at a time.
+
+    The merged files are kept in a temporary folder until write() copies the
+    whole result into the folder: until then the folder is only read.
+    """
+
+    def __init__(self, folder: Path, index: dict[str, Any] | None, work: Path) -> None:
+        """Read the dates and fingerprints of the offers of `folder`."""
+        self.folder = folder
+        self.work = work
+        self.updated: str | None = index["updated"] if index else None
+        self.file: str | None = index["file"] if index else None
+        self.states: dict[str, State] = {}
+        self.selling: set[str] = set()
+        self.touched: set[str] = set()
+        if index is not None:
+            for name in sorted(shard_names(folder)):
+                self._remember(read_shard(folder / name))
+
+    def _remember(self, offers: dict[str, Entry]) -> None:
+        """Keep the state of `offers`, as written."""
+        for code, item in offers.items():
+            self.states[code] = state(item)
+            if item["last_seen"] is None:
+                self.selling.add(code)
+            else:
+                self.selling.discard(code)
+
+    def _shard(self, name: str) -> dict[str, Entry]:
+        """The offers of one file of the folder, as merged so far."""
+        for path in (self.work / name, self.folder / name):
+            if path.exists():
+                return read_shard(path)
+        return {}
+
+    def merge(self, day: date, fresh: dict[str, Entry]) -> None:
+        """Merge the offers of `day`, rewriting only the files that change."""
+        updated = None if self.updated is None else date.fromisoformat(self.updated)
+        forward = updated is None or day >= updated
+        names = {
+            shard_name(code)
+            for code, content in fresh.items()
+            if moves(self.states.get(code), day, forward, content)
+        }
+        if forward and updated is not None and day > updated:
+            names |= {shard_name(code) for code in self.selling - fresh.keys()}
+
+        groups: dict[str, dict[str, Entry]] = defaultdict(dict)
+        for code, content in fresh.items():
+            groups[shard_name(code)][code] = content
+        for name in sorted(names):
+            old = None
+            if self.updated is not None:
+                old = {
+                    "updated": self.updated,
+                    "file": self.file,
+                    "offers": self._shard(name),
+                }
+            new = merged(old, day, groups.get(name, {}))
+            write(self.work, name, dumps_shard(new["offers"]))
+            self._remember(new["offers"])
+            self.touched.add(name)
+        if forward:
+            self.updated, self.file = day.isoformat(), file_name(day)
+
+    def write(self, names: dict[str, dict[str, str | None]]) -> tuple[bool, list[str]]:
+        """Write the folder, the index last, then the list by supplier.
+
+        Every file of offers is written again from what it holds, as a run
+        holding the whole archive would. Return whether anything was written,
+        and the changes.
+        """
+        if self.updated is None or self.file is None:
+            raise UpdateError("nothing to write")
+        lines: list[str] = []
+        written = False
+        total = selling = 0
+        kept: dict[str, Entry] = {}
+        for name in sorted(shard_names(self.folder) | self.touched):
+            offers = self._shard(name)
+            if name in self.touched:
+                before = self.folder / name
+                old = {"offers": read_shard(before) if before.exists() else {}}
+                lines += changes(old, {"offers": offers})
+            if not offers:
+                continue
+            written |= write(self.folder, name, dumps_shard(offers))
+            kept.update((code, slim(item)) for code, item in offers.items())
+            total += len(offers)
+            selling += sum(item["last_seen"] is None for item in offers.values())
+        written |= write(
+            self.folder,
+            INDEX_FILE,
+            dumps_index(self.updated, self.file, total, selling),
+        )
+        texts = listing({"updated": self.updated, "offers": kept}, names)
+        written |= write_listing(self.folder / LISTING, texts)
+        return written, by_code(lines)
+
+
 def backfill(
-    get: Fetch, old: dict[str, Any] | None, first: date, last: date
-) -> dict[str, Any]:
-    """Merge every daily file from `first` to `last`, in order."""
-    data = old
+    get: Fetch,
+    folder: Path,
+    init: bool,
+    first: date,
+    last: date,
+    names: dict[str, dict[str, str | None]],
+) -> tuple[bool, list[str]]:
+    """Merge every daily file from `first` to `last`, in order.
+
+    Return whether anything was written, and the changes.
+    """
+    index = read_index(folder, init)
     missing: list[str] = []
     unreadable: list[str] = []
-    day = first
-    while day <= last:
-        try:
-            raw = get(file_url(day))
-        except NotFoundError:
-            missing.append(day.isoformat())
-        else:
+    with tempfile.TemporaryDirectory(prefix="electr-it-ha-backfill-") as work:
+        run = Backfill(folder, index, Path(work))
+        day = first
+        while day <= last:
             try:
-                data = merged(data, day, read_day(raw))
-            except UpdateError as err:
-                unreadable.append(f"{day} ({err})")
-        day += timedelta(days=1)
-    if missing:
-        print(f"Missing: {', '.join(missing)}", file=sys.stderr)
-    if unreadable:
-        print(f"Unreadable: {', '.join(unreadable)}", file=sys.stderr)
-    if data is None:
-        raise UpdateError(f"no daily file from {first} to {last}")
-    return data
+                raw = get(file_url(day))
+            except NotFoundError:
+                missing.append(day.isoformat())
+            else:
+                try:
+                    fresh = read_day(raw)
+                except UpdateError as err:
+                    unreadable.append(f"{day} ({err})")
+                else:
+                    run.merge(day, fresh)
+            day += timedelta(days=1)
+        if missing:
+            print(f"Missing: {', '.join(missing)}", file=sys.stderr)
+        if unreadable:
+            print(f"Unreadable: {', '.join(unreadable)}", file=sys.stderr)
+        if run.updated is None:
+            raise UpdateError(f"no daily file from {first} to {last}")
+        return run.write(names)
 
 
 def convert_old(
@@ -715,11 +855,7 @@ def main(argv: list[str] | None = None, get: Fetch = fetch) -> int:
             print(f"Converted {offers} offers into {count} files.")
             return 0
         if args.backfill:
-            old = read_folder(folder, args.init)
-            new = backfill(get, old, *args.backfill)
-            lines = changes(old, new)
-            written = write_all(folder, files(new))
-            written |= write_listing(folder / LISTING, listing(new, names))
+            written, lines = backfill(get, folder, args.init, *args.backfill, names)
         else:
             written, lines = daily(get, folder, args.today, args.init, names)
     except (UpdateError, ValueError) as err:

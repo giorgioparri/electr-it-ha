@@ -17,9 +17,11 @@ import io
 import json
 import os
 import re
+import shutil
 import sys
 import tempfile
-from datetime import date
+import tracemalloc
+from datetime import date, timedelta
 from pathlib import Path
 from typing import Any
 
@@ -186,6 +188,85 @@ NOVA_VAT = "02616630022"
 def listed(folder: Path, name: str) -> dict[str, Any]:
     """Read one file of the suppliers/ subfolder."""
     return json.loads((folder / LISTING / name).read_text(encoding="utf-8"))
+
+
+# --- The backfill that held the whole archive ---------------------------------------
+#
+# The backfill before it worked one file at a time, kept as the reference the
+# current one must match byte for byte.
+
+
+def reference_folder(folder: Path, init: bool) -> dict[str, Any] | None:
+    """The whole archive in memory."""
+    head = u.read_index(folder, init)
+    if head is None:
+        return None
+    found: dict[str, Any] = {}
+    for name in sorted(u.shard_names(folder)):
+        found.update(u.read_shard(folder / name))
+    return {
+        "schema_version": 2,
+        "source": SOURCE,
+        "updated": head["updated"],
+        "file": head["file"],
+        "offers": found,
+    }
+
+
+def reference(output: Path, portale: Portale, *args: str) -> tuple[int, str, str]:
+    """Run --backfill FROM:TO [--init] as the backfill holding the archive did."""
+    first, last = u.date_range(args[0])
+    init = "--init" in args
+    out, err = io.StringIO(), io.StringIO()
+    with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+        try:
+            names = u.read_names(u.NAMES)
+            old = reference_folder(output, init)
+            data = old
+            missing: list[str] = []
+            unreadable: list[str] = []
+            day = first
+            while day <= last:
+                try:
+                    raw = portale(u.file_url(day))
+                except u.NotFoundError:
+                    missing.append(day.isoformat())
+                else:
+                    try:
+                        data = u.merged(data, day, u.read_day(raw))
+                    except u.UpdateError as error:
+                        unreadable.append(f"{day} ({error})")
+                day += timedelta(days=1)
+            if missing:
+                print(f"Missing: {', '.join(missing)}", file=sys.stderr)
+            if unreadable:
+                print(f"Unreadable: {', '.join(unreadable)}", file=sys.stderr)
+            if data is None:
+                raise u.UpdateError(f"no daily file from {first} to {last}")
+            lines = u.changes(old, data)
+            done = u.write_all(output, u.files(data))
+            done |= u.write_listing(output / LISTING, u.listing(data, names))
+        except (u.UpdateError, ValueError) as error:
+            print(f"Not updated: {error}", file=sys.stderr)
+            return 1, out.getvalue(), err.getvalue()
+        if not done:
+            print("No change.")
+        else:
+            print("\n".join(lines) if lines else "Updated.")
+    return 0, out.getvalue(), err.getvalue()
+
+
+def shuffled(folder: Path) -> None:
+    """Rewrite one file of the folder with its keys in another order and indented.
+
+    A run holding the whole archive rewrote every file as it writes them; the
+    backfill must too.
+    """
+    path = folder / shard(AJO)
+    data = json.loads(path.read_text(encoding="utf-8"))
+    for item in data["offers"].values():
+        item["contract"] = dict(reversed(item["contract"].items()))
+    path.write_text(json.dumps(data, indent=4), encoding="utf-8")
 
 
 # --- Tests ------------------------------------------------------------------------
@@ -619,6 +700,124 @@ def test_backfill(root: Path) -> None:
     )
 
 
+def test_backfill_same(root: Path) -> None:
+    """The backfill writes what the backfill holding the archive wrote."""
+    # Ajo comes back at its first price after a day at another one, the tiered
+    # offer leaves and comes back, a day is missing and one cannot be read.
+    days = {
+        date(2026, 11, 16): DAY_0,
+        date(2026, 11, 17): DAY_1,
+        date(2026, 11, 18): DAY_2,
+        date(2026, 11, 20): b"",
+        date(2026, 11, 21): DAY_1,
+        date(2026, 11, 22): DAY_2,
+        date(2026, 11, 23): DAY_2,
+        date(2026, 11, 24): DAY_1,
+    }
+    portale = Portale(days)
+    daily_run = Portale({date(2026, 11, 22): DAY_2})
+    cases: list[tuple[str, list[tuple[str, ...]], tuple[str, ...]]] = [
+        ("new archive", [], ("2026-11-15:2026-11-24", "--init")),
+        ("one day", [], ("2026-11-21:2026-11-21", "--init")),
+        (
+            "older and newer days",
+            [("--today", "2026-11-22", "--init")],
+            ("2026-11-16:2026-11-24",),
+        ),
+        (
+            "older days only",
+            [("--today", "2026-11-22", "--init")],
+            ("2026-11-16:2026-11-21",),
+        ),
+        (
+            "same day again",
+            [("--today", "2026-11-22", "--init")],
+            ("2026-11-22:2026-11-22",),
+        ),
+        (
+            "file rewritten in another order",
+            [("--today", "2026-11-22", "--init"), ("shuffle",)],
+            ("2026-11-23:2026-11-23",),
+        ),
+        ("no archive", [], ("2026-11-21:2026-11-22",)),
+        ("only an empty day", [], ("2026-11-20:2026-11-20", "--init")),
+    ]
+    for what, before, args in cases:
+        start = root / what / "start"
+        for step in before:
+            if step == ("shuffle",):
+                shuffled(start)
+            else:
+                run(start, daily_run, *step)
+        new, old = root / what / "new", root / what / "old"
+        for folder in (new, old):
+            if start.exists():
+                shutil.copytree(start, folder)
+        # The messages name the folder: the same name for both.
+        got = [
+            str(part).replace(str(new), "FOLDER")
+            for part in run(new, portale, "--backfill", *args)
+        ]
+        expected = [
+            str(part).replace(str(old), "FOLDER")
+            for part in reference(old, portale, *args)
+        ]
+        check(f"same backfill, {what}: status and output", got == expected, True)
+        mine = contents(new) if new.exists() else {}
+        theirs = contents(old) if old.exists() else {}
+        check(
+            f"same backfill, {what}: files that differ",
+            sorted(
+                name
+                for name in mine.keys() | theirs.keys()
+                if mine.get(name) != theirs.get(name)
+            ),
+            [],
+        )
+        check(f"same backfill, {what}: files written", len(mine), len(theirs))
+
+
+def test_backfill_memory(root: Path) -> None:
+    """A backfill does not hold the archive: its memory is a share of it."""
+    model = u.merged(None, date(2026, 11, 21), u.read_day(DAY_1))["offers"]
+    archive: dict[str, Any] = {}
+    for number in range(1000):
+        for code, item in model.items():
+            archive[f"{code[:-6]}{number:06d}"] = copy.deepcopy(item)
+    folder = root / "offers"
+    u.write_all(
+        folder,
+        u.files(
+            {
+                "updated": "2026-11-21",
+                "file": u.file_name(date(2026, 11, 21)),
+                "offers": archive,
+            }
+        ),
+    )
+    del archive
+
+    tracemalloc.start()
+    reference_folder(folder, False)
+    whole = tracemalloc.get_traced_memory()[1]
+    tracemalloc.stop()
+
+    tracemalloc.start()
+    status, _, _ = run(
+        folder,
+        Portale({date(2026, 11, 22): DAY_2}),
+        "--backfill",
+        "2026-11-22:2026-11-22",
+    )
+    peak = tracemalloc.get_traced_memory()[1]
+    tracemalloc.stop()
+    check("backfill memory: status", status, 0)
+    print(
+        f"      archive {whole // 2**20} MB in memory, backfill peak {peak // 2**20} MB"
+    )
+    check("backfill memory: under 60% of the archive", peak < whole * 0.6, True)
+
+
 def test_convert(root: Path) -> None:
     """The offers.json of schema 1 becomes the folder a daily run would write."""
     model = u.merged(None, date(2026, 11, 21), u.read_day(DAY_1))
@@ -983,6 +1182,8 @@ def main() -> int:
         test_format,
         test_refusals,
         test_backfill,
+        test_backfill_same,
+        test_backfill_memory,
         test_convert,
         test_names,
         test_listing_runs,
