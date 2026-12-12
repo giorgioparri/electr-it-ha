@@ -6,6 +6,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.5.1] - 2026-12-12
+
+### Changed
+
+- The documentation is split in three, in English and Italian: the README keeps what the integration does, how to install it and the first steps; [DOCS.md](https://github.com/giorgioparri/electr-it-ha/blob/HEAD/DOCS.md) holds the full guide, with the contract, the prompt for an AI chat, the sensors, the bills kept and how the cost is computed; [BILL.md](https://github.com/giorgioparri/electr-it-ha/blob/HEAD/BILL.md) is new, and explains every line of the bill, from PUN to UC6, ASOS and ARIM, on the free market and in the regulated service, and where to find it in Home Assistant. From this version on, corrections to the documentation reach you without waiting for a release.
+- The contract screen and the message for an offer code not found point to the documentation for the AI prompt, and the **Documentation** link on the integration page opens DOCS.md.
+
 ## [0.5.0] - 2026-12-12
 
 ### Added
@@ -91,7 +98,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - The README explains how to install from the Marketplace built into Home Assistant 2026.11, and with HACS on Home Assistant 2026.8 to 2026.10.
 - English and Italian.
 
-[Unreleased]: https://github.com/giorgioparri/electr-it-ha/compare/v0.5.0...HEAD
+[Unreleased]: https://github.com/giorgioparri/electr-it-ha/compare/v0.5.1...HEAD
+[0.5.1]: https://github.com/giorgioparri/electr-it-ha/compare/v0.5.0...v0.5.1
 [0.5.0]: https://github.com/giorgioparri/electr-it-ha/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/giorgioparri/electr-it-ha/compare/v0.3.1...v0.4.0
 [0.3.1]: https://github.com/giorgioparri/electr-it-ha/compare/v0.3.0...v0.3.1
