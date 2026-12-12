@@ -19,7 +19,7 @@ body:
             my issue will be closed quickly when essential information is missing
             (no description, no use case, etc.).
           required: true
-        - label: I have read the integration's README and this isn't already covered.
+        - label: I have read the integration's README and documentation and this isn't already covered.
           required: true
         - label: >-
             I have checked existing issues (including closed ones) to make sure

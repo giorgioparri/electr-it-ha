@@ -30,7 +30,7 @@ body:
             Information" su questa integrazione, di avere installata l'**ultima**
             versione rilasciata.
           required: true
-        - label: Ho letto il README dell'integrazione prima di aprire questa issue.
+        - label: Ho letto il README e la documentazione dell'integrazione prima di aprire questa issue.
           required: true
         - label: >-
             Ho controllato le issue esistenti (comprese quelle chiuse) per
