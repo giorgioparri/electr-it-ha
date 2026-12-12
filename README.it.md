@@ -43,6 +43,7 @@ Un'integrazione per [Home Assistant](https://www.home-assistant.io/) che ti dice
 - **PUN dal GME**: con un account GME la media mensile del PUN per fascia viene scaricata dalle API ufficiali, una volta per tutte le forniture, di solito una volta al giorno
 - **Dispacciamento, capacity market e CDispD** come li pubblicano Terna e ARERA, scaricati una volta al giorno senza account; l'ultima copia resta nel tuo Home Assistant
 - **Valori ufficiali**: i valori regolati e di mercato in vigore oggi, su cinque dispositivi raggruppati come le sezioni della bolletta, con la fonte, il periodo e il valore precedente; solo da vedere
+- **Bollette conservate**: due anni di default, fino a dieci, ogni mese con il contratto con cui è stato fatturato, i valori di mercato usati e tutte le righe della bolletta; l'azione `get_bills` le restituisce
 - **Qualsiasi contratto** che rientri nel modello, trovato con il codice offerta stampato in bolletta, scelto dall'elenco delle offerte del Portale Offerte oppure incollato in JSON, e validato subito; riconfigurabile in ogni momento senza perdere i contatori del mese
 - Italiano e inglese
 
@@ -54,14 +55,16 @@ Ogni fornitura configurata è un dispositivo con otto sensori, più dodici disat
 |---|---|---|
 | Prezzo del prossimo kWh | Costo di un kWh in più adesso, IVA inclusa. Attributi: fascia, vendita, rete, oneri di sistema, accise, IVA | EUR/kWh |
 | Costo fisso giornaliero | Quote fisse e di potenza di oggi, IVA inclusa | EUR/d |
-| Costo del mese in corso | La bolletta dal primo del mese a ora. Attributi: imponibile, IVA, subtotali per sezione | EUR |
-| Costo del mese precedente | La bolletta del mese concluso, calcolata al cambio di mese. Attributi: imponibile, IVA, subtotali per sezione, kWh per fascia. Mentre aspetta i valori di mercato di quel mese, l'attributo `waiting_for_market` è `true` | EUR |
-| Bolletta in corso | La bolletta del periodo di fatturazione in corso, fino a ora: il mese in corso, più il mese precedente quando la fornitura è bimestrale e siamo nel secondo mese della coppia. Attributi: `billing`, mesi del periodo (`months`), imponibile, IVA, subtotali per sezione; `missing` indica un mese non ancora fatturato | EUR |
+| Costo del mese in corso | La bolletta dal primo del mese a ora. Attributi: imponibile, IVA, subtotali per sezione, il contratto (`supplier`, `offer_name`, `offer_code`), i valori di mercato usati (`market`) e le righe della bolletta (`lines`) | EUR |
+| Costo del mese precedente | La bolletta del mese concluso, calcolata al cambio di mese. Attributi: imponibile, IVA, subtotali per sezione, kWh per fascia, il contratto, i valori di mercato usati (`market`) e le righe della bolletta (`lines`), così come erano quando il mese è stato fatturato. Mentre aspetta i valori di mercato di quel mese, l'attributo `waiting_for_market` è `true` | EUR |
+| Bolletta in corso | La bolletta del periodo di fatturazione in corso, fino a ora: il mese in corso, più il mese precedente quando la fornitura è bimestrale e siamo nel secondo mese della coppia. Attributi: `billing`, mesi del periodo (`months`), imponibile, IVA, subtotali per sezione, codici dei contratti dei suoi mesi (`offer_codes`); `missing` indica un mese non ancora fatturato | EUR |
 | Ultima bolletta | La bolletta del periodo precedente, quando tutti i suoi mesi sono fatturati. Stessi attributi | EUR |
 | Energia prelevata nel mese | kWh prelevati nel mese. Attributi: kWh in F1, F2, F3 | kWh |
 | Fascia oraria | La fascia in vigore: F1, F2 o F3 | — |
 
 Quando un valore non è calcolabile lo stato è sconosciuto e l'attributo `problems` dice che cosa manca.
+
+Ogni riga della bolletta ha il suo `code`, la sezione (`category`), `start` ed `end`, quantità (`quantity`) e unità (`unit`), prezzo unitario (`unit_price`), importo (`amount`) e IVA (`vat`). Gli attributi `lines` e `market` si vedono sull'entità ma non vengono scritti nel database di Home Assistant, che altrimenti ne salverebbe una copia nuova ogni minuto: le bollette le conserva l'integrazione (vedi [Bollette conservate](#bollette-conservate)). I mesi fatturati prima della v0.5.0 non hanno contratto, valori di mercato né righe.
 
 Gli attributi non entrano nelle statistiche a lungo termine di Home Assistant, quindi le voci della bolletta sono anche sensori a sé, per i grafici e la scheda statistiche. Sono dodici, disattivati di default: attiva quelli che ti servono dalla pagina del dispositivo. Per il mese in corso e per il mese precedente: vendita energia, quota fissa di vendita, trasporto e contatore, oneri di sistema, accise e IVA. Per ogni mese la loro somma è il totale della bolletta. *Costo del mese in corso*, *Costo del mese precedente* e questi dodici sono totali che ripartono a ogni mese, così le statistiche tengono un valore per mese.
 
@@ -87,6 +90,24 @@ I sensori disattivati di default riguardano poche forniture o cambiano poco: se 
 - `previous_value`, `previous_valid_from` e `previous_valid_to`: il periodo precedente, anche quando il valore è lo stesso.
 
 I valori dei periodi passati sono nelle statistiche a lungo termine. I sensori si aggiornano a mezzanotte e quando cambia un file scaricato. Le perdite di rete non ci sono: valgono sempre il 10%, e il coefficiente fa parte del contratto.
+
+## Bollette conservate
+
+Ogni fornitura conserva le bollette dei mesi conclusi: due anni di default, da uno a dieci, come indicato in **Mesi di bollette da conservare** nella schermata della fornitura. Ogni mese conserva come è stato fatturato, così come calcolato alla chiusura e mai ricalcolato: il contratto, i consumi per fascia, totali e sezioni, i valori di mercato usati, tutte le righe ed eventuali avvisi. Abbassando il numero, i mesi più vecchi vengono cancellati subito.
+
+L'azione **`electr_it_ha.get_bills`** li restituisce dal più vecchio, seguiti dal mese in corso fino a ora. Chiamala da **Strumenti per sviluppatori → Azioni**, oppure da uno script che ne chiede la risposta:
+
+```yaml
+action: electr_it_ha.get_bills
+data:
+  device_id: <il dispositivo della fornitura>
+  from: "2026-01-01"
+  to: "2026-12-31"
+```
+
+`from` e `to` accettano un giorno qualsiasi del mese e si possono omettere. La risposta contiene la fornitura (`supply`, il nome della voce) e le sue bollette (`bills`), ciascuna con `month`, `status` (`billed`, `failed` o `running`), `problem`, `supplier`, `offer_name`, `offer_code`, `energy` (kWh in totale e per fascia), `taxable`, `vat`, `total`, `sections`, `market`, `lines` e `warnings`. Gli importi sono in EUR, i valori di mercato in EUR/kWh. Quello che un mese non conosce è `null`: contratto, valori di mercato e righe di un mese fatturato prima della v0.5.0, il dettaglio di un mese che non si è potuto fatturare. L'azione legge soltanto.
+
+L'account GME conserva la media del PUN di ogni fascia, mese per mese, per i due anni prima del mese in corso, qualunque siano le fasce del tuo contratto: servono a un futuro confronto con altre offerte, e non sono mostrate come sensori.
 
 ---
 
@@ -123,7 +144,7 @@ Richiede Home Assistant 2026.8.0 o successivo.
 Una fornitura richiede tre schermate:
 
 1. **Contratto di fornitura**: cerca il codice offerta stampato in bolletta (vedi [Trovare il contratto con il codice offerta](#trovare-il-contratto-con-il-codice-offerta)), scegli l'offerta dall'elenco (vedi [Scegliere l'offerta dall'elenco](#scegliere-lofferta-dallelenco)), oppure incolla il contratto in JSON (vedi [Il contratto](#il-contratto), e [Scrivere il contratto con un'AI](#scrivere-il-contratto-con-unai) per ricavarlo dalla bolletta). In entrambi i casi vedi il JSON prima di andare avanti: viene validato subito e ogni problema è elencato.
-2. **Fornitura e contatori**: se sei residente, la potenza impegnata in kW, e uno o più sensori di energia cumulativi che misurano il prelievo dalla rete (kWh, Wh o MWh). La residenza è un dato della fornitura, non dell'offerta: prendila dalla bolletta. Decide la franchigia delle accise, che hanno solo i residenti fino a 3 kW (primi 150 kWh al mese esenti, meno oltre la soglia), e la quota fissa ASOS degli oneri di sistema, che pagano solo i non residenti. Se l'offerta trovata con il codice è riservata ai residenti o ai non residenti e la fornitura è dell'altro tipo, la schermata avvisa una volta: controlla la bolletta e invia di nuovo per proseguire. **Fatturazione** dice ogni quanto fattura il venditore e, se bimestrale, quali mesi stanno insieme (gennaio–febbraio o febbraio–marzo): guarda il periodo in bolletta. Decide solo *Bolletta in corso* e *Ultima bolletta*; i sensori mensili restano mensili. Le forniture configurate prima della v0.2.0 sono mensili finché non scegli altro con Riconfigura. Finché i valori ufficiali mancano, una casella attiva di default li aggiunge insieme alla fornitura: non cambiano il suo costo.
+2. **Fornitura e contatori**: se sei residente, la potenza impegnata in kW, e uno o più sensori di energia cumulativi che misurano il prelievo dalla rete (kWh, Wh o MWh). La residenza è un dato della fornitura, non dell'offerta: prendila dalla bolletta. Decide la franchigia delle accise, che hanno solo i residenti fino a 3 kW (primi 150 kWh al mese esenti, meno oltre la soglia), e la quota fissa ASOS degli oneri di sistema, che pagano solo i non residenti. Se l'offerta trovata con il codice è riservata ai residenti o ai non residenti e la fornitura è dell'altro tipo, la schermata avvisa una volta: controlla la bolletta e invia di nuovo per proseguire. **Fatturazione** dice ogni quanto fattura il venditore e, se bimestrale, quali mesi stanno insieme (gennaio–febbraio o febbraio–marzo): guarda il periodo in bolletta. Decide solo *Bolletta in corso* e *Ultima bolletta*; i sensori mensili restano mensili. Le forniture configurate prima della v0.2.0 sono mensili finché non scegli altro con Riconfigura. **Mesi di bollette da conservare** dice quanti mesi di bollette conserva la fornitura (vedi [Bollette conservate](#bollette-conservate)). Finché i valori ufficiali mancano, una casella attiva di default li aggiunge insieme alla fornitura: non cambiano il suo costo.
 3. **Valori di mercato**: solo quelli da cui dipende il prezzo del tuo contratto. Per ciascuno scegli un'entità oppure scrivi un valore fisso in €/kWh. Un'entità può essere in €/kWh o in €/MWh. Se hai aggiunto l'account GME, i suoi sensori del PUN sono già indicati. Dispacciamento, capacity market e CDispD si possono lasciare vuoti: si usano i valori pubblicati. La schermata viene saltata se il contratto non ne richiede.
 
 Per cambiare qualcosa in seguito usa **Riconfigura** sulla voce dell'integrazione: si riaprono le stesse schermate con i valori attuali.

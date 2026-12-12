@@ -8,6 +8,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [0.5.0]
 
+### Added
+
+- Bills kept: each supply now keeps two years of bills instead of three months, every month with the contract it was billed with, the market values used and every line of the bill. Choose how many months with **Months of bills to keep** on the supply screen, from one year to ten; lowering it deletes the older months at once.
+- *Cost this month* and *Cost last month* show the contract (`supplier`, `offer_name`, `offer_code`), the market values used (`market`) and every line of the bill (`lines`); *Current bill* and *Last bill* show the `offer_codes` of the contracts of their months. Lines and market values are not written to the Home Assistant database.
+- The **`electr_it_ha.get_bills`** action returns the bills kept by a supply, from one month to another, followed by the running month so far: call it from Developer tools → Actions or from a script.
+- The GME account keeps the monthly average PUN of every band for two years, for a future comparison with other offers.
+
 ### Changed
 
 - Each month billed now keeps the contract it was billed with (supplier, offer name and code), every line of its bill and the market values it was priced with, as they were when the month was closed: they are never computed again. Months closed before this version keep their totals and sections only. Nothing to do, and installing 0.4.0 again still works: it ignores what it does not know.

@@ -43,6 +43,7 @@ A [Home Assistant](https://www.home-assistant.io/) integration that tells you wh
 - **PUN from GME**: with a GME account the monthly average PUN by band is downloaded from the official API, once for every supply, usually once a day
 - **Dispatching, capacity market and CDispD** as Terna and ARERA publish them, downloaded once a day with no account; the last copy is kept in your Home Assistant
 - **Official values**: the regulated and market values in force today, on five devices grouped like the sections of the bill, with their source, their period and the value before; for display only
+- **Bills kept**: two years by default, up to ten, every month with the contract it was billed with, the market values used and every line of the bill; the `get_bills` action returns them
 - **Any contract** that fits the model, found by the offer code printed on the bill, picked from the list of the offers of the Portale Offerte, or pasted as JSON, and validated on the spot; reconfigurable at any time without losing the month's counters
 - English and Italian
 
@@ -54,14 +55,16 @@ Each configured supply is a device with eight sensors, plus twelve that are disa
 |---|---|---|
 | Price of the next kWh | Cost of one more kWh right now, VAT included. Attributes: band, sale, network, system charges, excise, VAT | EUR/kWh |
 | Fixed cost per day | Fixed and power charges of today, VAT included | EUR/d |
-| Cost this month | The bill from the first of the month to now. Attributes: taxable, VAT, subtotals by section | EUR |
-| Cost last month | The bill of the month that ended, computed at the month change. Attributes: taxable, VAT, subtotals by section, kWh by band. While it waits for the market values of that month, the attribute `waiting_for_market` is `true` | EUR |
-| Current bill | The bill of the billing period you are in, so far: this month, plus last month when the supply is billed every two months and this is the second month of the pair. Attributes: `billing`, `months` of the period, taxable, VAT, subtotals by section; `missing` names a month not billed yet | EUR |
+| Cost this month | The bill from the first of the month to now. Attributes: taxable, VAT, subtotals by section, the contract (`supplier`, `offer_name`, `offer_code`), the `market` values used and the `lines` of the bill | EUR |
+| Cost last month | The bill of the month that ended, computed at the month change. Attributes: taxable, VAT, subtotals by section, kWh by band, the contract, the `market` values used and the `lines` of the bill, as they were when the month was billed. While it waits for the market values of that month, the attribute `waiting_for_market` is `true` | EUR |
+| Current bill | The bill of the billing period you are in, so far: this month, plus last month when the supply is billed every two months and this is the second month of the pair. Attributes: `billing`, `months` of the period, taxable, VAT, subtotals by section, `offer_codes` of the contracts of its months; `missing` names a month not billed yet | EUR |
 | Last bill | The bill of the period before, once all its months are billed. Same attributes | EUR |
 | Grid energy this month | kWh drawn in the month. Attributes: kWh in F1, F2, F3 | kWh |
 | Time band | The band in force: F1, F2 or F3 | — |
 
 When a value cannot be computed its state is unknown and the `problems` attribute says what is missing.
+
+Each line of the bill has its `code`, `category` (the section), `start` and `end`, `quantity` and `unit`, `unit_price`, `amount` and `vat`. The `lines` and `market` attributes show on the entity but are not written to the Home Assistant database, which would otherwise store a new copy every minute: the bills are kept by the integration instead (see [Bills kept](#bills-kept)). Months billed before v0.5.0 have no contract, market values or lines.
 
 Attributes do not go to the long-term statistics of Home Assistant, so the sections of the bill are also sensors of their own, for charts and the statistics card. There are twelve, disabled by default: enable the ones you want on the device page. For this month and for last month: energy sale, fixed sale charges, transport and metering, system charges, excise and VAT. For each month they add up to the total of the bill. *Cost this month*, *Cost last month* and these twelve are totals that restart with every month, so the statistics keep one value per month.
 
@@ -87,6 +90,24 @@ The sensors disabled by default concern few supplies or change little: enable th
 - `previous_value`, `previous_valid_from` and `previous_valid_to`: the period before, even when its value is the same.
 
 The values of earlier periods are in the long-term statistics. The sensors update at midnight and when a downloaded file changes. Network losses are not among them: they are a fixed 10%, and the coefficient is part of the contract.
+
+## Bills kept
+
+Every supply keeps the bills of the months that ended: two years by default, from one year to ten, as set in **Months of bills to keep** on the supply screen. Each month keeps what it was billed with, as computed when it closed, never computed again: the contract, the energy by band, totals and sections, the market values used, every line and any warning. Lowering the number deletes the older months at once.
+
+The **`electr_it_ha.get_bills`** action returns them, oldest first, followed by the running month so far. Call it from **Developer tools → Actions**, or from a script that asks for its response:
+
+```yaml
+action: electr_it_ha.get_bills
+data:
+  device_id: <the device of the supply>
+  from: "2026-01-01"
+  to: "2026-12-31"
+```
+
+`from` and `to` take any day of the month and can be left out. The response holds the `supply` (the name of the entry) and its `bills`, each with `month`, `status` (`billed`, `failed` or `running`), `problem`, `supplier`, `offer_name`, `offer_code`, `energy` (kWh in total and by band), `taxable`, `vat`, `total`, `sections`, `market`, `lines` and `warnings`. Amounts are in EUR, market values in EUR/kWh. What a month does not know is `null`: the contract, market values and lines of a month billed before v0.5.0, the detail of a month that could not be billed. The action only reads.
+
+The GME account keeps the average PUN of every band, monthly, for the two years before the running month, whatever bands your contract uses: they are kept for a future comparison with other offers, and are not shown as sensors.
 
 ---
 
@@ -123,7 +144,7 @@ Requires Home Assistant 2026.8.0 or later.
 A supply takes three screens:
 
 1. **Supply contract** — look up the offer code printed on your bill (see [Finding the contract by offer code](#finding-the-contract-by-offer-code)), pick the offer from the list (see [Picking the offer from the list](#picking-the-offer-from-the-list)), or paste the contract as JSON (see [The contract](#the-contract), and [Writing the contract with an AI](#writing-the-contract-with-an-ai) to get it from your bill). Either way you see the JSON before going on: it is validated at once and every problem is listed.
-2. **Supply and meters** — whether you are a resident, the committed power in kW, and one or more cumulative energy sensors that measure what you draw from the grid (kWh, Wh or MWh). Residence belongs to the supply, not to the offer: take it from the bill. It decides the excise allowance, which only residents up to 3 kW have (the first 150 kWh a month exempt, fewer above the threshold), and the fixed ASOS system charge, which only non-residents pay. If the offer found by code is for residents only, or for non-residents only, and the supply is of the other kind, the screen warns once: check the bill, and submit again to go on. **Billing** says how often the supplier bills and, every two months, which months go together (January–February or February–March): read the period on the bill. It only decides *Current bill* and *Last bill*; the monthly sensors stay monthly. Supplies set up before v0.2.0 are billed monthly until you choose otherwise with Reconfigure. While the official values are missing, a box checked by default adds them too, once the supply is created: they do not change its cost.
+2. **Supply and meters** — whether you are a resident, the committed power in kW, and one or more cumulative energy sensors that measure what you draw from the grid (kWh, Wh or MWh). Residence belongs to the supply, not to the offer: take it from the bill. It decides the excise allowance, which only residents up to 3 kW have (the first 150 kWh a month exempt, fewer above the threshold), and the fixed ASOS system charge, which only non-residents pay. If the offer found by code is for residents only, or for non-residents only, and the supply is of the other kind, the screen warns once: check the bill, and submit again to go on. **Billing** says how often the supplier bills and, every two months, which months go together (January–February or February–March): read the period on the bill. It only decides *Current bill* and *Last bill*; the monthly sensors stay monthly. Supplies set up before v0.2.0 are billed monthly until you choose otherwise with Reconfigure. **Months of bills to keep** says how many months of bills the supply keeps (see [Bills kept](#bills-kept)). While the official values are missing, a box checked by default adds them too, once the supply is created: they do not change its cost.
 3. **Market values** — only the ones your contract is priced with. For each, choose an entity or type a fixed number in €/kWh. An entity may report €/kWh or €/MWh. The PUN sensors of the GME account, if you added it, are already filled in. Dispatching, capacity market and CDispD can be left empty: the published values are used. This screen is skipped when the contract needs none.
 
 To change anything later use **Reconfigure** on the integration entry: the same screens open with the current values.
