@@ -47,7 +47,7 @@
     "001435ESVFL01XXVACQUDVAR202602EE": {"name":"ENERGIA DELL'ACQUA EE VAR","first_seen":"2026-02-03","last_seen":"2026-03-31","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
     "001435ESVFL01XXVACQUDVAR202604EE": {"name":"ENERGIA DELL'ACQUA EE VAR","first_seen":"2026-04-09","last_seen":"2026-09-30","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
     "001435ESVFL01XXVACQUDVAR202610EE": {"name":"ENERGIA DELL'ACQUA EE VAR","first_seen":"2026-10-01","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
-    "001435ESVFL01XXVBKFUDVAR2611PREE": {"name":"BLACK FRIDAY LUCE","first_seen":"2026-11-27","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "001435ESVFL01XXVBKFUDVAR2611PREE": {"name":"BLACK FRIDAY LUCE","first_seen":"2026-11-27","last_seen":"2026-12-11","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
     "001435ESVFL01XXVBSEUDVAR2609SAEE": {"name":"BASE EE VAR","first_seen":"2026-09-03","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
     "001435ESVFL01XXVCHTUDVAR2606SAEE": {"name":"VESTINA CASA CHIETI LUCE","first_seen":"2026-07-02","last_seen":"2026-08-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
     "001435ESVFL01XXVDAYUDVAR2407SAEE": {"name":"HAPPY DAYS EE VAR","first_seen":"2024-07-09","last_seen":"2024-09-30","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},

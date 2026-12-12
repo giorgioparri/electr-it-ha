@@ -3,6 +3,7 @@
   "vat_number": "04632490241",
   "offers": {
     "044942ESFML01XXXXXXEEDOMF241126M": {"name":"Luce Fix 24","first_seen":"2026-11-06","last_seen":"2026-11-10","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
-    "044942ESVFL01XXXXXXXEEDOMTH1126T": {"name":"Luce Trend Holiday","first_seen":"2026-11-04","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false}
+    "044942ESVFL01XXXXXPOPEEDOMV1226T": {"name":"LUCE POP! INDEX - INDICIZZATO SENZA SPREAD","first_seen":"2026-12-12","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "044942ESVFL01XXXXXXXEEDOMTH1126T": {"name":"Luce Trend Holiday","first_seen":"2026-11-04","last_seen":"2026-12-11","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false}
   }
 }

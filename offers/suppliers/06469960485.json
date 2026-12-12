@@ -6,7 +6,7 @@
     "022112ESFML00XXXXXXXXXXEFL25AXDO": {"name":"Fisso_EEL_Fisso 2.0_DO","first_seen":"2025-11-01","last_seen":"2026-04-02","status":"partial","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
     "022112ESFML01XXXXXXXXXXEFL25AXDO": {"name":"Fisso_EEL_Fisso 2.0_DO","first_seen":"2025-10-28","last_seen":"2025-10-31","status":"partial","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
     "022112ESFML01XXXXXXXXXXEFL26AXDO": {"name":"Fisso_EEL_Fisso 2.0_DO","first_seen":"2026-04-01","last_seen":"2026-09-30","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
-    "022112ESFML01XXXXXXXXXXEFL26BXDO": {"name":"Fisso_EEL_Fisso 2.0_DO","first_seen":"2026-10-15","last_seen":"2026-11-26","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "022112ESFML01XXXXXXXXXXEFL26BXDO": {"name":"Fisso_EEL_Fisso 2.0_DO","first_seen":"2026-10-15","last_seen":null,"status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
     "022112ESFML01XXXXXXXXXXEHF26AXDO": {"name":"Fisso_EEL_Fisso Home_DO","first_seen":"2026-10-22","last_seen":"2026-11-26","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
     "022112ESFML02XXXXXXXXXXEFL26AXDO": {"name":"Fisso_EEL_Fisso 2.0_DO","first_seen":"2026-10-01","last_seen":"2026-11-26","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
     "022112ESVFL01XXXXXXXXXXCER24AXDO": {"name":"EFFICIENTANDO RISPARMI_EE_DO_Multi","first_seen":"2024-10-22","last_seen":"2024-11-18","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
