@@ -5,6 +5,9 @@ It keeps the hourly prices of the running month and of the month before on
 disk, and downloads only the days still missing: today's prices are known
 since yesterday, tomorrow's are published around 13:00. Usually that is one
 download a day, shared by every supply.
+
+When the hourly prices of a month leave those two months, the averages of
+the month are kept instead, for two years (engine.pun.remember_averages).
 """
 
 import logging
@@ -30,7 +33,12 @@ from .const import (
 )
 from .engine.bands import ITALY
 from .engine.gme import GmeAuthError, GmeError
-from .engine.pun import PunAverages, monthly_averages, slots_in_day
+from .engine.pun import (
+    PunAverages,
+    monthly_averages,
+    remember_averages,
+    slots_in_day,
+)
 from .gme_client import GmeClient
 
 _LOGGER = logging.getLogger(__name__)
@@ -40,10 +48,14 @@ type GmeConfigEntry = ConfigEntry[GmeCoordinator]
 
 @dataclass(frozen=True, slots=True)
 class GmeData:
-    """Averages of the running month and of the month before, in EUR/MWh."""
+    """Averages of the running month and of the month before, in EUR/MWh.
+
+    `history` holds the averages of the months before those two, oldest first.
+    """
 
     current: PunAverages
     previous: PunAverages
+    history: tuple[PunAverages, ...] = ()
 
 
 def _month_key(month: date) -> str:
@@ -76,6 +88,8 @@ class GmeCoordinator(DataUpdateCoordinator[GmeData]):
         )
         # First day of the month -> start of the hour (UTC) -> price.
         self._prices: dict[date, dict[datetime, Decimal]] = {}
+        # Averages of the months whose hourly prices are no longer kept.
+        self._history: tuple[PunAverages, ...] = ()
         self._failing = False
 
     async def async_setup(self) -> None:
@@ -87,6 +101,13 @@ class GmeCoordinator(DataUpdateCoordinator[GmeData]):
                 datetime.fromisoformat(moment): Decimal(price)
                 for moment, price in prices.items()
             }
+        for item in (saved or {}).get("history", []):
+            try:
+                averages = PunAverages.from_dict(item)
+            except KeyError, TypeError, ValueError, ArithmeticError:
+                _LOGGER.warning("Ignoring saved PUN averages that cannot be read")
+                continue
+            self._history = remember_averages(self._history, averages)
         for hour in (0, GME_PUBLICATION_HOUR):
             self.config_entry.async_on_unload(
                 async_track_time_change(
@@ -119,8 +140,12 @@ class GmeCoordinator(DataUpdateCoordinator[GmeData]):
         today = now.date()
         current = today.replace(day=1)
         previous = _previous_month(current)
-        for month in [month for month in self._prices if month < previous]:
+        leaving = sorted(month for month in self._prices if month < previous)
+        for month in leaving:
+            self._history = remember_averages(self._history, self._averages(month))
             del self._prices[month]
+        if leaving:
+            await self._store.async_save(self._to_save())
 
         last = today
         if now.hour >= GME_PUBLICATION_HOUR:
@@ -129,7 +154,9 @@ class GmeCoordinator(DataUpdateCoordinator[GmeData]):
         if missing:
             await self._download(missing[0], missing[-1], (previous, current))
         return GmeData(
-            current=self._averages(current), previous=self._averages(previous)
+            current=self._averages(current),
+            previous=self._averages(previous),
+            history=self._history,
         )
 
     async def _download(self, start: date, end: date, months: tuple[date, ...]) -> None:
@@ -164,5 +191,6 @@ class GmeCoordinator(DataUpdateCoordinator[GmeData]):
                     moment.isoformat(): str(price) for moment, price in prices.items()
                 }
                 for month, prices in self._prices.items()
-            }
+            },
+            "history": [averages.to_dict() for averages in self._history],
         }
