@@ -35,6 +35,8 @@ jobs:
         run: python tests/test_counters.py
       - name: Run closed month tests
         run: python tests/test_billing.py
+      - name: Run contract timeline tests
+        run: python tests/test_timeline.py
       - name: Run PUN average tests
         run: python tests/test_pun.py
       - name: Run GME message tests
