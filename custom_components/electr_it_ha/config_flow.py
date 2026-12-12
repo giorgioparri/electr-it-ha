@@ -59,6 +59,7 @@ from .const import (
     CONF_BILLING,
     CONF_CONTRACT,
     CONF_ENTRY_TYPE,
+    CONF_KEEP_MONTHS,
     CONF_MARKET,
     CONF_METERS,
     CONF_POWER_KW,
@@ -70,7 +71,13 @@ from .const import (
     GME_UNIQUE_ID,
     OFFICIAL_UNIQUE_ID,
 )
-from .engine.billing import Billing
+from .engine.billing import (
+    DEFAULT_KEEP_MONTHS,
+    MAX_KEEP_MONTHS,
+    MIN_KEEP_MONTHS,
+    Billing,
+    keep_months,
+)
 from .engine.catalogue import (
     CatalogueOffer,
     ListedOffer,
@@ -290,6 +297,16 @@ def _supply_schema(offer_official: bool) -> vol.Schema:
                     options=[billing.value for billing in Billing],
                     mode=selector.SelectSelectorMode.LIST,
                     translation_key=CONF_BILLING,
+                )
+            ),
+            vol.Required(
+                CONF_KEEP_MONTHS, default=DEFAULT_KEEP_MONTHS
+            ): selector.NumberSelector(
+                selector.NumberSelectorConfig(
+                    min=MIN_KEEP_MONTHS,
+                    max=MAX_KEEP_MONTHS,
+                    step=1,
+                    mode=selector.NumberSelectorMode.BOX,
                 )
             ),
             vol.Required(CONF_METERS): selector.EntitySelector(
@@ -830,6 +847,7 @@ class ElectrIthaConfigFlow(ConfigFlow, domain=DOMAIN):
                 self._data[CONF_POWER_KW] = user_input[CONF_POWER_KW]
                 self._data[CONF_METERS] = list(user_input[CONF_METERS])
                 self._data[CONF_BILLING] = user_input[CONF_BILLING]
+                self._data[CONF_KEEP_MONTHS] = keep_months(user_input[CONF_KEEP_MONTHS])
                 self._add_official = user_input.get(CONF_ADD_OFFICIAL, False)
                 return await self.async_step_market()
 

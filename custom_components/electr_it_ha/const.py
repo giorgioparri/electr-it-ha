@@ -13,6 +13,9 @@ CONF_METERS = "meters"  # entity ids of the cumulative grid import sensors
 CONF_BILLING = "billing"
 # Market value name (see engine.market) -> entity id (str) or EUR/kWh (number).
 CONF_MARKET = "market"
+# How many calendar months of closed months to keep (engine.billing); entries
+# without it keep the default.
+CONF_KEEP_MONTHS = "keep_months"
 
 # Persistent storage of the per-band counters, one file per config entry.
 STORAGE_VERSION = 1

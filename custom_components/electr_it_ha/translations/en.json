@@ -68,6 +68,7 @@
           "resident": "Resident (main home)",
           "power_kw": "Committed power",
           "billing": "Billing",
+          "keep_months": "Months of bills to keep",
           "meters": "Grid import meters",
           "add_official_values": "Add the official values too"
         },
@@ -75,6 +76,7 @@
           "resident": "Decides the excise allowance (residents up to 3 kW) and the fixed system charge (non-residents). It is a fact of the supply, printed on the bill, not of the offer.",
           "power_kw": "The contracted power (potenza impegnata), in kW.",
           "billing": "How often the supplier bills, and which months go together: see the period on your bill. It only decides the Current bill and Last bill sensors.",
+          "keep_months": "How many months of closed bills are kept, with their lines, contract and market values: at least a year, two by default. Lowering it deletes the older months at once.",
           "meters": "One or more cumulative energy sensors that measure what you draw from the grid. Their increases are added together.",
           "add_official_values": "Creates devices showing the ARERA, Portale Offerte and Terna values in force today, so you can see them and keep their history. They are for display only: the cost is computed with the values your contract needs whether you create them or not, and even if you later disable some of them."
         }
