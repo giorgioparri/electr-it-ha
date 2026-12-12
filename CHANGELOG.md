@@ -6,7 +6,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
-## [0.5.0]
+## [0.5.0] - 2026-12-12
 
 ### Added
 
@@ -15,10 +15,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - The **`electr_it_ha.get_bills`** action returns the bills kept by a supply, from one month to another, followed by the running month so far: call it from Developer tools → Actions or from a script.
 - The GME account keeps the monthly average PUN of every band for two years, for a future comparison with other offers.
 - Changing contract: **Reconfigure** now opens a menu to correct the contract in force, change the supply and its meters alone, or schedule a change of contract from the first of a month, then edit or cancel it. Until that month the cost is computed with the contract in force, from then on with the new one, with nothing else to do; the month that ended keeps the old contract while it waits for its values, and the change closes the old contract's billing period. The list of offers shows only those on sale for a new contract.
-
-### Changed
-
-- Each month billed now keeps the contract it was billed with (supplier, offer name and code), every line of its bill and the market values it was priced with, as they were when the month was closed: they are never computed again. Months closed before this version keep their totals and sections only. Nothing to do, and installing 0.4.0 again still works: it ignores what it does not know.
 
 ### Fixed
 
@@ -95,7 +91,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - The README explains how to install from the Marketplace built into Home Assistant 2026.11, and with HACS on Home Assistant 2026.8 to 2026.10.
 - English and Italian.
 
-[Unreleased]: https://github.com/giorgioparri/electr-it-ha/compare/v0.4.0...HEAD
+[Unreleased]: https://github.com/giorgioparri/electr-it-ha/compare/v0.5.0...HEAD
 [0.5.0]: https://github.com/giorgioparri/electr-it-ha/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/giorgioparri/electr-it-ha/compare/v0.3.1...v0.4.0
 [0.3.1]: https://github.com/giorgioparri/electr-it-ha/compare/v0.3.0...v0.3.1
