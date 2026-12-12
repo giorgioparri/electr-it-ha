@@ -594,6 +594,73 @@ def test_groups() -> None:
     check("group: last seen of the newest", casa.last_seen, date(2026, 3, 31))
 
 
+def test_on_sale_only() -> None:
+    """A new contract is picked among the offers on sale only."""
+    on_sale = SUPPLIERS.sorted(on_sale_only=True)
+    vats = [supplier.vat_number for supplier in on_sale]
+    check("suppliers on sale: Enel", ENEL_VAT in vats, True)
+    check("suppliers on sale: not Iren, all withdrawn", IREN_VAT in vats, False)
+    check(
+        "suppliers on sale: each has an offer on sale",
+        all(supplier.on_sale > 0 for supplier in on_sale),
+        True,
+    )
+    check(
+        "suppliers on sale: in the order of the whole list",
+        vats,
+        [s.vat_number for s in SUPPLIERS.sorted() if s.on_sale > 0],
+    )
+
+    enel = offers_of(ENEL_VAT)
+    groups = enel.groups(on_sale_only=True)
+    check("groups on sale: one", len(groups), 1)
+    check(
+        "groups on sale: only the versions on sale",
+        [o.code for o in groups[0].versions],
+        [ENEL],
+    )
+    key = groups[0].key
+    check(
+        "group on sale by key: only the versions on sale",
+        [o.code for o in (enel.group(key, on_sale_only=True) or groups[0]).versions],
+        [ENEL],
+    )
+    check(
+        "group by key: every version",
+        [o.code for o in (enel.group(key) or groups[0]).versions],
+        [ENEL, ENEL_UPPER],
+    )
+    check(
+        "groups on sale: none for Iren",
+        offers_of(IREN_VAT).groups(on_sale_only=True),
+        [],
+    )
+
+
+def test_current_choices() -> None:
+    """Where the saved contract sits in the lists, to show it picked."""
+    check("supplier by label", SUPPLIERS.by_label("enel.it"), ENEL_VAT)
+    check("supplier by label, any letter case", SUPPLIERS.by_label("Enel.IT"), ENEL_VAT)
+    check("supplier by label: none", SUPPLIERS.by_label("Enel Energia"), None)
+    check("supplier by label: empty", SUPPLIERS.by_label(""), None)
+    data = copy.deepcopy(LISTED[LISTING_INDEX_FILE])
+    data["suppliers"]["99999999999"] = dict(data["suppliers"][ENEL_VAT])
+    check(
+        "supplier by label: two suppliers, neither",
+        SupplierList.from_dict(data).by_label("enel.it"),
+        None,
+    )
+
+    enel = offers_of(ENEL_VAT)
+    group = enel.group_of(ENEL_UPPER)
+    check(
+        "group of a code: every version",
+        None if group is None else [o.code for o in group.versions],
+        [ENEL, ENEL_UPPER],
+    )
+    check("group of a code: none", enel.group_of("NOTHING"), None)
+
+
 def test_bad_list() -> None:
     """A list that is not the one the workflow writes is refused."""
     good = LISTED[LISTING_INDEX_FILE]
@@ -666,6 +733,8 @@ def main() -> int:
         test_supplier_list,
         test_supplier_offers,
         test_groups,
+        test_on_sale_only,
+        test_current_choices,
         test_bad_list,
     ):
         try:

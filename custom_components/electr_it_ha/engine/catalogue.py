@@ -366,12 +366,35 @@ class SupplierList:
             suppliers={vat: _supplier(vat, item) for vat, item in suppliers.items()},
         )
 
-    def sorted(self) -> list[ListedSupplier]:
-        """The suppliers as a menu shows them: by label, those with none last."""
+    def sorted(self, on_sale_only: bool = False) -> list[ListedSupplier]:
+        """The suppliers as a menu shows them: by label, those with none last.
+
+        `on_sale_only` keeps the suppliers with an offer on sale, for a new
+        contract.
+        """
         return sorted(
-            self.suppliers.values(),
+            (
+                item
+                for item in self.suppliers.values()
+                if not on_sale_only or item.on_sale > 0
+            ),
             key=lambda item: (not item.label, item.label.casefold(), item.vat_number),
         )
+
+    def by_label(self, label: str) -> str | None:
+        """The VAT number of the one supplier with that label, in any case.
+
+        A contract taken from the Portale names its supplier as the list
+        labels it; any other name, or a label two suppliers share, gives None.
+        """
+        if not label:
+            return None
+        found = [
+            item.vat_number
+            for item in self.suppliers.values()
+            if item.label.casefold() == label.casefold()
+        ]
+        return found[0] if len(found) == 1 else None
 
     def ambiguous(self, vat_number: str) -> bool:
         """True when the label alone does not tell the supplier apart."""
@@ -486,10 +509,15 @@ class SupplierOffers:
             {code: _listed_offer(what, code, item) for code, item in offers.items()},
         )
 
-    def groups(self) -> list[OfferGroup]:
-        """The offers by name: on sale first, by name; then the last seen first."""
+    def groups(self, on_sale_only: bool = False) -> list[OfferGroup]:
+        """The offers by name: on sale first, by name; then the last seen first.
+
+        `on_sale_only` keeps the versions on sale, and the groups that have one.
+        """
         versions: dict[str, list[ListedOffer]] = {}
         for offer in self.offers.values():
+            if on_sale_only and not offer.on_sale:
+                continue
             versions.setdefault(group_key(offer.name), []).append(offer)
         groups = [
             OfferGroup(key, tuple(sorted(items, key=_recency, reverse=True)))
@@ -505,6 +533,19 @@ class SupplierOffers:
         )
         return [*on_sale, *withdrawn]
 
-    def group(self, key: str) -> OfferGroup | None:
+    def group(self, key: str, on_sale_only: bool = False) -> OfferGroup | None:
         """The group with that key, or None."""
-        return next((group for group in self.groups() if group.key == key), None)
+        return next(
+            (group for group in self.groups(on_sale_only) if group.key == key), None
+        )
+
+    def group_of(self, code: str) -> OfferGroup | None:
+        """The group with the version of that code, or None."""
+        return next(
+            (
+                group
+                for group in self.groups()
+                if any(offer.code == code for offer in group.versions)
+            ),
+            None,
+        )
