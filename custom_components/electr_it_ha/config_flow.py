@@ -882,6 +882,28 @@ class ElectrIthaConfigFlow(ConfigFlow, domain=DOMAIN):
         """The offer code of the contract the screens propose, if any."""
         return self._previous.get(CONF_CONTRACT, {}).get("offer_code")
 
+    async def _saved_supplier(self, suppliers: SupplierList) -> str | None:
+        """The VAT number of the supplier of the contract proposed, if found.
+
+        By its label; when companies of one group share it, by the one whose
+        offers hold the saved code. None when neither tells.
+        """
+        saved = self._previous.get(CONF_CONTRACT, {})
+        candidates = suppliers.with_label(saved.get("supplier") or "")
+        if len(candidates) <= 1:
+            return candidates[0] if candidates else None
+        code = saved.get("offer_code")
+        if not code:
+            return None
+        for vat in candidates:
+            try:
+                offers = await async_get_supplier_offers(self.hass, vat)
+            except OffersUnavailableError:
+                continue
+            if code in offers.offers:
+                return vat
+        return None
+
     def _keep_prefill(self, picked: str | None, proposed: str | None) -> None:
         """Stop proposing the saved contract once something else is picked."""
         if picked != proposed:
@@ -927,13 +949,7 @@ class ElectrIthaConfigFlow(ConfigFlow, domain=DOMAIN):
                 description_placeholders={"updated": "—"},
             )
         # An empty form, after a failed download, only tries again.
-        proposed = (
-            suppliers.by_label(
-                self._previous.get(CONF_CONTRACT, {}).get("supplier", "")
-            )
-            if self._prefill
-            else None
-        )
+        proposed = await self._saved_supplier(suppliers) if self._prefill else None
         if user_input is not None and CONF_SUPPLIER in user_input:
             vat = self._chosen(user_input, CONF_SUPPLIER)
             if vat in suppliers.suppliers:

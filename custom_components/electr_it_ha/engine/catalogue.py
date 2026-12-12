@@ -381,19 +381,27 @@ class SupplierList:
             key=lambda item: (not item.label, item.label.casefold(), item.vat_number),
         )
 
-    def by_label(self, label: str) -> str | None:
-        """The VAT number of the one supplier with that label, in any case.
+    def with_label(self, label: str) -> list[str]:
+        """The VAT numbers of the suppliers with that label, in any case.
 
         A contract taken from the Portale names its supplier as the list
-        labels it; any other name, or a label two suppliers share, gives None.
+        labels it. More than one supplier can share a label, as companies of
+        one group sharing a site do.
         """
         if not label:
-            return None
-        found = [
+            return []
+        return sorted(
             item.vat_number
             for item in self.suppliers.values()
             if item.label.casefold() == label.casefold()
-        ]
+        )
+
+    def by_label(self, label: str) -> str | None:
+        """The VAT number of the one supplier with that label, in any case.
+
+        Any other name, or a label two suppliers share, gives None.
+        """
+        found = self.with_label(label)
         return found[0] if len(found) == 1 else None
 
     def ambiguous(self, vat_number: str) -> bool:
