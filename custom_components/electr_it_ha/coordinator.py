@@ -23,6 +23,13 @@ A supply billed every two months also gets the bill of its running period
 and of the last period, as the sum of the bills of their months
 (engine.billing).
 
+A supply may change contract on the first of a month (engine.timeline). Each
+month is computed with the contract in force in it, with that contract's
+market sources and billing: a month that ended keeps its contract while it
+waits for its values, and a change closes the billing period of the old
+contract. A month billed keeps the contract, the lines and the market values
+it was billed with.
+
 Dispatching, capacity market and CDispD left without a source come from the
 values published by Terna and ARERA (published_values). ARERA publishes the
 CDispD of a month only after it ends: until then the running month uses the
@@ -61,9 +68,6 @@ from homeassistant.util.unit_conversion import EnergyConverter
 
 from .const import (
     ATTR_MONTH,
-    CONF_BILLING,
-    CONF_CONTRACT,
-    CONF_MARKET,
     CONF_METERS,
     CONF_POWER_KW,
     CONF_RESIDENT,
@@ -78,10 +82,9 @@ from .engine.bands import ITALY, Band, band_at, contract_band
 from .engine.billing import (
     Billing,
     ClosedMonth,
+    ContractRef,
     PeriodBill,
     period_bill,
-    period_of,
-    previous_period,
     remember,
 )
 from .engine.calculator import Bill, CalculationError, Period, Supply, compute_bill
@@ -98,7 +101,8 @@ from .engine.market import build_market, required_market_values, to_eur_per_kwh
 from .engine.published import NAMES as PUBLISHED_NAMES
 from .engine.published import month_bounds
 from .engine.published_rates import combined, extended, needed_components
-from .engine.regulated import Rate, RegulatedDataError
+from .engine.regulated import Component, Rate, RegulatedDataError
+from .engine.timeline import Term, Timeline
 from .published_values import PublishedValues, RegulatedValues
 
 _LOGGER = logging.getLogger(__name__)
@@ -155,36 +159,51 @@ class ElectrIthaCoordinator(DataUpdateCoordinator[ElectrIthaData]):
             name=f"{DOMAIN} {entry.title}",
             update_interval=timedelta(seconds=UPDATE_INTERVAL_SECONDS),
         )
-        self.contract = Contract.from_dict(entry.data[CONF_CONTRACT])
+        self.timeline = Timeline.from_data(entry.data)
         self.supply = Supply(
             resident=entry.data[CONF_RESIDENT],
             power_kw=Decimal(str(entry.data[CONF_POWER_KW])),
         )
         self._meters: list[str] = list(entry.data[CONF_METERS])
         self._regulated = regulated
-        self._needed = needed_components(
-            regulated=self.contract.price_type is PriceType.REGULATED,
-            disp_bt=bool(self.contract.disp_bt),
-            resident=self.supply.resident,
-        )
-        try:
-            self.billing = Billing(entry.data.get(CONF_BILLING, Billing.MONTHLY))
-        except ValueError:
-            self.billing = Billing.MONTHLY
-        self._market_sources: dict[str, str | float] = dict(entry.data[CONF_MARKET])
-        # Values the contract needs and the user left to the published ones.
         self._published = published
-        self._published_names = tuple(
-            name
-            for name in required_market_values(self.contract)
-            if name in PUBLISHED_NAMES and name not in self._market_sources
-        )
         self._store: Store[dict[str, Any]] = Store(
             hass, STORAGE_VERSION, f"{STORAGE_KEY_PREFIX}.{entry.entry_id}"
         )
         self._counters = Counters(dt_util.now())
         self._history: tuple[ClosedMonth, ...] = ()
         self._unsubscribe: CALLBACK_TYPE | None = None
+
+    @property
+    def contract(self) -> Contract:
+        """The contract in force today."""
+        return self._term(dt_util.now().astimezone(ITALY).date()).contract
+
+    @property
+    def billing(self) -> Billing:
+        """How the contract in force today is billed."""
+        return self._term(dt_util.now().astimezone(ITALY).date()).billing
+
+    def _term(self, day: date) -> Term:
+        """Return the contract in force in the month of `day`."""
+        return self.timeline.term_for(day)
+
+    def _needed(self, term: Term) -> frozenset[Component]:
+        """Return the regulated components the contract of `term` uses."""
+        return needed_components(
+            regulated=term.contract.price_type is PriceType.REGULATED,
+            disp_bt=bool(term.contract.disp_bt),
+            resident=self.supply.resident,
+        )
+
+    @staticmethod
+    def _published_names(term: Term) -> tuple[str, ...]:
+        """Return the values the contract needs and left to the published ones."""
+        return tuple(
+            name
+            for name in required_market_values(term.contract)
+            if name in PUBLISHED_NAMES and name not in term.market
+        )
 
     async def async_setup(self) -> None:
         """Load the saved counters and start listening to the meters."""
@@ -279,12 +298,14 @@ class ElectrIthaCoordinator(DataUpdateCoordinator[ElectrIthaData]):
         if ended is None:
             return
         waited = now.astimezone(ITALY).date() - self._counters.current.month
-        values, pending = self._read_values(ended.month)
+        term = self._term(ended.month)
+        values, pending = self._read_values(term, ended.month)
         last_day = month_bounds(ended.month.year, ended.month.month)[1]
-        rates, estimated_from = self._rates(last_day)
+        rates, estimated_from = self._rates(term, last_day)
         wait_days = CLOSE_WAIT_DAYS
+        published_names = self._published_names(term)
         if estimated_from is not None or any(
-            name in self._published_names for name in pending
+            name in published_names for name in pending
         ):
             wait_days = PUBLISHED_CLOSE_WAIT_DAYS
         if (pending or estimated_from) and waited < timedelta(days=wait_days):
@@ -303,32 +324,44 @@ class ElectrIthaCoordinator(DataUpdateCoordinator[ElectrIthaData]):
                 f"{ended.month:%Y-%m}",
                 estimated_from.isoformat(),
             )
-        self._history = remember(self._history, self._close(ended, values, rates))
+        self._history = remember(self._history, self._close(ended, term, values, rates))
         self._store.async_delay_save(self._data_to_save, SAVE_DELAY_SECONDS)
 
-    def _rates(self, until: date) -> tuple[tuple[Rate, ...], date | None]:
+    def _rates(self, term: Term, until: date) -> tuple[tuple[Rate, ...], date | None]:
         """Return the regulated values up to `until`, and from when estimated."""
         table = combined(self._regulated.current)
-        return extended(table, until, self._needed)
+        return extended(table, until, self._needed(term))
+
+    @staticmethod
+    def _used(contract: Contract, values: dict[str, Decimal]) -> dict[str, Decimal]:
+        """Return the market values `contract` is priced with."""
+        return {
+            name: values[name]
+            for name in required_market_values(contract)
+            if name in values
+        }
 
     def _close(
         self,
         energy: MonthEnergy,
+        term: Term,
         values: dict[str, Decimal],
         rates: tuple[Rate, ...],
     ) -> ClosedMonth:
-        """Bill a whole month with the given market values."""
+        """Bill a whole month with its contract and the given market values."""
+        contract = term.contract
+        reference = ContractRef.of(contract)
         last_day = calendar.monthrange(energy.month.year, energy.month.month)[1]
         try:
-            market = build_market(self.contract, values)
+            market = build_market(contract, values)
             bill = compute_bill(
-                self.contract,
+                contract,
                 self.supply,
                 [
                     Period(
                         start=energy.month,
                         end=energy.month.replace(day=last_day),
-                        kwh=energy.by_contract_band(self.contract.time_bands),
+                        kwh=energy.by_contract_band(contract.time_bands),
                         pun=market.pun,
                         dispatching=market.dispatching,
                         capacity=market.capacity,
@@ -339,27 +372,31 @@ class ElectrIthaCoordinator(DataUpdateCoordinator[ElectrIthaData]):
             )
         except (CalculationError, RegulatedDataError) as err:
             _LOGGER.warning("Could not bill %s: %s", energy.month.isoformat(), err)
-            return ClosedMonth.failed(energy, str(err))
-        return ClosedMonth.billed(energy, bill)
+            return ClosedMonth.failed(energy, str(err), reference)
+        return ClosedMonth.billed(energy, bill, reference, self._used(contract, values))
 
-    def _market(self, day: date) -> tuple[Market, set[str]]:
+    def _running_values(
+        self, term: Term, day: date
+    ) -> tuple[dict[str, Decimal], set[str]]:
         """Read the market values for the running month.
 
         Also return the published values that are not the month's own yet.
         """
-        values, _ = self._read_values(None)
+        values, _ = self._read_values(term, None)
         pending: set[str] = set()
-        for name in self._published_names:
+        for name in self._published_names(term):
             published = self._published.month_value(name, day.replace(day=1))
             if published is None:
                 pending.add(name)
                 published = self._published.latest_value(name, day)
             if published is not None:
                 values[name] = published.eur_kwh
-        return build_market(self.contract, values), pending
+        return values, pending
 
-    def _read_values(self, month: date | None) -> tuple[dict[str, Decimal], set[str]]:
-        """Read the market values from their entities or fixed numbers.
+    def _read_values(
+        self, term: Term, month: date | None
+    ) -> tuple[dict[str, Decimal], set[str]]:
+        """Read the market values of `term` from their entities or fixed numbers.
 
         With a `month`, prefer states that report that month, add the
         published values of that month, and return the names of the values
@@ -368,7 +405,7 @@ class ElectrIthaCoordinator(DataUpdateCoordinator[ElectrIthaData]):
         """
         values: dict[str, Decimal] = {}
         pending: set[str] = set()
-        for name, source in self._market_sources.items():
+        for name, source in term.market.items():
             if not isinstance(source, str):
                 values[name] = Decimal(str(source))
                 continue
@@ -382,7 +419,7 @@ class ElectrIthaCoordinator(DataUpdateCoordinator[ElectrIthaData]):
                 values[name] = value
         if month is not None:
             last_day = month_bounds(month.year, month.month)[1]
-            for name in self._published_names:
+            for name in self._published_names(term):
                 published = self._published.month_value(name, month)
                 if published is None:
                     pending.add(name)
@@ -444,46 +481,51 @@ class ElectrIthaCoordinator(DataUpdateCoordinator[ElectrIthaData]):
         band = band_at(now)
         energy = self._counters.current
         pending = self._pending_month()
+        term = self._term(energy.month)
+        contract = term.contract
         problems: list[str] = []
         price: UnitPrice | None = None
         fixed: Decimal | None = None
         bill: Bill | None = None
         last_day = month_bounds(day.year, day.month)[1]
-        rates, estimated_from = self._rates(last_day)
+        rates, estimated_from = self._rates(term, last_day)
         regulated_estimated = estimated_from is not None and estimated_from <= day
 
         try:
-            fixed = fixed_cost_per_day(self.contract, self.supply, day, rates)
+            fixed = fixed_cost_per_day(contract, self.supply, day, rates)
         except RegulatedDataError as err:
             problems.append(str(err))
-        provisional: set[str] = set()
+        values, provisional = self._running_values(term, day)
         try:
-            market, provisional = self._market(day)
+            market: Market = build_market(contract, values)
             price = unit_price(
-                self.contract,
+                contract,
                 self.supply,
                 market,
                 day,
-                contract_band(band, self.contract.time_bands),
+                contract_band(band, contract.time_bands),
                 energy.total,
                 rates,
             )
             bill = month_to_date(
-                self.contract,
+                contract,
                 self.supply,
                 market,
                 day,
-                energy.by_contract_band(self.contract.time_bands),
+                energy.by_contract_band(contract.time_bands),
                 rates,
             )
         except (CalculationError, RegulatedDataError) as err:
             if str(err) not in problems:
                 problems.append(str(err))
 
+        reference = ContractRef.of(contract)
         if bill is not None:
-            running = ClosedMonth.billed(energy, bill)
+            running = ClosedMonth.billed(
+                energy, bill, reference, self._used(contract, values)
+            )
         else:
-            running = ClosedMonth.failed(energy, "; ".join(problems))
+            running = ClosedMonth.failed(energy, "; ".join(problems), reference)
         bills = (*self._history, running)
 
         return ElectrIthaData(
@@ -495,14 +537,12 @@ class ElectrIthaCoordinator(DataUpdateCoordinator[ElectrIthaData]):
             month_bill=bill,
             closed_month=self._closed_month(),
             pending_month=None if pending is None else pending.month,
-            billing=self.billing,
+            billing=term.billing,
             current_bill=period_bill(
-                period_of(self.billing, energy.month), bills, until=energy.month
+                self.timeline.period(energy.month), bills, until=energy.month
             ),
-            last_bill=period_bill(previous_period(self.billing, energy.month), bills),
-            estimated=(
-                bool(self._market_sources) or bool(provisional) or regulated_estimated
-            ),
+            last_bill=period_bill(self.timeline.previous_period(energy.month), bills),
+            estimated=(bool(term.market) or bool(provisional) or regulated_estimated),
             problems=tuple(problems),
         )
 
