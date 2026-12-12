@@ -650,6 +650,13 @@ def test_current_choices() -> None:
         SupplierList.from_dict(data).by_label("enel.it"),
         None,
     )
+    check("suppliers with a label", SUPPLIERS.with_label("Enel.IT"), [ENEL_VAT])
+    check(
+        "suppliers with a label shared by two, by VAT number",
+        SupplierList.from_dict(data).with_label("enel.it"),
+        [ENEL_VAT, "99999999999"],
+    )
+    check("suppliers with no label", SUPPLIERS.with_label(""), [])
 
     enel = offers_of(ENEL_VAT)
     group = enel.group_of(ENEL_UPPER)
