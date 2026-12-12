@@ -30,8 +30,8 @@ from homeassistant.util import dt as dt_util
 from .const import ATTR_MONTH, DOMAIN, NAME
 from .coordinator import ElectrIthaCoordinator, ElectrIthaData
 from .engine.bands import ITALY, Band
-from .engine.billing import PeriodBill
-from .engine.calculator import Category
+from .engine.billing import Billing, ClosedMonth, PeriodBill
+from .engine.calculator import Category, Line
 from .engine.gme import ATTRIBUTION
 from .engine.market import CAPACITY, CDISPD, DISPATCHING, PUN_PREFIX
 from .engine.official import InForce
@@ -88,6 +88,40 @@ def _unit_price_attributes(data: ElectrIthaData) -> dict[str, Any]:
     }
 
 
+def _line(line: Line) -> dict[str, Any]:
+    """Return a line of the bill for display."""
+    return {
+        "code": line.code,
+        "category": line.category.value,
+        "start": line.start.isoformat(),
+        "end": line.end.isoformat(),
+        "quantity": _number(line.quantity, 3),
+        "unit": line.unit.value,
+        "unit_price": _number(line.unit_price, 6),
+        "amount": _number(line.amount, 2),
+        "vat": _number(line.vat, 2),
+    }
+
+
+def _how_billed(month: ClosedMonth) -> dict[str, Any]:
+    """Return the contract, market values and lines a month was billed with.
+
+    Lines and market values are kept out of the recorder (ElectrIthaSensor).
+    """
+    attributes: dict[str, Any] = {}
+    if month.contract is not None:
+        attributes["supplier"] = month.contract.supplier
+        attributes["offer_name"] = month.contract.offer_name
+        attributes["offer_code"] = month.contract.offer_code
+    if month.market is not None:
+        attributes["market"] = {
+            name: _number(value, 6) for name, value in month.market.items()
+        }
+    if month.lines is not None:
+        attributes["lines"] = [_line(line) for line in month.lines]
+    return attributes
+
+
 def _month_cost_attributes(data: ElectrIthaData) -> dict[str, Any]:
     """Return the split of the month so far, in EUR."""
     bill = data.month_bill
@@ -103,6 +137,7 @@ def _month_cost_attributes(data: ElectrIthaData) -> dict[str, Any]:
         attributes[category.value] = _number(bill.subtotal(category), 2)
     if bill.warnings:
         attributes["warnings"] = list(bill.warnings)
+    attributes.update(_how_billed(data.bills[-1]))
     return attributes
 
 
@@ -127,6 +162,9 @@ def _closed_month_attributes(data: ElectrIthaData) -> dict[str, Any]:
             attributes[category.value] = _number(closed.section(category), 2)
     if closed.problem:
         attributes["problem"] = closed.problem
+    if closed.warnings:
+        attributes["warnings"] = list(closed.warnings)
+    attributes.update(_how_billed(closed))
     return attributes
 
 
@@ -135,10 +173,12 @@ def _period_start(bill: PeriodBill) -> datetime:
     return datetime(bill.start.year, bill.start.month, 1, tzinfo=ITALY)
 
 
-def _period_attributes(data: ElectrIthaData, bill: PeriodBill) -> dict[str, Any]:
+def _period_attributes(
+    data: ElectrIthaData, bill: PeriodBill, billing: Billing
+) -> dict[str, Any]:
     """Return the detail of a billing period, in EUR."""
     attributes: dict[str, Any] = {
-        "billing": data.billing.value,
+        "billing": billing.value,
         "months": [f"{month:%Y-%m}" for month in bill.months],
         "taxable": _number(bill.taxable, 2),
         "vat": _number(bill.vat, 2),
@@ -146,6 +186,15 @@ def _period_attributes(data: ElectrIthaData, bill: PeriodBill) -> dict[str, Any]
     if bill.sections is not None:
         for category in Category:
             attributes[category.value] = _number(bill.section(category), 2)
+    codes = [
+        month.contract.offer_code
+        for month in data.bills
+        if month.energy.month in bill.months
+        and month.contract is not None
+        and month.contract.offer_code is not None
+    ]
+    if codes:
+        attributes["offer_codes"] = list(dict.fromkeys(codes))
     if bill.missing:
         attributes["missing"] = [f"{month:%Y-%m}" for month in bill.missing]
     if bill.problem:
@@ -155,12 +204,15 @@ def _period_attributes(data: ElectrIthaData, bill: PeriodBill) -> dict[str, Any]
 
 def _current_bill_attributes(data: ElectrIthaData) -> dict[str, Any]:
     """Return the detail of the running billing period."""
-    return {**_period_attributes(data, data.current_bill), "estimated": True}
+    return {
+        **_period_attributes(data, data.current_bill, data.billing),
+        "estimated": True,
+    }
 
 
 def _last_bill_attributes(data: ElectrIthaData) -> dict[str, Any]:
     """Return the detail of the last billing period."""
-    return _period_attributes(data, data.last_bill)
+    return _period_attributes(data, data.last_bill, data.last_billing)
 
 
 @dataclass(frozen=True, kw_only=True)
@@ -451,6 +503,9 @@ class ElectrIthaSensor(CoordinatorEntity[ElectrIthaCoordinator], SensorEntity):
 
     entity_description: ElectrIthaSensorDescription
     _attr_has_entity_name = True
+    # Shown on the entity, not written to the database at every update: the
+    # month so far changes every minute, and every bill is kept anyway.
+    _unrecorded_attributes = frozenset({"lines", "market"})
 
     def __init__(
         self,
