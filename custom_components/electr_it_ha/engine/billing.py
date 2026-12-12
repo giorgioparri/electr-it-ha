@@ -357,9 +357,15 @@ def remember(
     return trimmed(list(by_month.values()), keep)
 
 
-def _number(value: Decimal | None, digits: int) -> float | None:
-    """Round a Decimal to a plain number, keeping None."""
-    return None if value is None else round(float(value), digits)
+def plain_number(value: Decimal | None, digits: int) -> float | None:
+    """Round a Decimal to a plain number for display, keeping None.
+
+    A zero comes out as 0.0, never -0.0: 0 kWh at a negative price, or an
+    amount that rounds to zero, keeps the sign of the Decimal otherwise.
+    """
+    if value is None:
+        return None
+    return round(float(value), digits) + 0.0
 
 
 def _line_report(line: Line) -> dict[str, Any]:
@@ -369,11 +375,11 @@ def _line_report(line: Line) -> dict[str, Any]:
         "category": line.category.value,
         "start": line.start.isoformat(),
         "end": line.end.isoformat(),
-        "quantity": _number(line.quantity, 3),
+        "quantity": plain_number(line.quantity, 3),
         "unit": line.unit.value,
-        "unit_price": _number(line.unit_price, 6),
-        "amount": _number(line.amount, 2),
-        "vat": _number(line.vat, 2),
+        "unit_price": plain_number(line.unit_price, 6),
+        "amount": plain_number(line.amount, 2),
+        "vat": plain_number(line.vat, 2),
     }
 
 
@@ -395,24 +401,24 @@ def report(month: ClosedMonth, running: bool = False) -> dict[str, Any]:
         "offer_name": None if contract is None else contract.offer_name,
         "offer_code": None if contract is None else contract.offer_code,
         "energy": {
-            "total": _number(energy.total, 3),
-            **{band.value: _number(energy.kwh[band], 3) for band in Band},
+            "total": plain_number(energy.total, 3),
+            **{band.value: plain_number(energy.kwh[band], 3) for band in Band},
         },
-        "taxable": _number(month.taxable, 2),
-        "vat": _number(month.vat, 2),
-        "total": _number(month.total, 2),
+        "taxable": plain_number(month.taxable, 2),
+        "vat": plain_number(month.vat, 2),
+        "total": plain_number(month.total, 2),
         "sections": (
             None
             if month.sections is None
             else {
-                category.value: _number(month.section(category), 2)
+                category.value: plain_number(month.section(category), 2)
                 for category in Category
             }
         ),
         "market": (
             None
             if month.market is None
-            else {name: _number(value, 6) for name, value in month.market.items()}
+            else {name: plain_number(value, 6) for name, value in month.market.items()}
         ),
         "lines": (
             None

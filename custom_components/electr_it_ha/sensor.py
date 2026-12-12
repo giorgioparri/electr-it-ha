@@ -30,7 +30,7 @@ from homeassistant.util import dt as dt_util
 from .const import ATTR_MONTH, DOMAIN, NAME
 from .coordinator import ElectrIthaCoordinator, ElectrIthaData
 from .engine.bands import ITALY, Band
-from .engine.billing import Billing, ClosedMonth, PeriodBill
+from .engine.billing import Billing, ClosedMonth, PeriodBill, plain_number
 from .engine.calculator import Category, Line
 from .engine.gme import ATTRIBUTION
 from .engine.market import CAPACITY, CDISPD, DISPATCHING, PUN_PREFIX
@@ -46,11 +46,6 @@ PUN_BANDS = ("f0", "f1", "f2", "f3", "f23")
 EUR_KWH = f"{CURRENCY}/{UnitOfEnergy.KILO_WATT_HOUR}"
 EUR_YEAR = f"{CURRENCY}/y"
 EUR_KW_YEAR = f"{CURRENCY}/kW/y"
-
-
-def _number(value: Decimal | None, digits: int) -> float | None:
-    """Round a Decimal for display, keeping None."""
-    return None if value is None else round(float(value), digits)
 
 
 def _month_start(data: ElectrIthaData) -> datetime:
@@ -69,7 +64,7 @@ def _closed_month_start(data: ElectrIthaData) -> datetime | None:
 
 def _energy_attributes(data: ElectrIthaData) -> dict[str, Any]:
     """Return the kWh of the running month by band."""
-    return {band.value: _number(data.energy.kwh[band], 3) for band in Band}
+    return {band.value: plain_number(data.energy.kwh[band], 3) for band in Band}
 
 
 def _unit_price_attributes(data: ElectrIthaData) -> dict[str, Any]:
@@ -80,11 +75,11 @@ def _unit_price_attributes(data: ElectrIthaData) -> dict[str, Any]:
     return {
         "band": data.band.value,
         "estimated": data.estimated,
-        "sale": _number(price.sale, 6),
-        "network": _number(price.network, 6),
-        "system_charges": _number(price.system_charges, 6),
-        "excise": _number(price.excise, 6),
-        "vat": _number(price.vat, 6),
+        "sale": plain_number(price.sale, 6),
+        "network": plain_number(price.network, 6),
+        "system_charges": plain_number(price.system_charges, 6),
+        "excise": plain_number(price.excise, 6),
+        "vat": plain_number(price.vat, 6),
     }
 
 
@@ -95,11 +90,11 @@ def _line(line: Line) -> dict[str, Any]:
         "category": line.category.value,
         "start": line.start.isoformat(),
         "end": line.end.isoformat(),
-        "quantity": _number(line.quantity, 3),
+        "quantity": plain_number(line.quantity, 3),
         "unit": line.unit.value,
-        "unit_price": _number(line.unit_price, 6),
-        "amount": _number(line.amount, 2),
-        "vat": _number(line.vat, 2),
+        "unit_price": plain_number(line.unit_price, 6),
+        "amount": plain_number(line.amount, 2),
+        "vat": plain_number(line.vat, 2),
     }
 
 
@@ -115,7 +110,7 @@ def _how_billed(month: ClosedMonth) -> dict[str, Any]:
         attributes["offer_code"] = month.contract.offer_code
     if month.market is not None:
         attributes["market"] = {
-            name: _number(value, 6) for name, value in month.market.items()
+            name: plain_number(value, 6) for name, value in month.market.items()
         }
     if month.lines is not None:
         attributes["lines"] = [_line(line) for line in month.lines]
@@ -130,11 +125,11 @@ def _month_cost_attributes(data: ElectrIthaData) -> dict[str, Any]:
     attributes: dict[str, Any] = {
         "month": data.energy.month.isoformat(),
         "estimated": True,
-        "taxable": _number(bill.taxable, 2),
-        "vat": _number(bill.vat, 2),
+        "taxable": plain_number(bill.taxable, 2),
+        "vat": plain_number(bill.vat, 2),
     }
     for category in Category:
-        attributes[category.value] = _number(bill.subtotal(category), 2)
+        attributes[category.value] = plain_number(bill.subtotal(category), 2)
     if bill.warnings:
         attributes["warnings"] = list(bill.warnings)
     attributes.update(_how_billed(data.bills[-1]))
@@ -150,16 +145,16 @@ def _closed_month_attributes(data: ElectrIthaData) -> dict[str, Any]:
         return {"month": data.pending_month.isoformat(), "waiting_for_market": True}
     attributes: dict[str, Any] = {
         "month": closed.energy.month.isoformat(),
-        "energy": _number(closed.energy.total, 3),
-        "taxable": _number(closed.taxable, 2),
-        "vat": _number(closed.vat, 2),
+        "energy": plain_number(closed.energy.total, 3),
+        "taxable": plain_number(closed.taxable, 2),
+        "vat": plain_number(closed.vat, 2),
     }
     attributes.update(
-        {band.value: _number(closed.energy.kwh[band], 3) for band in Band}
+        {band.value: plain_number(closed.energy.kwh[band], 3) for band in Band}
     )
     if closed.sections is not None:
         for category in Category:
-            attributes[category.value] = _number(closed.section(category), 2)
+            attributes[category.value] = plain_number(closed.section(category), 2)
     if closed.problem:
         attributes["problem"] = closed.problem
     if closed.warnings:
@@ -180,12 +175,12 @@ def _period_attributes(
     attributes: dict[str, Any] = {
         "billing": billing.value,
         "months": [f"{month:%Y-%m}" for month in bill.months],
-        "taxable": _number(bill.taxable, 2),
-        "vat": _number(bill.vat, 2),
+        "taxable": plain_number(bill.taxable, 2),
+        "vat": plain_number(bill.vat, 2),
     }
     if bill.sections is not None:
         for category in Category:
-            attributes[category.value] = _number(bill.section(category), 2)
+            attributes[category.value] = plain_number(bill.section(category), 2)
     codes = [
         month.contract.offer_code
         for month in data.bills
@@ -232,7 +227,7 @@ SENSORS: tuple[ElectrIthaSensorDescription, ...] = (
         state_class=SensorStateClass.MEASUREMENT,
         suggested_display_precision=4,
         value=lambda data: (
-            None if data.unit_price is None else _number(data.unit_price.total, 6)
+            None if data.unit_price is None else plain_number(data.unit_price.total, 6)
         ),
         attributes=_unit_price_attributes,
     ),
@@ -242,7 +237,7 @@ SENSORS: tuple[ElectrIthaSensorDescription, ...] = (
         native_unit_of_measurement=f"{CURRENCY}/d",
         state_class=SensorStateClass.MEASUREMENT,
         suggested_display_precision=2,
-        value=lambda data: _number(data.fixed_cost_per_day, 4),
+        value=lambda data: plain_number(data.fixed_cost_per_day, 4),
     ),
     ElectrIthaSensorDescription(
         key="month_cost",
@@ -252,7 +247,7 @@ SENSORS: tuple[ElectrIthaSensorDescription, ...] = (
         state_class=SensorStateClass.TOTAL,
         suggested_display_precision=2,
         value=lambda data: (
-            None if data.month_bill is None else _number(data.month_bill.total, 2)
+            None if data.month_bill is None else plain_number(data.month_bill.total, 2)
         ),
         attributes=_month_cost_attributes,
         last_reset=_month_start,
@@ -267,7 +262,9 @@ SENSORS: tuple[ElectrIthaSensorDescription, ...] = (
         state_class=SensorStateClass.TOTAL,
         suggested_display_precision=2,
         value=lambda data: (
-            None if data.closed_month is None else _number(data.closed_month.total, 2)
+            None
+            if data.closed_month is None
+            else plain_number(data.closed_month.total, 2)
         ),
         attributes=_closed_month_attributes,
         last_reset=_closed_month_start,
@@ -281,7 +278,7 @@ SENSORS: tuple[ElectrIthaSensorDescription, ...] = (
         native_unit_of_measurement=CURRENCY,
         state_class=SensorStateClass.TOTAL,
         suggested_display_precision=2,
-        value=lambda data: _number(data.current_bill.total, 2),
+        value=lambda data: plain_number(data.current_bill.total, 2),
         attributes=_current_bill_attributes,
         last_reset=lambda data: _period_start(data.current_bill),
     ),
@@ -292,7 +289,7 @@ SENSORS: tuple[ElectrIthaSensorDescription, ...] = (
         native_unit_of_measurement=CURRENCY,
         state_class=SensorStateClass.TOTAL,
         suggested_display_precision=2,
-        value=lambda data: _number(data.last_bill.total, 2),
+        value=lambda data: plain_number(data.last_bill.total, 2),
         attributes=_last_bill_attributes,
         last_reset=lambda data: _period_start(data.last_bill),
     ),
@@ -303,7 +300,7 @@ SENSORS: tuple[ElectrIthaSensorDescription, ...] = (
         native_unit_of_measurement=UnitOfEnergy.KILO_WATT_HOUR,
         state_class=SensorStateClass.TOTAL,
         suggested_display_precision=2,
-        value=lambda data: _number(data.energy.total, 3),
+        value=lambda data: plain_number(data.energy.total, 3),
         attributes=_energy_attributes,
         last_reset=_month_start,
     ),
@@ -322,7 +319,7 @@ def _month_section(category: Category) -> Callable[[ElectrIthaData], Any]:
 
     def value(data: ElectrIthaData) -> float | None:
         bill = data.month_bill
-        return None if bill is None else _number(bill.subtotal(category), 2)
+        return None if bill is None else plain_number(bill.subtotal(category), 2)
 
     return value
 
@@ -332,7 +329,7 @@ def _closed_section(category: Category) -> Callable[[ElectrIthaData], Any]:
 
     def value(data: ElectrIthaData) -> float | None:
         closed = data.closed_month
-        return None if closed is None else _number(closed.section(category), 2)
+        return None if closed is None else plain_number(closed.section(category), 2)
 
     return value
 
@@ -369,7 +366,7 @@ SECTION_SENSORS: tuple[ElectrIthaSensorDescription, ...] = (
     _section_sensor(
         "month_vat",
         lambda data: (
-            None if data.month_bill is None else _number(data.month_bill.vat, 2)
+            None if data.month_bill is None else plain_number(data.month_bill.vat, 2)
         ),
         _month_start,
     ),
@@ -382,7 +379,9 @@ SECTION_SENSORS: tuple[ElectrIthaSensorDescription, ...] = (
     _section_sensor(
         "previous_month_vat",
         lambda data: (
-            None if data.closed_month is None else _number(data.closed_month.vat, 2)
+            None
+            if data.closed_month is None
+            else plain_number(data.closed_month.vat, 2)
         ),
         _closed_month_start,
     ),
@@ -591,7 +590,7 @@ class GmeSensor(CoordinatorEntity[GmeCoordinator], SensorEntity):
     def native_value(self) -> float | None:
         """Return the average in EUR/kWh."""
         value = self._averages.market_values().get(self._name)
-        return _number(value, 5)
+        return plain_number(value, 5)
 
     @property
     def extra_state_attributes(self) -> dict[str, Any]:

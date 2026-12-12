@@ -122,6 +122,35 @@
       "official_values": {
         "title": "Official values",
         "description": "Adds five devices, one per section of the bill, showing the ARERA, Portale Offerte and Terna values in force today, with their source, their dates and the value before.\n\nThey are for display only: the cost of every supply is computed with the values its own contract needs. Whether you add them or not, and even if you later disable some of them, the calculation does not change.\n\nThe sensors that concern few supplies or change little (regulated service, non-resident quota, UC3 and UC6) start disabled: if you need them, enable them from the device page."
+      },
+      "reconfigure": {
+        "title": "Reconfigure the supply",
+        "description": "Change scheduled: {change}",
+        "menu_options": {
+          "correct_contract": "Correct the contract in force",
+          "supply_settings": "Supply and meters",
+          "schedule_change": "Schedule a change of contract",
+          "edit_change": "Edit the change scheduled",
+          "cancel_change": "Cancel the change scheduled"
+        }
+      },
+      "change_month": {
+        "title": "New contract: start",
+        "description": "The month the new contract takes effect from, as the new supplier or the letter of the offer change says: a change of supplier always starts on the first of a month. Until then the cost is computed with the contract in force; from then on with the new one, without doing anything else. The earliest month is {earliest}: a month already billed is never billed again.",
+        "data": {
+          "start": "Starts from"
+        }
+      },
+      "change_billing": {
+        "title": "New contract: billing",
+        "description": "How often the new supplier bills, and which months go together. The old contract's last bill ends where the new contract starts.",
+        "data": {
+          "billing": "Billing"
+        }
+      },
+      "cancel_change": {
+        "title": "Cancel the change",
+        "description": "The change scheduled is removed: {change}. The cost stays computed with the contract in force."
       }
     },
     "error": {

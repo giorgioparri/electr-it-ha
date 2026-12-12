@@ -147,7 +147,22 @@ A supply takes three screens:
 2. **Supply and meters** — whether you are a resident, the committed power in kW, and one or more cumulative energy sensors that measure what you draw from the grid (kWh, Wh or MWh). Residence belongs to the supply, not to the offer: take it from the bill. It decides the excise allowance, which only residents up to 3 kW have (the first 150 kWh a month exempt, fewer above the threshold), and the fixed ASOS system charge, which only non-residents pay. If the offer found by code is for residents only, or for non-residents only, and the supply is of the other kind, the screen warns once: check the bill, and submit again to go on. **Billing** says how often the supplier bills and, every two months, which months go together (January–February or February–March): read the period on the bill. It only decides *Current bill* and *Last bill*; the monthly sensors stay monthly. Supplies set up before v0.2.0 are billed monthly until you choose otherwise with Reconfigure. **Months of bills to keep** says how many months of bills the supply keeps (see [Bills kept](#bills-kept)). While the official values are missing, a box checked by default adds them too, once the supply is created: they do not change its cost.
 3. **Market values** — only the ones your contract is priced with. For each, choose an entity or type a fixed number in €/kWh. An entity may report €/kWh or €/MWh. The PUN sensors of the GME account, if you added it, are already filled in. Dispatching, capacity market and CDispD can be left empty: the published values are used. This screen is skipped when the contract needs none.
 
-To change anything later use **Reconfigure** on the integration entry: the same screens open with the current values.
+To change anything later use **Reconfigure** on the integration entry. A menu opens:
+
+- **Correct the contract in force** — the same three screens, with the current values. A correction applies to the whole period of that contract, the month still waiting for its values included when it belongs to it.
+- **Supply and meters** — the supply screen alone: residence, power, billing, months of bills to keep, meters.
+- **Schedule a change of contract** — see [Changing contract](#changing-contract).
+- **Edit the change scheduled** and **Cancel the change scheduled**, while there is one.
+
+### Changing contract
+
+When you switch supplier, or your supplier moves you to another offer, prepare the change before it happens: choose **Schedule a change of contract**, the month it takes effect from, the new contract, how it is billed and its market values. Until then the cost is computed with the contract in force; from the first day of that month with the new one, with nothing else to do. A change of supplier always takes effect on the first of a month.
+
+- The new contract is found the same three ways: by offer code, from the list, where only the offers on sale are shown, or pasted as JSON.
+- The earliest month you can choose is the one still waiting for its values, if any, or else the running month: a change you forgot to schedule can still start from there. A month already billed is never billed again.
+- Each month is billed with the contract in force in it: the month that ended keeps the old contract while it waits for its values.
+- The change closes the billing period of the old contract: *Last bill* holds the old contract's last months, *Current bill* starts with the new one.
+- One change at a time: to replace it, edit it. Once its month has started, it is the contract in force.
 
 ### The GME account
 

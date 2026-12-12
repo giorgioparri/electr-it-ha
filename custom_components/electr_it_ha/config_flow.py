@@ -25,6 +25,18 @@ A supply takes three screens, the same for first setup and reconfiguration:
    none. The sensors of the GME account, when there is one, are suggested for
    the PUN.
 
+Reconfiguring a supply opens a menu:
+- correct the contract in force: the same three screens, each proposing what
+  is saved until something else is picked. The contract in force is replaced
+  from the day it started; the other contracts stay;
+- the supply and its meters alone;
+- schedule a change of contract, or edit or cancel the one scheduled: the
+  month it starts from, the new contract (the lists show the offers on sale
+  only), how it is billed and its market values (engine.timeline). A change
+  may reach back to the month still waiting for its values, never to a month
+  already billed.
+Whatever the screens do not touch is kept.
+
 The GME account takes the credentials GME gives each user, checked by logging
 in; the same screen serves reconfiguration and, when GME refuses them, reauth.
 
@@ -53,6 +65,7 @@ from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers import selector
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers.translation import async_get_translations
+from homeassistant.util import dt as dt_util
 
 from .const import (
     CONF_ADD_OFFICIAL,
@@ -71,6 +84,7 @@ from .const import (
     GME_UNIQUE_ID,
     OFFICIAL_UNIQUE_ID,
 )
+from .engine.bands import ITALY
 from .engine.billing import (
     DEFAULT_KEEP_MONTHS,
     MAX_KEEP_MONTHS,
@@ -91,6 +105,13 @@ from .engine.gme import GmeAuthError, GmeError
 from .engine.market import PUN_PREFIX, required_market_values
 from .engine.offers import Status
 from .engine.published import NAMES as PUBLISHED_NAMES
+from .engine.timeline import (
+    Term,
+    Timeline,
+    earliest_start,
+    month_choices,
+    month_label,
+)
 from .gme_client import GmeClient
 from .offer_catalogue import (
     OffersUnavailableError,
@@ -106,6 +127,12 @@ CONF_OFFER_CODE = "offer_code"
 CONF_SUPPLIER = "supplier"
 CONF_OFFER_NAME = "offer_name"
 CONF_OFFER_VERSION = "offer_version"
+CONF_START = "start"
+# What a reconfiguration of a supply does.
+MODE_CORRECT = "correct"
+MODE_SUPPLY = "supply"
+MODE_SCHEDULE = "schedule"
+MODE_EDIT = "edit"
 # The texts the lists of offers are made of, in the selector section of the
 # translations: an option label cannot take a translation key of its own.
 LABELS_KEY = "offer_list"
@@ -375,6 +402,37 @@ def _market_form_values(market: dict[str, Any]) -> dict[str, Any]:
     return values
 
 
+def _title(contract: Contract) -> str:
+    """The title a supply gets from its contract."""
+    if contract.offer_name:
+        return f"{contract.supplier} - {contract.offer_name}"
+    return contract.supplier
+
+
+def _term_values(term: Term) -> dict[str, Any]:
+    """What the screens propose for a contract: as saved, by key."""
+    return {
+        CONF_CONTRACT: term.contract.to_dict(),
+        CONF_BILLING: term.billing.value,
+        CONF_MARKET: dict(term.market),
+    }
+
+
+def _billing_schema() -> vol.Schema:
+    """Return the form that asks how a new contract is billed."""
+    return vol.Schema(
+        {
+            vol.Required(CONF_BILLING): selector.SelectSelector(
+                selector.SelectSelectorConfig(
+                    options=[billing.value for billing in Billing],
+                    mode=selector.SelectSelectorMode.LIST,
+                    translation_key=CONF_BILLING,
+                )
+            )
+        }
+    )
+
+
 class ElectrIthaConfigFlow(ConfigFlow, domain=DOMAIN):
     """Handle a supply, the GME account and the official values."""
 
@@ -394,6 +452,16 @@ class ElectrIthaConfigFlow(ConfigFlow, domain=DOMAIN):
         self._add_official = False
         self._data: dict[str, Any] = {}
         self._previous: dict[str, Any] = {}
+        # Reconfiguring a supply: what it does, its contracts, today, and the
+        # month a change starts from.
+        self._mode: str | None = None
+        self._timeline: Timeline | None = None
+        self._today = date.min
+        self._start: date | None = None
+        # The lists show the saved contract picked until another is picked;
+        # a new contract is picked among the offers on sale.
+        self._prefill = False
+        self._on_sale_only = False
 
     def _gme_entry(self) -> ConfigEntry | None:
         """Return the GME account entry, if there is one."""
@@ -431,10 +499,202 @@ class ElectrIthaConfigFlow(ConfigFlow, domain=DOMAIN):
         """Reconfiguration: the same screens, filled with the current values."""
         if _is_official(self._get_reconfigure_entry()):
             return self.async_abort(reason="official_nothing_to_reconfigure")
-        self._previous = dict(self._get_reconfigure_entry().data)
-        if _is_gme(self._get_reconfigure_entry()):
+        entry = self._get_reconfigure_entry()
+        if _is_gme(entry):
+            self._previous = dict(entry.data)
             return await self.async_step_gme_account(user_input)
-        return await self.async_step_contract_source(user_input)
+        self._timeline = Timeline.from_data(entry.data)
+        self._today = dt_util.now().astimezone(ITALY).date()
+        scheduled = self._timeline.next_change(self._today)
+        options = ["correct_contract", "supply_settings"]
+        if scheduled is None:
+            options.append("schedule_change")
+        else:
+            options.extend(["edit_change", "cancel_change"])
+        return self.async_show_menu(
+            step_id="reconfigure",
+            menu_options=options,
+            description_placeholders={"change": self._describe(scheduled)},
+        )
+
+    def _describe(self, term: Term | None) -> str:
+        """The change scheduled, in a few words; a dash when there is none."""
+        if term is None or term.start is None:
+            return "—"
+        name = _title(term.contract)
+        if term.contract.offer_code:
+            name = f"{name} ({term.contract.offer_code})"
+        return f"{month_label(term.start, self.hass.config.language)}: {name}"
+
+    def _supply_values(self) -> dict[str, Any]:
+        """The supply as saved: residence, power, meters, months kept."""
+        data = self._get_reconfigure_entry().data
+        return {
+            key: data[key]
+            for key in (CONF_RESIDENT, CONF_POWER_KW, CONF_METERS, CONF_KEEP_MONTHS)
+            if key in data
+        }
+
+    def _in_force(self) -> Term:
+        """The contract in force today."""
+        assert self._timeline is not None
+        return self._timeline.term_for(self._today)
+
+    async def async_step_correct_contract(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        """Correct the contract in force: every screen proposes what is saved."""
+        self._mode = MODE_CORRECT
+        self._previous = {**self._supply_values(), **_term_values(self._in_force())}
+        self._prefill = True
+        return await self.async_step_contract_source()
+
+    async def async_step_supply_settings(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        """Change the supply and its meters only."""
+        self._mode = MODE_SUPPLY
+        in_force = self._in_force()
+        self._contract = in_force.contract
+        self._previous = {**self._supply_values(), **_term_values(in_force)}
+        return await self.async_step_supply()
+
+    async def async_step_schedule_change(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        """Schedule a change of contract: a new one, picked from scratch."""
+        self._mode = MODE_SCHEDULE
+        self._previous = {CONF_BILLING: self._in_force().billing.value}
+        self._on_sale_only = True
+        return await self.async_step_change_month()
+
+    async def async_step_edit_change(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        """Edit the change scheduled: every screen proposes it."""
+        assert self._timeline is not None
+        scheduled = self._timeline.next_change(self._today)
+        assert scheduled is not None
+        self._mode = MODE_EDIT
+        self._previous = _term_values(scheduled)
+        self._start = scheduled.start
+        self._prefill = True
+        self._on_sale_only = True
+        return await self.async_step_change_month()
+
+    async def async_step_cancel_change(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        """Confirm, then cancel the change scheduled."""
+        assert self._timeline is not None
+        if user_input is not None:
+            return self._save(self._timeline.without_change(self._today))
+        return self.async_show_form(
+            step_id="cancel_change",
+            description_placeholders={
+                "change": self._describe(self._timeline.next_change(self._today))
+            },
+        )
+
+    def _months(self) -> list[date]:
+        """The months a change may start from."""
+        assert self._timeline is not None
+        entry = self._get_reconfigure_entry()
+        running, pending = self._today.replace(day=1), None
+        data = getattr(entry, "runtime_data", None)
+        data = getattr(data, "data", None)
+        if data is not None:
+            running, pending = data.energy.month, data.pending_month
+        earliest = earliest_start(running, pending)
+        # Never before the contract in force, nor on the day it started.
+        last = self._in_force().start
+        return [
+            month
+            for month in month_choices(earliest, self._start)
+            if last is None or month > last
+        ]
+
+    async def async_step_change_month(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        """Pick the month the new contract starts from."""
+        months = self._months()
+        if user_input is not None:
+            start = date.fromisoformat(user_input[CONF_START])
+            if start in months:
+                self._start = start
+                return await self.async_step_contract_source()
+        language = self.hass.config.language
+        default = self._start
+        if default is None:
+            following = [month for month in months if month > self._today]
+            default = following[0] if following else months[0]
+        return self.async_show_form(
+            step_id="change_month",
+            data_schema=vol.Schema(
+                {
+                    vol.Required(
+                        CONF_START, default=default.isoformat()
+                    ): selector.SelectSelector(
+                        selector.SelectSelectorConfig(
+                            options=[
+                                selector.SelectOptionDict(
+                                    value=month.isoformat(),
+                                    label=month_label(month, language),
+                                )
+                                for month in months
+                            ],
+                            mode=selector.SelectSelectorMode.DROPDOWN,
+                        )
+                    )
+                }
+            ),
+            description_placeholders={
+                "earliest": month_label(months[0], language),
+            },
+        )
+
+    async def async_step_change_billing(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        """How the new contract is billed."""
+        if user_input is not None:
+            self._data[CONF_BILLING] = user_input[CONF_BILLING]
+            return await self.async_step_market()
+        return self.async_show_form(
+            step_id="change_billing",
+            data_schema=self.add_suggested_values_to_schema(
+                _billing_schema(),
+                {CONF_BILLING: self._previous.get(CONF_BILLING, Billing.MONTHLY.value)},
+            ),
+        )
+
+    async def _after_contract(self) -> ConfigFlowResult:
+        """The screen after the contract: the supply, or the billing of a change."""
+        if self._mode in (MODE_SCHEDULE, MODE_EDIT):
+            return await self.async_step_change_billing()
+        return await self.async_step_supply()
+
+    def _save(self, timeline: Timeline) -> ConfigFlowResult:
+        """Write the contracts and the supply back, keeping everything else.
+
+        The title follows the contract in force while it is the one the
+        supply got from its contract.
+        """
+        assert self._timeline is not None
+        entry = self._get_reconfigure_entry()
+        supply = {
+            key: self._data[key]
+            for key in (CONF_RESIDENT, CONF_POWER_KW, CONF_METERS, CONF_KEEP_MONTHS)
+            if key in self._data
+        }
+        data = timeline.to_data({**entry.data, **supply})
+        before = self._timeline.term_for(self._today).contract
+        after = timeline.term_for(self._today).contract
+        title = entry.title
+        if entry.title == _title(before):
+            title = _title(after)
+        return self.async_update_reload_and_abort(entry, data=data, title=title)
 
     async def async_step_reauth(
         self, entry_data: Mapping[str, Any]
@@ -600,15 +860,32 @@ class ElectrIthaConfigFlow(ConfigFlow, domain=DOMAIN):
         return self._labels
 
     def _choice_form(
-        self, step_id: str, key: str, choices: list[tuple[str, str]], **kwargs: Any
+        self,
+        step_id: str,
+        key: str,
+        choices: list[tuple[str, str]],
+        picked: str | None = None,
+        **kwargs: Any,
     ) -> ConfigFlowResult:
-        """Show a list of (value, label) choices; remember what each label means."""
+        """Show a list of (value, label) choices; remember what each label means.
+
+        `picked` is the value shown picked, when it is among the choices.
+        """
         self._choices[key] = {label: value for value, label in choices}
-        return self.async_show_form(
-            step_id=step_id,
-            data_schema=_choice_schema(key, [label for _, label in choices]),
-            **kwargs,
-        )
+        schema = _choice_schema(key, [label for _, label in choices])
+        label = next((label for value, label in choices if value == picked), None)
+        if label is not None:
+            schema = self.add_suggested_values_to_schema(schema, {key: label})
+        return self.async_show_form(step_id=step_id, data_schema=schema, **kwargs)
+
+    def _saved_code(self) -> str | None:
+        """The offer code of the contract the screens propose, if any."""
+        return self._previous.get(CONF_CONTRACT, {}).get("offer_code")
+
+    def _keep_prefill(self, picked: str | None, proposed: str | None) -> None:
+        """Stop proposing the saved contract once something else is picked."""
+        if picked != proposed:
+            self._prefill = False
 
     def _chosen(self, user_input: dict[str, Any], key: str) -> str | None:
         """The value of the label picked in the list shown; None if not one."""
@@ -650,9 +927,17 @@ class ElectrIthaConfigFlow(ConfigFlow, domain=DOMAIN):
                 description_placeholders={"updated": "—"},
             )
         # An empty form, after a failed download, only tries again.
+        proposed = (
+            suppliers.by_label(
+                self._previous.get(CONF_CONTRACT, {}).get("supplier", "")
+            )
+            if self._prefill
+            else None
+        )
         if user_input is not None and CONF_SUPPLIER in user_input:
             vat = self._chosen(user_input, CONF_SUPPLIER)
             if vat in suppliers.suppliers:
+                self._keep_prefill(vat, proposed)
                 self._supplier = vat
                 return await self.async_step_offer_name()
             errors[CONF_SUPPLIER] = "not_in_list"
@@ -660,12 +945,13 @@ class ElectrIthaConfigFlow(ConfigFlow, domain=DOMAIN):
         labels = await self._labels_text()
         choices = [
             (item.vat_number, labels.supplier(suppliers, item))
-            for item in suppliers.sorted()
+            for item in suppliers.sorted(self._on_sale_only)
         ]
         return self._choice_form(
             "offer_supplier",
             CONF_SUPPLIER,
             choices,
+            proposed,
             errors=errors,
             description_placeholders={"updated": _short(suppliers.updated)},
         )
@@ -701,25 +987,34 @@ class ElectrIthaConfigFlow(ConfigFlow, domain=DOMAIN):
                 description_placeholders={"supplier": self._supplier},
             )
         errors: dict[str, str] = {}
+        code = self._saved_code()
+        found = offers.group_of(code) if self._prefill and code else None
+        proposed = None if found is None else found.key
         # An empty form, after a failed download, only tries again.
         if user_input is not None and CONF_OFFER_NAME in user_input:
-            group = offers.group(self._chosen(user_input, CONF_OFFER_NAME) or "")
+            key = self._chosen(user_input, CONF_OFFER_NAME) or ""
+            group = offers.group(key, self._on_sale_only)
             if group is None:
                 errors[CONF_OFFER_NAME] = "not_in_list"
-            elif len(group.versions) > 1:
-                self._group = group
-                return await self.async_step_offer_version()
-            elif (error := await self._pick(group.versions[0].code)) is None:
-                return await self.async_step_offer_contract()
             else:
+                self._keep_prefill(key, proposed)
+                if len(group.versions) > 1:
+                    self._group = group
+                    return await self.async_step_offer_version()
+                if (error := await self._pick(group.versions[0].code)) is None:
+                    return await self.async_step_offer_contract()
                 errors["base"] = error
 
         labels = await self._labels_text()
-        choices = [(group.key, labels.group(group)) for group in offers.groups()]
+        choices = [
+            (group.key, labels.group(group))
+            for group in offers.groups(self._on_sale_only)
+        ]
         return self._choice_form(
             "offer_name",
             CONF_OFFER_NAME,
             choices,
+            proposed,
             errors=errors,
             description_placeholders={"supplier": await self._supplier_name()},
         )
@@ -731,12 +1026,14 @@ class ElectrIthaConfigFlow(ConfigFlow, domain=DOMAIN):
         assert self._group is not None
         group = self._group
         errors: dict[str, str] = {}
+        proposed = self._saved_code() if self._prefill else None
         if user_input is not None and CONF_OFFER_VERSION in user_input:
             codes = {offer.code for offer in group.versions}
             code = self._chosen(user_input, CONF_OFFER_VERSION)
             if code not in codes:
                 errors[CONF_OFFER_VERSION] = "not_in_list"
             elif (error := await self._pick(code)) is None:
+                self._keep_prefill(code, proposed)
                 return await self.async_step_offer_contract()
             else:
                 errors["base"] = error
@@ -750,6 +1047,7 @@ class ElectrIthaConfigFlow(ConfigFlow, domain=DOMAIN):
             "offer_version",
             CONF_OFFER_VERSION,
             choices,
+            proposed,
             errors=errors,
             description_placeholders={
                 "supplier": await self._supplier_name(),
@@ -769,9 +1067,15 @@ class ElectrIthaConfigFlow(ConfigFlow, domain=DOMAIN):
         if user_input is not None:
             errors, details = self._read_contract(user_input)
             if not errors:
-                return await self.async_step_supply()
+                return await self._after_contract()
 
-        suggested = user_input or {CONF_CONTRACT_JSON: offer.contract_json()}
+        # The same offer as the contract proposed: the contract as saved,
+        # with whatever was corrected by hand.
+        saved = self._previous.get(CONF_CONTRACT)
+        text = offer.contract_json()
+        if saved and saved.get("offer_code") == offer.code:
+            text = json.dumps(saved, indent=2)
+        suggested = user_input or {CONF_CONTRACT_JSON: text}
         return self.async_show_form(
             step_id="offer_contract",
             data_schema=self.add_suggested_values_to_schema(
@@ -807,7 +1111,7 @@ class ElectrIthaConfigFlow(ConfigFlow, domain=DOMAIN):
         if user_input is not None:
             errors, details = self._read_contract(user_input)
             if not errors:
-                return await self.async_step_supply()
+                return await self._after_contract()
 
         suggested = user_input
         if suggested is None and CONF_CONTRACT in self._previous:
@@ -849,6 +1153,8 @@ class ElectrIthaConfigFlow(ConfigFlow, domain=DOMAIN):
                 self._data[CONF_BILLING] = user_input[CONF_BILLING]
                 self._data[CONF_KEEP_MONTHS] = keep_months(user_input[CONF_KEEP_MONTHS])
                 self._add_official = user_input.get(CONF_ADD_OFFICIAL, False)
+                if self._mode == MODE_SUPPLY:
+                    return self._finish()
                 return await self.async_step_market()
 
         offer_official = (
@@ -914,9 +1220,19 @@ class ElectrIthaConfigFlow(ConfigFlow, domain=DOMAIN):
         assert self._contract is not None
         self._data[CONF_ENTRY_TYPE] = ENTRY_TYPE_SUPPLY
         if self.source == SOURCE_RECONFIGURE:
-            return self.async_update_reload_and_abort(
-                self._get_reconfigure_entry(), data=self._data
+            assert self._timeline is not None
+            in_force = self._in_force()
+            term = Term(
+                None,
+                self._contract,
+                Billing(self._data.get(CONF_BILLING, in_force.billing.value)),
+                self._data.get(CONF_MARKET, in_force.market),
             )
+            if self._mode in (MODE_SCHEDULE, MODE_EDIT):
+                assert self._start is not None
+                change = Term(self._start, term.contract, term.billing, term.market)
+                return self._save(self._timeline.with_change(change, self._today))
+            return self._save(self._timeline.corrected(self._today, term))
         if self._add_official:
             # A flow of its own: it aborts if they were added in the meantime.
             self.hass.async_create_task(
@@ -924,7 +1240,4 @@ class ElectrIthaConfigFlow(ConfigFlow, domain=DOMAIN):
                     DOMAIN, context={"source": SOURCE_IMPORT}, data={}
                 )
             )
-        title = self._contract.supplier
-        if self._contract.offer_name:
-            title = f"{title} - {self._contract.offer_name}"
-        return self.async_create_entry(title=title, data=self._data)
+        return self.async_create_entry(title=_title(self._contract), data=self._data)

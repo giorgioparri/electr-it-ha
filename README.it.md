@@ -147,7 +147,22 @@ Una fornitura richiede tre schermate:
 2. **Fornitura e contatori**: se sei residente, la potenza impegnata in kW, e uno o più sensori di energia cumulativi che misurano il prelievo dalla rete (kWh, Wh o MWh). La residenza è un dato della fornitura, non dell'offerta: prendila dalla bolletta. Decide la franchigia delle accise, che hanno solo i residenti fino a 3 kW (primi 150 kWh al mese esenti, meno oltre la soglia), e la quota fissa ASOS degli oneri di sistema, che pagano solo i non residenti. Se l'offerta trovata con il codice è riservata ai residenti o ai non residenti e la fornitura è dell'altro tipo, la schermata avvisa una volta: controlla la bolletta e invia di nuovo per proseguire. **Fatturazione** dice ogni quanto fattura il venditore e, se bimestrale, quali mesi stanno insieme (gennaio–febbraio o febbraio–marzo): guarda il periodo in bolletta. Decide solo *Bolletta in corso* e *Ultima bolletta*; i sensori mensili restano mensili. Le forniture configurate prima della v0.2.0 sono mensili finché non scegli altro con Riconfigura. **Mesi di bollette da conservare** dice quanti mesi di bollette conserva la fornitura (vedi [Bollette conservate](#bollette-conservate)). Finché i valori ufficiali mancano, una casella attiva di default li aggiunge insieme alla fornitura: non cambiano il suo costo.
 3. **Valori di mercato**: solo quelli da cui dipende il prezzo del tuo contratto. Per ciascuno scegli un'entità oppure scrivi un valore fisso in €/kWh. Un'entità può essere in €/kWh o in €/MWh. Se hai aggiunto l'account GME, i suoi sensori del PUN sono già indicati. Dispacciamento, capacity market e CDispD si possono lasciare vuoti: si usano i valori pubblicati. La schermata viene saltata se il contratto non ne richiede.
 
-Per cambiare qualcosa in seguito usa **Riconfigura** sulla voce dell'integrazione: si riaprono le stesse schermate con i valori attuali.
+Per cambiare qualcosa in seguito usa **Riconfigura** sulla voce dell'integrazione. Si apre un menu:
+
+- **Correggi il contratto in vigore**: le stesse tre schermate, con i valori attuali. Una correzione vale per tutto il periodo di quel contratto, compreso il mese ancora in attesa dei suoi valori quando gli appartiene.
+- **Fornitura e contatori**: la sola schermata della fornitura: residenza, potenza, fatturazione, mesi di bollette da conservare, contatori.
+- **Programma un cambio di contratto**: vedi [Cambiare contratto](#cambiare-contratto).
+- **Modifica il cambio programmato** e **Annulla il cambio programmato**, quando ce n'è uno.
+
+### Cambiare contratto
+
+Quando cambi venditore, o il tuo venditore ti passa a un'altra offerta, prepara il cambio prima che avvenga: scegli **Programma un cambio di contratto**, il mese da cui decorre, il nuovo contratto, come viene fatturato e i suoi valori di mercato. Fino ad allora il costo è calcolato con il contratto in vigore, dal primo giorno di quel mese con quello nuovo, senza fare altro. Un cambio di venditore decorre sempre dal primo del mese.
+
+- Il nuovo contratto si trova negli stessi tre modi: con il codice offerta, dall'elenco, dove compaiono solo le offerte in vendita, oppure incollato in JSON.
+- Il primo mese che puoi scegliere è quello ancora in attesa dei suoi valori, se c'è, altrimenti il mese in corso: un cambio dimenticato può ancora partire da lì. Un mese già fatturato non viene mai rifatturato.
+- Ogni mese è fatturato con il contratto in vigore in quel mese: il mese concluso resta con il vecchio contratto mentre aspetta i suoi valori.
+- Il cambio chiude il periodo di fatturazione del vecchio contratto: *Ultima bolletta* contiene gli ultimi mesi del vecchio contratto, *Bolletta in corso* parte con quello nuovo.
+- Un cambio alla volta: per sostituirlo, modificalo. Quando inizia il suo mese, diventa il contratto in vigore.
 
 ### L'account GME
 

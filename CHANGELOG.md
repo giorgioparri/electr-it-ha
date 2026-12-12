@@ -14,10 +14,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - *Cost this month* and *Cost last month* show the contract (`supplier`, `offer_name`, `offer_code`), the market values used (`market`) and every line of the bill (`lines`); *Current bill* and *Last bill* show the `offer_codes` of the contracts of their months. Lines and market values are not written to the Home Assistant database.
 - The **`electr_it_ha.get_bills`** action returns the bills kept by a supply, from one month to another, followed by the running month so far: call it from Developer tools → Actions or from a script.
 - The GME account keeps the monthly average PUN of every band for two years, for a future comparison with other offers.
+- Changing contract: **Reconfigure** now opens a menu to correct the contract in force, change the supply and its meters alone, or schedule a change of contract from the first of a month, then edit or cancel it. Until that month the cost is computed with the contract in force, from then on with the new one, with nothing else to do; the month that ended keeps the old contract while it waits for its values, and the change closes the old contract's billing period. The list of offers shows only those on sale for a new contract.
 
 ### Changed
 
 - Each month billed now keeps the contract it was billed with (supplier, offer name and code), every line of its bill and the market values it was priced with, as they were when the month was closed: they are never computed again. Months closed before this version keep their totals and sections only. Nothing to do, and installing 0.4.0 again still works: it ignores what it does not know.
+
+### Fixed
+
+- A zero is no longer shown as -0.0 in sensors and attributes, as happened with a negative price, such as a negative PUN, on a month with no consumption in that band.
 
 ## [0.4.0] - 2026-12-11
 

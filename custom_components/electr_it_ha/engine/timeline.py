@@ -22,7 +22,7 @@ Pure Python: no Home Assistant imports are allowed in this package.
 """
 
 from collections.abc import Mapping
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import date
 from typing import Any, Self
 
@@ -77,6 +77,68 @@ def _shift(month: date, months: int) -> date:
     """Return the first day of the month `months` after `month`."""
     year, index = divmod(month.year * 12 + month.month - 1 + months, 12)
     return date(year, index + 1, 1)
+
+
+def earliest_start(running: date, pending: date | None) -> date:
+    """Return the first month a change may start from.
+
+    A month already billed is never billed again: a change reaches back at
+    most to the month that ended and still waits for its values, if any, or
+    else to the running month.
+    """
+    return pending if pending is not None else running
+
+
+_MONTH_NAMES = {
+    "it": (
+        "gennaio",
+        "febbraio",
+        "marzo",
+        "aprile",
+        "maggio",
+        "giugno",
+        "luglio",
+        "agosto",
+        "settembre",
+        "ottobre",
+        "novembre",
+        "dicembre",
+    ),
+    "en": (
+        "January",
+        "February",
+        "March",
+        "April",
+        "May",
+        "June",
+        "July",
+        "August",
+        "September",
+        "October",
+        "November",
+        "December",
+    ),
+}
+
+
+def month_choices(
+    earliest: date, scheduled: date | None = None, count: int = 13
+) -> list[date]:
+    """Return the months a change may start from, for a menu.
+
+    `count` months from `earliest`, plus the month of the change already
+    scheduled when it falls further on, so that editing it shows it picked.
+    """
+    months = [_shift(earliest, step) for step in range(count)]
+    if scheduled is not None and scheduled > months[-1]:
+        months.append(scheduled)
+    return months
+
+
+def month_label(month: date, language: str) -> str:
+    """Name a month in Italian or, for any other language, in English."""
+    names = _MONTH_NAMES.get(language.split("-")[0].lower(), _MONTH_NAMES["en"])
+    return f"{names[month.month - 1]} {month.year}"
 
 
 def _term(item: Any, start: date | None, what: str) -> Term:
@@ -173,3 +235,54 @@ class Timeline:
     def previous_period(self, month: date) -> tuple[date, ...]:
         """Return the months of the period before the one of `month`."""
         return self.period(_shift(self.period(month)[0], -1))
+
+    def with_change(self, change: Term, today: date) -> Self:
+        """Schedule `change`, replacing the change still to come, if any.
+
+        It must start on the first of a month, after the contract in force
+        today; how far back it may reach is the caller's (earliest_start).
+        """
+        if change.start is None or change.start.day != 1:
+            raise TimelineError(
+                f"a change starts on the first of a month, not {change.start}"
+            )
+        kept = [
+            term for term in self.terms if term.start is None or term.start <= today
+        ]
+        last = kept[-1].start
+        if last is not None and change.start <= last:
+            raise TimelineError(
+                f"a change on {change.start} is not after the contract in force since {last}"
+            )
+        return type(self)((*kept, change))
+
+    def without_change(self, today: date) -> Self:
+        """Cancel the change still to come, if any."""
+        return type(self)(
+            tuple(
+                term for term in self.terms if term.start is None or term.start <= today
+            )
+        )
+
+    def corrected(self, today: date, term: Term) -> Self:
+        """Replace the contract in force today, keeping the day it started."""
+        index = self._index(today)
+        terms = list(self.terms)
+        terms[index] = replace(term, start=terms[index].start)
+        return type(self)(tuple(terms))
+
+    def to_data(self, data: Mapping[str, Any]) -> dict[str, Any]:
+        """Write the timeline into a copy of the configuration of the supply."""
+        first = self.terms[0]
+        written = {
+            **data,
+            _CONTRACT: first.contract.to_dict(),
+            _BILLING: first.billing.value,
+            _MARKET: dict(first.market),
+        }
+        changes = self.changes_data()
+        if changes:
+            written[CHANGES] = changes
+        else:
+            written.pop(CHANGES, None)
+        return written

@@ -16,7 +16,15 @@ sys.path.insert(
 
 from engine.billing import Billing
 from engine.contract import Contract
-from engine.timeline import CHANGES, Timeline, TimelineError
+from engine.timeline import (
+    CHANGES,
+    Term,
+    Timeline,
+    TimelineError,
+    earliest_start,
+    month_choices,
+    month_label,
+)
 
 D = Decimal
 _failures: list[str] = []
@@ -283,6 +291,156 @@ def test_periods() -> None:
     )
 
 
+def term(start: date | None, contract: Contract, billing: str = "monthly") -> Term:
+    """A contract with no market sources, as the config flow builds it."""
+    return Term(start, contract, Billing(billing), {})
+
+
+def test_earliest_start() -> None:
+    """A change may not reach back into a month already billed."""
+    check("the running month", earliest_start(month(2026, 12), None), month(2026, 12))
+    check(
+        "the month that waits for its values",
+        earliest_start(month(2026, 12), month(2026, 11)),
+        month(2026, 11),
+    )
+
+
+def test_with_change() -> None:
+    """Scheduling a change replaces the one still to come, if any."""
+    today = date(2026, 12, 12)
+    timeline = Timeline.from_data(data())
+    one = timeline.with_change(term(month(2027, 1), NEW), today)
+    check("added", [t.start for t in one.terms], [None, month(2027, 1)])
+    other = one.with_change(term(month(2027, 2), THIRD), today)
+    check(
+        "the change to come is replaced",
+        [(t.start, t.contract.offer_code) for t in other.terms],
+        [(None, "OLD_001"), (month(2027, 2), "NEW_002")],
+    )
+    earlier = one.with_change(term(month(2026, 12), THIRD), today)
+    check(
+        "a change already in force today",
+        [(t.start, t.contract.offer_code) for t in earlier.terms],
+        [(None, "OLD_001"), (month(2026, 12), "NEW_002")],
+    )
+    past = Timeline.from_data(data(change("2026-10-01", NEW)))
+    kept = past.with_change(term(month(2027, 1), THIRD), today)
+    check(
+        "the changes of the past are kept",
+        [t.start for t in kept.terms],
+        [None, month(2026, 10), month(2027, 1)],
+    )
+    try:
+        past.with_change(term(month(2026, 9), THIRD), today)
+    except TimelineError as err:
+        print(f"PASS  not before the contract in force: {err}")
+    else:
+        print("FAIL  not before the contract in force: no error raised")
+        _failures.append("not before the contract in force")
+    try:
+        timeline.with_change(term(date(2027, 1, 15), NEW), today)
+    except TimelineError as err:
+        print(f"PASS  not the first of a month: {err}")
+    else:
+        print("FAIL  not the first of a month: no error raised")
+        _failures.append("not the first of a month")
+
+
+def test_without_change() -> None:
+    """Cancelling removes the change still to come, and nothing else."""
+    today = date(2026, 12, 12)
+    timeline = Timeline.from_data(
+        data(change("2026-10-01", NEW), change("2027-01-01", THIRD))
+    )
+    cancelled = timeline.without_change(today)
+    check("cancelled", [t.start for t in cancelled.terms], [None, month(2026, 10)])
+    check("nothing to cancel", cancelled.without_change(today), cancelled)
+
+
+def test_corrected() -> None:
+    """A correction changes the contract in force today, from its own start."""
+    today = date(2026, 12, 12)
+    timeline = Timeline.from_data(
+        data(change("2026-10-01", NEW), change("2027-01-01", THIRD))
+    )
+    fixed = timeline.corrected(
+        today, Term(None, THIRD, Billing.BIMONTHLY_JAN_FEB, {"pun_f0": 0.1})
+    )
+    check(
+        "the contract in force is replaced, keeping its start",
+        [(t.start, t.contract.offer_code, t.billing.value) for t in fixed.terms],
+        [
+            (None, "OLD_001", "monthly"),
+            (month(2026, 10), "NEW_002", "bimonthly_jan_feb"),
+            (month(2027, 1), "NEW_002", "monthly"),
+        ],
+    )
+    first = Timeline.from_data(data()).corrected(today, term(None, NEW))
+    check("the contract the supply started with", first.terms[0].contract, NEW)
+
+
+def test_to_data() -> None:
+    """The timeline goes back into the configuration, the rest untouched."""
+    stored = data(change("2026-10-01", NEW))
+    timeline = Timeline.from_data(stored).corrected(
+        date(2026, 9, 1), Term(None, THIRD, Billing.BIMONTHLY_FEB_MAR, {"pun_f0": 0.2})
+    )
+    written = timeline.to_data(stored | {"keep_months": 36})
+    check("the contract it started with", written["contract"], THIRD.to_dict())
+    check("its billing", written["billing"], "bimonthly_feb_mar")
+    check("its market sources", written["market"], {"pun_f0": 0.2})
+    check("the changes", written[CHANGES], [change("2026-10-01", NEW)])
+    check(
+        "the rest untouched",
+        {k: written[k] for k in ("resident", "power_kw", "meters", "keep_months")},
+        {
+            "resident": True,
+            "power_kw": 3,
+            "meters": ["sensor.grid_import"],
+            "keep_months": 36,
+        },
+    )
+    check(
+        "no changes: no key",
+        CHANGES in Timeline.from_data(data()).to_data(data()),
+        False,
+    )
+    check("read back", Timeline.from_data(written), timeline)
+
+
+def test_month_choices() -> None:
+    """The months a change may start from, as the menu lists them."""
+    months = month_choices(month(2026, 11))
+    check("thirteen months", len(months), 13)
+    check("from the first allowed", months[0], month(2026, 11))
+    check("to a year later", months[-1], month(2027, 11))
+    check("across the year", months[1:3], [month(2026, 12), month(2027, 1)])
+    check(
+        "the month of a change already scheduled, further on",
+        month_choices(month(2026, 12), month(2028, 3))[-1],
+        month(2028, 3),
+    )
+    check(
+        "... once only when it is in the list",
+        len(month_choices(month(2026, 12), month(2027, 1))),
+        13,
+    )
+    check(
+        "... not before the first allowed",
+        month_choices(month(2026, 12), month(2026, 10))[0],
+        month(2026, 12),
+    )
+
+
+def test_month_label() -> None:
+    """The months by name, in Italian or in English."""
+    check("Italian", month_label(month(2027, 1), "it"), "gennaio 2027")
+    check("Italian, regional", month_label(month(2026, 12), "it-IT"), "dicembre 2026")
+    check("English", month_label(month(2027, 1), "en"), "January 2027")
+    check("any other language", month_label(month(2027, 8), "de"), "August 2027")
+
+
 def main() -> int:
     """Run every case and report."""
     for test in (
@@ -293,6 +451,13 @@ def main() -> int:
         test_round_trip,
         test_invalid,
         test_periods,
+        test_earliest_start,
+        test_with_change,
+        test_without_change,
+        test_corrected,
+        test_to_data,
+        test_month_choices,
+        test_month_label,
     ):
         test()
     if _failures:
