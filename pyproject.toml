@@ -5,6 +5,9 @@
 # custom_components/electr_it_ha/manifest.json.
 
 [tool.ruff]
+# Exact ruff version, read by the Lint workflow too: a newer ruff may change
+# the format and turn CI red on untouched code.
+required-version = "==0.17.7"
 target-version = "py314"
 line-length = 88
 src = ["custom_components/electr_it_ha", "tests"]

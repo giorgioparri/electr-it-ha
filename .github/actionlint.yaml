@@ -1,0 +1,6 @@
+# actionlint configuration.
+self-hosted-runner:
+  # The self-hosted runner on the Oracle VPS, used by offers.yml and
+  # portale-parameters.yml: the Portale Offerte refuses GitHub-hosted runners.
+  labels:
+    - portale
