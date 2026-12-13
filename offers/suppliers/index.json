@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "source": "Portale Offerte (ARERA / Acquirente Unico), open data",
-  "updated": "2026-12-12",
+  "updated": "2026-12-13",
   "suppliers": {
     "00065030256": {"label":"passuellofratelli.it","ceased":null,"offers":7,"on_sale":1,"last_seen":null},
     "00099970212": {"label":"3zinnen-energy.it","ceased":null,"offers":1,"on_sale":1,"last_seen":null},
@@ -447,7 +447,7 @@
     "12249831004": {"label":"cogenera-italia.it","ceased":null,"offers":208,"on_sale":0,"last_seen":"2026-04-05"},
     "12300020158": {"label":"eniplenitude.com","ceased":null,"offers":594,"on_sale":14,"last_seen":null},
     "12357070965": {"label":"calabriaenergia.it","ceased":null,"offers":1,"on_sale":0,"last_seen":"2026-10-27"},
-    "12496540019": {"label":"gazelitalia.it","ceased":null,"offers":133,"on_sale":18,"last_seen":null},
+    "12496540019": {"label":"gazelitalia.it","ceased":null,"offers":134,"on_sale":19,"last_seen":null},
     "12570671003": {"label":"myzeus.com","ceased":null,"offers":3,"on_sale":2,"last_seen":null},
     "12632770967": {"label":"clicktogreen.it","ceased":null,"offers":14,"on_sale":0,"last_seen":"2026-10-31"},
     "12657501008": {"label":"sentra.it","ceased":null,"offers":141,"on_sale":6,"last_seen":null},

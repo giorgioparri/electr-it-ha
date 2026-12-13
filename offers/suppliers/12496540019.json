@@ -64,6 +64,7 @@
     "036917ESVFL01XXXEIVPUNDOMEX01X25": {"name":"EIVPUNDOME","first_seen":"2025-01-18","last_seen":"2025-07-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
     "036917ESVFL01XXXEIVPUNDOMEX03X24": {"name":"EIVPUNDOME","first_seen":"2024-03-21","last_seen":"2024-09-10","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
     "036917ESVFL01XXXEIVPUNDOMEX07X24": {"name":"EIVPUNDOMEX","first_seen":"2024-09-12","last_seen":"2025-01-09","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "036917ESVFL01XXXGAZPUNDOMAUS1226": {"name":"GAZEL ALTRI USI DOM 12_26","first_seen":"2026-12-13","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
     "036917ESVFL01XXXGAZPUNDOMEX01X24": {"name":"GAZPUNDOME","first_seen":"2024-01-13","last_seen":"2024-07-10","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
     "036917ESVFL01XXXGAZPUNDOMEX01X25": {"name":"GAZPUNDOME","first_seen":"2025-01-17","last_seen":"2025-07-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
     "036917ESVFL01XXXGAZPUNDOMEX07X24": {"name":"GAZPUNDOME","first_seen":"2024-07-11","last_seen":"2025-01-09","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
