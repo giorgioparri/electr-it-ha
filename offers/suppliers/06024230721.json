@@ -2,6 +2,7 @@
   "schema_version": 1,
   "vat_number": "06024230721",
   "offers": {
+    "000867ESVFL01XXCHESEITUDOM122026": {"name":"Perché sei tu - luce casa","first_seen":"2026-12-15","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
     "000867ESVFL01XXTDOMLUXCASA012024": {"name":"Lux “casa”","first_seen":"2024-01-17","last_seen":"2024-03-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
     "000867ESVFL01XXTDOMLUXCASA042026": {"name":"Lux “casa”","first_seen":"2026-04-25","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
     "000867ESVFL01XXTDOMLUXVULN042026": {"name":"Lux \"Vulnerabili\"","first_seen":"2026-04-25","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
