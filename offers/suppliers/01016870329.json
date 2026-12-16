@@ -147,7 +147,7 @@
     "003450ESFML02XX00000010073760926": {"name":"FIX FAMILY SEMPRE ZERO L 24 MESI","first_seen":"2026-09-25","last_seen":"2026-10-26","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
     "003450ESFML02XX00000010073770926": {"name":"FIX FAMILY SEMPRE ZERO XS 24 MESI","first_seen":"2026-09-25","last_seen":"2026-10-26","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
     "003450ESFML02XX00000010073780926": {"name":"FIX FAMILY SEMPRE ZERO XS 24 MESI","first_seen":"2026-09-25","last_seen":"2026-10-26","status":"partial","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
-    "003450ESFML02XX00000010074371026": {"name":"EVERGREEN FIX 24 MESI","first_seen":"2026-10-28","last_seen":null,"status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "003450ESFML02XX00000010074371026": {"name":"EVERGREEN FIX 24 MESI","first_seen":"2026-10-28","last_seen":"2026-12-15","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
     "003450ESFOL01XX00000010065670125": {"name":"FIX FAMILY MICRO","first_seen":"2025-01-14","last_seen":"2025-01-31","status":"partial","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
     "003450ESFOL01XX00000010065670126": {"name":"FIX FAMILY MICRO","first_seen":"2026-01-13","last_seen":"2026-01-31","status":"partial","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
     "003450ESFOL01XX00000010065670225": {"name":"FIX FAMILY MICRO","first_seen":"2025-02-07","last_seen":"2025-02-28","status":"partial","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},

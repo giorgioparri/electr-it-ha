@@ -26,7 +26,7 @@
     "021889ESFML11XXYYYFIXOVF0LCA2026": {"name":"Fix OV Domestici","first_seen":"2026-11-05","last_seen":"2026-11-15","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
     "021889ESFML12XXFIX_OVDOM_F0_2023": {"name":"Fix OV Domestici 2023","first_seen":"2023-12-01","last_seen":"2023-12-31","status":"partial","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
     "021889ESFML12XXYYYFIXOVF0LCA2026": {"name":"Fix OV Domestici","first_seen":"2026-11-18","last_seen":"2026-11-30","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
-    "021889ESFML13XXYYYFIXOVF0LCA2026": {"name":"Fix OV Domestici","first_seen":"2026-12-03","last_seen":null,"status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "021889ESFML13XXYYYFIXOVF0LCA2026": {"name":"Fix OV Domestici","first_seen":"2026-12-03","last_seen":"2026-12-15","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
     "021889ESVFL01XXYPUN_CONDCON_2023": {"name":"PUN Condomini e pratiche 2023","first_seen":"2022-12-31","last_seen":"2023-01-30","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
     "021889ESVFL01XXYPUN_DOM1_PL_2023": {"name":"PUN Domestici 2023 Plus","first_seen":"2022-12-31","last_seen":"2023-01-30","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
     "021889ESVFL01XXYYYPUNCONDCON2024": {"name":"PUN Condomini e pratiche 2024","first_seen":"2024-01-01","last_seen":"2024-02-29","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
