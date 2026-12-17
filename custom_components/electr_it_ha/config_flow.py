@@ -51,7 +51,7 @@ from collections.abc import Mapping
 from datetime import date
 from typing import Any
 
-import voluptuous as vol
+import probatio as vol
 from homeassistant.components.sensor import SensorDeviceClass
 from homeassistant.config_entries import (
     SOURCE_IMPORT,

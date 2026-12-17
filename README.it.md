@@ -52,7 +52,7 @@ Da Home Assistant 2026.11 HACS è integrato, come Marketplace.
 1. Apri **Impostazioni → Marketplace**, cerca **electrITHA** e apri la sua pagina, oppure premi il pulsante **Apri la tua istanza di Home Assistant** qui sopra
 2. Scegli **Installa**. Se Home Assistant deve essere riavviato, lo dice una riparazione.
 
-### Con HACS (Home Assistant da 2026.8 a 2026.10)
+### Con HACS (Home Assistant da 2026.9 a 2026.10)
 
 1. In HACS cerca **electrITHA** e scaricalo
 2. Riavvia Home Assistant
@@ -65,7 +65,7 @@ Se la ricerca non lo trova, aggiungi il repository a mano: nel Marketplace scegl
 2. Estrailo in `/config/custom_components/electr_it_ha/`
 3. Riavvia Home Assistant
 
-Richiede Home Assistant 2026.8.0 o successivo.
+Richiede Home Assistant 2026.9.0 o successivo.
 
 ---
 
