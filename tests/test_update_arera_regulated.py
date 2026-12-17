@@ -25,10 +25,11 @@ sys.path.insert(0, str(Path(__file__).parents[1] / "tools"))
 import update_arera_regulated as a
 
 from engine.published_rates import PublishedRates
-from engine.regulated import RATES, Component, rate
+from engine.regulated import Component, rate, read_builtin
 
 D = Decimal
 C = Component
+RATES = read_builtin()
 _failures: list[str] = []
 
 CELL = "http://schemas.openxmlformats.org/spreadsheetml/2006/main"
@@ -426,11 +427,13 @@ def test_bad_sheets() -> None:
 def test_problems() -> None:
     """Bounds, PE between its bands, and the built-in table."""
     check(
-        "2026 as the built-in table", a.problems(a.workbook_quarters(E2026, LINKED)), []
+        "2026 as the built-in table",
+        a.problems(a.workbook_quarters(E2026, LINKED), RATES),
+        [],
     )
     check(
         "a quarter the table does not cover",
-        a.problems(a.workbook_quarters(E2026_Q1, LINKED)),
+        a.problems(a.workbook_quarters(E2026_Q1, LINKED), RATES),
         [],
     )
     q4 = a.Quarter(
@@ -439,16 +442,16 @@ def test_problems() -> None:
     wrong = a.Quarter(
         q4.start, {**q4.values, C.ASOS_EUR_KWH: D("0.03")}, q4.sheet, LINKED
     )
-    found = a.problems([wrong])
+    found = a.problems([wrong], RATES)
     check("differs from the built-in table", len(found), 1)
     check("names the value", "asos_eur_kwh 0.03" in found[0], True)
     q1 = a.Quarter(date(2027, 1, 1), Q1_2027, "gen-mar 2027", LINKED)
     high = a.Quarter(q1.start, {**Q1_2027, C.UC3_EUR_KWH: D("0.5")}, q1.sheet, LINKED)
-    check("out of bounds", len(a.problems([high])), 1)
+    check("out of bounds", len(a.problems([high], RATES)), 1)
     outside = a.Quarter(
         q1.start, {**Q1_2027, C.TUTELA_PE_MONO_EUR_KWH: D("0.25")}, q1.sheet, LINKED
     )
-    check("PE outside its bands", len(a.problems([outside])), 1)
+    check("PE outside its bands", len(a.problems([outside], RATES)), 1)
 
 
 def test_urls() -> None:

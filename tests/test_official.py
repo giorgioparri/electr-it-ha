@@ -21,10 +21,11 @@ sys.path.insert(
 from engine.official import InForce, Period, market_in_force, regulated_in_force
 from engine.published import Published
 from engine.published_rates import PublishedRates, combined
-from engine.regulated import RATES, Component, Rate
+from engine.regulated import Component, Rate, read_builtin
 
 D = Decimal
 C = Component
+RATES = read_builtin()
 _failures: list[str] = []
 
 Q1_2027_FILE = "PO_Parametri_Mercato_Libero_E_20270105.csv"
@@ -54,7 +55,7 @@ def with_q1_2027() -> tuple[Rate, ...]:
     archive = PublishedRates.empty().observe(
         date(2027, 1, 5), {C.ASOS_EUR_KWH: D("0.030000")}, Q1_2027_FILE
     )
-    return combined(archive)
+    return combined(archive, RATES)
 
 
 def test_regulated_in_force() -> None:

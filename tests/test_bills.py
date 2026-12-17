@@ -3,7 +3,7 @@
 
 Each case is a bill that was actually issued. Market values (PUN, dispatching,
 capacity market, CDispD) are the ones printed on the bill; everything regulated
-comes from engine.regulated.
+comes from the built-in table, engine/regulated_builtin.json.
 """
 
 import sys
@@ -17,8 +17,10 @@ sys.path.insert(
 
 from engine.calculator import Bill, Category, Period, Supply, compute_bill
 from engine.contract import Contract
+from engine.regulated import read_builtin
 
 D = Decimal
+RATES = read_builtin()
 _failures: list[str] = []
 
 
@@ -107,7 +109,9 @@ def ajo_september_2026() -> Bill:
         dispatching=D("0.010501"),
         capacity=D("0.003197"),
     )
-    return compute_bill(contract, Supply(resident=True, power_kw=D(6)), [september])
+    return compute_bill(
+        contract, Supply(resident=True, power_kw=D(6)), [september], RATES
+    )
 
 
 def test_ajo() -> None:
@@ -145,7 +149,9 @@ def enel_june_july_2026() -> Bill:
         pun={"f1": D("0.15420"), "f2": D("0.16938"), "f3": D("0.15226")},
         cdispd=D("0.025043"),
     )
-    return compute_bill(contract, Supply(resident=True, power_kw=D(5)), [june, july])
+    return compute_bill(
+        contract, Supply(resident=True, power_kw=D(5)), [june, july], RATES
+    )
 
 
 def test_enel() -> None:
@@ -171,7 +177,7 @@ def sen_july_september_2026() -> Bill:
     period = Period(
         start=date(2026, 7, 6), end=date(2026, 9, 5), kwh={"f1": 94, "f23": 184}
     )
-    return compute_bill(contract, Supply(resident=True, power_kw=D(3)), [period])
+    return compute_bill(contract, Supply(resident=True, power_kw=D(3)), [period], RATES)
 
 
 def test_sen() -> None:

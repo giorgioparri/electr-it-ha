@@ -25,6 +25,10 @@ jobs:
       # Home Assistant.
       - name: Run bill tests
         run: python tests/test_bills.py
+      # The built-in table is data written by hand: read strictly, every value
+      # within the bounds the ARERA updater applies.
+      - name: Run built-in table tests
+        run: python tests/test_regulated.py
       - name: Run time band tests
         run: python tests/test_bands.py
       - name: Run estimate tests

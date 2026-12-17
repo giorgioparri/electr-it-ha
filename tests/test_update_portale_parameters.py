@@ -20,10 +20,11 @@ sys.path.insert(0, str(Path(__file__).parents[1] / "tools"))
 import update_portale_parameters as p
 
 from engine.published_rates import PublishedRates
-from engine.regulated import RATES, Component, rate
+from engine.regulated import Component, rate, read_builtin
 
 D = Decimal
 C = Component
+RATES = read_builtin()
 _failures: list[str] = []
 
 FIXTURE = Path(__file__).parent / "fixtures" / "portale_parametri_20261127.csv"

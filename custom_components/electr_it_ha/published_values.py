@@ -9,6 +9,9 @@ Two files, read the same way:
   Portale Offerte (tools/update_portale_parameters.py,
   engine.published_rates).
 
+The regulated values also keep the built-in table (engine.regulated), read
+once from the integration's own folder; it wins where it has a value.
+
 Each is downloaded once a day and the last good copy is saved to disk; the
 integration also ships a copy of its own. Of the copies that can be read, the
 one updated most recently is used, so a download that fails changes nothing.
@@ -57,7 +60,8 @@ from .const import (
     STORAGE_VERSION,
 )
 from .engine.published import Published, PublishedValue
-from .engine.published_rates import PublishedRates
+from .engine.published_rates import PublishedRates, combined
+from .engine.regulated import Rate, read_builtin
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -326,10 +330,24 @@ class PublishedValues(_PublishedFile):
 
 
 class RegulatedValues(_PublishedFile):
-    """Regulated values read from the parameters of the Portale Offerte."""
+    """Regulated values: the built-in table, then the published ones."""
 
     current: PublishedRates | None
 
     def __init__(self, hass: HomeAssistant) -> None:
         """Nothing is read or downloaded yet."""
         super().__init__(hass, _REGULATED)
+        self.builtin: tuple[Rate, ...] = ()
+
+    async def async_setup(self) -> None:
+        """Read the built-in table, then the published values as the others.
+
+        The table ships with the integration and its tests check it, so a
+        table that cannot be read is a broken install: setup fails.
+        """
+        self.builtin = await self.hass.async_add_executor_job(read_builtin)
+        await super().async_setup()
+
+    def table(self) -> tuple[Rate, ...]:
+        """Return the built-in table, with the published values it leaves out."""
+        return combined(self.current, self.builtin)

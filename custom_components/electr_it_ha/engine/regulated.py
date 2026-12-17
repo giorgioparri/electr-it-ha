@@ -1,10 +1,34 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Regulated values (ARERA tariffs, system charges, taxes) with validity dates.
 
-This is the built-in table for household customers in low voltage. It covers
-only the values that change yearly or quarterly. Market values that change
-every month (PUN, dispatching, capacity market, CDispD) are not here: they are
-passed to the calculator as market data.
+The built-in table, for household customers in low voltage, is data, not
+code: regulated_builtin.json, next to this module, checked by hand against
+ARERA's publications. It covers only the values that change yearly or
+quarterly. Market values that change every month (PUN, dispatching, capacity
+market, CDispD) are not here: they are passed to the calculator as market
+data.
+
+The file holds a list of periods, each with its dates, its source and its
+values, written as strings:
+
+    {
+      "schema_version": 1,
+      "note": "...",
+      "periods": [
+        {"from": "2027-01-01", "to": "2027-03-31",
+         "source": "ARERA, ...",
+         "values": {"asos_eur_kwh": "0.031515", "arim_eur_kwh": null, ...}}
+      ]
+    }
+
+A null is a value not known yet: it gives no rate, so that component comes
+from the downloaded archive or, past it, from the last value known. Filling a
+period in means writing its numbers in place of the nulls, and its source; a
+period can be filled in part. Being written by hand, the file is read
+strictly: an unknown key or component is a typing error, not a newer format.
+
+Reading the file is I/O: the integration does it once, in the executor, and
+passes the table on. Every lookup takes the table as an argument.
 
 A lookup outside the covered dates raises RegulatedDataError: the engine never
 guesses a tariff.
@@ -12,11 +36,15 @@ guesses a tariff.
 Pure Python: no Home Assistant imports are allowed in this package.
 """
 
+import json
+from collections.abc import Mapping
 from dataclasses import dataclass
 from datetime import date, timedelta
-from decimal import Decimal
+from decimal import Decimal, InvalidOperation
 from enum import StrEnum
 from itertools import pairwise
+from pathlib import Path
+from typing import Any
 
 
 class Component(StrEnum):
@@ -76,61 +104,111 @@ class Span:
         return (self.end - self.start).days + 1
 
 
-_ARERA_SMT = (
-    "ARERA, 'Condizioni economiche per i clienti del Servizio di maggior tutela', "
-    "E2026-smt.xlsx, sheets gen-mar / apr-giu / lug-set / ott-dic 2026"
-)
-_TAX = "Testo Unico Accise, household use; VAT 10% household supply"
-
-_QUARTERS_2026: tuple[tuple[date, date], ...] = (
-    (date(2026, 1, 1), date(2026, 3, 31)),
-    (date(2026, 4, 1), date(2026, 6, 30)),
-    (date(2026, 7, 1), date(2026, 9, 30)),
-    (date(2026, 10, 1), date(2026, 12, 31)),
-)
-
-_C = Component
-
-# One value per quarter of 2026, in order. Source: _ARERA_SMT.
-_BY_QUARTER_2026: tuple[tuple[Component, str, str, str, str], ...] = (
-    (_C.NETWORK_FIXED_EUR_POD_YEAR, "23.04", "23.04", "23.04", "23.04"),
-    (_C.NETWORK_POWER_EUR_KW_YEAR, "23.52", "23.52", "23.52", "23.52"),
-    (_C.NETWORK_ENERGY_EUR_KWH, "0.011900", "0.011900", "0.011900", "0.011900"),
-    (_C.UC3_EUR_KWH, "0.002760", "0.002760", "0.002760", "0.002760"),
-    (_C.UC6_EUR_KWH, "0.000070", "0.000070", "0.000070", "0.000070"),
-    (_C.UC6_POWER_EUR_KW_YEAR, "0.1988", "0.1988", "0.1988", "0.1988"),
-    (_C.ASOS_EUR_KWH, "0.028657", "0.028657", "0.031515", "0.031515"),
-    (_C.ARIM_EUR_KWH, "0.001638", "0.001638", "0.001638", "0.001638"),
-    (_C.ASOS_NON_RESIDENT_EUR_POD_YEAR, "88.7520", "88.7520", "95.0916", "95.0916"),
-    (_C.DISP_BT_EUR_POD_YEAR, "1.2311", "1.2311", "1.1070", "1.1070"),
-    (_C.TUTELA_PE_MONO_EUR_KWH, "0.12464", "0.15086", "0.15384", "0.26898"),
-    (_C.TUTELA_PE_F1_EUR_KWH, "0.12431", "0.15112", "0.14448", "0.26633"),
-    (_C.TUTELA_PE_F23_EUR_KWH, "0.12480", "0.15074", "0.15881", "0.27035"),
-    (_C.TUTELA_PD_EUR_KWH, "0.02317", "0.01752", "0.02556", "0.01773"),
-    (_C.TUTELA_PPE_EUR_KWH, "-0.01027", "-0.01027", "-0.01027", "-0.01027"),
-    (_C.TUTELA_PCV_EUR_POD_YEAR, "43.50", "43.50", "41.18", "41.18"),
-)
-
-# Valid for the whole of 2026. Source: _TAX.
-_ANNUAL_2026: tuple[tuple[Component, str], ...] = (
-    (_C.EXCISE_EUR_KWH, "0.0227"),
-    (_C.VAT_RATE, "0.10"),
-)
-
-RATES: tuple[Rate, ...] = (
-    *(
-        Rate(component, valid_from, valid_to, Decimal(value), _ARERA_SMT)
-        for component, *values in _BY_QUARTER_2026
-        for (valid_from, valid_to), value in zip(_QUARTERS_2026, values, strict=True)
-    ),
-    *(
-        Rate(component, date(2026, 1, 1), date(2026, 12, 31), Decimal(value), _TAX)
-        for component, value in _ANNUAL_2026
-    ),
-)
+BUILTIN_FILE = Path(__file__).with_name("regulated_builtin.json")
+SCHEMA_VERSION = 1
+_KEYS = frozenset({"schema_version", "note", "periods"})
+_PERIOD_KEYS = frozenset({"from", "to", "source", "values"})
+_ORDER = {component: position for position, component in enumerate(Component)}
 
 
-def find_rate(component: Component, day: date, rates: tuple[Rate, ...] = RATES) -> Rate:
+class BuiltinTableError(ValueError):
+    """The built-in table cannot be read, or its values contradict each other."""
+
+
+def _date(text: Any, what: str) -> date:
+    if not isinstance(text, str):
+        raise BuiltinTableError(f"{what}: expected a date as YYYY-MM-DD")
+    try:
+        return date.fromisoformat(text)
+    except ValueError:
+        raise BuiltinTableError(f"{what}: '{text}' is not a date") from None
+
+
+def _decimal(value: Any, what: str) -> Decimal:
+    # A float would carry its binary error into the bill: numbers are strings.
+    if not isinstance(value, str):
+        raise BuiltinTableError(f"{what}: expected a number written as a string")
+    try:
+        number = Decimal(value)
+    except InvalidOperation:
+        raise BuiltinTableError(f"{what}: '{value}' is not a number") from None
+    if not number.is_finite():
+        raise BuiltinTableError(f"{what}: '{value}' is not a finite number")
+    return number
+
+
+def _period(position: int, item: Any) -> list[Rate]:
+    what = f"periods[{position}]"
+    if not isinstance(item, Mapping):
+        raise BuiltinTableError(f"{what}: expected an object")
+    unknown = sorted(set(item) - _PERIOD_KEYS)
+    if unknown:
+        raise BuiltinTableError(f"{what}: unknown keys {', '.join(unknown)}")
+    valid_from = _date(item.get("from"), f"{what}.from")
+    valid_to = _date(item.get("to"), f"{what}.to")
+    if valid_to < valid_from:
+        raise BuiltinTableError(f"{what}: it ends before it starts")
+    values = item.get("values")
+    if not isinstance(values, Mapping) or not values:
+        raise BuiltinTableError(f"{what}.values: expected a non-empty object")
+    source = item.get("source")
+    if source is not None and (not isinstance(source, str) or not source.strip()):
+        raise BuiltinTableError(f"{what}.source: expected text or null")
+    rates: list[Rate] = []
+    for name, value in values.items():
+        try:
+            component = Component(name)
+        except ValueError:
+            raise BuiltinTableError(f"{what}: '{name}' is not a component") from None
+        if value is None:
+            continue
+        if source is None:
+            raise BuiltinTableError(
+                f"{what}: {name} has a value but the period no source"
+            )
+        number = _decimal(value, f"{what}.{name}")
+        rates.append(Rate(component, valid_from, valid_to, number, source.strip()))
+    return rates
+
+
+def load_table(data: Any) -> tuple[Rate, ...]:
+    """Read the content of the built-in table; BuiltinTableError when not sound.
+
+    Rates come out by component, in the order of Component, then by date.
+    """
+    if not isinstance(data, Mapping):
+        raise BuiltinTableError("the file does not hold an object")
+    unknown = sorted(set(data) - _KEYS)
+    if unknown:
+        raise BuiltinTableError(f"unknown keys {', '.join(unknown)}")
+    version = data.get("schema_version")
+    if version != SCHEMA_VERSION:
+        raise BuiltinTableError(
+            f"schema_version {version!r} is not supported (expected {SCHEMA_VERSION})"
+        )
+    periods = data.get("periods")
+    if not isinstance(periods, list):
+        raise BuiltinTableError("'periods' is missing")
+    rates = sorted(
+        (found for n, item in enumerate(periods) for found in _period(n, item)),
+        key=lambda item: (_ORDER[item.component], item.valid_from),
+    )
+    problems = table_problems(tuple(rates))
+    if problems:
+        raise BuiltinTableError("; ".join(problems))
+    return tuple(rates)
+
+
+def read_builtin(path: Path = BUILTIN_FILE) -> tuple[Rate, ...]:
+    """Read the built-in table from disk. This is I/O: off the event loop."""
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as err:
+        raise BuiltinTableError(f"{path.name}: {err}") from err
+    return load_table(data)
+
+
+def find_rate(component: Component, day: date, rates: tuple[Rate, ...]) -> Rate:
     """Return the rate in force for `component` on `day`."""
     for item in rates:
         if item.component is component and item.valid_from <= day <= item.valid_to:
@@ -138,13 +216,13 @@ def find_rate(component: Component, day: date, rates: tuple[Rate, ...] = RATES) 
     raise RegulatedDataError(f"no value for {component} on {day.isoformat()}")
 
 
-def rate(component: Component, day: date, rates: tuple[Rate, ...] = RATES) -> Decimal:
+def rate(component: Component, day: date, rates: tuple[Rate, ...]) -> Decimal:
     """Return the value in force for `component` on `day`."""
     return find_rate(component, day, rates).value
 
 
 def spans(
-    component: Component, start: date, end: date, rates: tuple[Rate, ...] = RATES
+    component: Component, start: date, end: date, rates: tuple[Rate, ...]
 ) -> list[Span]:
     """Split `start`..`end` (inclusive) into runs of days with the same value.
 
@@ -166,7 +244,7 @@ def spans(
     return result
 
 
-def table_problems(rates: tuple[Rate, ...] = RATES) -> list[str]:
+def table_problems(rates: tuple[Rate, ...]) -> list[str]:
     """Return the inconsistencies found in a rate table (empty when sound).
 
     Checks that no period is reversed and that two periods of the same

@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "note": "Regulated values checked by hand against ARERA's publications; they win over the downloaded ones. A null is a value not known yet: fill a period by writing its numbers as strings in place of the nulls, and its source. See engine/regulated.py.",
+  "periods": [
+    {
+      "from": "2026-01-01",
+      "to": "2026-03-31",
+      "source": "ARERA, 'Condizioni economiche per i clienti del Servizio di maggior tutela', E2026-smt.xlsx, sheets gen-mar / apr-giu / lug-set / ott-dic 2026",
+      "values": {
+        "network_fixed_eur_pod_year": "23.04",
+        "network_power_eur_kw_year": "23.52",
+        "network_energy_eur_kwh": "0.011900",
+        "uc3_eur_kwh": "0.002760",
+        "uc6_eur_kwh": "0.000070",
+        "uc6_power_eur_kw_year": "0.1988",
+        "asos_eur_kwh": "0.028657",
+        "arim_eur_kwh": "0.001638",
+        "asos_non_resident_eur_pod_year": "88.7520",
+        "disp_bt_eur_pod_year": "1.2311",
+        "tutela_pe_mono_eur_kwh": "0.12464",
+        "tutela_pe_f1_eur_kwh": "0.12431",
+        "tutela_pe_f23_eur_kwh": "0.12480",
+        "tutela_pd_eur_kwh": "0.02317",
+        "tutela_ppe_eur_kwh": "-0.01027",
+        "tutela_pcv_eur_pod_year": "43.50"
+      }
+    },
+    {
+      "from": "2026-04-01",
+      "to": "2026-06-30",
+      "source": "ARERA, 'Condizioni economiche per i clienti del Servizio di maggior tutela', E2026-smt.xlsx, sheets gen-mar / apr-giu / lug-set / ott-dic 2026",
+      "values": {
+        "network_fixed_eur_pod_year": "23.04",
+        "network_power_eur_kw_year": "23.52",
+        "network_energy_eur_kwh": "0.011900",
+        "uc3_eur_kwh": "0.002760",
+        "uc6_eur_kwh": "0.000070",
+        "uc6_power_eur_kw_year": "0.1988",
+        "asos_eur_kwh": "0.028657",
+        "arim_eur_kwh": "0.001638",
+        "asos_non_resident_eur_pod_year": "88.7520",
+        "disp_bt_eur_pod_year": "1.2311",
+        "tutela_pe_mono_eur_kwh": "0.15086",
+        "tutela_pe_f1_eur_kwh": "0.15112",
+        "tutela_pe_f23_eur_kwh": "0.15074",
+        "tutela_pd_eur_kwh": "0.01752",
+        "tutela_ppe_eur_kwh": "-0.01027",
+        "tutela_pcv_eur_pod_year": "43.50"
+      }
+    },
+    {
+      "from": "2026-07-01",
+      "to": "2026-09-30",
+      "source": "ARERA, 'Condizioni economiche per i clienti del Servizio di maggior tutela', E2026-smt.xlsx, sheets gen-mar / apr-giu / lug-set / ott-dic 2026",
+      "values": {
+        "network_fixed_eur_pod_year": "23.04",
+        "network_power_eur_kw_year": "23.52",
+        "network_energy_eur_kwh": "0.011900",
+        "uc3_eur_kwh": "0.002760",
+        "uc6_eur_kwh": "0.000070",
+        "uc6_power_eur_kw_year": "0.1988",
+        "asos_eur_kwh": "0.031515",
+        "arim_eur_kwh": "0.001638",
+        "asos_non_resident_eur_pod_year": "95.0916",
+        "disp_bt_eur_pod_year": "1.1070",
+        "tutela_pe_mono_eur_kwh": "0.15384",
+        "tutela_pe_f1_eur_kwh": "0.14448",
+        "tutela_pe_f23_eur_kwh": "0.15881",
+        "tutela_pd_eur_kwh": "0.02556",
+        "tutela_ppe_eur_kwh": "-0.01027",
+        "tutela_pcv_eur_pod_year": "41.18"
+      }
+    },
+    {
+      "from": "2026-10-01",
+      "to": "2026-12-31",
+      "source": "ARERA, 'Condizioni economiche per i clienti del Servizio di maggior tutela', E2026-smt.xlsx, sheets gen-mar / apr-giu / lug-set / ott-dic 2026",
+      "values": {
+        "network_fixed_eur_pod_year": "23.04",
+        "network_power_eur_kw_year": "23.52",
+        "network_energy_eur_kwh": "0.011900",
+        "uc3_eur_kwh": "0.002760",
+        "uc6_eur_kwh": "0.000070",
+        "uc6_power_eur_kw_year": "0.1988",
+        "asos_eur_kwh": "0.031515",
+        "arim_eur_kwh": "0.001638",
+        "asos_non_resident_eur_pod_year": "95.0916",
+        "disp_bt_eur_pod_year": "1.1070",
+        "tutela_pe_mono_eur_kwh": "0.26898",
+        "tutela_pe_f1_eur_kwh": "0.26633",
+        "tutela_pe_f23_eur_kwh": "0.27035",
+        "tutela_pd_eur_kwh": "0.01773",
+        "tutela_ppe_eur_kwh": "-0.01027",
+        "tutela_pcv_eur_pod_year": "41.18"
+      }
+    },
+    {
+      "from": "2026-01-01",
+      "to": "2026-12-31",
+      "source": "Testo Unico Accise, household use; VAT 10% household supply",
+      "values": {
+        "excise_eur_kwh": "0.0227",
+        "vat_rate": "0.10"
+      }
+    },
+    {
+      "from": "2027-01-01",
+      "to": "2027-03-31",
+      "source": null,
+      "values": {
+        "network_fixed_eur_pod_year": null,
+        "network_power_eur_kw_year": null,
+        "network_energy_eur_kwh": null,
+        "uc3_eur_kwh": null,
+        "uc6_eur_kwh": null,
+        "uc6_power_eur_kw_year": null,
+        "asos_eur_kwh": null,
+        "arim_eur_kwh": null,
+        "asos_non_resident_eur_pod_year": null,
+        "disp_bt_eur_pod_year": null,
+        "tutela_pe_mono_eur_kwh": null,
+        "tutela_pe_f1_eur_kwh": null,
+        "tutela_pe_f23_eur_kwh": null,
+        "tutela_pd_eur_kwh": null,
+        "tutela_ppe_eur_kwh": null,
+        "tutela_pcv_eur_pod_year": null
+      }
+    },
+    {
+      "from": "2027-04-01",
+      "to": "2027-06-30",
+      "source": null,
+      "values": {
+        "network_fixed_eur_pod_year": null,
+        "network_power_eur_kw_year": null,
+        "network_energy_eur_kwh": null,
+        "uc3_eur_kwh": null,
+        "uc6_eur_kwh": null,
+        "uc6_power_eur_kw_year": null,
+        "asos_eur_kwh": null,
+        "arim_eur_kwh": null,
+        "asos_non_resident_eur_pod_year": null,
+        "disp_bt_eur_pod_year": null,
+        "tutela_pe_mono_eur_kwh": null,
+        "tutela_pe_f1_eur_kwh": null,
+        "tutela_pe_f23_eur_kwh": null,
+        "tutela_pd_eur_kwh": null,
+        "tutela_ppe_eur_kwh": null,
+        "tutela_pcv_eur_pod_year": null
+      }
+    },
+    {
+      "from": "2027-07-01",
+      "to": "2027-09-30",
+      "source": null,
+      "values": {
+        "network_fixed_eur_pod_year": null,
+        "network_power_eur_kw_year": null,
+        "network_energy_eur_kwh": null,
+        "uc3_eur_kwh": null,
+        "uc6_eur_kwh": null,
+        "uc6_power_eur_kw_year": null,
+        "asos_eur_kwh": null,
+        "arim_eur_kwh": null,
+        "asos_non_resident_eur_pod_year": null,
+        "disp_bt_eur_pod_year": null,
+        "tutela_pe_mono_eur_kwh": null,
+        "tutela_pe_f1_eur_kwh": null,
+        "tutela_pe_f23_eur_kwh": null,
+        "tutela_pd_eur_kwh": null,
+        "tutela_ppe_eur_kwh": null,
+        "tutela_pcv_eur_pod_year": null
+      }
+    },
+    {
+      "from": "2027-10-01",
+      "to": "2027-12-31",
+      "source": null,
+      "values": {
+        "network_fixed_eur_pod_year": null,
+        "network_power_eur_kw_year": null,
+        "network_energy_eur_kwh": null,
+        "uc3_eur_kwh": null,
+        "uc6_eur_kwh": null,
+        "uc6_power_eur_kw_year": null,
+        "asos_eur_kwh": null,
+        "arim_eur_kwh": null,
+        "asos_non_resident_eur_pod_year": null,
+        "disp_bt_eur_pod_year": null,
+        "tutela_pe_mono_eur_kwh": null,
+        "tutela_pe_f1_eur_kwh": null,
+        "tutela_pe_f23_eur_kwh": null,
+        "tutela_pd_eur_kwh": null,
+        "tutela_ppe_eur_kwh": null,
+        "tutela_pcv_eur_pod_year": null
+      }
+    },
+    {
+      "from": "2027-01-01",
+      "to": "2027-12-31",
+      "source": null,
+      "values": {
+        "excise_eur_kwh": null,
+        "vat_rate": null
+      }
+    }
+  ]
+}

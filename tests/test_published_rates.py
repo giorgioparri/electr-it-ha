@@ -32,10 +32,11 @@ from engine.published_rates import (
     needed_components,
     quarter_bounds,
 )
-from engine.regulated import RATES, Component, Rate, rate, table_problems
+from engine.regulated import Component, Rate, rate, read_builtin, table_problems
 
 D = Decimal
 C = Component
+RATES = read_builtin()
 _failures: list[str] = []
 
 SOURCE = "PO_Parametri_Mercato_Libero_E_20261127.csv"
@@ -490,8 +491,8 @@ def with_q1_2027() -> PublishedRates:
 
 def test_combined() -> None:
     """The built-in table wins where it has a value; the archive fills the rest."""
-    check("nothing published: the built-in table", combined(None), RATES)
-    table = combined(with_q1_2027())
+    check("nothing published: the built-in table", combined(None, RATES), RATES)
+    table = combined(with_q1_2027(), RATES)
     check("a sound table", table_problems(table), [])
     nov, jan = date(2026, 11, 15), date(2027, 1, 15)
     check(
@@ -506,7 +507,7 @@ def test_combined() -> None:
     )
     check(
         "the built-in table wins on its own days",
-        rate(C.ASOS_EUR_KWH, nov, combined(wrong)),
+        rate(C.ASOS_EUR_KWH, nov, combined(wrong, RATES)),
         D("0.031515"),
     )
     by_source = {
@@ -607,7 +608,7 @@ def test_extended() -> None:
         longer,
     )
 
-    table = combined(with_q1_2027())
+    table = combined(with_q1_2027(), RATES)
     _, since = extended(table, date(2027, 1, 31), free)
     check("published values: no estimate", since, None)
     tutela = needed_components(regulated=True, disp_bt=False, resident=True)
