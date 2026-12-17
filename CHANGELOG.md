@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.5.2] - 2026-12-17
+
+### Changed
+
+- electrITHA now requires Home Assistant 2026.9.0 or later. If yours is older, update Home Assistant first: the Marketplace and HACS will not install this version on it.
+
 ## [0.5.1] - 2026-12-12
 
 ### Changed
@@ -98,7 +104,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - The README explains how to install from the Marketplace built into Home Assistant 2026.11, and with HACS on Home Assistant 2026.8 to 2026.10.
 - English and Italian.
 
-[Unreleased]: https://github.com/giorgioparri/electr-it-ha/compare/v0.5.1...HEAD
+[Unreleased]: https://github.com/giorgioparri/electr-it-ha/compare/v0.5.2...HEAD
+[0.5.2]: https://github.com/giorgioparri/electr-it-ha/compare/v0.5.1...v0.5.2
 [0.5.1]: https://github.com/giorgioparri/electr-it-ha/compare/v0.5.0...v0.5.1
 [0.5.0]: https://github.com/giorgioparri/electr-it-ha/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/giorgioparri/electr-it-ha/compare/v0.3.1...v0.4.0
