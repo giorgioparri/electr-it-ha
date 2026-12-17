@@ -25,7 +25,6 @@ from .const import DOMAIN
 from .engine.bands import ITALY
 from .engine.official import InForce, market_in_force, regulated_in_force
 from .engine.published import NAMES as PUBLISHED_NAMES
-from .engine.published_rates import combined
 from .engine.regulated import Component
 from .published_values import PublishedValues, RegulatedValues
 
@@ -88,7 +87,7 @@ class OfficialCoordinator(DataUpdateCoordinator[OfficialData]):
     async def _async_update_data(self) -> OfficialData:
         """Read the values in force today, Italian time."""
         day = dt_util.now().astimezone(ITALY).date()
-        table = combined(self._regulated.current)
+        table = self._regulated.table()
         market = self._published.current
         return OfficialData(
             day=day,

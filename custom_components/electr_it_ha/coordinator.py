@@ -102,7 +102,7 @@ from .engine.estimate import (
 from .engine.market import build_market, required_market_values, to_eur_per_kwh
 from .engine.published import NAMES as PUBLISHED_NAMES
 from .engine.published import month_bounds
-from .engine.published_rates import combined, extended, needed_components
+from .engine.published_rates import extended, needed_components
 from .engine.regulated import Component, Rate, RegulatedDataError
 from .engine.timeline import Term, Timeline
 from .published_values import PublishedValues, RegulatedValues
@@ -344,7 +344,7 @@ class ElectrIthaCoordinator(DataUpdateCoordinator[ElectrIthaData]):
 
     def _rates(self, term: Term, until: date) -> tuple[tuple[Rate, ...], date | None]:
         """Return the regulated values up to `until`, and from when estimated."""
-        table = combined(self._regulated.current)
+        table = self._regulated.table()
         return extended(table, until, self._needed(term))
 
     @staticmethod
@@ -520,7 +520,7 @@ class ElectrIthaCoordinator(DataUpdateCoordinator[ElectrIthaData]):
                 day,
                 contract_band(band, contract.time_bands),
                 energy.total,
-                rates,
+                rates=rates,
             )
             bill = month_to_date(
                 contract,

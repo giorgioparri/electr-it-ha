@@ -17,8 +17,10 @@ sys.path.insert(
 from engine.calculator import CalculationError, Supply
 from engine.contract import Contract
 from engine.estimate import Market, fixed_cost_per_day, month_to_date, unit_price
+from engine.regulated import read_builtin
 
 D = Decimal
+RATES = read_builtin()
 _failures: list[str] = []
 
 AJO = Contract.from_dict(
@@ -106,15 +108,15 @@ def check(what: str, actual: Decimal, expected: str, tolerance: str = "0") -> No
 def test_unit_price_ajo() -> None:
     """Ajo, September 2026: PUN x 1.10, dispatching and capacity x 1.10."""
     day = date(2026, 9, 15)
-    price = unit_price(AJO, AJO_SUPPLY, AJO_SEPTEMBER, day, "f3")
+    price = unit_price(AJO, AJO_SUPPLY, AJO_SEPTEMBER, day, "f3", rates=RATES)
     # 0.197020 x 1.10 + (0.010501 + 0.003197) x 1.10
     check("Ajo F3 sale", price.sale, "0.2317898")
     check("Ajo F3 network", price.network, "0.014730")
     check("Ajo F3 system charges", price.system_charges, "0.033153")
     check("Ajo F3 excise", price.excise, "0.0227")
     check("Ajo F3 total", price.total, "0.33261008")
-    f1 = unit_price(AJO, AJO_SUPPLY, AJO_SEPTEMBER, day, "f1")
-    f2 = unit_price(AJO, AJO_SUPPLY, AJO_SEPTEMBER, day, "f2")
+    f1 = unit_price(AJO, AJO_SUPPLY, AJO_SEPTEMBER, day, "f1", rates=RATES)
+    f2 = unit_price(AJO, AJO_SUPPLY, AJO_SEPTEMBER, day, "f2", rates=RATES)
     check("Ajo F1 total", f1.total, "0.34389938")
     check("Ajo F2 total", f2.total, "0.36958768")
 
@@ -129,14 +131,16 @@ def test_unit_price_enel() -> None:
         ("f2", "0.3415984"),
         ("f3", "0.3015232"),
     ):
-        price = unit_price(ENEL, supply, ENEL_JULY, day, band)
+        price = unit_price(ENEL, supply, ENEL_JULY, day, band, rates=RATES)
         check(f"Enel {band} total", price.total, expected)
 
 
 def test_unit_price_tutela() -> None:
     """Regulated service: before taxes it equals the ARERA published total."""
     day = date(2026, 8, 15)
-    price = unit_price(SEN, SEN_SUPPLY, Market(), day, "f23", month_kwh=D(100))
+    price = unit_price(
+        SEN, SEN_SUPPLY, Market(), day, "f23", month_kwh=D(100), rates=RATES
+    )
     check("SEN F23 before taxes", price.taxable, "0.221983")
     check("SEN F23 total, inside the allowance", price.total, "0.2441813")
 
@@ -153,25 +157,31 @@ def test_excise_allowance() -> None:
         (369, "0.0454"),
         (370, "0.0227"),
     ):
-        price = unit_price(SEN, SEN_SUPPLY, Market(), day, "f1", month_kwh=D(month_kwh))
+        price = unit_price(
+            SEN, SEN_SUPPLY, Market(), day, "f1", month_kwh=D(month_kwh), rates=RATES
+        )
         check(f"excise on the next kWh after {month_kwh}", price.excise, expected)
 
 
 def test_fixed_cost() -> None:
     """Ajo, 6 kW: 28.4588 EUR per month with VAT, spread over the days."""
     # (12.00 + 0.09225 + 1.92 + 6 x (1.96 + 0.1988 / 12)) x 1.10 / 30
-    september = fixed_cost_per_day(AJO, AJO_SUPPLY, date(2026, 9, 10))
+    september = fixed_cost_per_day(AJO, AJO_SUPPLY, date(2026, 9, 10), RATES)
     check("Ajo fixed cost per day, September", september, "0.948627", "0.000001")
     check("Ajo fixed cost for September", september * 30, "28.4588", "0.0001")
-    october = fixed_cost_per_day(AJO, AJO_SUPPLY, date(2026, 10, 10))
+    october = fixed_cost_per_day(AJO, AJO_SUPPLY, date(2026, 10, 10), RATES)
     check("Ajo fixed cost for October", october * 31, "28.4588", "0.0001")
 
 
 def test_month_to_date() -> None:
     """The month so far is a bill that ends today."""
-    whole = month_to_date(AJO, AJO_SUPPLY, AJO_SEPTEMBER, date(2026, 9, 30), AJO_KWH)
+    whole = month_to_date(
+        AJO, AJO_SUPPLY, AJO_SEPTEMBER, date(2026, 9, 30), AJO_KWH, RATES
+    )
     check("Ajo whole September, total", whole.total, "195.61")
-    half = month_to_date(AJO, AJO_SUPPLY, AJO_SEPTEMBER, date(2026, 9, 15), AJO_KWH)
+    half = month_to_date(
+        AJO, AJO_SUPPLY, AJO_SEPTEMBER, date(2026, 9, 15), AJO_KWH, RATES
+    )
     check("months billed on the 15th", half.line("network_fixed").quantity, "0.5")
     check("metering charge on the 15th", half.line("network_fixed").amount, "0.96")
     check("fixed fee on the 15th", half.line("fixed_fee").amount, "6.00")
@@ -181,10 +191,10 @@ def test_unit_price_matches_bill() -> None:
     """1000 kWh more on the bill cost 1000 times the unit price."""
     day = date(2026, 9, 30)
     more = dict(AJO_KWH, f3=AJO_KWH["f3"] + 1000)
-    base = month_to_date(AJO, AJO_SUPPLY, AJO_SEPTEMBER, day, AJO_KWH)
-    bigger = month_to_date(AJO, AJO_SUPPLY, AJO_SEPTEMBER, day, more)
+    base = month_to_date(AJO, AJO_SUPPLY, AJO_SEPTEMBER, day, AJO_KWH, RATES)
+    bigger = month_to_date(AJO, AJO_SUPPLY, AJO_SEPTEMBER, day, more, RATES)
     per_kwh = (bigger.total - base.total) / 1000
-    price = unit_price(AJO, AJO_SUPPLY, AJO_SEPTEMBER, day, "f3")
+    price = unit_price(AJO, AJO_SUPPLY, AJO_SEPTEMBER, day, "f3", rates=RATES)
     check("bill difference per kWh", per_kwh, str(price.total), "0.0001")
 
 
@@ -197,7 +207,7 @@ def test_missing_data() -> None:
         ("band not in the contract", AJO_SEPTEMBER, "f23"),
     ):
         try:
-            unit_price(AJO, AJO_SUPPLY, market, day, band)
+            unit_price(AJO, AJO_SUPPLY, market, day, band, rates=RATES)
         except CalculationError:
             raised = D(1)
         else:

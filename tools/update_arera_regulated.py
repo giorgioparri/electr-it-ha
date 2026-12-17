@@ -64,7 +64,7 @@ from engine.published_rates import (  # noqa: E402
     PublishedRatesError,
     quarter_bounds,
 )
-from engine.regulated import RATES, Component, Rate  # noqa: E402
+from engine.regulated import Component, Rate, read_builtin  # noqa: E402
 
 OUTPUT = Path("regulated_values.json")
 ARCHIVE = Path("arera-smt")
@@ -433,9 +433,7 @@ def workbook_quarters(data: bytes, url: str) -> list[Quarter]:
 # --- Checks -------------------------------------------------------------------
 
 
-def problems(
-    quarters: Iterable[Quarter], builtin: tuple[Rate, ...] = RATES
-) -> list[str]:
+def problems(quarters: Iterable[Quarter], builtin: tuple[Rate, ...]) -> list[str]:
     """Return what makes the values untrustworthy (empty when they are sound).
 
     Besides plausible bounds, the single-rate PE lies between F1 and F23, of
@@ -602,7 +600,7 @@ def main(argv: list[str] | None = None, get: Fetch = fetch) -> int:
             page = b""
         workbooks = read_workbooks(get, workbook_urls(page, args.today, old))
         quarters = collect(workbooks)
-        found = problems(quarters)
+        found = problems(quarters, read_builtin())
         if found:
             raise UpdateError("; ".join(found))
         new = update(old, quarters, args.today)

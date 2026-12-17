@@ -28,7 +28,7 @@ from .calculator import (
     excise_taxable_kwh,
 )
 from .contract import BAND_KEYS, Contract, DispatchingMode, PriceType
-from .regulated import RATES, Component, Rate, rate
+from .regulated import Component, Rate, rate
 
 _ZERO = Decimal(0)
 _ONE = Decimal(1)
@@ -125,7 +125,8 @@ def unit_price(
     day: date,
     band: str,
     month_kwh: Decimal = _ZERO,
-    rates: tuple[Rate, ...] = RATES,
+    *,
+    rates: tuple[Rate, ...],
 ) -> UnitPrice:
     """Return what one more kWh costs on `day` in the contract band `band`.
 
@@ -158,7 +159,7 @@ def fixed_cost_per_day(
     contract: Contract,
     supply: Supply,
     day: date,
-    rates: tuple[Rate, ...] = RATES,
+    rates: tuple[Rate, ...],
 ) -> Decimal:
     """Return the cost of `day` with no consumption, in EUR, VAT included.
 
@@ -192,7 +193,7 @@ def month_to_date(
     market: Market,
     day: date,
     kwh: Mapping[str, Decimal | int],
-    rates: tuple[Rate, ...] = RATES,
+    rates: tuple[Rate, ...],
 ) -> Bill:
     """Return the bill from the first of the month to `day`, both included.
 

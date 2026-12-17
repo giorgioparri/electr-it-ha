@@ -59,7 +59,7 @@ from datetime import date, timedelta
 from decimal import Decimal, InvalidOperation
 from typing import Any, Self
 
-from .regulated import RATES, Component, Rate, table_problems
+from .regulated import Component, Rate, table_problems
 
 SCHEMA_VERSION = 1
 ATTRIBUTION = (
@@ -325,7 +325,7 @@ def _uncovered(
 
 
 def combined(
-    published: PublishedRates | None, builtin: tuple[Rate, ...] = RATES
+    published: PublishedRates | None, builtin: tuple[Rate, ...]
 ) -> tuple[Rate, ...]:
     """Return the built-in table, with the archive on the days it leaves out."""
     if published is None:

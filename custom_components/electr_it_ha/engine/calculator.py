@@ -24,7 +24,7 @@ from decimal import ROUND_HALF_UP, Decimal
 from enum import StrEnum
 
 from .contract import BAND_KEYS, Contract, DispatchingMode, LossMethod, PriceType
-from .regulated import RATES, Component, Rate, rate, spans
+from .regulated import Component, Rate, rate, spans
 
 _CENT = Decimal("0.01")
 # Unit prices multiplied by a loss factor are rounded like the bills show them:
@@ -530,7 +530,7 @@ def compute_bill(
     contract: Contract,
     supply: Supply,
     periods: Sequence[Period],
-    rates: tuple[Rate, ...] = RATES,
+    rates: tuple[Rate, ...],
 ) -> Bill:
     """Compute the bill for consecutive `periods` of metered consumption.
 
