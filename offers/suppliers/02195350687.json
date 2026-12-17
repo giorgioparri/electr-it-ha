@@ -102,7 +102,7 @@
     "027208ESFML01XX00000000000035819": {"name":"FIX3601LCMT0127B","first_seen":"2026-12-05","last_seen":null,"status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
     "027208ESFML01XX00000000000035820": {"name":"FIXSML1LCMG0127B","first_seen":"2026-12-05","last_seen":null,"status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
     "027208ESFML01XX00000000000035821": {"name":"FIXSML1LCMT0127B","first_seen":"2026-12-05","last_seen":null,"status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
-    "027208ESVML01XX00000000000033986": {"name":"UW1LCPWXNMTAA","first_seen":"2026-10-06","last_seen":"2026-12-07","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "027208ESVML01XX00000000000033986": {"name":"UW1LCPWXNMTAA","first_seen":"2026-10-06","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
     "027208ESVOL01XX00000000000023913": {"name":"UL1LCAXDMGAC","first_seen":"2025-09-27","last_seen":"2026-02-26","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
     "027208ESVOL01XX00000000000023928": {"name":"UL1LCAXDMTAC","first_seen":"2025-09-27","last_seen":"2026-06-17","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
     "027208ESVOL01XX00000000000023932": {"name":"AZ1LCZXDMGAC","first_seen":"2025-09-27","last_seen":"2026-02-26","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},

@@ -10,6 +10,7 @@
     "020151ESFFL02XX000E0DOM0FIX0WEBV": {"name":"LUCE 365 GREEN CASA WEB","first_seen":"2024-01-12","last_seen":"2024-02-10","status":"partial","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
     "020151ESFFL02XX000EXDOMXFIXXWEBV": {"name":"LUCE 365 GREEN CASA WEB","first_seen":"2024-03-11","last_seen":"2024-04-10","status":"partial","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
     "020151ESFFL03XX0000E0DOM0FIX0WEB": {"name":"LUCE 365 CASA WEB","first_seen":"2024-01-11","last_seen":"2024-02-10","status":"partial","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "020151ESFFL03XX0000EXDOMXFIXX36M": {"name":"Luce 36 mesi FIX CASA","first_seen":"2026-12-17","last_seen":null,"status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
     "020151ESFFL05XX00000EXDOMXFIXX36": {"name":"LUCE Fidelity 2028","first_seen":"2026-06-11","last_seen":"2026-07-10","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
     "020151ESFFL06XX00000EXDOMXFIXX36": {"name":"LUCE Fidelity 2028","first_seen":"2026-07-14","last_seen":"2026-08-07","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
     "020151ESFML01XX00000E_DOM_FIX_F0": {"name":"LUCE 365 CASA","first_seen":"2023-02-14","last_seen":"2023-03-09","status":"partial","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
