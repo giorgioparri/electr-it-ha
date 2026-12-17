@@ -19,7 +19,7 @@ jobs:
         uses: actions/setup-python@v7
         with:
           # 3.14, the version Home Assistant 2026.3 and later run on
-          # (hacs.json requires 2026.8).
+          # (hacs.json requires 2026.9).
           python-version-file: .python-version
       # The engine is pure Python: the tests need nothing installed, not even
       # Home Assistant.
