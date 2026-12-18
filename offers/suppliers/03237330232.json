@@ -56,7 +56,7 @@
     "000555ESVFL01XXEESPRINTSPECI0724": {"name":"EESPRINTSPECI0724","first_seen":"2024-07-01","last_seen":"2024-09-30","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
     "000555ESVFL01XXEESPRINTSPECI0725": {"name":"EESPRINTSPECI0725","first_seen":"2025-07-16","last_seen":"2025-10-15","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
     "000555ESVFL01XXEESPRINTSPECI0924": {"name":"EESPRINTSPECI0924","first_seen":"2024-10-02","last_seen":"2024-12-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
-    "000555ESVFL01XXEESPRINTSPECI0926": {"name":"Energi@Sprint_Special","first_seen":"2026-09-01","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "000555ESVFL01XXEESPRINTSPECI0926": {"name":"Energi@Sprint_Special","first_seen":"2026-09-01","last_seen":"2026-12-17","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
     "000555ESVFL01XXEESPRINTSPECI1025": {"name":"EESPRINTSPECI1025","first_seen":"2025-10-16","last_seen":"2026-01-15","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
     "000555ESVFL01XXEESPRINTSPECI1224": {"name":"EESPRINTSPECI1224","first_seen":"2025-01-22","last_seen":"2025-04-15","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
     "000555ESVFL01XXENERGIAPREXT1226A": {"name":"Energi@Sprint_EXTRA","first_seen":"2026-12-01","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},

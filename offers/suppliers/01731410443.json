@@ -17,7 +17,7 @@
     "001346ESFML01XXFURE1012261261023": {"name":"FUTURA 24 LUCE MONO","first_seen":"2026-10-23","last_seen":"2026-10-29","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
     "001346ESFML01XXFURE1013261261030": {"name":"FUTURA 24 LUCE MONO","first_seen":"2026-11-06","last_seen":"2026-11-19","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
     "001346ESFML01XXFURE1014261261127": {"name":"FUTURA 24 LUCE MONO","first_seen":"2026-11-27","last_seen":"2026-12-02","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
-    "001346ESFML01XXFURE1015261261203": {"name":"FUTURA 24 LUCE MONO","first_seen":"2026-12-04","last_seen":null,"status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "001346ESFML01XXFURE1015261261203": {"name":"FUTURA 24 LUCE MONO","first_seen":"2026-12-04","last_seen":"2026-12-17","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
     "001346ESFML01XXFURE10M2261260401": {"name":"FUTURA 24 LUCE MONO","first_seen":"2026-04-16","last_seen":"2026-06-17","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
     "001346ESFML01XXFURE10M3261260618": {"name":"FUTURA 24 LUCE MONO","first_seen":"2026-06-19","last_seen":"2026-07-15","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
     "001346ESFML01XXFURE10M4261260716": {"name":"FUTURA 24 LUCE MONO","first_seen":"2026-07-17","last_seen":"2026-07-30","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},

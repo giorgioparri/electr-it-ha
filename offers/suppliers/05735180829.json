@@ -3,9 +3,9 @@
   "vat_number": "05735180829",
   "offers": {
     "044148ESFML01XX00000000000000000": {"name":"Green Fix","first_seen":"2026-12-15","last_seen":null,"status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":true},
-    "044148ESFML01XX0000000000000efec": {"name":"Green Fix Energie Comuni","first_seen":"2026-12-15","last_seen":null,"status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "044148ESFML01XX0000000000000efec": {"name":"Green Fix Energie Comuni","first_seen":"2026-12-15","last_seen":"2026-12-17","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
     "044148ESVFL01XX000000000000GFLEX": {"name":"Green Flex","first_seen":"2026-12-15","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
     "044148ESVFL01XX000000000GRFLEXEC": {"name":"Green Flex Energie Comuni","first_seen":"2026-12-15","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
-    "044148ESVFL02XX000000000000GFLEX": {"name":"Green Flex","first_seen":"2026-12-15","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false}
+    "044148ESVFL02XX000000000000GFLEX": {"name":"Green Flex","first_seen":"2026-12-15","last_seen":"2026-12-17","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false}
   }
 }

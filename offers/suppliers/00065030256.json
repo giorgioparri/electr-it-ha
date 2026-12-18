@@ -8,6 +8,7 @@
     "000203ESVFL01XX__PDOM_001_202302": {"name":"OFFERTA LUCE DOMESTICI","first_seen":"2023-02-22","last_seen":"2023-08-22","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
     "000203ESVFL01XX______PASSUELLOEE": {"name":"OFFERTA LUCE DOMESTICI","first_seen":"2022-10-10","last_seen":"2023-02-10","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
     "000203ESVFL02XX______PASSUELLOEE": {"name":"OFFERTA LUCE DOMESTICI","first_seen":"2023-01-10","last_seen":"2023-02-07","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "000203ESVFL04XXPDOMP001800202612": {"name":"Per Sempre Luce Casa Prima","first_seen":"2026-12-18","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
     "000203ESVFL05XX__PDOM_001_202308": {"name":"OFFERTA LUCE DOMESTICI","first_seen":"2023-08-24","last_seen":"2024-05-07","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false}
   }
 }

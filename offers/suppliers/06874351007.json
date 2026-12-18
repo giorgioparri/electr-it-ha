@@ -88,8 +88,11 @@
     "036327ESFML14XX261030REPENGXXXXX": {"name":"Poste Energia Luce","first_seen":"2026-10-30","last_seen":"2026-11-16","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
     "036327ESFML14XX261030REPWBYTIMXX": {"name":"TIM Energia Luce Special","first_seen":"2026-10-30","last_seen":"2026-11-16","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
     "036327ESFML14XX261030REPWBYXXXXX": {"name":"TIM Energia Luce","first_seen":"2026-10-30","last_seen":"2026-11-16","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
-    "036327ESFML15XX261117REPENGXXXXX": {"name":"Poste Energia Luce","first_seen":"2026-11-17","last_seen":null,"status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
-    "036327ESFML15XX261117REPWBYTIMXX": {"name":"TIM Energia Luce Special","first_seen":"2026-11-17","last_seen":null,"status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
-    "036327ESFML15XX261117REPWBYXXXXX": {"name":"TIM Energia Luce","first_seen":"2026-11-17","last_seen":null,"status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false}
+    "036327ESFML15XX261117REPENGXXXXX": {"name":"Poste Energia Luce","first_seen":"2026-11-17","last_seen":"2026-12-17","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "036327ESFML15XX261117REPWBYTIMXX": {"name":"TIM Energia Luce Special","first_seen":"2026-11-17","last_seen":"2026-12-17","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "036327ESFML15XX261117REPWBYXXXXX": {"name":"TIM Energia Luce","first_seen":"2026-11-17","last_seen":"2026-12-17","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "036327ESFML16XX261218REPENGXXXXX": {"name":"Poste Energia Luce","first_seen":"2026-12-18","last_seen":null,"status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "036327ESFML16XX261218REPWBYTIMXX": {"name":"TIM Energia Luce Special","first_seen":"2026-12-18","last_seen":null,"status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "036327ESFML16XX261218REPWBYXXXXX": {"name":"TIM Energia Luce","first_seen":"2026-12-18","last_seen":null,"status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false}
   }
 }
