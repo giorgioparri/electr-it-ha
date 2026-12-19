@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-12-03",
+  "updated": "2026-12-19",
   "license": "CC-BY-SA-4.0",
   "attribution": "Values published by ARERA (Autorità di Regolazione per Energia Reti e Ambiente), reused under CC BY-SA 4.0, and by Terna S.p.A. Collected by electrITHA; this file is distributed under the same licence.",
   "values": {
@@ -52,6 +52,12 @@
         "to": "2026-12-31",
         "eur_kwh": "0.009888",
         "source": "Terna, 'AVVISO AGLI UdD Pubblicazione 4Q2026', published 2026-09-17, https://dati.terna.it/-/media/project/terna/dati/corrispettivi/corrispettivi-dispacciamento-ai-sensi-del-tide/2026/10/01/avviso_udd_pubblicazione_4q2026.pdf"
+      },
+      {
+        "from": "2027-01-01",
+        "to": "2027-03-31",
+        "eur_kwh": "0.005301",
+        "source": "Terna, 'AVVISO AGLI UdD Pubblicazione 1Q2027', published 2026-12-18, https://dati.terna.it/-/media/project/terna/dati/corrispettivi/corrispettivi-dispacciamento-ai-sensi-del-tide/2027/01/01/avviso_udd_pubblicazione_1q2027.pdf"
       }
     ],
     "capacity": [
@@ -102,6 +108,12 @@
         "to": "2026-12-31",
         "eur_kwh": "0.003423",
         "source": "Terna, 'Corrispettivi unitari a copertura degli oneri netti di approvvigionamento della capacità 4° trimestre 2026 Terna', published 2026-09-16, https://dati.terna.it/-/media/project/terna/dati/corrispettivi/corrispettivi-mercato-della-capacita/2026/10/01/2026-corrispettivi-cm--ivqtr26_art-14-4-e-14-5-del-98-11.pdf"
+      },
+      {
+        "from": "2027-01-01",
+        "to": "2027-03-31",
+        "eur_kwh": "0.002462",
+        "source": "Terna, 'Corrispettivi unitari a copertura degli oneri netti di approvvigionamento della capacità 1° trimestre 2027', published 2026-12-18, https://dati.terna.it/-/media/project/terna/dati/corrispettivi/corrispettivi-mercato-della-capacita/2027/01/01/2027-corrispettivi-cm--iqtr27_art-14-4-e-14-5-del-98-11.pdf"
       }
     ],
     "cdispd": [
