@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "vat_number": "04900820160",
+  "offers": {
+    "045041ESVFL01XX00000EEPVPROM1096": {"name":"Promo lancio PV 10_96","first_seen":"2026-12-19","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "045041ESVFL01XX00000EEPVSTART026": {"name":"Start Variabile Luce","first_seen":"2026-12-19","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false}
+  }
+}

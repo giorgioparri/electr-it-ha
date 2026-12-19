@@ -6,6 +6,7 @@
     "014850ESFML01XX000CECITFA2611DGF": {"name":"CASA WEB LUCE FISSO","first_seen":"2026-10-31","last_seen":"2026-11-20","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
     "014850ESFML01XX000CECITFA2612DGT": {"name":"CASA WEB LUCE FISSA","first_seen":"2026-12-02","last_seen":"2026-12-17","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
     "014850ESFML01XX000CECITFA2612DPO": {"name":"CASA P.O. LUCE FISSO","first_seen":"2026-12-02","last_seen":"2026-12-17","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "014850ESFML01XX000CECITFA2701DPO": {"name":"CASA P.O. LUCE FISSO","first_seen":"2026-12-19","last_seen":null,"status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
     "014850ESVFL01XX0000CECCDLF2207NP": {"name":"CASA POWER SPECIAL","first_seen":"2022-07-01","last_seen":"2022-07-30","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
     "014850ESVFL01XX0000CECCDLF2208NP": {"name":"CASA POWER SPECIAL","first_seen":"2022-08-01","last_seen":"2022-08-30","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
     "014850ESVFL01XX0000CECCDLF2209NP": {"name":"CASA POWER SPECIAL","first_seen":"2022-09-01","last_seen":"2022-09-29","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},

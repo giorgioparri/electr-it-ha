@@ -4,6 +4,7 @@
   "offers": {
     "043745ESFFL02XXFFISAUFIX2611FSEE": {"name":"FISSAMI DOMESTICO LUCE","first_seen":"2026-12-04","last_seen":null,"status":"partial","residence":"all","price_type":"fixed","time_bands":"f1_f2_f3","dual":false},
     "043745ESFFL03XXFFISAUFIX2612FSEE": {"name":"FISSAMI DOMESTICO LUCE","first_seen":"2026-12-05","last_seen":null,"status":"partial","residence":"all","price_type":"fixed","time_bands":"f1_f2_f3","dual":false},
+    "043745ESFFL04XXFFISUDFIX2612FSEE": {"name":"FISSAMI DOMESTICO LUCE","first_seen":"2026-12-19","last_seen":null,"status":"partial","residence":"all","price_type":"fixed","time_bands":"f1_f2_f3","dual":false},
     "043745ESVFL02XXFATTUDVAR2610CBEE": {"name":"ATTIVA DOMESTICO LUCE","first_seen":"2026-12-04","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
     "043745ESVFL02XXFCLBUDVAR2611CBEE": {"name":"CLUB DOMESTICO LUCE","first_seen":"2026-12-04","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
     "043745ESVFL02XXFTNCUDVAR2610CBEE": {"name":"TONICA DOMESTICO LUCE","first_seen":"2026-12-04","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},

@@ -9,6 +9,7 @@
     "039679ESFFL00XXCasaFixCAP2603000": {"name":"CasaFixCap2603","first_seen":"2026-07-25","last_seen":"2026-11-20","status":"partial","residence":"all","price_type":"fixed","time_bands":"f1_f2_f3","dual":false},
     "039679ESFFL00XXCasaFixCAP2603med": {"name":"CasaFixCap2603med","first_seen":"2026-07-25","last_seen":"2026-11-20","status":"partial","residence":"all","price_type":"fixed","time_bands":"f1_f2_f3","dual":false},
     "039679ESFML00XXAGE26122702FIX24D": {"name":"EECTE2612_2702_FIX24M","first_seen":"2026-12-18","last_seen":null,"status":"partial","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "039679ESFML00XXAGE612B2702FIX24D": {"name":"EECTE2612b_2702_FIX24M","first_seen":"2026-12-19","last_seen":null,"status":"partial","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
     "039679ESFML00XXBasePF20240000000": {"name":"BasePF2024","first_seen":"2026-07-25","last_seen":null,"status":"partial","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
     "039679ESFML00XXCASAFIX1226120000": {"name":"CasaFix1206260300","first_seen":"2026-10-03","last_seen":null,"status":"partial","residence":"all","price_type":"fixed","time_bands":"f1_f2_f3","dual":false},
     "039679ESFML00XXWEB2000000002001D": {"name":"webEECTE2612_2702_FIX24M","first_seen":"2026-12-18","last_seen":null,"status":"partial","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},

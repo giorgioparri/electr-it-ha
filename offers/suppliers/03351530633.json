@@ -70,6 +70,7 @@
     "039948ESVOL22XX2026B2CRVAR000002": {"name":"DOMESTICO VARIABILE NON RESIDENTE","first_seen":"2026-10-03","last_seen":null,"status":"complete","residence":"non_resident","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
     "039948ESVOL23XX2026B2CRVAR000002": {"name":"DOMESTICO VARIABILE RESIDENTE","first_seen":"2026-10-03","last_seen":null,"status":"complete","residence":"resident","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
     "039948ESVOL24XX2026B2CRVAR000002": {"name":"DOMESTICO VARIABILE NON RESIDENTE","first_seen":"2026-10-03","last_seen":null,"status":"complete","residence":"non_resident","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
-    "039948ESVOL25XX2026B2CRVAR000002": {"name":"DOMESTICO VARIABILE RESIDENTE","first_seen":"2026-11-20","last_seen":null,"status":"complete","residence":"resident","price_type":"indexed","time_bands":"f1_f2_f3","dual":false}
+    "039948ESVOL25XX2026B2CRVAR000002": {"name":"DOMESTICO VARIABILE RESIDENTE","first_seen":"2026-11-20","last_seen":null,"status":"complete","residence":"resident","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "039948ESVOL26XX2026B2CRVAR000002": {"name":"DOMESTICO VARIABILE RESIDENTE","first_seen":"2026-12-19","last_seen":null,"status":"complete","residence":"resident","price_type":"indexed","time_bands":"f1_f2_f3","dual":false}
   }
 }
