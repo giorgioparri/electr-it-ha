@@ -3,7 +3,7 @@
   "vat_number": "00894461003",
   "offers": {
     "001682ESFML01XXBUTANGDOM12XXXBFM": {"name":"OFFERTA_DOMESTICI_FISSA","first_seen":"2024-01-09","last_seen":"2024-01-31","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
-    "001682ESFML01XXBUTANGDOM24XXXBFM": {"name":"DOMESTICI_FISSA_MONO","first_seen":"2026-12-01","last_seen":null,"status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "001682ESFML01XXBUTANGDOM24XXXBFM": {"name":"DOMESTICI_FISSA_MONO","first_seen":"2026-12-01","last_seen":"2026-12-19","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
     "001682ESFML02XXBUTANGDOM12XXXBFM": {"name":"OFFERTA_DOMESTICI_FISSA","first_seen":"2024-02-06","last_seen":"2024-02-29","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
     "001682ESFML03XXBUTANGDOM12XXXBFM": {"name":"OFFERTA_DOMESTICI_FISSA_MONO","first_seen":"2024-03-01","last_seen":"2024-03-31","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
     "001682ESFML04XXBUTANGDOM12XXXBFM": {"name":"OFFERTA_DOMESTICI_FISSA_MONO","first_seen":"2024-04-03","last_seen":"2024-04-30","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},

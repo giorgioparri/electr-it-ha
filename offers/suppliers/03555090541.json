@@ -15,7 +15,8 @@
     "026650ESVOL01XX00ONCPUNAEAH10426": {"name":"B-EASY HOME: (0,039)","first_seen":"2026-04-20","last_seen":"2026-04-21","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
     "026650ESVOL01XX00ONCPUNAFH120426": {"name":"FREE HOME LUCE 120: (0,044)","first_seen":"2026-04-20","last_seen":"2026-04-21","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
     "026650ESVOL01XX00ONCPUNAFH300426": {"name":"FREE HOME LUCE 30: (0,033)","first_seen":"2026-04-20","last_seen":"2026-04-21","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
-    "026650ESVOL01XX00ONCPUNAFUH11126": {"name":"B-FULL HOME: (0,044)","first_seen":"2026-11-27","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "026650ESVOL01XX00ONCPUNAFUH11126": {"name":"B-FULL HOME: (0,044)","first_seen":"2026-11-27","last_seen":"2026-12-19","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "026650ESVOL01XX00ONCPUNAFUH11226": {"name":"B-FULL HOME: (0,044)","first_seen":"2026-12-20","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
     "026650ESVOL01XX00ONCPUNAPRH10426": {"name":"B-PERFECT HOME: (0,029)","first_seen":"2026-04-20","last_seen":"2026-04-21","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
     "026650ESVOL01XX00ONCPUNASAH10426": {"name":"B-SAFE HOME: (0,000)","first_seen":"2026-04-20","last_seen":"2026-04-21","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
     "026650ESVOL01XXXXXXXXXXEROV18XDO": {"name":"Pun_Orario_EE_DO","first_seen":"2024-10-23","last_seen":"2024-12-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false}
