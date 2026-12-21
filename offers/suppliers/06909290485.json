@@ -8,6 +8,7 @@
     "029332ESVFL02XXCONSECONDLIFEQ426": {"name":"P_CONSUMER_SECOND LIFE_NO DEP_Q426","first_seen":"2026-10-18","last_seen":"2026-12-18","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
     "029332ESVFL02XXCONSPARKNODEPQ426": {"name":"P_CONSUMER_P-SPARK_NO DEP_Q426","first_seen":"2026-10-18","last_seen":"2026-12-18","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
     "029332ESVFL02XXCONSUPSECOLIFENDP": {"name":"PREMIUM CONSUMER P-SECOND LIFE NO DEP","first_seen":"2026-06-18","last_seen":"2026-10-16","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "029332ESVFL02XXEECONSUTOP300NDP2": {"name":"PREMIUM CONSUMER P-TOP 300 NO DEP 2","first_seen":"2026-12-21","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
     "029332ESVFL02XXPREMCONSUPSPARKND": {"name":"PREMIUM CONSUMER P-SPARK NO DEP","first_seen":"2026-06-18","last_seen":"2026-10-16","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false}
   }
 }

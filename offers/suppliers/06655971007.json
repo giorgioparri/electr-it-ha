@@ -522,6 +522,7 @@
     "000142ESFML01XXResECAn0000124144": {"name":"Enel Luce Pass","first_seen":"2026-12-17","last_seen":null,"status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
     "000142ESFML01XXResECAn0000124148": {"name":"ENEL MOVE LUCE","first_seen":"2026-12-17","last_seen":null,"status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
     "000142ESFML01XXResECAn0000124151": {"name":"Enel Luce e Giga","first_seen":"2026-12-17","last_seen":null,"status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "000142ESFML01XXResECAn0000125425": {"name":"Enel Wow Luce","first_seen":"2026-12-21","last_seen":null,"status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
     "000142ESVFL01XXResECA-0000078430": {"name":"ENEL FLEX SICURA","first_seen":"2022-10-19","last_seen":"2022-12-19","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
     "000142ESVFL01XXResECA-0000078431": {"name":"ENEL FLEX","first_seen":"2022-10-19","last_seen":"2022-12-19","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
     "000142ESVFL01XXResECA-0000078432": {"name":"ENEL FLEX SICURA","first_seen":"2022-10-19","last_seen":"2022-12-19","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
