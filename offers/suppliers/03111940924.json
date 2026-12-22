@@ -13,11 +13,12 @@
     "020536ESVFL01XXAGO2024PUN49D0824": {"name":"PUN_PIU_SPREAD_0.049","first_seen":"2024-08-03","last_seen":"2025-01-31","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
     "020536ESVFL01XXDIC2025PUN12D1225": {"name":"Gold Family","first_seen":"2025-12-13","last_seen":"2026-11-09","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
     "020536ESVFL01XXDIC2025PUN22D1225": {"name":"Relax Family","first_seen":"2025-12-13","last_seen":"2026-11-09","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
-    "020536ESVFL01XXDIC2025PUN52D1225": {"name":"Light Family","first_seen":"2025-12-13","last_seen":"2026-11-09","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "020536ESVFL01XXDIC2025PUN52D1225": {"name":"Light Family","first_seen":"2025-12-13","last_seen":null,"status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
     "020536ESVFL01XXNOV2025PUN12D1125": {"name":"Enermed Casa","first_seen":"2025-11-27","last_seen":"2025-12-13","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
     "020536ESVFL01XXOTT2025PUN12D1025": {"name":"Enermed Casa","first_seen":"2025-10-23","last_seen":"2025-11-27","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
     "020536ESVFL02XX0000000EECASWITCH": {"name":"EE IDEA CASA SWITCH PUN","first_seen":"2026-06-27","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
     "020536ESVFL03XX0000000EECACONNSP": {"name":"EE IDEA CASA CONNESSIONI PUN","first_seen":"2026-06-27","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
-    "020536ESVML01XXMAG2026VPNCAP0526": {"name":"Smart Cap","first_seen":"2026-05-21","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false}
+    "020536ESVML01XXDIC2026VPNCAP1226": {"name":"SMART CAP 0.2","first_seen":"2026-12-22","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "020536ESVML01XXMAG2026VPNCAP0526": {"name":"Smart Cap","first_seen":"2026-05-21","last_seen":"2026-12-21","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false}
   }
 }

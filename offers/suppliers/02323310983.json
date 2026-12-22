@@ -14,6 +14,7 @@
     "000607ESFFL02XX20261107SAFEFIXEE": {"name":"BENACO SAFE ENERGIA","first_seen":"2026-11-12","last_seen":"2026-11-16","status":"complete","residence":"all","price_type":"fixed","time_bands":"f1_f2_f3","dual":false},
     "000607ESFFL02XX20261117SAFEFIXEE": {"name":"BENACO SAFE ENERGIA","first_seen":"2026-11-25","last_seen":"2026-11-30","status":"complete","residence":"all","price_type":"fixed","time_bands":"f1_f2_f3","dual":false},
     "000607ESFFL02XX20261201SAFEFIXEE": {"name":"BENACO SAFE ENERGIA","first_seen":"2026-12-05","last_seen":"2026-12-13","status":"complete","residence":"all","price_type":"fixed","time_bands":"f1_f2_f3","dual":false},
+    "000607ESFFL02XX20261215SAFEFIXEE": {"name":"BENACO SAFE ENERGIA","first_seen":"2026-12-22","last_seen":null,"status":"complete","residence":"all","price_type":"fixed","time_bands":"f1_f2_f3","dual":false},
     "000607ESVFL01XX20221008100_GREEN": {"name":"100% Green","first_seen":"2022-11-22","last_seen":"2022-11-22","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
     "000607ESVFL01XX20221008100_GREnd": {"name":"100% Green","first_seen":"2022-11-22","last_seen":"2022-11-22","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
     "000607ESVFL01XX20230413LuceXte_N": {"name":"Offerta di energia elettrica a prezzo variabile","first_seen":"2023-04-14","last_seen":"2023-05-15","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},

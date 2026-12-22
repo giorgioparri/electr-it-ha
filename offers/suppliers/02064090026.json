@@ -7,6 +7,7 @@
     "000567ESFML01XX000AEDORSLF260922": {"name":"ATENA REVOLUTION SALUTE LUCE FISSO","first_seen":"2026-09-11","last_seen":"2026-09-16","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
     "000567ESFML01XX000AEDOSMAF260702": {"name":"ATENA SMALL LUCE FISSO","first_seen":"2026-06-23","last_seen":"2026-07-02","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
     "000567ESFML01XX000AEDOSMAS261027": {"name":"ATENA SMALL LUCE FISSO SMART","first_seen":"2026-10-16","last_seen":"2026-10-27","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "000567ESFML01XX000AEDOSPXX261228": {"name":"ATENA SPECIAL 20+20 LUCE","first_seen":"2026-12-22","last_seen":null,"status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
     "000567ESFML02XX000AEDOLCFX261027": {"name":"ATENA LOCK&FIX LUCE","first_seen":"2026-10-16","last_seen":"2026-10-27","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
     "000567ESFML02XX000AEDOMLSE260702": {"name":"ATENA 36 FISSO LUCE SUMMER EDITION","first_seen":"2026-06-12","last_seen":"2026-07-02","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
     "000567ESFML02XX000AEDORSLF260927": {"name":"ATENA REVOLUTION SALUTE LUCE FISSO","first_seen":"2026-09-17","last_seen":"2026-09-27","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},

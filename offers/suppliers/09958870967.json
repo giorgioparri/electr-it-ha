@@ -2,7 +2,16 @@
   "schema_version": 1,
   "vat_number": "09958870967",
   "offers": {
+    "026954ESFFL01XX0122FIXVENETACONS": {"name":"12_2FIX_VENETA_CONSUMER","first_seen":"2026-12-22","last_seen":null,"status":"partial","residence":"all","price_type":"fixed","time_bands":"f1_f2_f3","dual":false},
+    "026954ESFFL04XX000122FIXSEMPCONS": {"name":"12_2FIX_SEMPLICE_CONSUMER","first_seen":"2026-12-22","last_seen":null,"status":"partial","residence":"all","price_type":"fixed","time_bands":"f1_f2_f3","dual":false},
     "026954ESVFL00XX0NOSTRELUCEPIANOC": {"name":"LUCE NO STRESS PIANO CONSUMER","first_seen":"2025-06-05","last_seen":"2026-09-28","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
-    "026954ESVFL00XX0NOSTRESSLUCECONS": {"name":"LUCE NO STRESS CONSUMER","first_seen":"2025-06-05","last_seen":"2026-09-28","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false}
+    "026954ESVFL00XX0NOSTRESSLUCECONS": {"name":"LUCE NO STRESS CONSUMER","first_seen":"2025-06-05","last_seen":"2026-09-28","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "026954ESVFL01XX0000JONICADOMLUCE": {"name":"JONICA DOMESTICO LUCE","first_seen":"2026-12-22","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "026954ESVFL01XX000EELEGACONSUMER": {"name":"LEGA CONSUMER POWER","first_seen":"2026-12-22","last_seen":null,"status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "026954ESVFL01XX00EASYINDEXEECONS": {"name":"EASY INDEX POWER CONSUMER","first_seen":"2026-12-22","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "026954ESVFL01XXENERGYFLEXHOME026": {"name":"ENERGY FLEX HOME 26","first_seen":"2026-12-22","last_seen":null,"status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "026954ESVFL02XX00000DOMPOWERFLEX": {"name":"1_DOMESTICO POWER FLEX","first_seen":"2026-12-22","last_seen":null,"status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "026954ESVFL02XX0DOMPOWERFLEXPLUS": {"name":"1_DOMESTICO POWER FLEX PLUS","first_seen":"2026-12-22","last_seen":null,"status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "026954ESVFL02XXDOMPOWERFLEXLIGHT": {"name":"1_DOMESTICO POWER FLEX LIGHT","first_seen":"2026-12-22","last_seen":null,"status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false}
   }
 }
