@@ -325,6 +325,7 @@
     "000362ESFFL01XXLS26W2D000000A000": {"name":"E.ON Luce Tua Bioraria","first_seen":"2026-10-23","last_seen":"2026-11-09","status":"complete","residence":"all","price_type":"fixed","time_bands":"f1_f23","dual":false},
     "000362ESFFL01XXLS26W2DACR000E000": {"name":"E.ON LuceVerde Casa Bioraria","first_seen":"2026-10-23","last_seen":"2026-11-09","status":"complete","residence":"all","price_type":"fixed","time_bands":"f1_f23","dual":false},
     "000362ESFFL01XXLS26X0DACR000E000": {"name":"E.ON LuceVerde Casa Bioraria","first_seen":"2026-11-10","last_seen":"2026-11-26","status":"complete","residence":"all","price_type":"fixed","time_bands":"f1_f23","dual":false},
+    "000362ESFFL01XXVH36Z2DCS0000A000": {"name":"E.ON Luce Casa Smarty","first_seen":"2026-12-23","last_seen":null,"status":"complete","residence":"all","price_type":"fixed","time_bands":"f1_f2_f3","dual":false},
     "000362ESFFL01XXZH34P0DTFE000A000": {"name":"E.ON Luce Notti Cariche","first_seen":"2024-03-08","last_seen":"2024-04-08","status":"complete","residence":"all","price_type":"fixed","time_bands":"f1_f2_f3","dual":false},
     "000362ESFFL01XXZH34Q0DTFE000A000": {"name":"E.ON Luce Notti Cariche","first_seen":"2024-04-09","last_seen":"2024-05-09","status":"complete","residence":"all","price_type":"fixed","time_bands":"f1_f2_f3","dual":false},
     "000362ESFFL01XXZH34R0DSD0000V000": {"name":"E.ON Luce Solar Dream","first_seen":"2024-05-23","last_seen":"2024-06-06","status":"complete","residence":"all","price_type":"fixed","time_bands":"f1_f2_f3","dual":false},
