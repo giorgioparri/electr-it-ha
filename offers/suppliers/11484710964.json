@@ -6,6 +6,7 @@
     "036064ESFML01XX000000000ECSW1226": {"name":"EgoCasa Sicura Winter","first_seen":"2026-12-09","last_seen":null,"status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
     "036064ESFML01XX000000000ESLC0525": {"name":"EgoSicura Luce Casa","first_seen":"2025-07-24","last_seen":"2026-01-31","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
     "036064ESFML01XX00000000ECSSE0726": {"name":"Ego Casa Sicura Sunny","first_seen":"2026-06-05","last_seen":"2026-07-30","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "036064ESFML01XX00000000ECSW21226": {"name":"EgoCasa Sicura Winter 2","first_seen":"2026-12-24","last_seen":null,"status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
     "036064ESFML01XX00000000EPCS04026": {"name":"EgoProtetta Casa Sicura","first_seen":"2026-04-10","last_seen":"2026-04-14","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
     "036064ESFML01XX00000000EPCS05026": {"name":"EgoProtetta Casa Sicura","first_seen":"2026-04-16","last_seen":"2026-09-30","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
     "036064ESFML01XX00000000ESLCF0725": {"name":"EgoSicura Luce Casa","first_seen":"2025-07-24","last_seen":"2026-01-31","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
