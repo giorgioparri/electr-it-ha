@@ -13,7 +13,7 @@
     "001488ESFML01XXAGNEDOMFIXQT04GLD": {"name":"AGN FIX 24 GOLD","first_seen":"2026-12-17","last_seen":null,"status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
     "001488ESFML01XXAGNEDOMFIXQT04SLV": {"name":"AGN FIX 24 SILVER","first_seen":"2026-12-17","last_seen":null,"status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
     "001488ESFML01XXAGNEDOMFIXQT04STD": {"name":"AGN FIX 24","first_seen":"2026-12-17","last_seen":null,"status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
-    "001488ESFML01XXAGNEDOMFIXWEBQT04": {"name":"AGN FIX WEB","first_seen":"2026-12-17","last_seen":null,"status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "001488ESFML01XXAGNEDOMFIXWEBQT04": {"name":"AGN FIX WEB","first_seen":"2026-12-17","last_seen":"2026-12-24","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
     "001488ESVFL01XXAGNEDGLDPUN23S10_": {"name":"AGNEDGLDPUN23S10","first_seen":"2023-04-06","last_seen":"2023-05-29","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
     "001488ESVFL01XXAGNEDGLDPUN24SC5_": {"name":"AGNEDGLDPUN24S5","first_seen":"2023-06-26","last_seen":"2023-12-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
     "001488ESVFL01XXAGNEDGLDPUNZERO__": {"name":"AGNEDGLDPUNZERO","first_seen":"2023-10-04","last_seen":"2023-12-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},

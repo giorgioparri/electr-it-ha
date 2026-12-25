@@ -3,6 +3,7 @@
   "vat_number": "12496540019",
   "offers": {
     "036917ESFFL01XX0GAZFIXDOMEE06X26": {"name":"GAZEL DOM FIX EE_06.2026 24m","first_seen":"2026-06-28","last_seen":"2026-07-31","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "036917ESFFL01XXFREEPUNDOMEE12026": {"name":"GAZEL FREE DOM FLEX EE_12.2026","first_seen":"2026-12-25","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
     "036917ESFFL01XXGAZFIXDOEE122624M": {"name":"GAZEL DOM FIX EE_12.2026 24m - 5000kWh","first_seen":"2026-12-04","last_seen":null,"status":"complete","residence":"all","price_type":"fixed","time_bands":"f1_f2_f3","dual":false},
     "036917ESFFL01XXSGLFIXDOEE122624M": {"name":"SGL DOM FIX EE_12.2026 24m - 5000kWh","first_seen":"2026-12-04","last_seen":null,"status":"complete","residence":"all","price_type":"fixed","time_bands":"f1_f2_f3","dual":false},
     "036917ESFML01XX00000000000000005": {"name":"Gazel Easy Fix Domestico","first_seen":"2025-11-12","last_seen":"2026-03-14","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},

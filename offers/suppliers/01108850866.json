@@ -3,9 +3,9 @@
   "vat_number": "01108850866",
   "offers": {
     "028979ESFML01XX00000000000351423": {"name":"Web Fix Energy Domestico","first_seen":"2024-07-10","last_seen":"2025-06-30","status":"partial","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
-    "028979ESFML01XX00000000003515139": {"name":"ENERGY FIX SMART","first_seen":"2026-12-22","last_seen":null,"status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
-    "028979ESFML01XX00000000003515140": {"name":"ENERGY FIX PLUS","first_seen":"2026-12-22","last_seen":null,"status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
-    "028979ESFML01XX00000000003515141": {"name":"ENERGY FIX PREMIUM","first_seen":"2026-12-22","last_seen":null,"status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "028979ESFML01XX00000000003515139": {"name":"ENERGY FIX SMART","first_seen":"2026-12-22","last_seen":"2026-12-24","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "028979ESFML01XX00000000003515140": {"name":"ENERGY FIX PLUS","first_seen":"2026-12-22","last_seen":"2026-12-24","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "028979ESFML01XX00000000003515141": {"name":"ENERGY FIX PREMIUM","first_seen":"2026-12-22","last_seen":"2026-12-24","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
     "028979ESVFL01XX00000000003515100": {"name":"POWER FLEXI","first_seen":"2026-06-27","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
     "028979ESVFL01XX00000000003515101": {"name":"SMART POWER FLEXI","first_seen":"2026-06-27","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
     "028979ESVFL01XX00000000003515104": {"name":"FAMILY ENERGY","first_seen":"2026-06-26","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
