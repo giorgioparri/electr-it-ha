@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "source": "Portale Offerte (ARERA / Acquirente Unico), open data",
-  "updated": "2026-12-25",
+  "updated": "2026-12-26",
   "suppliers": {
     "00065030256": {"label":"passuellofratelli.it","ceased":null,"offers":8,"on_sale":2,"last_seen":null},
     "00099970212": {"label":"3zinnen-energy.it","ceased":null,"offers":1,"on_sale":1,"last_seen":null},
@@ -37,7 +37,7 @@
     "01262680190": {"label":"enercomlucegas.it","ceased":null,"offers":163,"on_sale":5,"last_seen":null},
     "01267880316": {"label":"nrgcompany.it","ceased":null,"offers":2,"on_sale":2,"last_seen":null},
     "01274390309": {"label":"chiurlo.it","ceased":null,"offers":5,"on_sale":0,"last_seen":"2025-12-31"},
-    "01274520194": {"label":"simecom.it","ceased":null,"offers":111,"on_sale":7,"last_seen":null},
+    "01274520194": {"label":"simecom.it","ceased":null,"offers":112,"on_sale":7,"last_seen":null},
     "01275310199": {"label":"aspmenergia.com","ceased":null,"offers":59,"on_sale":1,"last_seen":null},
     "01313790550": {"label":"umbriaenergy.it","ceased":null,"offers":78,"on_sale":6,"last_seen":null},
     "01340300332": {"label":"gassalesenergia.it","ceased":null,"offers":698,"on_sale":12,"last_seen":null},
@@ -107,7 +107,7 @@
     "02089000422": {"label":"estraprometeo.it","ceased":null,"offers":271,"on_sale":0,"last_seen":"2026-11-30"},
     "02090620689": {"label":"wow360.it","ceased":null,"offers":20,"on_sale":4,"last_seen":null},
     "02092860663": {"label":"daienergia.it","ceased":null,"offers":22,"on_sale":2,"last_seen":null},
-    "02116360690": {"label":"esaenergia.it","ceased":null,"offers":65,"on_sale":6,"last_seen":null},
+    "02116360690": {"label":"esaenergia.it","ceased":null,"offers":65,"on_sale":0,"last_seen":"2026-12-25"},
     "02118330428": {"label":"cer-srl.it","ceased":null,"offers":1,"on_sale":0,"last_seen":"2023-09-19"},
     "02122720200": {"label":"gruppovisioli.it","ceased":null,"offers":53,"on_sale":5,"last_seen":null},
     "02125710208": {"label":"teaenergia.it","ceased":null,"offers":463,"on_sale":23,"last_seen":null},
