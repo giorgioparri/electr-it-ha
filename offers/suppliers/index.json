@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "source": "Portale Offerte (ARERA / Acquirente Unico), open data",
-  "updated": "2026-12-26",
+  "updated": "2026-12-27",
   "suppliers": {
     "00065030256": {"label":"passuellofratelli.it","ceased":null,"offers":8,"on_sale":2,"last_seen":null},
     "00099970212": {"label":"3zinnen-energy.it","ceased":null,"offers":1,"on_sale":1,"last_seen":null},
