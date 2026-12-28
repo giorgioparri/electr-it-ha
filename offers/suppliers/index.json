@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "source": "Portale Offerte (ARERA / Acquirente Unico), open data",
-  "updated": "2026-12-27",
+  "updated": "2026-12-28",
   "suppliers": {
     "00065030256": {"label":"passuellofratelli.it","ceased":null,"offers":8,"on_sale":2,"last_seen":null},
     "00099970212": {"label":"3zinnen-energy.it","ceased":null,"offers":1,"on_sale":1,"last_seen":null},
@@ -234,7 +234,7 @@
     "03773040138": {"label":"acinque.it","ceased":null,"offers":544,"on_sale":8,"last_seen":null},
     "03774020402": {"label":"sacenergy.it","ceased":null,"offers":4,"on_sale":0,"last_seen":"2026-11-10"},
     "03788060048": {"label":"revoluce.it","ceased":null,"offers":17,"on_sale":1,"last_seen":null},
-    "03839870924": {"label":"ajoenergia.it","ceased":null,"offers":231,"on_sale":5,"last_seen":null},
+    "03839870924": {"label":"ajoenergia.it","ceased":null,"offers":235,"on_sale":5,"last_seen":null},
     "03879040230": {"label":"forgreen.it","ceased":null,"offers":33,"on_sale":4,"last_seen":null},
     "03882060712": {"label":"rubinoenergas.it","ceased":null,"offers":35,"on_sale":0,"last_seen":"2026-11-10"},
     "03889990135": {"label":"enjoyenergy.it","ceased":null,"offers":61,"on_sale":7,"last_seen":null},
