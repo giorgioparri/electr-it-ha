@@ -11,6 +11,7 @@
     "044942ESVFL01XXXXXEEDOMVWEB1226T": {"name":"MOVE LUCE FLEX WEB CHRISTMAS","first_seen":"2026-12-22","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
     "044942ESVFL01XXXXXPOPEEDOMV1226T": {"name":"LUCE POP! INDEX - INDICIZZATO SENZA SPREAD","first_seen":"2026-12-12","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
     "044942ESVFL01XXXXXXEEDOMVWB1226T": {"name":"FLEX LUCE WINBACK","first_seen":"2026-12-22","last_seen":"2026-12-22","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "044942ESVFL01XXXXXXTESTEEDOMV122": {"name":"FLEX STORE LUCE - TEST","first_seen":"2026-12-29","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
     "044942ESVFL01XXXXXXXEEDOMTH1126T": {"name":"Luce Trend Holiday","first_seen":"2026-11-04","last_seen":"2026-12-11","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
     "044942ESVFL01XXXXXXXEEDOMTH1226T": {"name":"Luce Trend Holiday","first_seen":"2026-12-22","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
     "044942ESVFL01XXXXXXXXEEDOMV1226T": {"name":"FLEX STORE LUCE","first_seen":"2026-12-22","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false}
