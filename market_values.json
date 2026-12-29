@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-12-19",
+  "updated": "2026-12-29",
   "license": "CC-BY-SA-4.0",
   "attribution": "Values published by ARERA (Autorità di Regolazione per Energia Reti e Ambiente), reused under CC BY-SA 4.0, and by Terna S.p.A. Collected by electrITHA; this file is distributed under the same licence.",
   "values": {
@@ -56,8 +56,8 @@
       {
         "from": "2027-01-01",
         "to": "2027-03-31",
-        "eur_kwh": "0.005301",
-        "source": "Terna, 'AVVISO AGLI UdD Pubblicazione 1Q2027', published 2026-12-18, https://dati.terna.it/-/media/project/terna/dati/corrispettivi/corrispettivi-dispacciamento-ai-sensi-del-tide/2027/01/01/avviso_udd_pubblicazione_1q2027.pdf"
+        "eur_kwh": "0.008854",
+        "source": "Terna, 'AVVISO AGLI UdD Pubblicazione 1Q2027', published 2026-12-28, https://dati.terna.it/-/media/project/terna/dati/corrispettivi/corrispettivi-dispacciamento-ai-sensi-del-tide/2027/01/01/avviso-agli-utenti-del-dispacciamento-28122026.pdf"
       }
     ],
     "capacity": [
