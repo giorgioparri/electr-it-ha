@@ -3,6 +3,7 @@
   "vat_number": "10564110962",
   "offers": {
     "028628DSVFL01XX0000SCONTOMAX2027": {"name":"ScontoMAX Dual","first_seen":"2026-12-22","last_seen":"2026-12-22","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":true},
+    "028628ESFFL01XX0RISPARMIOFIX2027": {"name":"RisparmioFIX","first_seen":"2026-12-30","last_seen":null,"status":"complete","residence":"all","price_type":"fixed","time_bands":"f1_f2_f3","dual":false},
     "028628ESFML01XX00000BLOCCALUCE25": {"name":"Blocca Luce","first_seen":"2025-11-28","last_seen":"2025-12-31","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
     "028628ESFML01XX00000BLOCCALUCE26": {"name":"Blocca Luce","first_seen":"2026-05-13","last_seen":null,"status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
     "028628ESVFL01XX0000000PENSIONATI": {"name":"Sconto Pensionati","first_seen":"2026-01-22","last_seen":"2026-04-20","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
