@@ -14,7 +14,7 @@
     "028693ESVFL01XXENERGYPRIMEWEB424": {"name":"ENERGY PRIME WEB","first_seen":"2024-05-04","last_seen":"2024-05-19","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
     "028693ESVFL01XXFLEXDOMPRTRIN0426": {"name":"POWER FLEX DOMESTICO R_PRT 26","first_seen":"2026-05-05","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
     "028693ESVFL01XXLUCEDINAMICDM1025": {"name":"LUCE DINAMICA","first_seen":"2025-10-25","last_seen":"2026-03-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
-    "028693ESVFL01XXLUCEDINDOMSTD0426": {"name":"LUCE FLEX STDC","first_seen":"2026-05-05","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "028693ESVFL01XXLUCEDINDOMSTD0426": {"name":"LUCE FLEX STDC","first_seen":"2026-05-05","last_seen":"2026-12-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
     "028693ESVFL01XXPOWEREASYHOMBC426": {"name":"POWER EASY HOME BC","first_seen":"2026-04-30","last_seen":"2026-06-30","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
     "028693ESVFL01XXPOWEREASYHOME0426": {"name":"POWER EASY HOME","first_seen":"2026-04-30","last_seen":"2026-06-30","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
     "028693ESVFL01XXPRTPOWER3FDOM0523": {"name":"EEPUNDOM_PRT_0523","first_seen":"2024-08-03","last_seen":"2024-11-30","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},

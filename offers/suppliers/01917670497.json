@@ -8,7 +8,7 @@
     "028720ESFML01XX10000000000SFEE54": {"name":"FISSO 4X4  EE - DOMESTICO","first_seen":"2025-07-10","last_seen":"2026-03-31","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
     "028720ESFML01XX10000000000SFEE98": {"name":"110 E LODE - Domestici","first_seen":"2025-11-21","last_seen":"2026-03-31","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
     "028720ESFML01XX1000000000SFEE100": {"name":"FIXA 120.8","first_seen":"2026-02-02","last_seen":"2026-03-31","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
-    "028720ESFML01XX1000000000SFEE108": {"name":"EE FIXA 144.12","first_seen":"2026-05-22","last_seen":null,"status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "028720ESFML01XX1000000000SFEE108": {"name":"EE FIXA 144.12","first_seen":"2026-05-22","last_seen":"2026-12-31","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
     "028720ESFML01XX1000000000SFEE109": {"name":"FIXA 120.11","first_seen":"2026-02-11","last_seen":"2026-03-31","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
     "028720ESFML01XX1000000000SFEE110": {"name":"FIXA 129.10","first_seen":"2026-02-11","last_seen":"2026-03-31","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
     "028720ESFML01XX1000000000SFEE111": {"name":"FIXA 136.8","first_seen":"2026-02-11","last_seen":"2026-03-31","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},

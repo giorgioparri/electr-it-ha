@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "vat_number": "12126890966",
+  "offers": {
+    "040069ESVML01XX00000000000036038": {"name":"Offerta ENERGY_ONLINE_domestico","first_seen":"2027-01-01","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "040069ESVML01XX00000000000036040": {"name":"Offerta ENERGY_ONLINE_domestico_B","first_seen":"2027-01-01","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false}
+  }
+}

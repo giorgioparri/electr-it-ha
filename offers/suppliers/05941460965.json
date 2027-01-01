@@ -10,7 +10,7 @@
     "000971ESFFL01XXPRDEE133010920260": {"name":"LUCE PREZZO FISSO_2026-09","first_seen":"2026-09-01","last_seen":"2026-09-30","status":"complete","residence":"all","price_type":"fixed","time_bands":"f1_f2_f3","dual":false},
     "000971ESFFL01XXPRDEE133011020260": {"name":"LUCE PREZZO FISSO_2026-10","first_seen":"2026-10-07","last_seen":"2026-10-31","status":"complete","residence":"all","price_type":"fixed","time_bands":"f1_f2_f3","dual":false},
     "000971ESFFL01XXPRDEE133011120260": {"name":"LUCE PREZZO FISSO_2026-11","first_seen":"2026-11-07","last_seen":"2026-11-30","status":"complete","residence":"all","price_type":"fixed","time_bands":"f1_f2_f3","dual":false},
-    "000971ESFFL01XXPRDEE133011220260": {"name":"LUCE PREZZO FISSO_2026-12","first_seen":"2026-12-03","last_seen":null,"status":"complete","residence":"all","price_type":"fixed","time_bands":"f1_f2_f3","dual":false},
+    "000971ESFFL01XXPRDEE133011220260": {"name":"LUCE PREZZO FISSO_2026-12","first_seen":"2026-12-03","last_seen":"2026-12-31","status":"complete","residence":"all","price_type":"fixed","time_bands":"f1_f2_f3","dual":false},
     "000971ESFFL01XXPRDEE801104202402": {"name":"LUCE PREZZO SICURO","first_seen":"2024-04-17","last_seen":"2024-07-30","status":"complete","residence":"all","price_type":"fixed","time_bands":"f1_f23","dual":false},
     "000971ESFFL01XXPRDEE801104202403": {"name":"LUCE PREZZO SICURO","first_seen":"2024-04-17","last_seen":"2024-07-30","status":"complete","residence":"all","price_type":"fixed","time_bands":"f1_f2_f3","dual":false},
     "000971ESFFL01XXPRDEE80110420240A": {"name":"LUCE PREZZO SICURO","first_seen":"2024-04-16","last_seen":"2024-04-16","status":"complete","residence":"all","price_type":"fixed","time_bands":"f1_f23","dual":false},

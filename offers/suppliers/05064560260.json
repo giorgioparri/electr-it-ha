@@ -12,7 +12,7 @@
     "037142ESVFL03XX000000000HOMEHOLR": {"name":"HOME HOLIDAY","first_seen":"2025-04-04","last_seen":"2025-12-31","status":"partial","residence":"non_resident","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
     "037142ESVOL01XX000000000HOMEDIR1": {"name":"HOME_POWER_GDP","first_seen":"2025-07-01","last_seen":"2025-12-31","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
     "037142ESVOL02XX000000000HOMEDIR1": {"name":"HOME_POWER_GDP","first_seen":"2026-01-01","last_seen":"2026-05-07","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
-    "037142ESVOL03XX000000000HOMEDIR1": {"name":"HOME_POWER","first_seen":"2026-05-08","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
-    "037142ESVOL07XX000000000HOMEHOLR": {"name":"HOME HOLIDAY","first_seen":"2026-05-08","last_seen":null,"status":"complete","residence":"non_resident","price_type":"indexed","time_bands":"f1_f2_f3","dual":false}
+    "037142ESVOL03XX000000000HOMEDIR1": {"name":"HOME_POWER","first_seen":"2026-05-08","last_seen":"2026-12-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "037142ESVOL07XX000000000HOMEHOLR": {"name":"HOME HOLIDAY","first_seen":"2026-05-08","last_seen":"2026-12-31","status":"complete","residence":"non_resident","price_type":"indexed","time_bands":"f1_f2_f3","dual":false}
   }
 }

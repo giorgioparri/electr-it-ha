@@ -12,13 +12,13 @@
     "024296ESFML01XXSUPFISSFLUC26041L": {"name":"YES SUPER FISSA  LUCE","first_seen":"2026-04-21","last_seen":"2026-09-07","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
     "024296ESFML01XXSUPFISSFLUC2609LL": {"name":"YES SUPER FISSA  LUCE","first_seen":"2026-09-10","last_seen":"2026-11-09","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
     "024296ESFML01XXXXVYESCLICK2611LL": {"name":"YES CLICCAMI LUCE","first_seen":"2026-11-27","last_seen":"2026-12-03","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
-    "024296ESFML01XXXXVYESCLICK2612LL": {"name":"YES CLICCAMI LUCE","first_seen":"2026-12-03","last_seen":null,"status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "024296ESFML01XXXXVYESCLICK2612LL": {"name":"YES CLICCAMI LUCE","first_seen":"2026-12-03","last_seen":"2026-12-31","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
     "024296ESFML02XXSUPFISS12502610LL": {"name":"YES 14 E 50","first_seen":"2026-11-11","last_seen":"2026-11-18","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
     "024296ESFML02XXSUPFISS14502611LL": {"name":"YES 14 E 50","first_seen":"2026-11-18","last_seen":"2026-11-18","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
     "024296ESFML02XXSUPFISSFLUC25031L": {"name":"SUPER FISSA LUCE","first_seen":"2025-03-17","last_seen":"2025-03-31","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
     "024296ESFML02XXSUPFISSFLUC25041L": {"name":"YES SUPER FISSA LUCE","first_seen":"2025-04-17","last_seen":"2025-04-30","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
     "024296ESFML02XXSUPFISSFLUC25081L": {"name":"YES SUPER FISSA LUCE","first_seen":"2025-08-02","last_seen":"2025-08-31","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
-    "024296ESFML03XXSUPFISS145026111L": {"name":"YES 14 E 50","first_seen":"2026-11-19","last_seen":null,"status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "024296ESFML03XXSUPFISS145026111L": {"name":"YES 14 E 50","first_seen":"2026-11-19","last_seen":"2026-12-31","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
     "024296ESFML03XXSUPFISSFLUC25091L": {"name":"YES SUPER FISSA LUCE","first_seen":"2025-09-02","last_seen":"2025-10-31","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
     "024296ESFML03XXSUPFISSFLUC25101L": {"name":"YES SUPER FISSA LUCE","first_seen":"2025-10-16","last_seen":"2025-10-31","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
     "024296ESFML03XXSUPFISSFLUC25111L": {"name":"YES SUPER FISSA LUCE","first_seen":"2025-11-05","last_seen":"2025-12-01","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
@@ -47,7 +47,7 @@
     "024296ESVML01XXVYERAISPAYBACK26L": {"name":"YES  RAI PAYBACK","first_seen":"2026-04-21","last_seen":"2026-11-18","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
     "024296ESVML01XXVYESVERYHLL2604LL": {"name":"VERY LIGHT HOUSE LUCE","first_seen":"2026-04-21","last_seen":"2026-11-18","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
     "024296ESVML01XXVYESVHLIGHT2604LL": {"name":"YES LIGHT HOUSE LUCE","first_seen":"2026-04-21","last_seen":"2026-11-18","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
-    "024296ESVML01XXVYESVHLIGHT2611LL": {"name":"YES LIGHT HOUSE LUCE","first_seen":"2026-11-21","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "024296ESVML01XXVYESVHLIGHT2611LL": {"name":"YES LIGHT HOUSE LUCE","first_seen":"2026-11-21","last_seen":"2026-12-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
     "024296ESVML01XXYESEWINBACK2604LL": {"name":"WINBACK LUCE","first_seen":"2026-04-21","last_seen":"2026-11-18","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false}
   }
 }

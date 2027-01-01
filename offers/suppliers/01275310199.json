@@ -54,7 +54,7 @@
     "000901ESVFL01XXPFID053X2608PUMXX": {"name":"CHIARA LUCE VARIABILE","first_seen":"2026-08-11","last_seen":"2026-09-10","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
     "000901ESVFL01XXPFID054X2609PUMXX": {"name":"CHIARA LUCE VARIABILE","first_seen":"2026-09-11","last_seen":"2026-10-10","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
     "000901ESVFL01XXPFID055X2610PUMXX": {"name":"CHIARA LUCE VARIABILE","first_seen":"2026-10-11","last_seen":"2026-11-10","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
-    "000901ESVFL01XXPFID056X2611PUMXX": {"name":"CHIARA LUCE VARIABILE","first_seen":"2026-11-11","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "000901ESVFL01XXPFID056X2611PUMXX": {"name":"CHIARA LUCE VARIABILE","first_seen":"2026-11-11","last_seen":"2026-12-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
     "ASPME_DFID001_2201PUM": {"name":"CHIARA DUAL VARIABILE","first_seen":"2022-01-25","last_seen":"2022-04-08","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":true},
     "ASPME_DFID002_2203PUM": {"name":"CHIARA DUAL VARIABILE","first_seen":"2022-04-12","last_seen":"2022-07-21","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":true},
     "ASPME_DFID004_2207PUM": {"name":"CHIARA DUAL VARIABILE","first_seen":"2022-07-19","last_seen":"2022-10-09","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":true},

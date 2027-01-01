@@ -473,7 +473,8 @@
     "000129ESVML87XXXXXOCTOFLEXMONv87": {"name":"Octopus Flex Mono","first_seen":"2026-09-01","last_seen":"2026-09-30","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
     "000129ESVML88XXXXXOCTOFLEXMONv88": {"name":"Octopus Flex Mono","first_seen":"2026-10-01","last_seen":"2026-10-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
     "000129ESVML89XXXXXOCTOFLEXMONv89": {"name":"Octopus Flex Mono","first_seen":"2026-11-01","last_seen":"2026-11-30","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
-    "000129ESVML90XXXXXOCTOFLEXMONv90": {"name":"Octopus Flex Mono","first_seen":"2026-12-01","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "000129ESVML90XXXXXOCTOFLEXMONv90": {"name":"Octopus Flex Mono","first_seen":"2026-12-01","last_seen":"2026-12-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
+    "000129ESVML91XXXXXOCTOFLEXMONv91": {"name":"Octopus Flex Mono","first_seen":"2027-01-01","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"mono","dual":false},
     "OCTOFIXMON12M2205": {"name":"Octopus Fissa 12M","first_seen":"2022-06-08","last_seen":"2022-06-30","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
     "SVEC202201": {"name":"Sempre Verde Energia Casa","first_seen":"2022-01-11","last_seen":"2022-07-07","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
     "SVED202109": {"name":"Sempre Verde Energia Casa","first_seen":"2022-01-01","last_seen":"2022-01-09","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false}

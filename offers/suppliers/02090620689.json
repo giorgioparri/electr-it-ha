@@ -17,10 +17,10 @@
     "026852ESVFL01XX00000000000017034": {"name":"PINK CASA","first_seen":"2024-11-06","last_seen":"2025-12-31","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
     "026852ESVFL01XX00000000000017038": {"name":"LIBERA CASA","first_seen":"2024-11-06","last_seen":"2025-12-31","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
     "026852ESVFL01XX00000000000017046": {"name":"CONNECTION CASA","first_seen":"2024-11-06","last_seen":"2025-12-31","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
-    "026852ESVFL02XX00000000PUNCASA26": {"name":"PUN CASA","first_seen":"2026-04-03","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
-    "026852ESVFL02XX0000000PINKCASA26": {"name":"PINK CASA","first_seen":"2026-04-03","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
-    "026852ESVFL02XX00000LIBERACASA26": {"name":"LIBERA CASA","first_seen":"2026-04-03","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
-    "026852ESVFL02XX0CONNECTIONCASA26": {"name":"CONNECTION CASA","first_seen":"2026-04-03","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "026852ESVFL02XX00000000PUNCASA26": {"name":"PUN CASA","first_seen":"2026-04-03","last_seen":"2026-12-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "026852ESVFL02XX0000000PINKCASA26": {"name":"PINK CASA","first_seen":"2026-04-03","last_seen":"2026-12-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "026852ESVFL02XX00000LIBERACASA26": {"name":"LIBERA CASA","first_seen":"2026-04-03","last_seen":"2026-12-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "026852ESVFL02XX0CONNECTIONCASA26": {"name":"CONNECTION CASA","first_seen":"2026-04-03","last_seen":"2026-12-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
     "11765": {"name":"Websis LUCE SCUDO PRIVATO VARIABILE Q22022","first_seen":"2022-06-17","last_seen":"2022-10-25","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false}
   }
 }

@@ -20,9 +20,9 @@
     "000494ESVFL01XXEEDOMOLTRETUT2025": {"name":"FUTURO OLTRETUTELA LUCE CASA 25","first_seen":"2025-01-01","last_seen":"2025-12-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
     "000494ESVFL01XXMABIFUTSMADOM2024": {"name":"MABI FUTURO SMART LUCE CASA","first_seen":"2024-04-04","last_seen":"2024-12-31","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
     "000494ESVFL01XXMABIFUTSMADOM2025": {"name":"FUTURO SMART LUCE CASA 25","first_seen":"2025-01-01","last_seen":"2025-12-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
-    "000494ESVFL01XXMABISLIMCASALUCE6": {"name":"MABI SLIM CASA LUCE","first_seen":"2026-01-13","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "000494ESVFL01XXMABISLIMCASALUCE6": {"name":"MABI SLIM CASA LUCE","first_seen":"2026-01-13","last_seen":"2026-12-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
     "000494ESVFL01XXMABI_F.SM_DO_0423": {"name":"MABI FUTURO SMART LUCE CASA","first_seen":"2023-04-01","last_seen":"2023-09-29","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
-    "000494ESVFL01XXMEBSLIMCASALUCE2Z": {"name":"MABI SHOCK AU 2.0","first_seen":"2026-04-14","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "000494ESVFL01XXMEBSLIMCASALUCE2Z": {"name":"MABI SHOCK AU 2.0","first_seen":"2026-04-14","last_seen":"2026-12-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
     "000494ESVFL01XX__EEDOMXSP_032023": {"name":"MABI FUTURO SMART LUCE CASA","first_seen":"2023-03-17","last_seen":"2023-03-30","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false}
   }
 }

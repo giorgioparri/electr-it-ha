@@ -30,7 +30,7 @@
     "036844ESVFL01XX0000SEUDOM0000001": {"name":"SEU_DOMESTICO","first_seen":"2026-10-23","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
     "036844ESVFL01XX01DOM000000000001": {"name":"BE_ONE_LISTINO_DOM","first_seen":"2024-09-13","last_seen":"2026-03-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
     "036844ESVFL01XX01DOM000000000002": {"name":"BE_ONE_LISTINO_DOM 2.0","first_seen":"2026-04-08","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
-    "036844ESVFL01XX01DOM000000000003": {"name":"BE_ONE_LISTINO_DOM_RID 2.0","first_seen":"2026-04-08","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "036844ESVFL01XX01DOM000000000003": {"name":"BE_ONE_LISTINO_DOM_RID 2.0","first_seen":"2026-04-08","last_seen":"2026-12-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
     "036844ESVFL01XX01DOM100000000001": {"name":"DOM_LISTINO_1","first_seen":"2024-09-13","last_seen":"2026-03-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
     "036844ESVFL01XX01DOM100000000002": {"name":"DOM_LISTINO_1 2.0","first_seen":"2026-06-23","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
     "036844ESVFL01XX01DOM200000000001": {"name":"DOM_LISTINO_2","first_seen":"2024-09-13","last_seen":"2026-03-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
@@ -40,7 +40,7 @@
     "036844ESVFL01XX01DOMDIBI00000003": {"name":"DI.BI.POINT PARTNER BE ONE DOMESTICO 2.0","first_seen":"2026-04-08","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
     "036844ESVFL01XX01DOMDIR000000001": {"name":"BE_ONE_DOM_LISTINO_DIREZIONALE","first_seen":"2024-09-13","last_seen":"2026-03-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
     "036844ESVFL01XX01DOMDIR000000002": {"name":"BE_ONE_DOM_LISTINO_DIREZIONALE 2.0","first_seen":"2026-06-12","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
-    "036844ESVFL01XX01DOMDIR000000003": {"name":"BE_ONE_DOM_LISTINO_DIREZIONALE_RID 2.0","first_seen":"2026-04-08","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "036844ESVFL01XX01DOMDIR000000003": {"name":"BE_ONE_DOM_LISTINO_DIREZIONALE_RID 2.0","first_seen":"2026-04-08","last_seen":"2026-12-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
     "036844ESVFL01XX01DOMMAGICCHRISTM": {"name":"MAGIC CHRISTMAS DOMESTICO","first_seen":"2024-12-01","last_seen":"2025-01-07","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
     "036844ESVFL01XX01DOMMEGA00000001": {"name":"DOMESTICO_MEGA","first_seen":"2026-03-13","last_seen":"2026-03-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
     "036844ESVFL01XX01DOMMEGA00000002": {"name":"DOMESTICO_MEGA 2.0","first_seen":"2026-04-08","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
@@ -49,7 +49,7 @@
     "036844ESVFL01XX01DOMOFFERTAZERO2": {"name":"OFFERTA ZERO DOMESTICO 2.0","first_seen":"2026-04-08","last_seen":"2026-06-22","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
     "036844ESVFL01XX01DOMUE0000000001": {"name":"BE_ONE_DOM_LISTINO_UE","first_seen":"2025-03-26","last_seen":"2026-03-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
     "036844ESVFL01XX01DOMUE0000000002": {"name":"BE_ONE_DOM_LISTINO_UE 2.0","first_seen":"2026-04-08","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
-    "036844ESVFL01XX01DOMUE0000000003": {"name":"BE_ONE_DOM_LISTINO_UE_RID 2.0","first_seen":"2026-04-08","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "036844ESVFL01XX01DOMUE0000000003": {"name":"BE_ONE_DOM_LISTINO_UE_RID 2.0","first_seen":"2026-04-08","last_seen":"2026-12-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
     "036844ESVFL01XX01DOMULTRA0000001": {"name":"DOMESTICO_ULTRA","first_seen":"2026-03-13","last_seen":"2026-03-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
     "036844ESVFL01XX01DOMULTRA0000002": {"name":"DOMESTICO_ULTRA 2.0","first_seen":"2026-04-08","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
     "036844ESVFL01XX01PARTNERPRINKDOM": {"name":"PARTNER_PRINK_DOM","first_seen":"2025-09-26","last_seen":"2026-03-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
@@ -59,6 +59,6 @@
     "036844ESVFL02XX01DOM200000000001": {"name":"DOM_LISTINO_2","first_seen":"2025-01-18","last_seen":"2026-03-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
     "036844ESVFL02XX01DOMDIBI00000001": {"name":"DI.BI.POINT PARTNER BE ONE DOMESTICO","first_seen":"2025-01-18","last_seen":"2025-05-13","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
     "036844ESVFL02XX01DOMDIR000000001": {"name":"BE_ONE_DOM_LISTINO_DIREZIONALE","first_seen":"2025-01-18","last_seen":"2026-03-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
-    "036844ESVFL02XX0200000000PROPDOM": {"name":"PRO_POWER_DOMESTICO 2.0","first_seen":"2026-04-08","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false}
+    "036844ESVFL02XX0200000000PROPDOM": {"name":"PRO_POWER_DOMESTICO 2.0","first_seen":"2026-04-08","last_seen":"2026-12-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false}
   }
 }

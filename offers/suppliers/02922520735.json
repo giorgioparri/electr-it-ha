@@ -4,6 +4,7 @@
   "offers": {
     "018587ESFFL01XXFREEFIXCASA012025": {"name":"018587ESFFL01XXFREEFIXCASA012025","first_seen":"2025-01-08","last_seen":"2025-01-31","status":"complete","residence":"all","price_type":"fixed","time_bands":"f1_f2_f3","dual":false},
     "018587ESFFL01XXFREEFIXCASA012026": {"name":"018587ESFFL01XXFREEFIXCASA012026","first_seen":"2026-01-10","last_seen":"2026-01-31","status":"complete","residence":"all","price_type":"fixed","time_bands":"f1_f2_f3","dual":false},
+    "018587ESFFL01XXFREEFIXCASA012027": {"name":"018587ESFFL01XXFREEFIXCASA012027","first_seen":"2027-01-01","last_seen":null,"status":"complete","residence":"all","price_type":"fixed","time_bands":"f1_f2_f3","dual":false},
     "018587ESFFL01XXFREEFIXCASA022026": {"name":"018587ESFFL01XXFREEFIXCASA022026","first_seen":"2026-02-06","last_seen":"2026-02-28","status":"complete","residence":"all","price_type":"fixed","time_bands":"f1_f2_f3","dual":false},
     "018587ESFFL01XXFREEFIXCASA032026": {"name":"018587ESFFL01XXFREEFIXCASA032026","first_seen":"2026-03-04","last_seen":"2026-03-31","status":"complete","residence":"all","price_type":"fixed","time_bands":"f1_f2_f3","dual":false},
     "018587ESFFL01XXFREEFIXCASA052025": {"name":"018587ESFFL01XXFREEFIXCASA052025","first_seen":"2025-05-08","last_seen":"2025-05-31","status":"complete","residence":"all","price_type":"fixed","time_bands":"f1_f2_f3","dual":false},
@@ -16,7 +17,7 @@
     "018587ESFFL01XXFREEFIXCASA112025": {"name":"018587ESFFL01XXFREEFIXCASA112025","first_seen":"2025-11-04","last_seen":"2025-11-30","status":"complete","residence":"all","price_type":"fixed","time_bands":"f1_f2_f3","dual":false},
     "018587ESFFL01XXFREEFIXCASA112026": {"name":"018587ESFFL01XXFREEFIXCASA112026","first_seen":"2026-11-01","last_seen":"2026-11-11","status":"complete","residence":"all","price_type":"fixed","time_bands":"f1_f2_f3","dual":false},
     "018587ESFFL01XXFREEFIXCASA122025": {"name":"018587ESFFL01XXFREEFIXCASA122025","first_seen":"2025-12-02","last_seen":"2025-12-31","status":"complete","residence":"all","price_type":"fixed","time_bands":"f1_f2_f3","dual":false},
-    "018587ESFFL01XXFREEFIXCASA122026": {"name":"018587ESFFL01XXFREEFIXCASA122026","first_seen":"2026-12-12","last_seen":null,"status":"complete","residence":"all","price_type":"fixed","time_bands":"f1_f2_f3","dual":false},
+    "018587ESFFL01XXFREEFIXCASA122026": {"name":"018587ESFFL01XXFREEFIXCASA122026","first_seen":"2026-12-12","last_seen":"2026-12-31","status":"complete","residence":"all","price_type":"fixed","time_bands":"f1_f2_f3","dual":false},
     "018587ESFFL01XXFREEFIXHOME112026": {"name":"018587ESFFL01XXFREEFIXHOME112026","first_seen":"2026-11-12","last_seen":"2026-11-30","status":"complete","residence":"all","price_type":"fixed","time_bands":"f1_f2_f3","dual":false},
     "018587ESFFL01XXFREEFIXHOME122026": {"name":"018587ESFFL01XXFREEFIXHOME122026","first_seen":"2026-12-01","last_seen":"2026-12-11","status":"complete","residence":"all","price_type":"fixed","time_bands":"f1_f2_f3","dual":false},
     "018587ESVFL01XXFREECLICKFLEXYWEB": {"name":"018587ESVFL01XXFREECLICKFLEXYWEB","first_seen":"2025-05-08","last_seen":"2026-09-24","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},

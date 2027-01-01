@@ -50,10 +50,10 @@
     "001146ESVFL01XXVISVALPREMDOE0625": {"name":"Visioli Valore Premium","first_seen":"2025-09-17","last_seen":"2025-12-31","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
     "001146ESVFL01XXVISVALSERDOME0625": {"name":"Visioli Valore Serenity","first_seen":"2025-09-17","last_seen":"2025-12-31","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
     "001146ESVFL01XXVISVALVERDOME0625": {"name":"Visioli Valore Vero","first_seen":"2025-09-17","last_seen":"2025-12-31","status":"partial","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
-    "001146ESVOL01XXABBONAPUNEASY0926": {"name":"Abbonamento Easy_04","first_seen":"2026-09-20","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
-    "001146ESVOL01XXDOMEEAFFAREVA0226": {"name":"Luce Prezzo Affare_02","first_seen":"2026-05-09","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
-    "001146ESVOL01XXDOMEEOUTLETVA0226": {"name":"Luce Prezzo Outlet_02","first_seen":"2026-05-09","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
-    "001146ESVOL01XXETIKAEEPUNDOM2026": {"name":"Etika","first_seen":"2026-05-09","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
-    "001146ESVOL01XXSTANDARDLUCEP0226": {"name":"Standard Luce_02","first_seen":"2026-05-09","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false}
+    "001146ESVOL01XXABBONAPUNEASY0926": {"name":"Abbonamento Easy_04","first_seen":"2026-09-20","last_seen":"2026-12-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "001146ESVOL01XXDOMEEAFFAREVA0226": {"name":"Luce Prezzo Affare_02","first_seen":"2026-05-09","last_seen":"2026-12-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "001146ESVOL01XXDOMEEOUTLETVA0226": {"name":"Luce Prezzo Outlet_02","first_seen":"2026-05-09","last_seen":"2026-12-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "001146ESVOL01XXETIKAEEPUNDOM2026": {"name":"Etika","first_seen":"2026-05-09","last_seen":"2026-12-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "001146ESVOL01XXSTANDARDLUCEP0226": {"name":"Standard Luce_02","first_seen":"2026-05-09","last_seen":"2026-12-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false}
   }
 }

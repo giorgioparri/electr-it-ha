@@ -4,7 +4,7 @@
   "offers": {
     "037622ESVOL01XX037622ESVFL01XX00": {"name":"AMICOUP-LUCE","first_seen":"2025-06-27","last_seen":"2025-12-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
     "037622ESVOL01XX037622ESVFL01XX0C": {"name":"CONVENZIONEDIPBP - LUCE","first_seen":"2025-07-03","last_seen":"2025-12-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
-    "037622ESVOL01XX037622ETVOL01XX00": {"name":"DYNAMICUP LUCE","first_seen":"2026-09-10","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "037622ESVOL01XX037622ETVOL01XX00": {"name":"DYNAMICUP LUCE","first_seen":"2026-09-10","last_seen":"2026-12-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
     "037622ESVOL02XX037622ESVFL01XX00": {"name":"SMARTUP-LUCE","first_seen":"2025-06-27","last_seen":"2025-12-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
     "037622ESVOL02XX037622ESVOL01XX00": {"name":"LIFEUP-POWER","first_seen":"2025-11-13","last_seen":"2025-12-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
     "037622ESVOL02XX0CONVENZIONEDOM25": {"name":"CONVENZIONE DIPENDENTI - LUCE","first_seen":"2025-06-27","last_seen":"2025-12-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
@@ -12,7 +12,7 @@
     "037622ESVOL03XX0CONVENZIONEDOM26": {"name":"CONVENZIONE DIPENDENTI - LUCE","first_seen":"2026-01-01","last_seen":"2026-09-25","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
     "037622ESVOL04XX037622ESVFL01XX00": {"name":"TRENDUP-LUCE","first_seen":"2025-06-27","last_seen":"2025-12-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
     "037622ESVOL05XX037622ESVOL01XX00": {"name":"CONVENZIONE ALI - LUCE","first_seen":"2025-12-20","last_seen":"2026-09-25","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
-    "037622ESVOL05XX037622ETVOL01XX00": {"name":"LIFEUP2.0","first_seen":"2026-09-10","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "037622ESVOL05XX037622ETVOL01XX00": {"name":"LIFEUP2.0","first_seen":"2026-09-10","last_seen":"2026-12-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
     "037622ESVOL08XX037622ESVFL01XX00": {"name":"EASYUP-POWER","first_seen":"2025-11-13","last_seen":"2025-12-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
     "037622ESVOL12XX037622ESVFL01XX00": {"name":"AMICOUP-LUCE","first_seen":"2026-01-01","last_seen":"2026-09-25","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
     "037622ESVOL13XX037622ESVFL01XX00": {"name":"CONVENZIONE GRUPPO CRIF - LUCE","first_seen":"2025-12-30","last_seen":"2026-09-25","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},

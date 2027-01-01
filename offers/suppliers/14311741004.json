@@ -6,7 +6,7 @@
     "026700ESFML01XXFIX159D00060CASAX": {"name":"CASA SICURA 24POWER","first_seen":"2026-11-03","last_seen":"2026-11-15","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
     "026700ESFML01XXFIX165D00060CASAX": {"name":"CASA SICURA 24POWER","first_seen":"2026-10-21","last_seen":"2026-11-15","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
     "026700ESFML01XXFIX175D00060CASAX": {"name":"CASA SICURA 24POWER","first_seen":"2026-09-24","last_seen":"2026-10-31","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
-    "026700ESFML01XXFIX179D00060CASAX": {"name":"CASA SICURA 24POWER","first_seen":"2026-11-25","last_seen":null,"status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
+    "026700ESFML01XXFIX179D00060CASAX": {"name":"CASA SICURA 24POWER","first_seen":"2026-11-25","last_seen":"2026-12-31","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
     "026700ESFML01XXPUN013D00144CASAW": {"name":"FIX FOR HOME","first_seen":"2026-05-15","last_seen":"2026-05-16","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
     "026700ESFML01XXPUN013D00144CASAX": {"name":"FIX FOR HOME","first_seen":"2026-05-15","last_seen":"2026-05-31","status":"complete","residence":"all","price_type":"fixed","time_bands":"mono","dual":false},
     "026700ESVFL01XXPUN00D00060CASAXP": {"name":"FLEXY WEB POWER","first_seen":"2026-05-27","last_seen":"2026-09-30","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},

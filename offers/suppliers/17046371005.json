@@ -22,7 +22,7 @@
     "039612ESFOL05XXLUMDOM00000000008": {"name":"LUCE CASA ZERO 10","first_seen":"2026-08-12","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
     "039612ESFOL05XXLUMDOM00000000009": {"name":"LUCE CASA ZERO 12","first_seen":"2026-08-12","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
     "039612ESFOL05XXLUMDOM00000000010": {"name":"LUCE CASA ZERO 15","first_seen":"2026-08-12","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
-    "039612ESVFL01XXDOMINO00000000001": {"name":"PLACET DOMESTICA VAR EE","first_seen":"2026-02-05","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "039612ESVFL01XXDOMINO00000000001": {"name":"PLACET DOMESTICA VAR EE","first_seen":"2026-02-05","last_seen":"2026-12-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
     "039612ESVFL01XXDOMINO00000000002": {"name":"PLACET DOMESTICA FISSA EE","first_seen":"2026-02-05","last_seen":"2026-03-31","status":"complete","residence":"all","price_type":"fixed","time_bands":"f1_f2_f3","dual":false},
     "039612ESVOL01XX00000000DOMINO056": {"name":"LUCE CASA - ENERGIA A KMT ZERO","first_seen":"2026-01-25","last_seen":"2026-01-26","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
     "039612ESVOL03XXDOMBLBROKDOME0001": {"name":"LUCE RESIDENCE","first_seen":"2026-08-12","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},

@@ -59,7 +59,7 @@
     "026836ESVFL01XX00000000000017374": {"name":"KEVIN CASA 43","first_seen":"2025-05-01","last_seen":"2025-12-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
     "026836ESVFL01XX00000000000017375": {"name":"KEVIN CASA 44","first_seen":"2025-05-01","last_seen":"2025-12-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
     "026836ESVFL01XX00000000000017376": {"name":"KEVIN CASA 45","first_seen":"2025-05-01","last_seen":"2025-12-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
-    "026836ESVFL01XXCASAFUTURASICURAx": {"name":"CASA FUTURA SICURA","first_seen":"2026-12-08","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
+    "026836ESVFL01XXCASAFUTURASICURAx": {"name":"CASA FUTURA SICURA","first_seen":"2026-12-08","last_seen":"2026-12-31","status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false},
     "026836ESVFL01XXFUTURAHOMEB2xxxxx": {"name":"FUTURA HOME B2","first_seen":"2026-12-30","last_seen":null,"status":"complete","residence":"all","price_type":"indexed","time_bands":"f1_f2_f3","dual":false}
   }
 }
