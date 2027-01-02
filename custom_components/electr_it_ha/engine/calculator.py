@@ -35,7 +35,8 @@ _DISPATCHING_PRICE_STEP = Decimal("0.000001")
 _ZERO = Decimal(0)
 
 # Standard network loss factor for low-voltage supplies, applied to the kWh
-# billed for dispatching and capacity market. Matches the bills used as tests.
+# billed for dispatching, for the capacity market and for the losses of a fixed
+# price billed apart. Matches the bills used as tests.
 STANDARD_LOSS_FACTOR = Decimal("0.10")
 
 # Excise allowance for residents with up to 3 kW (Testo Unico Accise, art. 52,
@@ -392,6 +393,12 @@ class _Builder:
                 self.add(
                     code, sale, start, end, period.kwh[band], Unit.KWH, prices[band]
                 )
+            if contract.energy_price_losses is LossMethod.ENERGY:
+                for band in self.bands:
+                    loss = _loss_kwh(Decimal(period.kwh[band]), STANDARD_LOSS_FACTOR)
+                    if loss:
+                        code = f"energy_loss_{band}"
+                        self.add(code, sale, start, end, loss, Unit.KWH, prices[band])
         else:
             for band in self.bands:
                 price = self.period_rate(_TUTELA_PE[band], period)
@@ -439,6 +446,9 @@ class _Builder:
         if mode is DispatchingMode.CDISPD:
             assert period.cdispd is not None
             self.add("cdispd", sale, start, end, total, Unit.KWH, period.cdispd)
+        elif mode is DispatchingMode.PD:
+            price = self.period_rate(Component.TUTELA_PD_EUR_KWH, period)
+            self.add("pd", sale, start, end, total, Unit.KWH, price)
         elif mode is DispatchingMode.REGULATED:
             assert period.dispatching is not None
             price = with_losses(period.dispatching)

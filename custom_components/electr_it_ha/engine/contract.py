@@ -49,10 +49,10 @@ class IndexPeriod(StrEnum):
 
 
 class LossMethod(StrEnum):
-    """How the supplier bills the network losses of the index coefficient."""
+    """How the supplier bills the network losses, on the index or a fixed price."""
 
-    ENERGY = "energy"  # extra kWh, rounded to the kWh in each band, at the index
-    PRICE = "price"  # index price multiplied by the coefficient
+    ENERGY = "energy"  # extra kWh, rounded to the kWh in each band, at the same price
+    PRICE = "price"  # inside the price: the index times the coefficient, or as is
 
 
 class DispatchingMode(StrEnum):
@@ -60,6 +60,7 @@ class DispatchingMode(StrEnum):
 
     CDISPD = "cdispd"  # monthly CDispD value passed through
     REGULATED = "regulated"  # regulated dispatching components, itemized
+    PD = "pd"  # quarterly PD set by ARERA, on the metered kWh
     FIXED = "fixed"  # fixed EUR/kWh set by the supplier
     INCLUDED = "included"  # already inside the energy price
     TUTELA = "tutela"  # regulated service conditions
@@ -91,6 +92,7 @@ _CONTRACT_KEYS = (
     "time_bands",
     "index",
     "energy_price",
+    "energy_price_losses",
     "dispatching",
     "disp_bt",
     "fixed_fee_eur_year",
@@ -160,8 +162,11 @@ class Contract:
     offer_name: str | None = None
     offer_code: str | None = None
     index: Index | None = None
-    # EUR/kWh, losses included. For indexed contracts this is the spread.
+    # EUR/kWh, losses included unless energy_price_losses says otherwise. For
+    # indexed contracts this is the spread.
     energy_price: Mapping[str, Decimal] | None = None
+    # Fixed price only: ENERGY bills the losses as extra kWh at that price.
+    energy_price_losses: LossMethod = LossMethod.PRICE
     disp_bt: bool | None = None
     fixed_fee_eur_year: Decimal | None = None
     energy_fee_eur_kwh: Decimal | None = None
@@ -208,6 +213,13 @@ class Contract:
             "energy_price": None
             if self.energy_price is None
             else {key: _number(value) for key, value in self.energy_price.items()},
+            # Written only when it is not the default: versions before 0.6.0
+            # refuse a contract with a field they do not know.
+            **(
+                {}
+                if self.energy_price_losses is LossMethod.PRICE
+                else {"energy_price_losses": self.energy_price_losses.value}
+            ),
             "dispatching": {
                 "mode": self.dispatching.mode.value,
                 "fixed_value": _number(self.dispatching.fixed_value),
@@ -495,6 +507,10 @@ def _check_price_rules(
                 "energy_price: prices must be greater than zero "
                 "when price_type is 'fixed'"
             )
+    if price_type is not PriceType.FIXED and root.get("energy_price_losses"):
+        errors.append(
+            f"energy_price_losses: must be null when price_type is '{price_type}'"
+        )
     if price_type is PriceType.REGULATED and has_price:
         errors.append("energy_price: must be null when price_type is 'regulated'")
 
@@ -526,6 +542,12 @@ def _parse_contract(data: Any, errors: list[str]) -> Contract | None:
     time_bands = _enum(TimeBands, root.get("time_bands"), "time_bands", errors)
     index = _parse_index(root.get("index"), errors)
     energy_price = _parse_energy_price(root.get("energy_price"), time_bands, errors)
+    raw_losses = root.get("energy_price_losses")
+    energy_price_losses = (
+        LossMethod.PRICE
+        if raw_losses is None
+        else _enum(LossMethod, raw_losses, "energy_price_losses", errors)
+    )
     dispatching = _parse_dispatching(root.get("dispatching"), errors)
     disp_bt = _bool(root.get("disp_bt"), "disp_bt", errors, nullable=True)
     fixed_fee = _decimal(
@@ -555,6 +577,7 @@ def _parse_contract(data: Any, errors: list[str]) -> Contract | None:
         or price_type is None
         or time_bands is None
         or dispatching is None
+        or energy_price_losses is None
     ):
         return None
     return Contract(
@@ -566,6 +589,7 @@ def _parse_contract(data: Any, errors: list[str]) -> Contract | None:
         offer_code=offer_code,
         index=index,
         energy_price=energy_price,
+        energy_price_losses=energy_price_losses,
         disp_bt=disp_bt,
         fixed_fee_eur_year=fixed_fee,
         energy_fee_eur_kwh=energy_fee,

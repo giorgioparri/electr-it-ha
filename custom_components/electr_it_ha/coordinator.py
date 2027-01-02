@@ -90,7 +90,7 @@ from .engine.billing import (
     remember,
 )
 from .engine.calculator import Bill, CalculationError, Period, Supply, compute_bill
-from .engine.contract import Contract, PriceType
+from .engine.contract import Contract, DispatchingMode, PriceType
 from .engine.counters import Counters, MonthEnergy
 from .engine.estimate import (
     Market,
@@ -204,6 +204,7 @@ class ElectrIthaCoordinator(DataUpdateCoordinator[ElectrIthaData]):
             regulated=term.contract.price_type is PriceType.REGULATED,
             disp_bt=bool(term.contract.disp_bt),
             resident=self.supply.resident,
+            pd=term.contract.dispatching.mode is DispatchingMode.PD,
         )
 
     @staticmethod

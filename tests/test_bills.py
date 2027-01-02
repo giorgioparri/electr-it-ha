@@ -94,6 +94,23 @@ SEN_CONTRACT = {
     },
 }
 
+# Supplier and offer left out at the request of the user who sent the bill.
+FIXED_CONTRACT = {
+    "schema_version": 1,
+    "supplier": "Fixed price, losses on separate lines",
+    "price_type": "fixed",
+    "time_bands": "mono",
+    "energy_price": {"f0": D("0.09")},
+    "energy_price_losses": "energy",
+    "dispatching": {
+        "mode": "pd",
+        "fixed_value": None,
+        "capacity_market": False,
+    },
+    "disp_bt": True,
+    "fixed_fee_eur_year": 60,
+}
+
 
 def ajo_september_2026() -> Bill:
     """Ajo Energia: PUN Index GME by band, 10% losses, zero spread, 6 kW, resident.
@@ -206,9 +223,57 @@ def test_sen() -> None:
     )
 
 
+def fixed_september_october_2026() -> Bill:
+    """Fixed price, losses as extra kWh, ARERA's PD, 3 kW, non-resident.
+
+    The PD changes on 1 October and is billed on the metered kWh, without the
+    losses. Issues #48 and #49.
+    """
+    contract = Contract.from_dict(FIXED_CONTRACT)
+    september = Period(start=date(2026, 9, 1), end=date(2026, 9, 30), kwh={"f0": 174})
+    october = Period(start=date(2026, 10, 1), end=date(2026, 10, 31), kwh={"f0": 137})
+    return compute_bill(
+        contract, Supply(resident=False, power_kw=D(3)), [september, october], RATES
+    )
+
+
+def test_fixed() -> None:
+    """Every sale line to the cent; the rest rounds differently.
+
+    The bill rounds the system charges month by month and the VAT on the total,
+    the engine rounds each line over the whole bill.
+    """
+    case = "Fixed 2026-09/10"
+    bill = fixed_september_october_2026()
+    for code, lines in {
+        "energy_f0": (("174", "15.66"), ("137", "12.33")),
+        "energy_loss_f0": (("17", "1.53"), ("14", "1.26")),
+        "pd": (("174", "4.45"), ("137", "2.43")),
+    }.items():
+        found = bill.lines_for(code)
+        check(case, f"{code}, lines", D(len(found)), "2")
+        for line, (kwh, amount) in zip(found, lines, strict=False):
+            check(case, f"{code}, kWh from {line.start}", line.quantity, kwh)
+            check(case, f"{code}, amount from {line.start}", line.amount, amount)
+    sale = bill.subtotal(Category.SALE_ENERGY) + bill.subtotal(Category.SALE_FIXED)
+    check(case, "sale", sale, "47.84")
+    check(case, "network", bill.subtotal(Category.NETWORK), "20.28")
+    check(
+        case,
+        "system charges",
+        bill.subtotal(Category.SYSTEM_CHARGES),
+        "26.15",
+        tolerance="0.01",
+    )
+    check(case, "excise", bill.subtotal(Category.EXCISE), "7.06")
+    check(case, "taxable", bill.taxable, "101.33", tolerance="0.01")
+    check(case, "VAT", bill.vat, "10.14", tolerance="0.01")
+    check(case, "total", bill.total, "111.47", tolerance="0.02")
+
+
 def main() -> int:
     """Run every case and report."""
-    for test in (test_ajo, test_enel, test_sen):
+    for test in (test_ajo, test_enel, test_sen, test_fixed):
         test()
     if _failures:
         print(f"\n{len(_failures)} check(s) failed")

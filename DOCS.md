@@ -78,9 +78,9 @@ The offers come from the open data of the Portale, which publishes every offer o
 
 **Check the contract against your bill.** The Portale holds what suppliers state, not what they bill:
 
-- **Network losses.** The Portale does not say whether losses are billed, nor how. When the offer states no coefficient, the standard 1.10 is assumed, billed in the price (`index.loss_method` `price`). If your bill shows losses as separate kWh lines, set `energy`; if it bills none, set the coefficient to `1.0`.
+- **Network losses.** The Portale does not say whether losses are billed, nor how. When the offer states no coefficient, the standard 1.10 is assumed, billed in the price (`index.loss_method` `price`). If your bill shows losses as separate kWh lines, set `energy`; if it bills none, set the coefficient to `1.0`. For a fixed price the losses are taken as included: if your bill adds them as separate kWh lines, set `energy_price_losses` to `energy`.
 - **The same code, other prices.** Suppliers can update an offer under the same code: the file keeps its latest version. If your bill shows different prices, correct them before going on.
-- **Partial offers** are converted to the closest contract the model can hold, and the screen lists what is missing: regulated PCV or PPE components, Peak/Off-Peak bands (one averaged price), consumption tiers (the default price), the regulated PD dispatching (CdispD in its place), fees per kW. A component the supplier states at zero costs nothing: it is listed in the `notes` and does not make the offer partial.
+- **Partial offers** are converted to the closest contract the model can hold, and the screen lists what is missing: regulated PCV or PPE components, Peak/Off-Peak bands (one averaged price), consumption tiers (the default price), the regulated PD dispatching (CDispD in its place: if your bill charges the PD, set `dispatching.mode` to `pd`), fees per kW. A component the supplier states at zero costs nothing: it is listed in the `notes` and does not make the offer partial.
 - **Unsupported offers** — FLAT, mixed fixed and variable, all-inclusive, indexed to something other than the PUN, or to a sum of indices — give no contract: paste it as JSON instead.
 - Prices per kWh and fees per year are summed whatever the Portale files them under, and the `notes` of the contract list the components they come from. Data the supplier sent wrong is passed on as it is.
 
@@ -127,7 +127,8 @@ The list is kept by the same workflow as the offers, in the `offers/suppliers/` 
 | `index` | Only for `indexed`. `coefficient` multiplies the PUN to account for network losses: `1.10` when the contract says the PUN is increased by the losses (λ = 10%), `1.0` when it is not |
 | `index.loss_method` | How the losses show up on the bill: `energy` (default) adds separate lines of loss kWh, rounded to the kWh in each band; `price` bills the PUN already multiplied by the coefficient. If your bill lists a PUN much higher than the GME average, it is `price` |
 | `energy_price` | €/kWh by band, losses included, with keys `f0`, or `f1` and `f23`, or `f1`, `f2`, `f3`. For `indexed` it is the spread; for `fixed` the full price; absent for `regulated` |
-| `dispatching.mode` | `cdispd` (the monthly CDispD passed through), `regulated` (dispatching billed on kWh plus losses), `fixed` (a value set by the supplier, in `fixed_value`), `included` (inside the energy price), `tutela` (regulated service) |
+| `energy_price_losses` | Only for `fixed`, and only if needed (from version 0.6.0): `energy` when the price does not include the losses and the bill adds them as separate lines of loss kWh, 10% of the kWh drawn, at the same price. Left out, or `price`, the losses are in the price |
+| `dispatching.mode` | `cdispd` (the monthly CDispD passed through), `regulated` (Terna's quarterly charges, billed on kWh plus losses), `pd` (the quarterly PD set by ARERA, billed on the kWh drawn, without losses; from version 0.6.0), `fixed` (a value set by the supplier, in `fixed_value`), `included` (inside the energy price), `tutela` (regulated service). See [CDispD, PD or regulated](#cdispd-pd-or-regulated) |
 | `dispatching.capacity_market` | `true` when the capacity market is a separate line |
 | `disp_bt` | `true` when the DispBT component is billed |
 | `fixed_fee_eur_year` | The supplier's fixed fee, in € per year |
@@ -136,6 +137,18 @@ The list is kept by the same workflow as the offers, in the `offers/suppliers/` 
 | `discounts`, `notes` | Stored and shown; discounts are not applied yet |
 
 The model follows the layout that suppliers use to publish their offers on the ARERA Portale Offerte, so any offer on sale can be described with it.
+
+#### CDispD, PD or regulated
+
+Bills call all three *Dispacciamento*. The unit price and the kWh tell them apart:
+
+| `dispatching.mode` | Unit price on the bill | Billed on |
+|---|---|---|
+| `cdispd` | Changes every month: the CDispD ARERA publishes for the free market | The kWh drawn |
+| `pd` | Changes every quarter: the PD ARERA sets for the regulated service, which some free market contracts use too | The kWh drawn |
+| `regulated` | Changes every quarter: the charges Terna publishes | The kWh drawn plus the losses |
+
+To check, compare your bill with the sensors of the [official values](#official-values-sensors): CDispD, Dispatching, and Dispatching price PD, which is disabled by default.
 
 ### Writing the contract with an AI
 
@@ -172,7 +185,8 @@ Rules:
 - "time_bands" says how the energy price changes, not how consumption is metered: "mono" one price (F0), "f1_f23" two prices (F1 and F23, that is F2 plus F3), "f1_f2_f3" three prices. If the PUN is applied band by band it is "f1_f2_f3", even when the spread is the same in every band.
 - "index", only for "indexed", otherwise null. "name" is always "pun_index_gme". "period" is "monthly" with the average of the month, "bimonthly" or "quarterly" with the average of two or three months. "coefficient" is 1.1 if the PUN is increased by network losses (λ = 10%), 1.0 if losses are not billed. "loss_method" is "energy" if the bill charges losses as extra kWh at the PUN price (loss lines, or more kWh billed than consumed), "price" if the PUN on the bill is already multiplied by the coefficient (higher than the GME average, or written as PUN × 1.1). If you cannot tell, "price" and a note.
 - "energy_price": the keys follow "time_bands": "f0" for "mono"; "f1" and "f23" for "f1_f23"; "f1", "f2" and "f3" for "f1_f2_f3". For "indexed" it is the spread added to the PUN, as printed (0 if there is none); for "fixed" the whole price; null for "regulated".
-- "dispatching": "mode" is "cdispd" if dispatching is a single charge per kWh equal to the month's CDispD (prezzo di dispacciamento); "regulated" if it is the dispatching charges set by Terna and ARERA (TIDE, delibera 111/06), usually billed on the kWh consumed plus losses; "fixed" if it is a fixed value set by the supplier, written in "fixed_value" (null in every other case); "included" if the contract says it is included in the energy price; "tutela" with "regulated" and only with it. "capacity_market" is true only if the amounts on the bill include a line for the capacity market (mercato della capacità), with its own price and amount, otherwise false. Notices about ARERA updates or resolutions are not enough.
+- "energy_price_losses": it is not in the model, add it after "energy_price" only if "price_type" is "fixed" and the bill charges the losses as extra kWh at the same price, on lines of their own: then its value is "energy" and "energy_price" is the price without losses. In every other case leave it out.
+- "dispatching": "mode" is "cdispd" if dispatching is a single charge per kWh equal to the month's CDispD (prezzo di dispacciamento); "regulated" if it is the dispatching charges set by Terna and ARERA (TIDE, delibera 111/06), usually billed on the kWh consumed plus losses; "pd" if it is the PD (prezzo dispacciamento) ARERA sets every quarter, billed on the kWh consumed without the losses; "fixed" if it is a fixed value set by the supplier, written in "fixed_value" (null in every other case); "included" if the contract says it is included in the energy price; "tutela" with "regulated" and only with it. "capacity_market" is true only if the amounts on the bill include a line for the capacity market (mercato della capacità), with its own price and amount, otherwise false. Notices about ARERA updates or resolutions are not enough.
 - "disp_bt": false only if the contract excludes the DispBT component; true in every other case, and if the documents never mention it write a note.
 - "fixed_fee_eur_year": the supplier's fixed fee (commercializzazione or vendita, in the spesa per la materia energia) in € per year, as the offer states it (offer box, scheda sintetica or economic conditions): if it is monthly multiply it by 12. Do not work it out from the bill: the monthly price of the spesa per la vendita printed on the bill is an average over the period that includes other components too, and is not the supplier's fee. If you only have the bill, use that monthly price multiplied by 12 and write a note that it must be checked against the offer. Not the fixed fee of transport, which is regulated. null if there is none.
 - "energy_fee_eur_kwh": a supplier charge per kWh on a separate line, on top of the energy price and the spread; null if there is none.
@@ -208,6 +222,8 @@ Some prices change every month and are not in the contract: the contract only sa
 | Dispatching | `dispatching.mode` is `regulated` |
 | Capacity market | `dispatching.capacity_market` is `true` |
 | CDispD | `dispatching.mode` is `cdispd` |
+
+With `dispatching.mode` `pd` there is nothing to enter: the PD is one of the [regulated values](#how-the-cost-is-computed), and follows the quarter by itself.
 
 For the PUN the simplest source is the [GME account](#the-gme-account). Otherwise point each value to an entity that already has it in your Home Assistant (any sensor with the monthly average by band, in €/kWh or €/MWh), or type the value from your latest bill and update it when it changes. Some bills print the PUN already multiplied by 1.10: in that case divide it by 1.10 before typing it, or the losses are counted twice.
 
@@ -324,6 +340,7 @@ It is tested against real bills:
 |---|---|
 | Indexed to PUN by band, 10% losses, regulated dispatching and capacity market, 6 kW | Taxable amount, VAT and total match to the cent |
 | Indexed to PUN with losses in the price, plus spread and CDispD, two months across a tariff change, 5 kW | Every section, VAT and total match to the cent |
+| Fixed price with the losses on separate lines and ARERA's PD, two months across a change of the PD, 3 kW, non-resident | Every energy sale line to the cent; taxable amount and VAT within one cent, total within two, as the bill rounds month by month |
 | Regulated service, two bands, 3 kW, summary only | Each section within one cent; excise not checked |
 
 ---
