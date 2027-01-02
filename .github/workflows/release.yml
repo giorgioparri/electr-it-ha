@@ -155,6 +155,44 @@ jobs:
           echo "Release notes:"
           cat release_notes.md
 
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version-file: .python-version
+
+      # The integration ships a copy of the official values, used until its
+      # first download works. Take the ones published on market-data at this
+      # moment, so that nobody has to refresh the repository's copies every
+      # quarter. Never committed, like the pre-release suffix above. Each file
+      # goes through the integration's own reader first: one it cannot read
+      # stops the release.
+      - name: Ship the latest official values
+        env:
+          DATA_BRANCH: market-data
+        run: |
+          git fetch --depth 1 origin "$DATA_BRANCH"
+          cd custom_components/electr_it_ha
+          for name in market_values regulated_values; do
+            git show "FETCH_HEAD:$name.json" > "$name.json"
+          done
+          # -B: no __pycache__ left behind to end up in the zip.
+          python -B - <<'EOF'
+          import json
+          from pathlib import Path
+
+          from engine.published import Published
+          from engine.published_rates import PublishedRates
+
+          for name, reader in (
+              ("market_values", Published),
+              ("regulated_values", PublishedRates),
+          ):
+              data = json.loads(Path(f"{name}.json").read_text(encoding="utf-8"))
+              reader.from_dict(data)
+              print(f"{name}.json updated on {data['updated']}")
+          EOF
+          git diff --stat -- .
+
       - name: Create release zip
         run: |
           # GPL-3.0 section 4: the license text travels with the code. HACS
