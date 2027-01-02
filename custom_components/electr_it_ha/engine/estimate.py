@@ -27,7 +27,7 @@ from .calculator import (
     compute_bill,
     excise_taxable_kwh,
 )
-from .contract import BAND_KEYS, Contract, DispatchingMode, PriceType
+from .contract import BAND_KEYS, Contract, DispatchingMode, LossMethod, PriceType
 from .regulated import Component, Rate, rate
 
 _ZERO = Decimal(0)
@@ -87,6 +87,7 @@ def _sale_price(
 ) -> Decimal:
     """Return the sale part of the unit price: energy, dispatching, fees."""
     prices = contract.energy_price or {}
+    with_losses = _ONE + STANDARD_LOSS_FACTOR
     if contract.price_type is PriceType.INDEXED:
         assert contract.index is not None
         if market.pun is None or band not in market.pun:
@@ -94,16 +95,19 @@ def _sale_price(
         price = market.pun[band] * contract.index.coefficient + prices.get(band, _ZERO)
     elif contract.price_type is PriceType.FIXED:
         price = prices[band]
+        if contract.energy_price_losses is LossMethod.ENERGY:
+            price *= with_losses
     else:
         price = (
             rate(_TUTELA_PE[band], day, rates)
             + rate(Component.TUTELA_PD_EUR_KWH, day, rates)
             + rate(Component.TUTELA_PPE_EUR_KWH, day, rates)
         )
-    with_losses = _ONE + STANDARD_LOSS_FACTOR
     mode = contract.dispatching.mode
     if mode is DispatchingMode.CDISPD:
         price += _required(market.cdispd, "cdispd")
+    elif mode is DispatchingMode.PD:
+        price += rate(Component.TUTELA_PD_EUR_KWH, day, rates)
     elif mode is DispatchingMode.REGULATED:
         price += _required(market.dispatching, "dispatching") * with_losses
     elif mode is DispatchingMode.FIXED:

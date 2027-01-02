@@ -6,6 +6,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+
+- Fixed-price contracts whose bill charges the network losses on separate lines: add `"energy_price_losses": "energy"` to the contract and enter the price without losses, as the bill prints it. The bill lines then match yours. If you had entered the price multiplied by 1.1, put the printed one back. Contracts without this field are computed as before ([#48](https://github.com/giorgioparri/electr-it-ha/issues/48)).
+- Dispatching billed at the quarterly PD set by ARERA, on the kWh drawn without the losses: set `dispatching.mode` to `pd`. There is no value to enter, and it follows the quarter by itself. If you worked around it with `cdispd` and the PD as its value, or with the PD divided by 1.1, switch to `pd` ([#49](https://github.com/giorgioparri/electr-it-ha/issues/49)).
+
+### Changed
+
+- The documentation explains how to tell CDispD, PD and regulated dispatching apart on a bill.
+
 ## [0.5.2] - 2026-12-17
 
 ### Changed

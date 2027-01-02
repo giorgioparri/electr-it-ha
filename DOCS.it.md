@@ -78,9 +78,9 @@ Le offerte arrivano dagli open data del Portale, che pubblica ogni giorno un fil
 
 **Confronta il contratto con la bolletta.** Il Portale contiene quello che i venditori dichiarano, non quello che fatturano:
 
-- **Perdite di rete.** Il Portale non dice se e come vengono fatturate. Se l'offerta non indica un coefficiente si ipotizza lo standard 1,10 applicato al prezzo (`index.loss_method` `price`). Se in bolletta le perdite compaiono come righe di kWh a parte, metti `energy`; se non vengono fatturate, metti il coefficiente a `1.0`.
+- **Perdite di rete.** Il Portale non dice se e come vengono fatturate. Se l'offerta non indica un coefficiente si ipotizza lo standard 1,10 applicato al prezzo (`index.loss_method` `price`). Se in bolletta le perdite compaiono come righe di kWh a parte, metti `energy`; se non vengono fatturate, metti il coefficiente a `1.0`. Per un prezzo fisso le perdite si considerano comprese: se la bolletta le aggiunge come righe di kWh a parte, metti `energy_price_losses` a `energy`.
 - **Stesso codice, altri prezzi.** Un venditore può aggiornare un'offerta mantenendo lo stesso codice: il file conserva l'ultima versione. Se in bolletta i prezzi sono diversi, correggili prima di andare avanti.
-- **Le offerte parziali** vengono convertite nel contratto più vicino che il modello può rappresentare, e la schermata elenca cosa manca: componenti regolate PCV o PPE, fasce Peak/Off-Peak (un solo prezzo medio), scaglioni di consumo (il prezzo di default), dispacciamento PD della tutela (al suo posto il CDispD), quote per kW. Una componente che il venditore dichiara a zero non costa niente: compare nelle `notes` e non rende parziale l'offerta.
+- **Le offerte parziali** vengono convertite nel contratto più vicino che il modello può rappresentare, e la schermata elenca cosa manca: componenti regolate PCV o PPE, fasce Peak/Off-Peak (un solo prezzo medio), scaglioni di consumo (il prezzo di default), dispacciamento PD della tutela (al suo posto il CDispD: se la tua bolletta applica il PD, metti `dispatching.mode` a `pd`), quote per kW. Una componente che il venditore dichiara a zero non costa niente: compare nelle `notes` e non rende parziale l'offerta.
 - **Le offerte non supportate** (FLAT, miste fisso e variabile, onnicomprensive, indicizzate a un indice diverso dal PUN o a una somma di indici) non danno un contratto: incollalo in JSON.
 - I prezzi per kWh e le quote annue vengono sommati qualunque sia la voce sotto cui il Portale li riporta, e le `notes` del contratto elencano le componenti da cui vengono. I dati inviati sbagliati dal venditore restano come sono.
 
@@ -127,7 +127,8 @@ L'elenco è tenuto dallo stesso workflow delle offerte, nella cartella `offers/s
 | `index` | Solo per `indexed`. `coefficient` moltiplica il PUN per tenere conto delle perdite di rete: `1.10` quando il contratto dice che il PUN è maggiorato delle perdite (λ = 10%), `1.0` quando non lo è |
 | `index.loss_method` | Come compaiono le perdite in bolletta: `energy` (predefinito) aggiunge righe separate di kWh di perdita, arrotondati al kWh per fascia; `price` fattura il PUN già moltiplicato per il coefficiente. Se in bolletta il PUN è molto più alto della media GME, è `price` |
 | `energy_price` | €/kWh per fascia, perdite incluse, con chiavi `f0`, oppure `f1` e `f23`, oppure `f1`, `f2`, `f3`. Per `indexed` è lo spread; per `fixed` il prezzo pieno; assente per `regulated` |
-| `dispatching.mode` | `cdispd` (il CDispD mensile, passante), `regulated` (dispacciamento fatturato su kWh più perdite), `fixed` (un valore deciso dal venditore, in `fixed_value`), `included` (compreso nel prezzo dell'energia), `tutela` (servizio di tutela) |
+| `energy_price_losses` | Solo per `fixed`, e solo se serve (dalla versione 0.6.0): `energy` quando il prezzo non comprende le perdite e la bolletta le aggiunge come righe separate di kWh di perdita, il 10% dei kWh prelevati, allo stesso prezzo. Se manca, o è `price`, le perdite sono nel prezzo |
+| `dispatching.mode` | `cdispd` (il CDispD mensile, passante), `regulated` (i corrispettivi trimestrali di Terna, fatturati su kWh più perdite), `pd` (il PD trimestrale fissato da ARERA, fatturato sui kWh prelevati, senza perdite; dalla versione 0.6.0), `fixed` (un valore deciso dal venditore, in `fixed_value`), `included` (compreso nel prezzo dell'energia), `tutela` (servizio di tutela). Vedi [CDispD, PD o regolato](#cdispd-pd-o-regolato) |
 | `dispatching.capacity_market` | `true` se il capacity market è una voce a parte |
 | `disp_bt` | `true` se viene fatturata la componente DispBT |
 | `fixed_fee_eur_year` | La quota fissa del venditore, in € all'anno |
@@ -136,6 +137,18 @@ L'elenco è tenuto dallo stesso workflow delle offerte, nella cartella `offers/s
 | `discounts`, `notes` | Conservati e mostrati; gli sconti non sono ancora applicati |
 
 Il modello ricalca il tracciato con cui i venditori pubblicano le offerte sul Portale Offerte di ARERA, quindi qualsiasi offerta in vendita si può descrivere così.
+
+#### CDispD, PD o regolato
+
+In bolletta si chiamano tutti e tre *Dispacciamento*. Li distinguono il prezzo unitario e i kWh:
+
+| `dispatching.mode` | Prezzo unitario in bolletta | Fatturato su |
+|---|---|---|
+| `cdispd` | Cambia ogni mese: il CDispD che ARERA pubblica per il mercato libero | I kWh prelevati |
+| `pd` | Cambia ogni trimestre: il PD che ARERA fissa per la tutela, usato anche da alcuni contratti del mercato libero | I kWh prelevati |
+| `regulated` | Cambia ogni trimestre: i corrispettivi pubblicati da Terna | I kWh prelevati più le perdite |
+
+Per controllare, confronta la bolletta con i sensori dei [valori ufficiali](#sensori-dei-valori-ufficiali): CDispD, Dispacciamento e Prezzo dispacciamento PD, che è disattivato di default.
 
 ### Scrivere il contratto con un'AI
 
@@ -172,7 +185,8 @@ Regole:
 - "time_bands" dice come cambia il prezzo dell'energia, non come è misurato il consumo: "mono" un solo prezzo (F0), "f1_f23" due prezzi (F1 e F23, cioè F2 più F3), "f1_f2_f3" tre prezzi. Se il PUN è applicato fascia per fascia è "f1_f2_f3", anche quando lo spread è uguale in tutte le fasce.
 - "index", solo per "indexed", altrimenti null. "name" è sempre "pun_index_gme". "period" è "monthly" con la media del mese, "bimonthly" o "quarterly" con la media di due o tre mesi. "coefficient" è 1.1 se il PUN è aumentato delle perdite di rete (λ = 10%), 1.0 se le perdite non sono fatturate. "loss_method" è "energy" se la bolletta fattura le perdite come kWh in più al prezzo del PUN (righe di perdite, o kWh fatturati più dei consumati), "price" se il PUN in bolletta è già moltiplicato per il coefficiente (più alto della media GME, o scritto come PUN × 1,1). Se non si capisce, "price" e una nota.
 - "energy_price": le chiavi seguono "time_bands": "f0" per "mono"; "f1" e "f23" per "f1_f23"; "f1", "f2" e "f3" per "f1_f2_f3". Per "indexed" è lo spread aggiunto al PUN, così come è stampato (0 se non c'è); per "fixed" il prezzo intero; null per "regulated".
-- "dispatching": "mode" è "cdispd" se il dispacciamento è un solo corrispettivo al kWh pari al CDispD (prezzo di dispacciamento) del mese; "regulated" se sono i corrispettivi di dispacciamento fissati da Terna e ARERA (TIDE, delibera 111/06), di solito fatturati sui kWh consumati più le perdite; "fixed" se è un valore fisso deciso dal venditore, da scrivere in "fixed_value" (null in tutti gli altri casi); "included" se il contratto dice che è compreso nel prezzo dell'energia; "tutela" con "regulated" e solo con quello. "capacity_market" è true solo se tra gli importi della bolletta c'è una riga per il mercato della capacità, con un suo prezzo e un suo importo, altrimenti false. Non bastano gli avvisi su aggiornamenti o delibere ARERA.
+- "energy_price_losses": non è nel modello, aggiungilo dopo "energy_price" solo se "price_type" è "fixed" e la bolletta fattura le perdite come kWh in più allo stesso prezzo, su righe a parte: allora vale "energy" e "energy_price" è il prezzo senza perdite. In tutti gli altri casi non metterlo.
+- "dispatching": "mode" è "cdispd" se il dispacciamento è un solo corrispettivo al kWh pari al CDispD (prezzo di dispacciamento) del mese; "regulated" se sono i corrispettivi di dispacciamento fissati da Terna e ARERA (TIDE, delibera 111/06), di solito fatturati sui kWh consumati più le perdite; "pd" se è il PD (prezzo dispacciamento) che ARERA fissa ogni trimestre, fatturato sui kWh consumati senza le perdite; "fixed" se è un valore fisso deciso dal venditore, da scrivere in "fixed_value" (null in tutti gli altri casi); "included" se il contratto dice che è compreso nel prezzo dell'energia; "tutela" con "regulated" e solo con quello. "capacity_market" è true solo se tra gli importi della bolletta c'è una riga per il mercato della capacità, con un suo prezzo e un suo importo, altrimenti false. Non bastano gli avvisi su aggiornamenti o delibere ARERA.
 - "disp_bt": false solo se il contratto esclude la componente DispBT; in tutti gli altri casi true, e se i documenti non la nominano mai scrivi una nota.
 - "fixed_fee_eur_year": la quota fissa del venditore (commercializzazione o vendita, nella spesa per la materia energia) in € all'anno, come la dichiara l'offerta (riquadro dell'offerta, scheda sintetica o condizioni economiche): se è mensile moltiplicala per 12. Non ricavarla dalla bolletta: il prezzo al mese della spesa per la vendita stampato in bolletta è una media del periodo che comprende anche altre componenti, e non coincide con la quota del venditore. Se hai solo la bolletta, usa quel prezzo al mese moltiplicato per 12 e scrivi una nota che va verificato sull'offerta. Non la quota fissa del trasporto, che è regolata. null se non c'è.
 - "energy_fee_eur_kwh": un corrispettivo del venditore al kWh su una riga a parte, oltre al prezzo dell'energia e allo spread; null se non c'è.
@@ -208,6 +222,8 @@ Alcuni prezzi cambiano ogni mese e non stanno nel contratto: il contratto dice s
 | Dispacciamento | `dispatching.mode` è `regulated` |
 | Capacity market | `dispatching.capacity_market` è `true` |
 | CDispD | `dispatching.mode` è `cdispd` |
+
+Con `dispatching.mode` `pd` non c'è niente da inserire: il PD è uno dei [valori regolati](#come-viene-calcolato-il-costo) e segue il trimestre da solo.
 
 Per il PUN la fonte più semplice è l'[account GME](#laccount-gme). Altrimenti collega ciascun valore a un'entità che lo ha già nel tuo Home Assistant (qualsiasi sensore con la media mensile per fascia, in €/kWh o €/MWh), oppure scrivi il valore dell'ultima bolletta e aggiornalo quando cambia. Alcune bollette riportano il PUN già moltiplicato per 1,10: in quel caso dividilo per 1,10 prima di inserirlo, altrimenti le perdite vengono contate due volte.
 
@@ -324,6 +340,7 @@ Dove entrambi danno un valore allo stesso trimestre vince quello di ARERA: nei p
 |---|---|
 | Indicizzata al PUN per fascia, perdite 10%, dispacciamento regolato e capacity market, 6 kW | Imponibile, IVA e totale tornano al centesimo |
 | Indicizzata al PUN con le perdite nel prezzo, più spread e CDispD, due mesi a cavallo di un cambio di tariffa, 5 kW | Ogni sezione, IVA e totale tornano al centesimo |
+| Prezzo fisso con le perdite su righe a parte e PD di ARERA, due mesi a cavallo di un cambio del PD, 3 kW, non residente | Ogni riga della vendita energia al centesimo; imponibile e IVA entro un centesimo, totale entro due, perché la bolletta arrotonda mese per mese |
 | Servizio di tutela, bioraria, 3 kW, solo riepilogo | Ogni sezione entro un centesimo; accise non verificate |
 
 ---

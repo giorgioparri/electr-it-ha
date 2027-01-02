@@ -568,6 +568,12 @@ def test_needed_components() -> None:
     tutela = needed_components(regulated=True, disp_bt=False, resident=True)
     check("regulated service: its prices", C.TUTELA_PD_EUR_KWH in tutela, True)
     check("regulated service: DispBT", C.DISP_BT_EUR_POD_YEAR in tutela, True)
+    with_pd = needed_components(regulated=False, disp_bt=False, resident=True, pd=True)
+    check(
+        "free market with the PD: that price alone",
+        with_pd - free,
+        frozenset({C.TUTELA_PD_EUR_KWH}),
+    )
     check(
         "every component when all apply",
         needed_components(regulated=True, disp_bt=True, resident=False),
@@ -581,6 +587,15 @@ def test_extended() -> None:
     same, since = extended(RATES, date(2026, 12, 31), free)
     check("nothing to extend", same, RATES)
     check("nothing to extend: no estimate", since, None)
+
+    with_pd = needed_components(regulated=False, disp_bt=False, resident=True, pd=True)
+    longer, since = extended(RATES, date(2027, 1, 31), with_pd)
+    check(
+        "the last PD stands in for the next quarter",
+        rate(C.TUTELA_PD_EUR_KWH, date(2027, 1, 15), longer),
+        D("0.01773"),
+    )
+    check("the PD is estimated from", since, date(2027, 1, 1))
 
     longer, since = extended(RATES, date(2027, 1, 31), free)
     check("a sound table", table_problems(longer), [])

@@ -344,12 +344,17 @@ def combined(
 
 
 def needed_components(
-    *, regulated: bool, disp_bt: bool, resident: bool
+    *, regulated: bool, disp_bt: bool, resident: bool, pd: bool = False
 ) -> frozenset[Component]:
-    """Return the components the calculator looks up for a supply."""
+    """Return the components the calculator looks up for a supply.
+
+    `pd` is for a free market contract that passes ARERA's PD through.
+    """
     needed = set(Component)
     if not regulated:
         needed -= _TUTELA
+    if pd:
+        needed.add(Component.TUTELA_PD_EUR_KWH)
     if not (regulated or disp_bt):
         needed.discard(Component.DISP_BT_EUR_POD_YEAR)
     if resident:

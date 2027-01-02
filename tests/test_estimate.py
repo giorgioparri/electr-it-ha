@@ -95,6 +95,25 @@ SEN = Contract.from_dict(
 )
 SEN_SUPPLY = Supply(resident=True, power_kw=D(3))
 
+FIXED = Contract.from_dict(
+    {
+        "schema_version": 1,
+        "supplier": "Fixed price, losses on separate lines",
+        "price_type": "fixed",
+        "time_bands": "mono",
+        "energy_price": {"f0": D("0.09")},
+        "energy_price_losses": "energy",
+        "dispatching": {
+            "mode": "pd",
+            "fixed_value": None,
+            "capacity_market": False,
+        },
+        "disp_bt": True,
+        "fixed_fee_eur_year": 60,
+    }
+)
+FIXED_SUPPLY = Supply(resident=False, power_kw=D(3))
+
 
 def check(what: str, actual: Decimal, expected: str, tolerance: str = "0") -> None:
     """Compare a value with the expected one."""
@@ -143,6 +162,19 @@ def test_unit_price_tutela() -> None:
     )
     check("SEN F23 before taxes", price.taxable, "0.221983")
     check("SEN F23 total, inside the allowance", price.total, "0.2441813")
+
+
+def test_unit_price_fixed() -> None:
+    """Fixed price with the losses apart: 0.09 x 1.10 + PD, no market value."""
+    for day, sale, total in (
+        # 0.099 + 0.02556, then + 0.070583 of network, charges and excise, + VAT
+        (date(2026, 9, 15), "0.12456", "0.2146573"),
+        # 0.099 + 0.01773: the PD of the next quarter
+        (date(2026, 10, 15), "0.11673", "0.2060443"),
+    ):
+        price = unit_price(FIXED, FIXED_SUPPLY, Market(), day, "f0", rates=RATES)
+        check(f"Fixed sale, {day:%B}", price.sale, sale)
+        check(f"Fixed total, {day:%B}", price.total, total)
 
 
 def test_excise_allowance() -> None:
@@ -197,6 +229,13 @@ def test_unit_price_matches_bill() -> None:
     price = unit_price(AJO, AJO_SUPPLY, AJO_SEPTEMBER, day, "f3", rates=RATES)
     check("bill difference per kWh", per_kwh, str(price.total), "0.0001")
 
+    day = date(2026, 10, 31)
+    base = month_to_date(FIXED, FIXED_SUPPLY, Market(), day, {"f0": 137}, RATES)
+    bigger = month_to_date(FIXED, FIXED_SUPPLY, Market(), day, {"f0": 1137}, RATES)
+    per_kwh = (bigger.total - base.total) / 1000
+    price = unit_price(FIXED, FIXED_SUPPLY, Market(), day, "f0", rates=RATES)
+    check("Fixed, bill difference per kWh", per_kwh, str(price.total), "0.0001")
+
 
 def test_missing_data() -> None:
     """Missing market values and wrong bands are errors, never guesses."""
@@ -221,6 +260,7 @@ def main() -> int:
         test_unit_price_ajo,
         test_unit_price_enel,
         test_unit_price_tutela,
+        test_unit_price_fixed,
         test_excise_allowance,
         test_fixed_cost,
         test_month_to_date,

@@ -53,9 +53,11 @@ What you pay per month and per kW is also in *Fixed cost per day*.
 | `index_<band>` | PUN, prezzo energia | Indexed offers: the energy itself, at its wholesale price, the monthly average of the PUN Index GME in that band. With `loss_method` `price` it is already multiplied by the losses | per kWh | energy sale | PUN sensors of the GME account |
 | `index_loss_<band>` | Perdite di rete | Indexed offers: the energy lost on the grid on its way to your home, conventionally 10% of what you draw, billed as extra kWh at the PUN | per kWh | energy sale | — |
 | `spread_<band>` | Spread, corrispettivo di vendita | Indexed offers: the supplier's margin on top of the PUN, as the contract sets it | per kWh | energy sale | — |
-| `energy_<band>` | Prezzo energia | Fixed-price offers: the energy at the price of the offer, losses included | per kWh | energy sale | — |
+| `energy_<band>` | Prezzo energia | Fixed-price offers: the energy at the price of the offer, losses included unless they have a line of their own | per kWh | energy sale | — |
+| `energy_loss_<band>` | Perdite di rete | Fixed-price offers with `energy_price_losses` `energy`: the energy lost on the grid on its way to your home, conventionally 10% of what you draw, billed as extra kWh at the price of the offer | per kWh | energy sale | — |
 | `cdispd` | Dispacciamento | Keeping the energy fed into the grid equal to the energy drawn, at every moment: billed at the monthly value ARERA publishes (CDispD), with no mark-up by the supplier | per kWh | energy sale | Energy supply: CDispD |
 | `dispatching` | Dispacciamento | The same service, billed at the charges Terna, the operator of the national grid, sets every quarter, or at a value fixed by the supplier | per kWh | energy sale | Energy supply: Dispatching |
+| `pd` | Dispacciamento | The same service, billed at the PD ARERA sets every quarter for the regulated service, when the contract uses it | per kWh | energy sale | Regulated service (tutela): Dispatching price PD |
 | `capacity` | Mercato della capacità | The payments to power plants that commit to be available when demand peaks, set by Terna every quarter | per kWh | energy sale | Energy supply: Capacity market |
 | `energy_fee` | Corrispettivo per kWh | A supplier fee per kWh on a line of its own | per kWh | energy sale | — |
 | `green_energy` | Energia verde | A green energy option per kWh, when it is part of the offer | per kWh | energy sale | — |
