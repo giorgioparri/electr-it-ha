@@ -360,7 +360,7 @@
     },
     "regulated_download_failed": {
       "title": "electrITHA non riesce a scaricare i valori regolati",
-      "description": "Dal {since} electrITHA non riesce a scaricare i valori regolati pubblicati dal Portale Offerte, da {url}. I costi sono calcolati con la tabella interna e con gli ultimi valori che ha, aggiornati al {updated}: oltre l'ultimo valore noto vale l'ultimo disponibile, e le cifre sono segnate come stime. Verifica che Home Assistant raggiunga GitHub. Questo avviso sparisce da solo al primo download riuscito."
+      "description": "Dal {since} electrITHA non riesce a scaricare i valori regolati pubblicati da ARERA e dal Portale Offerte, da {url}. I costi sono calcolati con la tabella interna e con gli ultimi valori che ha, aggiornati al {updated}: oltre l'ultimo valore noto vale l'ultimo disponibile, e le cifre sono segnate come stime. Verifica che Home Assistant raggiunga GitHub. Questo avviso sparisce da solo al primo download riuscito."
     }
   },
   "selector": {

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-12-09",
+  "updated": "2026-12-30",
   "attribution": "Values published by ARERA (Autorità di Regolazione per Energia Reti e Ambiente) in the economic conditions of the Servizio di maggior tutela, reused under CC BY-SA 4.0, and parameters published by the Portale Offerte of ARERA in its open data. Collected by electrITHA; this file is distributed under the same licence.",
   "values": {
     "arim_eur_kwh": [
@@ -73,6 +73,13 @@
         "value": "0.001638",
         "first_seen": "2026-11-28",
         "source": "ARERA, sheet 'ott-dic 2026' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
+      },
+      {
+        "from": "2027-01-01",
+        "to": "2027-03-31",
+        "value": "0.00159",
+        "first_seen": "2026-12-30",
+        "source": "ARERA, sheet 'gen-mar 2027' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2027-t1_smt.xlsx"
       }
     ],
     "asos_eur_kwh": [
@@ -145,6 +152,13 @@
         "value": "0.031515",
         "first_seen": "2026-11-28",
         "source": "ARERA, sheet 'ott-dic 2026' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
+      },
+      {
+        "from": "2027-01-01",
+        "to": "2027-03-31",
+        "value": "0.031287",
+        "first_seen": "2026-12-30",
+        "source": "ARERA, sheet 'gen-mar 2027' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2027-t1_smt.xlsx"
       }
     ],
     "asos_non_resident_eur_pod_year": [
@@ -217,6 +231,13 @@
         "value": "95.0916",
         "first_seen": "2026-11-28",
         "source": "ARERA, sheet 'ott-dic 2026' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
+      },
+      {
+        "from": "2027-01-01",
+        "to": "2027-03-31",
+        "value": "97.4412",
+        "first_seen": "2026-12-30",
+        "source": "ARERA, sheet 'gen-mar 2027' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2027-t1_smt.xlsx"
       }
     ],
     "disp_bt_eur_pod_year": [
@@ -289,6 +310,13 @@
         "value": "1.107",
         "first_seen": "2026-11-28",
         "source": "ARERA, sheet 'ott-dic 2026' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
+      },
+      {
+        "from": "2027-01-01",
+        "to": "2027-03-31",
+        "value": "1.107",
+        "first_seen": "2026-12-30",
+        "source": "ARERA, sheet 'gen-mar 2027' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2027-t1_smt.xlsx"
       }
     ],
     "excise_eur_kwh": [
@@ -370,6 +398,13 @@
         "value": "0.0119",
         "first_seen": "2026-11-28",
         "source": "ARERA, sheet 'ott-dic 2026' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
+      },
+      {
+        "from": "2027-01-01",
+        "to": "2027-03-31",
+        "value": "0.01211",
+        "first_seen": "2026-12-30",
+        "source": "ARERA, sheet 'gen-mar 2027' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2027-t1_smt.xlsx"
       }
     ],
     "network_fixed_eur_pod_year": [
@@ -442,6 +477,13 @@
         "value": "23.04",
         "first_seen": "2026-11-28",
         "source": "ARERA, sheet 'ott-dic 2026' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
+      },
+      {
+        "from": "2027-01-01",
+        "to": "2027-03-31",
+        "value": "23.4",
+        "first_seen": "2026-12-30",
+        "source": "ARERA, sheet 'gen-mar 2027' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2027-t1_smt.xlsx"
       }
     ],
     "network_power_eur_kw_year": [
@@ -514,6 +556,13 @@
         "value": "23.52",
         "first_seen": "2026-11-28",
         "source": "ARERA, sheet 'ott-dic 2026' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
+      },
+      {
+        "from": "2027-01-01",
+        "to": "2027-03-31",
+        "value": "24.84",
+        "first_seen": "2026-12-30",
+        "source": "ARERA, sheet 'gen-mar 2027' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2027-t1_smt.xlsx"
       }
     ],
     "tutela_pcv_eur_pod_year": [
@@ -586,6 +635,13 @@
         "value": "41.18",
         "first_seen": "2026-11-28",
         "source": "ARERA, sheet 'ott-dic 2026' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
+      },
+      {
+        "from": "2027-01-01",
+        "to": "2027-03-31",
+        "value": "41.18",
+        "first_seen": "2026-12-30",
+        "source": "ARERA, sheet 'gen-mar 2027' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2027-t1_smt.xlsx"
       }
     ],
     "tutela_pd_eur_kwh": [
@@ -658,6 +714,13 @@
         "value": "0.01773",
         "first_seen": "2026-12-09",
         "source": "ARERA, sheet 'ott-dic 2026' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
+      },
+      {
+        "from": "2027-01-01",
+        "to": "2027-03-31",
+        "value": "0.02079",
+        "first_seen": "2026-12-30",
+        "source": "ARERA, sheet 'gen-mar 2027' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2027-t1_smt.xlsx"
       }
     ],
     "tutela_pe_f1_eur_kwh": [
@@ -730,6 +793,13 @@
         "value": "0.26633",
         "first_seen": "2026-12-09",
         "source": "ARERA, sheet 'ott-dic 2026' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
+      },
+      {
+        "from": "2027-01-01",
+        "to": "2027-03-31",
+        "value": "0.2048",
+        "first_seen": "2026-12-30",
+        "source": "ARERA, sheet 'gen-mar 2027' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2027-t1_smt.xlsx"
       }
     ],
     "tutela_pe_f23_eur_kwh": [
@@ -802,6 +872,13 @@
         "value": "0.27035",
         "first_seen": "2026-12-09",
         "source": "ARERA, sheet 'ott-dic 2026' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
+      },
+      {
+        "from": "2027-01-01",
+        "to": "2027-03-31",
+        "value": "0.20546",
+        "first_seen": "2026-12-30",
+        "source": "ARERA, sheet 'gen-mar 2027' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2027-t1_smt.xlsx"
       }
     ],
     "tutela_pe_mono_eur_kwh": [
@@ -874,6 +951,13 @@
         "value": "0.26898",
         "first_seen": "2026-12-09",
         "source": "ARERA, sheet 'ott-dic 2026' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
+      },
+      {
+        "from": "2027-01-01",
+        "to": "2027-03-31",
+        "value": "0.20524",
+        "first_seen": "2026-12-30",
+        "source": "ARERA, sheet 'gen-mar 2027' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2027-t1_smt.xlsx"
       }
     ],
     "tutela_ppe_eur_kwh": [
@@ -946,6 +1030,13 @@
         "value": "-0.01027",
         "first_seen": "2026-12-09",
         "source": "ARERA, sheet 'ott-dic 2026' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
+      },
+      {
+        "from": "2027-01-01",
+        "to": "2027-03-31",
+        "value": "0.01819",
+        "first_seen": "2026-12-30",
+        "source": "ARERA, sheet 'gen-mar 2027' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2027-t1_smt.xlsx"
       }
     ],
     "uc3_eur_kwh": [
@@ -1018,6 +1109,13 @@
         "value": "0.00276",
         "first_seen": "2026-11-28",
         "source": "ARERA, sheet 'ott-dic 2026' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
+      },
+      {
+        "from": "2027-01-01",
+        "to": "2027-03-31",
+        "value": "0.00276",
+        "first_seen": "2026-12-30",
+        "source": "ARERA, sheet 'gen-mar 2027' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2027-t1_smt.xlsx"
       }
     ],
     "uc6_eur_kwh": [
@@ -1090,6 +1188,13 @@
         "value": "0.00007",
         "first_seen": "2026-11-28",
         "source": "ARERA, sheet 'ott-dic 2026' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
+      },
+      {
+        "from": "2027-01-01",
+        "to": "2027-03-31",
+        "value": "0.00007",
+        "first_seen": "2026-12-30",
+        "source": "ARERA, sheet 'gen-mar 2027' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2027-t1_smt.xlsx"
       }
     ],
     "uc6_power_eur_kw_year": [
@@ -1162,6 +1267,13 @@
         "value": "0.1988",
         "first_seen": "2026-11-28",
         "source": "ARERA, sheet 'ott-dic 2026' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2026-smt.xlsx"
+      },
+      {
+        "from": "2027-01-01",
+        "to": "2027-03-31",
+        "value": "0.1988",
+        "first_seen": "2026-12-30",
+        "source": "ARERA, sheet 'gen-mar 2027' of https://www.arera.it/fileadmin/area_operatori/prezzi_e_tariffe/E2027-t1_smt.xlsx"
       }
     ],
     "vat_rate": [
