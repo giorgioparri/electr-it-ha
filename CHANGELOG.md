@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.6.0] - 2027-01-02
+
 ### Added
 
 - Fixed-price contracts whose bill charges the network losses on separate lines: add `"energy_price_losses": "energy"` to the contract and enter the price without losses, as the bill prints it. The bill lines then match yours. If you had entered the price multiplied by 1.1, put the printed one back. Contracts without this field are computed as before ([#48](https://github.com/giorgioparri/electr-it-ha/issues/48)).
@@ -14,6 +16,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ### Changed
 
 - The documentation explains how to tell CDispD, PD and regulated dispatching apart on a bill.
+- The copies of the official values shipped with the integration, used until the first download works, now include the first quarter of 2027.
+
+### Fixed
+
+- The repair shown when the regulated values cannot be downloaded now says that they come from ARERA as well as from the Portale Offerte.
 
 ## [0.5.2] - 2026-12-17
 
@@ -113,7 +120,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - The README explains how to install from the Marketplace built into Home Assistant 2026.11, and with HACS on Home Assistant 2026.8 to 2026.10.
 - English and Italian.
 
-[Unreleased]: https://github.com/giorgioparri/electr-it-ha/compare/v0.5.2...HEAD
+[Unreleased]: https://github.com/giorgioparri/electr-it-ha/compare/v0.6.0...HEAD
+[0.6.0]: https://github.com/giorgioparri/electr-it-ha/compare/v0.5.2...v0.6.0
 [0.5.2]: https://github.com/giorgioparri/electr-it-ha/compare/v0.5.1...v0.5.2
 [0.5.1]: https://github.com/giorgioparri/electr-it-ha/compare/v0.5.0...v0.5.1
 [0.5.0]: https://github.com/giorgioparri/electr-it-ha/compare/v0.4.0...v0.5.0
